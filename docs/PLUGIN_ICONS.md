@@ -1,6 +1,6 @@
 # Custom third-party OBS plugin icons
 
-The 40 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 49 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -56,6 +56,15 @@ with currentColor by cooperating plugin UI code.
 - `win-capture-audio`
 - `obs-gstreamer`
 - `vlc-video-source-alternatives`
+- `waveform`
+- `tuna`
+- `atkaudio`
+- `audio-move`
+- `audio-pan-filter`
+- `stereo-goniometer`
+- `audio-waves-visualizer`
+- `audio-level-dock`
+- `scale-to-sound`
 
 ## Integration boundary
 
@@ -127,9 +136,22 @@ Source Switcher, URL Source and all three PipeWire source IDs were also
 confirmed in the local installed modules. Internal Teleport dummy filters,
 output and encoder registrations are not mapped.
 
+Fourth batch adds 16 registered IDs and replaces the existing
+`audio_move_filter` binding with the dedicated Audio Move glyph.
+The registrations were checked against these upstream projects:
+
+- [Waveform](https://github.com/phandasm/waveform) — distinct from Color Monitor's `waveform_source`.
+- [Tuna](https://github.com/univrsal/tuna) — progress source and music-control dock.
+- [atkAudio](https://github.com/atkAudio/PluginForObsRelease) — host, device I/O, delay filters and helper/mixer sources; IDs also present in the locally installed module.
+- [Move Transition](https://github.com/exeldro/obs-move-transition) — existing Audio Move filter registration.
+- [Audio Pan Filter](https://github.com/norihiro/obs-audio-pan-filter)
+- [Goniometer](https://github.com/noris-plugins-for-obs/goniometer) — source and dock.
+- [Audio Waves Visualizer](https://github.com/mmlTools/audio-wave) — source and pulse filter.
+- [Scale to Sound](https://github.com/dimtpap/obs-scale-to-sound)
+
 Advanced Scene Switcher, StreamFX, Pixel Art Filter, the generic VLC
-alternative and Shader Transition
-remain assets only: the first four lack a verified identity and suitable
+alternative, Audio Level Dock and Shader Transition
+remain assets only: the first five lack a verified identity and suitable
 surface here, and Shader Transition's registered transition type has no
 consumer in the current source/filter/dock integration. Stock OBS preview captures are
 unchanged. Native OBS widgets outside Aftermarket are not altered.

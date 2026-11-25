@@ -32,14 +32,22 @@
     "pipewire_audio_input_capture": "linux-pipewire-audio",
     "pipewire_audio_output_capture": "linux-pipewire-audio",
     "audio_capture": "win-capture-audio",
-    "gstreamer-source": "obs-gstreamer"
+    "gstreamer-source": "obs-gstreamer",
+    "phandasm_waveform_source": "waveform",
+    "progress_bar": "tuna",
+    "atkaudio_ph2helper": "atkaudio",
+    "atkaudio_source_mixer": "atkaudio",
+    "net.nagater.obs.goniometer.source": "stereo-goniometer",
+    "audio_shader_engine_source": "audio-waves-visualizer"
   },
   "docks": {
     "AudioMonitorDock": "audio-monitor",
     "VerticalCanvasDock": "aitum-vertical",
     "DownstreamKeyerDock": "downstream-keyer",
     "obs-multi-rtmp-dock": "multiple-rtmp-outputs",
-    "cloud_closed_captions_dock_main": "closed-captions"
+    "cloud_closed_captions_dock_main": "closed-captions",
+    "tuna_music_control": "tuna",
+    "net.nagater.obs.goniometer.dock": "stereo-goniometer"
   },
   "filters": {
     "shader_filter": "obs-shaderfilter",
@@ -48,7 +56,7 @@
     "background_removal": "background-removal",
     "ndi_filter": "distroav",
     "ndi_audiofilter": "distroav",
-    "audio_move_filter": "move-transition",
+    "audio_move_filter": "audio-move",
     "move_action_filter": "move-transition",
     "move_audio_action_filter": "move-transition",
     "move_audio_value_filter": "move-transition",
@@ -82,6 +90,14 @@
     "teleport-video-filter": "teleport",
     "teleport-audio-filter": "teleport",
     "gstreamer-filter-video": "obs-gstreamer",
-    "gstreamer-filter-audio": "obs-gstreamer"
+    "gstreamer-filter-audio": "obs-gstreamer",
+    "atkaudio_plugin_host": "atkaudio",
+    "atkaudio_plugin_host2": "atkaudio",
+    "atkaudio_delay": "atkaudio",
+    "atkaudio_device_io": "atkaudio",
+    "atkaudio_device_io2": "atkaudio",
+    "stereo_pan_filter": "audio-pan-filter",
+    "audio_pulse_filter": "audio-waves-visualizer",
+    "scale_to_sound": "scale-to-sound"
   }
 }
