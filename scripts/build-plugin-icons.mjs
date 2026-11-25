@@ -24,7 +24,7 @@ export function buildPluginIcons() {
   if (bindings.version !== 1 || !['sources', 'docks', 'filters'].every(kind =>
       bindings[kind] && typeof bindings[kind] === 'object' && !Array.isArray(bindings[kind])
       && Object.entries(bindings[kind]).every(([id, glyph]) =>
-        /^[a-zA-Z0-9_-]+$/.test(id) && typeof glyph === 'string' && files.includes(glyph + '.svg')))) {
+        /^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/.test(id) && typeof glyph === 'string' && files.includes(glyph + '.svg')))) {
     throw new Error('Invalid plugin icon bindings');
   }
   mkdirSync(outputDir, {recursive: true});

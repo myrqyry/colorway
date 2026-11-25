@@ -1,7 +1,7 @@
 # Custom third-party OBS plugin icons
 
-The 15 glyphs were supplied by Mat, generated with Gemini for Colorway.
-Original 24×24, currentColor, rounded 1.75-unit paths are preserved under
+The 30 glyphs were supplied by Mat, generated with Gemini for Colorway.
+Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
 `pnpm sync:themes` generates the same two fixed-ink polarities used by
@@ -31,6 +31,21 @@ with currentColor by cooperating plugin UI code.
 - `spectralizer`
 - `droidcam-obs`
 - `closed-captions`
+- `advanced-masks`
+- `composite-blur`
+- `stroke-glow-shadow`
+- `retro-effects`
+- `3d-effect`
+- `freeze-filter`
+- `image-reaction`
+- `recursion-effect`
+- `frame-interleave`
+- `obs-noise`
+- `face-tracker`
+- `dynamic-delay`
+- `color-monitor`
+- `pixel-art-filter` (original 1.6-unit stroke)
+- `shader-transition`
 
 ## Integration boundary
 
@@ -66,6 +81,28 @@ Additional registrations were verified against the upstream source:
 - [Move Transition filters](https://github.com/exeldro/obs-move-transition)
 - Audio Monitor and Shaderfilter filter IDs.
 
-Advanced Scene Switcher and StreamFX remain assets only until a suitable
-verified identity and surface is available. Stock OBS preview captures are
+Second batch source/filter registrations (31 exact IDs across 13 glyphs)
+were verified against the local Retro Effects and Recursion Effect source
+and the upstream projects:
+
+- [Advanced Masks](https://github.com/FiniteSingularity/obs-advanced-masks)
+- [Composite Blur](https://github.com/FiniteSingularity/obs-composite-blur)
+- [Stroke Glow Shadow](https://github.com/FiniteSingularity/obs-stroke-glow-shadow)
+- [3D Effect](https://github.com/exeldro/obs-3d-effect)
+- [Freeze Filter](https://github.com/exeldro/obs-freeze-filter)
+- [Image Reaction](https://github.com/scaledteam/obs-image-reaction)
+- [Frame Interleave](https://github.com/norihiro/obs-frame-interleave-filter)
+- [OBS Noise](https://github.com/FiniteSingularity/obs-noise)
+- [Face Tracker](https://github.com/norihiro/obs-face-tracker)
+- [Dynamic Delay](https://github.com/exeldro/obs-dynamic-delay)
+- [Color Monitor](https://github.com/norihiro/obs-color-monitor)
+
+The registry accepts dot-separated OBS IDs (e.g. the Frame Interleave
+and Color Monitor namespaces); these keys are lookup identities, never
+asset filenames. Glyph names remain restricted to existing SVG files.
+
+Advanced Scene Switcher, StreamFX, Pixel Art Filter and Shader Transition
+remain assets only: the first three lack a verified identity and suitable
+surface here, and Shader Transition's registered transition type has no
+consumer in the current source/filter/dock integration. Stock OBS preview captures are
 unchanged. Native OBS widgets outside Aftermarket are not altered.

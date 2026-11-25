@@ -6,7 +6,21 @@
     "ndi_source": "distroav",
     "spectralizer": "spectralizer",
     "droidcam_obs": "droidcam-obs",
-    "ouput_source": "downstream-keyer"
+    "ouput_source": "downstream-keyer",
+    "obs_glow_source": "stroke-glow-shadow",
+    "obs_shadow_source": "stroke-glow-shadow",
+    "obs_stroke_source": "stroke-glow-shadow",
+    "obs_noise_source": "obs-noise",
+    "image_reaction_source": "image-reaction",
+    "face_tracker_monitor": "face-tracker",
+    "face_tracker_source": "face-tracker",
+    "histogram_source": "color-monitor",
+    "colormonitor_roi": "color-monitor",
+    "vectorscope_source": "color-monitor",
+    "waveform_source": "color-monitor",
+    "net.nagater.obs-color-monitor.focuspeaking_source": "color-monitor",
+    "net.nagater.obs-color-monitor.zebra_source": "color-monitor",
+    "net.nagater.obs-color-monitor.falsecolor_source": "color-monitor"
   },
   "docks": {
     "AudioMonitorDock": "audio-monitor",
@@ -30,6 +44,23 @@
     "move_source_swap_filter": "move-transition",
     "move_value_filter": "move-transition",
     "move_wave_value_filter": "move-transition",
-    "move_transition_override_filter": "move-transition"
+    "move_transition_override_filter": "move-transition",
+    "advanced_masks_filter": "advanced-masks",
+    "obs_composite_blur": "composite-blur",
+    "obs_glow_filter": "stroke-glow-shadow",
+    "obs_shadow_filter": "stroke-glow-shadow",
+    "obs_stroke_filter": "stroke-glow-shadow",
+    "obs_retro_effects_filter": "retro-effects",
+    "3d_effect_filter": "3d-effect",
+    "freeze_filter": "freeze-filter",
+    "recursion_effect_filter": "recursion-effect",
+    "net.nagater.obs-frame-interleave-filter.filter": "frame-interleave",
+    "obs_noise_displace_filter": "obs-noise",
+    "face_tracker_ptz": "face-tracker",
+    "face_tracker_filter": "face-tracker",
+    "dynamic_delay_filter": "dynamic-delay",
+    "net.nagater.obs-color-monitor.focuspeaking_filter": "color-monitor",
+    "net.nagater.obs-color-monitor.zebra_filter": "color-monitor",
+    "net.nagater.obs-color-monitor.falsecolor_filter": "color-monitor"
   }
 }

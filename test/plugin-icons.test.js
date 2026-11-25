@@ -10,16 +10,21 @@ import { buildThemePackage } from '../src/theme-package.js';
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const ids = ['move-transition', 'advanced-scene-switcher', 'aitum-vertical', 'distroav', 'multiple-rtmp-outputs', 'source-record', 'downstream-keyer', 'streamfx', 'obs-shaderfilter', 'audio-monitor', 'source-clone', 'background-removal', 'spectralizer', 'droidcam-obs', 'closed-captions'];
+ids.push(...["advanced-masks","composite-blur","stroke-glow-shadow","retro-effects","3d-effect","freeze-filter","image-reaction","recursion-effect","frame-interleave","obs-noise","face-tracker","dynamic-delay","color-monitor","pixel-art-filter","shader-transition"]);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all fifteen custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all thirty custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.filters['net.nagater.obs-frame-interleave-filter.filter'], 'frame-interleave');
+  assert.equal(bindings.sources['net.nagater.obs-color-monitor.zebra_source'], 'color-monitor');
+  assert.equal(bindings.filters['advanced_masks_filter'], 'advanced-masks');
+  assert.equal(bindings.sources['image_reaction_source'], 'image-reaction');
   assert.equal(bindings.sources['source-clone'], 'source-clone');
   assert.equal(bindings.sources.shader_source, 'obs-shaderfilter');
   assert.equal(bindings.docks.AudioMonitorDock, 'audio-monitor');
@@ -34,7 +39,7 @@ test('all fifteen custom plugin glyphs preserve original geometry and use Colorw
   for (const id of ids) {
     const source = read('icons/custom/plugins/' + id + '.svg');
     assert.match(source, /viewBox="0 0 24 24"/);
-    assert.match(source, /stroke-width="1.75"/);
+    assert.match(source, id === "pixel-art-filter" ? /stroke-width="1.6"/ : /stroke-width="1.75"/);
     assert.match(source, /currentColor/);
     for (const [polarity, ink] of [['normal', inks.normalInk], ['selected', inks.selectedInk]]) {
       const path = 'icons/colorway/plugins/' + polarity + '/' + id + '.svg';
@@ -44,7 +49,7 @@ test('all fifteen custom plugin glyphs preserve original geometry and use Colorw
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 30);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 60);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));
