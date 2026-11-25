@@ -17,6 +17,20 @@ const fetcher = async url => {
 };
 test('all fifteen custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
+  const bindingsPath = 'icons/colorway/plugins/bindings.json';
+  const bindings = JSON.parse(read(bindingsPath));
+  assert.equal(bindings.version, 1);
+  assert.equal(bindings.sources['source-clone'], 'source-clone');
+  assert.equal(bindings.sources.shader_source, 'obs-shaderfilter');
+  assert.equal(bindings.docks.AudioMonitorDock, 'audio-monitor');
+  assert.equal(bindings.docks.VerticalCanvasDock, 'aitum-vertical');
+  assert.equal(bindings.filters.source_record_filter, "source-record");
+  assert.equal(bindings.filters.background_removal, "background-removal");
+  for (const glyph of [...Object.values(bindings.sources), ...Object.values(bindings.docks), ...Object.values(bindings.filters)]) {
+    assert.ok(ids.includes(glyph), glyph);
+  }
+  assert.equal(read('public/' + bindingsPath), read(bindingsPath));
+  assert.ok(manifest.includes(bindingsPath));
   for (const id of ids) {
     const source = read('icons/custom/plugins/' + id + '.svg');
     assert.match(source, /viewBox="0 0 24 24"/);
@@ -38,6 +52,9 @@ test('plugin glyphs survive both ZIP export and the direct theme installer', asy
   try {
     const result = spawnSync('bash', ['scripts/copy-themes.sh', dest], {cwd: root, encoding: 'utf8'});
     assert.equal(result.status, 0, result.stderr);
+    const registry = 'icons/colorway/plugins/bindings.json';
+    assert.equal(Buffer.from(zip['themes/' + registry]).toString(), read(registry));
+    assert.equal(readFileSync(join(dest, registry), 'utf8'), read(registry));
     for (const id of ids) for (const polarity of ['normal', 'selected']) {
       const path = 'icons/colorway/plugins/' + polarity + '/' + id + '.svg';
       assert.equal(Buffer.from(zip['themes/' + path]).toString(), read(path));

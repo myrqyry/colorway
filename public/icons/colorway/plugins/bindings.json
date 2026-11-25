@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "source-clone": "source-clone",
+    "shader_source": "obs-shaderfilter",
+    "ndi_source": "distroav",
+    "spectralizer": "spectralizer",
+    "droidcam_obs": "droidcam-obs",
+    "ouput_source": "downstream-keyer"
+  },
+  "docks": {
+    "AudioMonitorDock": "audio-monitor",
+    "VerticalCanvasDock": "aitum-vertical",
+    "DownstreamKeyerDock": "downstream-keyer",
+    "obs-multi-rtmp-dock": "multiple-rtmp-outputs",
+    "cloud_closed_captions_dock_main": "closed-captions"
+  },
+  "filters": {
+    "shader_filter": "obs-shaderfilter",
+    "audio_monitor": "audio-monitor",
+    "source_record_filter": "source-record",
+    "background_removal": "background-removal",
+    "ndi_filter": "distroav",
+    "ndi_audiofilter": "distroav",
+    "audio_move_filter": "move-transition",
+    "move_action_filter": "move-transition",
+    "move_audio_action_filter": "move-transition",
+    "move_audio_value_filter": "move-transition",
+    "move_source_filter": "move-transition",
+    "move_source_swap_filter": "move-transition",
+    "move_value_filter": "move-transition",
+    "move_wave_value_filter": "move-transition",
+    "move_transition_override_filter": "move-transition"
+  }
+}

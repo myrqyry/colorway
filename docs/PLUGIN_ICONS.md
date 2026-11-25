@@ -34,9 +34,38 @@ with currentColor by cooperating plugin UI code.
 
 ## Integration boundary
 
-These are reusable assets, not globally installed source-type overrides.
-OBS exposes generic source category icons and individual plugin-owned
-buttons/actions may use their own resources. A plugin needs a verified
-widget selector or an explicit integration in its own code to use these
-glyphs. No speculative selectors or replacement of built-in category icons
-are included. The stock OBS preview captures are unchanged.
+OBS exposes generic source category icons; QSS does not have a general
+per-source-ID or per-dock-title icon property. Do not override broad shared
+category icons or guess widget selectors.
+
+Colorway's `bindings.json` registry is an optional native theme asset for
+Aftermarket. It maps exact registered input/filter type IDs and OBS frontend dock
+IDs to glyph filenames. Aftermarket consumes this through OBS's `theme:`
+search paths in its source picker, source inspector, Quick Find and dock title renderer, choosing
+the ink that matches the current palette foreground. Unknown IDs, missing
+assets, and unavailable registry files retain their native/generic icons.
+No plugin binaries, translated labels, or video pipeline are modified.
+
+Initial verified IDs:
+
+- `source-clone` — [Source Clone registration](https://github.com/exeldro/obs-source-clone/blob/master/source-clone.c)
+- `shader_source` — Shaderfilter source registration (local source and installed module).
+- `AudioMonitorDock` — [Audio Monitor dock registration](https://github.com/exeldro/obs-audio-monitor/blob/master/audio-monitor-dock.cpp)
+- `VerticalCanvasDock` — [Aitum Vertical dock registration](https://github.com/Aitum/obs-vertical-canvas/blob/main/vertical-canvas.cpp)
+
+Additional registrations were verified against the upstream source:
+
+- [DistroAV input and filters](https://github.com/DistroAV/DistroAV/tree/master/src)
+- [Spectralizer](https://github.com/univrsal/spectralizer/blob/master/src/source/visualizer_source.cpp)
+- [DroidCam OBS](https://github.com/dev47apps/droidcam-obs-plugin/blob/master/src/plugin.cc)
+- [Downstream Keyer dock and output source](https://github.com/exeldro/obs-downstream-keyer)
+- [Multiple RTMP Outputs dock](https://github.com/sorayuki/obs-multi-rtmp)
+- [Closed Captions dock](https://github.com/ratwithacompiler/OBS-captions-plugin)
+- [Source Record filter](https://github.com/exeldro/obs-source-record)
+- [Background Removal filter](https://github.com/royshil/obs-backgroundremoval)
+- [Move Transition filters](https://github.com/exeldro/obs-move-transition)
+- Audio Monitor and Shaderfilter filter IDs.
+
+Advanced Scene Switcher and StreamFX remain assets only until a suitable
+verified identity and surface is available. Stock OBS preview captures are
+unchanged. Native OBS widgets outside Aftermarket are not altered.

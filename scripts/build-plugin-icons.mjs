@@ -19,7 +19,17 @@ export function buildPluginIcons() {
     }
     return [name, source];
   });
-  const assets = [];
+  const bindingsSource = readFileSync(join(sourceDir, 'bindings.json'), 'utf8');
+  const bindings = JSON.parse(bindingsSource);
+  if (bindings.version !== 1 || !['sources', 'docks', 'filters'].every(kind =>
+      bindings[kind] && typeof bindings[kind] === 'object' && !Array.isArray(bindings[kind])
+      && Object.entries(bindings[kind]).every(([id, glyph]) =>
+        /^[a-zA-Z0-9_-]+$/.test(id) && typeof glyph === 'string' && files.includes(glyph + '.svg')))) {
+    throw new Error('Invalid plugin icon bindings');
+  }
+  mkdirSync(outputDir, {recursive: true});
+  writeFileSync(join(outputDir, 'bindings.json'), bindingsSource);
+  const assets = ['icons/colorway/plugins/bindings.json'];
   for (const [polarity, ink] of [['normal', normalInk], ['selected', selectedInk]]) {
     const dir = join(outputDir, polarity);
     mkdirSync(dir, {recursive: true});
