@@ -20,7 +20,19 @@
     "waveform_source": "color-monitor",
     "net.nagater.obs-color-monitor.focuspeaking_source": "color-monitor",
     "net.nagater.obs-color-monitor.zebra_source": "color-monitor",
-    "net.nagater.obs-color-monitor.falsecolor_source": "color-monitor"
+    "net.nagater.obs-color-monitor.falsecolor_source": "color-monitor",
+    "source_switcher": "source-switcher",
+    "replay_source": "replay-source",
+    "dshow_input_replay": "replay-source",
+    "url_source": "url-source",
+    "input-overlay": "input-overlay",
+    "spout_capture": "spout2-capture",
+    "teleport-source": "teleport",
+    "pipewire_audio_application_capture": "linux-pipewire-audio",
+    "pipewire_audio_input_capture": "linux-pipewire-audio",
+    "pipewire_audio_output_capture": "linux-pipewire-audio",
+    "audio_capture": "win-capture-audio",
+    "gstreamer-source": "obs-gstreamer"
   },
   "docks": {
     "AudioMonitorDock": "audio-monitor",
@@ -61,6 +73,15 @@
     "dynamic_delay_filter": "dynamic-delay",
     "net.nagater.obs-color-monitor.focuspeaking_filter": "color-monitor",
     "net.nagater.obs-color-monitor.zebra_filter": "color-monitor",
-    "net.nagater.obs-color-monitor.falsecolor_filter": "color-monitor"
+    "net.nagater.obs-color-monitor.falsecolor_filter": "color-monitor",
+    "replay_filter": "replay-source",
+    "replay_filter_audio": "replay-source",
+    "replay_filter_async": "replay-source",
+    "win_spout_filter": "spout2-capture",
+    "teleport-filter": "teleport",
+    "teleport-video-filter": "teleport",
+    "teleport-audio-filter": "teleport",
+    "gstreamer-filter-video": "obs-gstreamer",
+    "gstreamer-filter-audio": "obs-gstreamer"
   }
 }

@@ -11,16 +11,27 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const ids = ['move-transition', 'advanced-scene-switcher', 'aitum-vertical', 'distroav', 'multiple-rtmp-outputs', 'source-record', 'downstream-keyer', 'streamfx', 'obs-shaderfilter', 'audio-monitor', 'source-clone', 'background-removal', 'spectralizer', 'droidcam-obs', 'closed-captions'];
 ids.push(...["advanced-masks","composite-blur","stroke-glow-shadow","retro-effects","3d-effect","freeze-filter","image-reaction","recursion-effect","frame-interleave","obs-noise","face-tracker","dynamic-delay","color-monitor","pixel-art-filter","shader-transition"]);
+ids.push(...["source-switcher","replay-source","url-source","input-overlay","spout2-capture","teleport","linux-pipewire-audio","win-capture-audio","obs-gstreamer","vlc-video-source-alternatives"]);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all thirty custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all forty custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.sources.source_switcher, 'source-switcher');
+  assert.equal(bindings.sources.url_source, 'url-source');
+  assert.equal(bindings.sources.replay_source, 'replay-source');
+  assert.equal(bindings.filters.replay_filter_async, 'replay-source');
+  assert.equal(bindings.sources['input-overlay'], 'input-overlay');
+  assert.equal(bindings.sources.spout_capture, 'spout2-capture');
+  assert.equal(bindings.filters['teleport-video-filter'], 'teleport');
+  assert.equal(bindings.sources.pipewire_audio_application_capture, 'linux-pipewire-audio');
+  assert.equal(bindings.sources.audio_capture, 'win-capture-audio');
+  assert.equal(bindings.filters['gstreamer-filter-audio'], 'obs-gstreamer');
   assert.equal(bindings.filters['net.nagater.obs-frame-interleave-filter.filter'], 'frame-interleave');
   assert.equal(bindings.sources['net.nagater.obs-color-monitor.zebra_source'], 'color-monitor');
   assert.equal(bindings.filters['advanced_masks_filter'], 'advanced-masks');
@@ -39,7 +50,7 @@ test('all thirty custom plugin glyphs preserve original geometry and use Colorwa
   for (const id of ids) {
     const source = read('icons/custom/plugins/' + id + '.svg');
     assert.match(source, /viewBox="0 0 24 24"/);
-    assert.match(source, id === "pixel-art-filter" ? /stroke-width="1.6"/ : /stroke-width="1.75"/);
+    assert.match(source, ["pixel-art-filter", "input-overlay"].includes(id) ? /stroke-width="1.6"/ : /stroke-width="1.75"/);
     assert.match(source, /currentColor/);
     for (const [polarity, ink] of [['normal', inks.normalInk], ['selected', inks.selectedInk]]) {
       const path = 'icons/colorway/plugins/' + polarity + '/' + id + '.svg';
@@ -49,7 +60,7 @@ test('all thirty custom plugin glyphs preserve original geometry and use Colorwa
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 60);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 80);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));

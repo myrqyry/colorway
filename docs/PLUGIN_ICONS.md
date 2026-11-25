@@ -1,6 +1,6 @@
 # Custom third-party OBS plugin icons
 
-The 30 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 40 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -46,6 +46,16 @@ with currentColor by cooperating plugin UI code.
 - `color-monitor`
 - `pixel-art-filter` (original 1.6-unit stroke)
 - `shader-transition`
+- `source-switcher`
+- `replay-source`
+- `url-source`
+- `input-overlay` (original 1.6-unit stroke)
+- `spout2-capture`
+- `teleport`
+- `linux-pipewire-audio`
+- `win-capture-audio`
+- `obs-gstreamer`
+- `vlc-video-source-alternatives`
 
 ## Integration boundary
 
@@ -101,8 +111,25 @@ The registry accepts dot-separated OBS IDs (e.g. the Frame Interleave
 and Color Monitor namespaces); these keys are lookup identities, never
 asset filenames. Glyph names remain restricted to existing SVG files.
 
-Advanced Scene Switcher, StreamFX, Pixel Art Filter and Shader Transition
-remain assets only: the first three lack a verified identity and suitable
+Third batch source/filter registrations (21 exact IDs across nine glyphs)
+were verified against local URL Source registration and these upstream sources:
+
+- [Source Switcher](https://github.com/exeldro/obs-source-switcher)
+- [Replay Source](https://github.com/exeldro/obs-replay-source)
+- [Input Overlay](https://github.com/univrsal/input-overlay)
+- [Spout2 Capture](https://github.com/Off-World-Live/obs-spout2-plugin)
+- [Teleport](https://github.com/fzwoch/obs-teleport)
+- [Linux PipeWire Audio Capture](https://github.com/dimtpap/obs-pipewire-audio-capture)
+- [win-capture-audio](https://github.com/bozbez/win-capture-audio)
+- [OBS GStreamer](https://github.com/fzwoch/obs-gstreamer)
+
+Source Switcher, URL Source and all three PipeWire source IDs were also
+confirmed in the local installed modules. Internal Teleport dummy filters,
+output and encoder registrations are not mapped.
+
+Advanced Scene Switcher, StreamFX, Pixel Art Filter, the generic VLC
+alternative and Shader Transition
+remain assets only: the first four lack a verified identity and suitable
 surface here, and Shader Transition's registered transition type has no
 consumer in the current source/filter/dock integration. Stock OBS preview captures are
 unchanged. Native OBS widgets outside Aftermarket are not altered.
