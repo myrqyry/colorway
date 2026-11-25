@@ -144,6 +144,7 @@ from this checkout into a chosen destination.
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture, OVT format, token tables, color math |
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Installation and export instructions |
+| [`docs/PLUGIN_ICONS.md`](docs/PLUGIN_ICONS.md) | Custom third-party plugin glyphs and integration boundary |
 | [`docs/OBS_THEME_COMPATIBILITY.md`](docs/OBS_THEME_COMPATIBILITY.md) | OBS version compatibility and upstream watch |
 | [`docs/THEME_CREDITS.md`](docs/THEME_CREDITS.md) | Per-variant provenance and palette fidelity |
 | [`docs/CATPPUCCIN_SIBLINGS_V2.md`](docs/CATPPUCCIN_SIBLINGS_V2.md) | Sibling palette recipe (contract-tested) |

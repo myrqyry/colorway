@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildMingcuteIcons, ICON_ASSET_PARTS } from './build-mingcute-icons.mjs';
+import { buildPluginIcons } from './build-plugin-icons.mjs';
 import { decodeObsFunctionValue, quoteObsThemeFunctions } from '../src/theme-value-codec.js';
 import { buildPaletteComment, injectCommentBlock } from './theme-palette-comments.mjs';
 import { injectStateOverrides, renderStateOverrides, normalizeBaseIcons, injectButtonIconRules } from './theme-state-tokens.mjs';
@@ -168,6 +169,10 @@ const assets = ICON_ASSET_PARTS.flatMap((polarity) =>
   readdirSync(path.join(iconsDir, polarity)).filter((name) => name.endsWith('.svg')).sort()
     .map((name) => `icons/colorway/mingcute/${polarity}/${name}`));
 assets.push('icons/colorway/mingcute/LICENSE');
+assets.push(...buildPluginIcons());
+const publicPluginIcons = path.join(repoRoot, 'public/icons/colorway/plugins');
+rmSync(publicPluginIcons, { recursive: true, force: true });
+cpSync(path.join(repoRoot, 'icons/colorway/plugins'), publicPluginIcons, { recursive: true });
 assets.push(...readdirSync(patternsDir).filter((name) => name.endsWith('.svg')).sort().map((name) => `patterns/${name}`));
 assets.push('fonts/BricolageGrotesqueVariable.ttf', 'fonts/OFL.txt');
 writeFileSync(path.join(repoRoot, 'public', 'theme-assets.json'), JSON.stringify(assets, null, 2) + '\n');

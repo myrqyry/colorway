@@ -12,7 +12,7 @@ for theme in "${THEME_FILES[@]}"; do
 done
 
 mkdir -p "$DEST_DIR/icons/colorway" "$DEST_DIR/patterns"
-cp -rv "$SCRIPT_DIR/../icons/colorway/mingcute" "$DEST_DIR/icons/colorway/"
+cp -rv "$SCRIPT_DIR/../icons/colorway/mingcute" "$SCRIPT_DIR/../icons/colorway/plugins" "$DEST_DIR/icons/colorway/"
 cp -v "$SCRIPT_DIR/../patterns/"*.svg "$DEST_DIR/patterns/"
 
 echo "Done. Themes and assets copied to: $DEST_DIR"

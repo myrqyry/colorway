@@ -12,7 +12,7 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
   };
   const manifest = await (await get('theme-assets.json')).json();
   if (!Array.isArray(manifest) || !manifest.length || !manifest.every((path) => safePath(path)
-    && /^(icons\/colorway\/mingcute\/|patterns\/|fonts\/)/.test(path))) {
+    && /^(icons\/colorway\/(?:mingcute|plugins)\/|patterns\/|fonts\/)/.test(path))) {
     throw new Error('Invalid theme asset manifest');
   }
   const companion = [
