@@ -13,16 +13,28 @@ const ids = ['move-transition', 'advanced-scene-switcher', 'aitum-vertical', 'di
 ids.push(...["advanced-masks","composite-blur","stroke-glow-shadow","retro-effects","3d-effect","freeze-filter","image-reaction","recursion-effect","frame-interleave","obs-noise","face-tracker","dynamic-delay","color-monitor","pixel-art-filter","shader-transition"]);
 ids.push(...["source-switcher","replay-source","url-source","input-overlay","spout2-capture","teleport","linux-pipewire-audio","win-capture-audio","obs-gstreamer","vlc-video-source-alternatives"]);
 ids.push(...["waveform","tuna","atkaudio","audio-move","audio-pan-filter","stereo-goniometer","audio-waves-visualizer","audio-level-dock","scale-to-sound"]);
+ids.push(...["source-dock","source-inspector-dock","scene-collection-manager","scene-notes-dock","source-copy","transition-table","transition-matrix","obs-timeline","filter-hotkeys","ptz-controls","aitum-multistream","aitum-stream-suite","zoominator","obs-command-source","obs-ocr-text-recognition","obs-midi"]);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all forty-nine custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all sixty-five custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.docks['source-inspector-dock'], 'source-inspector-dock');
+  assert.equal(bindings.docks['aftermarket-source-inspector-dock'], 'source-inspector-dock');
+  assert.equal(bindings.docks.SceneNotesDock, 'scene-notes-dock');
+  assert.equal(bindings.docks.timeline_dock, 'obs-timeline');
+  assert.equal(bindings.docks['ptz-dock'], 'ptz-controls');
+  assert.equal(bindings.sources.ptz_action_source, 'ptz-controls');
+  assert.equal(bindings.docks.AitumMultistreamDock, 'aitum-multistream');
+  assert.equal(bindings.docks.AitumStreamSuiteMainCanvas, 'aitum-stream-suite');
+  assert.equal(bindings.sources.component_source, 'aitum-stream-suite');
+  assert.equal(bindings.sources.command_source, 'obs-command-source');
+  assert.equal(bindings.filters.ocr_filter, 'obs-ocr-text-recognition');
   assert.equal(bindings.filters.audio_move_filter, "audio-move");
   assert.equal(bindings.sources.phandasm_waveform_source, 'waveform');
   assert.equal(bindings.sources.waveform_source, 'color-monitor');
@@ -72,7 +84,7 @@ test('all forty-nine custom plugin glyphs preserve original geometry and use Col
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 98);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 130);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));

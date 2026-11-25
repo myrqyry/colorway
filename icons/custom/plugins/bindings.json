@@ -38,7 +38,10 @@
     "atkaudio_ph2helper": "atkaudio",
     "atkaudio_source_mixer": "atkaudio",
     "net.nagater.obs.goniometer.source": "stereo-goniometer",
-    "audio_shader_engine_source": "audio-waves-visualizer"
+    "audio_shader_engine_source": "audio-waves-visualizer",
+    "ptz_action_source": "ptz-controls",
+    "component_source": "aitum-stream-suite",
+    "command_source": "obs-command-source"
   },
   "docks": {
     "AudioMonitorDock": "audio-monitor",
@@ -47,7 +50,30 @@
     "obs-multi-rtmp-dock": "multiple-rtmp-outputs",
     "cloud_closed_captions_dock_main": "closed-captions",
     "tuna_music_control": "tuna",
-    "net.nagater.obs.goniometer.dock": "stereo-goniometer"
+    "net.nagater.obs.goniometer.dock": "stereo-goniometer",
+    "source-inspector-dock": "source-inspector-dock",
+    "aftermarket-source-inspector-dock": "source-inspector-dock",
+    "SceneNotesDock": "scene-notes-dock",
+    "timeline_dock": "obs-timeline",
+    "ptz-dock": "ptz-controls",
+    "AitumMultistreamDock": "aitum-multistream",
+    "AitumStreamSuiteChat": "aitum-stream-suite",
+    "AitumStreamSuiteActivity": "aitum-stream-suite",
+    "AitumStreamSuiteInfo": "aitum-stream-suite",
+    "AitumStreamSuitePortal": "aitum-stream-suite",
+    "AitumStreamSuiteOverlays": "aitum-stream-suite",
+    "AitumStreamSuiteSelect": "aitum-stream-suite",
+    "AitumStreamSuiteMainCanvas": "aitum-stream-suite",
+    "AitumStreamSuiteOutput": "aitum-stream-suite",
+    "AitumStreamSuiteProperties": "aitum-stream-suite",
+    "AitumStreamSuiteFilters": "aitum-stream-suite",
+    "AitumStreamSuiteTransform": "aitum-stream-suite",
+    "AitumStreamSuiteLiveScenes": "aitum-stream-suite",
+    "AitumStreamSuiteCapture": "aitum-stream-suite",
+    "AitumStreamSuiteStats": "aitum-stream-suite",
+    "AitumStreamSuiteScenes": "aitum-stream-suite",
+    "AitumStreamSuiteSources": "aitum-stream-suite",
+    "AitumStreamSuiteTransitions": "aitum-stream-suite"
   },
   "filters": {
     "shader_filter": "obs-shaderfilter",
@@ -98,6 +124,7 @@
     "atkaudio_device_io2": "atkaudio",
     "stereo_pan_filter": "audio-pan-filter",
     "audio_pulse_filter": "audio-waves-visualizer",
-    "scale_to_sound": "scale-to-sound"
+    "scale_to_sound": "scale-to-sound",
+    "ocr_filter": "obs-ocr-text-recognition"
   }
 }

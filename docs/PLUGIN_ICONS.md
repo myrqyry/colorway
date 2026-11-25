@@ -1,6 +1,6 @@
 # Custom third-party OBS plugin icons
 
-The 49 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 65 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -65,6 +65,22 @@ with currentColor by cooperating plugin UI code.
 - `audio-waves-visualizer`
 - `audio-level-dock`
 - `scale-to-sound`
+- `source-dock`
+- `source-inspector-dock`
+- `scene-collection-manager`
+- `scene-notes-dock`
+- `source-copy`
+- `transition-table`
+- `transition-matrix`
+- `obs-timeline`
+- `filter-hotkeys`
+- `ptz-controls`
+- `aitum-multistream`
+- `aitum-stream-suite`
+- `zoominator`
+- `obs-command-source`
+- `obs-ocr-text-recognition`
+- `obs-midi`
 
 ## Integration boundary
 
@@ -148,6 +164,26 @@ The registrations were checked against these upstream projects:
 - [Goniometer](https://github.com/noris-plugins-for-obs/goniometer) — source and dock.
 - [Audio Waves Visualizer](https://github.com/mmlTools/audio-wave) — source and pulse filter.
 - [Scale to Sound](https://github.com/dimtpap/obs-scale-to-sound)
+
+Fifth batch adds 27 registered identities across eight glyphs. The local
+Aftermarket and Timeline source confirms the inspector and timeline dock IDs.
+Other registrations were checked in:
+
+- [Source Inspector Dock](https://github.com/prgmitchell/source-inspector-dock)
+- [Scene Notes Dock](https://github.com/exeldro/obs-scene-notes-dock)
+- [PTZ Controls](https://github.com/glikely/obs-ptz)
+- [Aitum Multistream](https://github.com/Aitum/obs-aitum-multistream)
+- [Aitum Stream Suite](https://github.com/Aitum/obs-aitum-stream-suite) — fixed registered docks and component source only.
+- [Command Source](https://github.com/norihiro/obs-command-source)
+- [OCR](https://github.com/royshil/obs-ocr)
+
+Source Dock uses user-defined dock IDs; its artwork is available but needs
+a separate class-based integration (Aftermarket already recognizes the
+SourceDock widget class for generic dock styling). Scene Collection Manager,
+Source Copy, Transition Table and Transition Matrix have dialog/menu surfaces
+rather than verified fixed dock/source/filter IDs here. Filter Hotkeys,
+Zoominator and OBS MIDI also remain artwork only until a suitable
+registered identity and consumer are verified.
 
 Advanced Scene Switcher, StreamFX, Pixel Art Filter, the generic VLC
 alternative, Audio Level Dock and Shader Transition
