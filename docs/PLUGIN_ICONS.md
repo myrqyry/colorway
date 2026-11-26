@@ -1,6 +1,6 @@
-# Custom third-party OBS plugin icons
+# Custom OBS plugin icons
 
-The 65 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 74 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -81,6 +81,15 @@ with currentColor by cooperating plugin UI code.
 - `obs-command-source`
 - `obs-ocr-text-recognition`
 - `obs-midi`
+- `aftermarket`
+- `hypershader`
+- `hyperdsp`
+- `emulens`
+- `framerot`
+- `live-latent-lab-sight`
+- `live-latent-lab-sound`
+- `unscene`
+- `streaming-media-source`
 
 ## Integration boundary
 
@@ -192,3 +201,7 @@ remain assets only: the first five lack a verified identity and suitable
 surface here, and Shader Transition's registered transition type has no
 consumer in the current source/filter/dock integration. Stock OBS preview captures are
 unchanged. Native OBS widgets outside Aftermarket are not altered.
+
+## First-party plugin artwork
+
+The nine additional glyphs map to 67 exact local source, filter and dock identities. Verified against local HyperShader, HyperDSP, emulens, framerot, Live Latent Lab Sight/Sound, Aftermarket, Unscene and Streaming Media Source registrations (including opt-in build variants). Aftermarket’s existing Source Inspector retains its dedicated icon; its Preview dock uses the Aftermarket artwork. The old Streaming Media video source ID remains `streaming_media_youtube` even for multi-provider playback. HyperShader transition and obsolete visualizer registrations are not mapped by this batch. Registrations in optional builds do not establish working model inference or runtime availability.

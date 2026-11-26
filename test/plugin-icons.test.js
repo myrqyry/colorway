@@ -14,16 +14,86 @@ ids.push(...["advanced-masks","composite-blur","stroke-glow-shadow","retro-effec
 ids.push(...["source-switcher","replay-source","url-source","input-overlay","spout2-capture","teleport","linux-pipewire-audio","win-capture-audio","obs-gstreamer","vlc-video-source-alternatives"]);
 ids.push(...["waveform","tuna","atkaudio","audio-move","audio-pan-filter","stereo-goniometer","audio-waves-visualizer","audio-level-dock","scale-to-sound"]);
 ids.push(...["source-dock","source-inspector-dock","scene-collection-manager","scene-notes-dock","source-copy","transition-table","transition-matrix","obs-timeline","filter-hotkeys","ptz-controls","aitum-multistream","aitum-stream-suite","zoominator","obs-command-source","obs-ocr-text-recognition","obs-midi"]);
+ids.push(...["aftermarket","hypershader","hyperdsp","emulens","framerot","live-latent-lab-sight","live-latent-lab-sound"]);
+ids.push(...["unscene","streaming-media-source"]);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all sixty-five custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all seventy-four custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings["sources"]["hypershader_source"], "hypershader");
+  assert.equal(bindings["sources"]["ai_image_generator"], "live-latent-lab-sight");
+  assert.equal(bindings["sources"]["sight_native_vrm_source"], "live-latent-lab-sight");
+  assert.equal(bindings["sources"]["sight_native_live2d_source"], "live-latent-lab-sight");
+  assert.equal(bindings["sources"]["streaming_media_youtube"], "streaming-media-source");
+  assert.equal(bindings["sources"]["streaming_media_audio"], "streaming-media-source");
+  assert.equal(bindings["sources"]["meanvc2_bridge_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["demucs_stem_output"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["demucs_stem_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["chatterbox_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["kokoro_tts_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["musicgen_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["whisper_text_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["sound_tts_source"], "live-latent-lab-sound");
+  assert.equal(bindings["sources"]["sound_audio_diffusion_source"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["hypershader_filter"], "hypershader");
+  assert.equal(bindings["filters"]["emulens"], "emulens");
+  assert.equal(bindings["filters"]["framerot_filter"], "framerot");
+  assert.equal(bindings["filters"]["hyperdsp_mic_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_ladspa_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_native_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_dynamics_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_color_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_time_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_space_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_spectral_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_formant_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["hyperdsp_graph_filter"], "hyperdsp");
+  assert.equal(bindings["filters"]["neural_enhance_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_u2net_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_depth_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_face_motion_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_body_motion_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_hand_motion_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_holistic_motion_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_object_tracking_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_unified_tracking_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_preprocessors_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_neural_rendering_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_native_sd_live_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_rtmw_tracking_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_touch_field_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_privacy_v2_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_text_obfuscation_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_spatial_motion_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_tracking_receiver_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_value_router_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["style_transfer_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["privacy_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["parallax_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["interactive_segment_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sight_ivme_denoise_filter"], "live-latent-lab-sight");
+  assert.equal(bindings["filters"]["sound_ddsp_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["stts_rvc_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["demucs_audio_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["stem_live_buffered_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["deepfilter_noise_suppression"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["matchering_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["sound_stt_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["yamnet_classifier_source"], "live-latent-lab-sound");
+  assert.equal(bindings["filters"]["mediapipe_filter"], "live-latent-lab-sound");
+  assert.equal(bindings["docks"]["aftermarket-preview-dock"], "aftermarket");
+  assert.equal(bindings["docks"]["hyperdsp.effect_builder"], "hyperdsp");
+  assert.equal(bindings["docks"]["SightLabDock"], "live-latent-lab-sight");
+  assert.equal(bindings["docks"]["LLLSoundAudioDiffusion"], "live-latent-lab-sound");
+  assert.equal(bindings["docks"]["unscene.dock"], "unscene");
+  assert.equal(bindings["docks"]["streaming-media-dock"], "streaming-media-source");
+
   assert.equal(bindings.dockClasses?.SourceDock, "source-dock");
   assert.equal(bindings.docks['source-inspector-dock'], 'source-inspector-dock');
   assert.equal(bindings.docks['aftermarket-source-inspector-dock'], 'source-inspector-dock');
@@ -85,7 +155,7 @@ test('all sixty-five custom plugin glyphs preserve original geometry and use Col
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 130);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 148);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));
