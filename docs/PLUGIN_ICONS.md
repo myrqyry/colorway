@@ -177,9 +177,10 @@ Other registrations were checked in:
 - [Command Source](https://github.com/norihiro/obs-command-source)
 - [OCR](https://github.com/royshil/obs-ocr)
 
-Source Dock uses user-defined dock IDs; its artwork is available but needs
-a separate class-based integration (Aftermarket already recognizes the
-SourceDock widget class for generic dock styling). Scene Collection Manager,
+Source Dock uses user-defined dock IDs. The optional version-1 `dockClasses`
+registry maps the verified `SourceDock` Qt content class to its icon;
+Aftermarket resolves that identity before a possibly colliding user title.
+Older registries still use the fixed-ID path. Scene Collection Manager,
 Source Copy, Transition Table and Transition Matrix have dialog/menu surfaces
 rather than verified fixed dock/source/filter IDs here. Filter Hotkeys,
 Zoominator and OBS MIDI also remain artwork only until a suitable

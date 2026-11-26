@@ -21,7 +21,7 @@ export function buildPluginIcons() {
   });
   const bindingsSource = readFileSync(join(sourceDir, 'bindings.json'), 'utf8');
   const bindings = JSON.parse(bindingsSource);
-  if (bindings.version !== 1 || !['sources', 'docks', 'filters'].every(kind =>
+  if (bindings.version !== 1 || !['sources', 'docks', 'filters', ...(Object.hasOwn(bindings, 'dockClasses') ? ['dockClasses'] : [])].every(kind =>
       bindings[kind] && typeof bindings[kind] === 'object' && !Array.isArray(bindings[kind])
       && Object.entries(bindings[kind]).every(([id, glyph]) =>
         /^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/.test(id) && typeof glyph === 'string' && files.includes(glyph + '.svg')))) {

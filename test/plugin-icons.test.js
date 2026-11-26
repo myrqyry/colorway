@@ -24,6 +24,7 @@ test('all sixty-five custom plugin glyphs preserve original geometry and use Col
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.dockClasses?.SourceDock, "source-dock");
   assert.equal(bindings.docks['source-inspector-dock'], 'source-inspector-dock');
   assert.equal(bindings.docks['aftermarket-source-inspector-dock'], 'source-inspector-dock');
   assert.equal(bindings.docks.SceneNotesDock, 'scene-notes-dock');
@@ -66,7 +67,7 @@ test('all sixty-five custom plugin glyphs preserve original geometry and use Col
   assert.equal(bindings.docks.VerticalCanvasDock, 'aitum-vertical');
   assert.equal(bindings.filters.source_record_filter, "source-record");
   assert.equal(bindings.filters.background_removal, "background-removal");
-  for (const glyph of [...Object.values(bindings.sources), ...Object.values(bindings.docks), ...Object.values(bindings.filters)]) {
+  for (const glyph of [...Object.values(bindings.sources), ...Object.values(bindings.docks), ...Object.values(bindings.filters), ...Object.values(bindings.dockClasses)]) {
     assert.ok(ids.includes(glyph), glyph);
   }
   assert.equal(read('public/' + bindingsPath), read(bindingsPath));

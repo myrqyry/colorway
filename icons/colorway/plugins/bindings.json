@@ -126,5 +126,8 @@
     "audio_pulse_filter": "audio-waves-visualizer",
     "scale_to_sound": "scale-to-sound",
     "ocr_filter": "obs-ocr-text-recognition"
+  },
+  "dockClasses": {
+    "SourceDock": "source-dock"
   }
 }
