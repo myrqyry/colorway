@@ -161,6 +161,9 @@ export function stateTokens(vars) {
     if (role === 'base') for (const file of ["source-image.svg", "source-color.svg", "source-image-slideshow.svg", "source-audio-input.svg", "source-audio-output.svg", "source-display-capture.svg", "source-window-capture.svg", "source-game-capture.svg", "source-video-capture.svg", "source-text.svg", "source-media.svg", "source-browser.svg", "source-group.svg", "source-scene.svg", "source-app-audio.svg"]) {
       tokens.set(iconToken(file, role), `url(theme:icons/colorway/plugins/${polarity}/${file})`);
     }
+    if (role === 'base') for (const file of ["ui-stream.svg","ui-record.svg","ui-replay-buffer.svg","ui-virtual-cam.svg","ui-studio-mode.svg"]) {
+      tokens.set(iconToken(file, role), `url(theme:icons/colorway/plugins/${polarity}/${file})`);
+    }
     // State glyphs use existing fixed-color assets; no SVG currentColor assumption.
     for (const file of role === 'button' ? ['cogs.svg', 'filter.svg'] : ICON_FILES) {
       tokens.set(iconToken(file, role), `url(theme:icons/colorway/mingcute/${polarity}/${file})`);

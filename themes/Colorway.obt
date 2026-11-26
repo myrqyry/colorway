@@ -547,6 +547,11 @@
     --cw_icon_source_group_base: 'url(theme:icons/colorway/plugins/normal/source-group.svg)';
     --cw_icon_source_scene_base: 'url(theme:icons/colorway/plugins/normal/source-scene.svg)';
     --cw_icon_source_app_audio_base: 'url(theme:icons/colorway/plugins/normal/source-app-audio.svg)';
+    --cw_icon_ui_stream_base: 'url(theme:icons/colorway/plugins/normal/ui-stream.svg)';
+    --cw_icon_ui_record_base: 'url(theme:icons/colorway/plugins/normal/ui-record.svg)';
+    --cw_icon_ui_replay_buffer_base: 'url(theme:icons/colorway/plugins/normal/ui-replay-buffer.svg)';
+    --cw_icon_ui_virtual_cam_base: 'url(theme:icons/colorway/plugins/normal/ui-virtual-cam.svg)';
+    --cw_icon_ui_studio_mode_base: 'url(theme:icons/colorway/plugins/normal/ui-studio-mode.svg)';
     --cw_icon_arrow_down_base: 'url(theme:icons/colorway/mingcute/normal/arrow-down.svg)';
     --cw_icon_arrow_up_base: 'url(theme:icons/colorway/mingcute/normal/arrow-up.svg)';
     --cw_icon_audio_base: 'url(theme:icons/colorway/mingcute/normal/audio.svg)';
@@ -855,6 +860,14 @@
     width: var(--input_height);
     max-width: var(--input_height);
 }
+
+/* Add icons to previously text-only native controls. Keep the existing
+   pause, save, gear, status and all other control artwork untouched. */
+#streamButton { qproperty-icon: var(--cw_icon_ui_stream_base); }
+#recordButton { qproperty-icon: var(--cw_icon_ui_record_base); }
+#replayBufferButton { qproperty-icon: var(--cw_icon_ui_replay_buffer_base); }
+#virtualCamButton { qproperty-icon: var(--cw_icon_ui_virtual_cam_base); }
+#modeSwitch { qproperty-icon: var(--cw_icon_ui_studio_mode_base); }
 
 /* Primary Control Button Active States */
 #streamButton.state-active, #broadcastButton.state-active {

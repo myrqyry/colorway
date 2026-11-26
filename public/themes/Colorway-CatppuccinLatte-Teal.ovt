@@ -155,6 +155,11 @@
     --cw_icon_source_group_base: 'url(theme:icons/colorway/plugins/selected/source-group.svg)';
     --cw_icon_source_scene_base: 'url(theme:icons/colorway/plugins/selected/source-scene.svg)';
     --cw_icon_source_app_audio_base: 'url(theme:icons/colorway/plugins/selected/source-app-audio.svg)';
+    --cw_icon_ui_stream_base: 'url(theme:icons/colorway/plugins/selected/ui-stream.svg)';
+    --cw_icon_ui_record_base: 'url(theme:icons/colorway/plugins/selected/ui-record.svg)';
+    --cw_icon_ui_replay_buffer_base: 'url(theme:icons/colorway/plugins/selected/ui-replay-buffer.svg)';
+    --cw_icon_ui_virtual_cam_base: 'url(theme:icons/colorway/plugins/selected/ui-virtual-cam.svg)';
+    --cw_icon_ui_studio_mode_base: 'url(theme:icons/colorway/plugins/selected/ui-studio-mode.svg)';
     --cw_icon_arrow_down_base: 'url(theme:icons/colorway/mingcute/selected/arrow-down.svg)';
     --cw_icon_arrow_up_base: 'url(theme:icons/colorway/mingcute/selected/arrow-up.svg)';
     --cw_icon_audio_base: 'url(theme:icons/colorway/mingcute/selected/audio.svg)';

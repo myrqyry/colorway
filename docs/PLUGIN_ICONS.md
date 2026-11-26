@@ -1,6 +1,6 @@
 # Custom OBS plugin icons
 
-The 113 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 120 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -265,3 +265,7 @@ Verified [SVG Source](https://github.com/FiniteSingularity/svg-source) registers
 | `filter-noise-gate` | `noise_gate_filter` |
 | `filter-noise-suppression` | `noise_suppress_filter`, `noise_suppress_filter_v2` |
 | `filter-vst-plugin` | `vst_filter` |
+
+## Additive dock and control artwork
+
+Only missing roles from the subsequent 31-glyph batch were imported. Stats and Stream Information now have dedicated dock glyphs through Aftermarket (exact IDs: statsDock, twitchStats, twitchInfo, restreamInfo). The five previously text-only native OBS Controls buttons (streaming, recording, replay buffer, virtual camera and studio mode) get fixed-ink icons with Colorway alone. Existing dedicated dock icons, status icons, gear, pause, save replay, source actions, visibility, lock, audio mute and popout glyphs remain unchanged. No existing asset or binding is replaced.

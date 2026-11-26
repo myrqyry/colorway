@@ -27,7 +27,7 @@ The package includes both icon polarities, all patterns, the selected `.ovt`,
 and **`THEME_CREDITS.md`** with original palette/source attribution and any
 unverified or historically diverging adaptations. Colorway creates the OBS
 port; it does not claim to have authored upstream palettes.
-The package also ships 113 custom OBS glyphs in
+The package also ships 120 custom OBS glyphs in
 `themes/icons/colorway/plugins/{normal,selected}/`. Aftermarket automatically uses verified identity bindings and live palette
 tinting on supported surfaces. Both fixed-ink polarities remain in every
 package for standalone OBS/QSS and older consumers. OBS alone does not

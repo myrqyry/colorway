@@ -137,7 +137,11 @@
     "SightLabDock": "live-latent-lab-sight",
     "LLLSoundAudioDiffusion": "live-latent-lab-sound",
     "unscene.dock": "unscene",
-    "streaming-media-dock": "streaming-media-source"
+    "streaming-media-dock": "streaming-media-source",
+    "statsDock": "dock-stats",
+    "twitchStats": "dock-stats",
+    "twitchInfo": "dock-stream-info",
+    "restreamInfo": "dock-stream-info"
   },
   "filters": {
     "shader_filter": "obs-shaderfilter",

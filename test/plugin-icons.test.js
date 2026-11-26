@@ -18,6 +18,8 @@ ids.push(...["aftermarket","hypershader","hyperdsp","emulens","framerot","live-l
 ids.push(...["unscene","streaming-media-source"]);
 ids.push("svg-source", "quick-access-utility");
 ids.push(...["source-app-audio", "source-audio-input", "source-audio-output", "source-browser", "source-color", "source-display-capture", "source-game-capture", "source-group", "source-image", "source-image-slideshow", "source-media", "source-scene", "source-text", "source-video-capture", "source-vlc-video", "source-window-capture", "filter-apply-lut", "filter-chroma-key", "filter-color-correction", "filter-color-key", "filter-crop-pad", "filter-hdr-tone-mapping", "filter-image-mask-blend", "filter-luma-key", "filter-render-delay", "filter-scaling-aspect-ratio", "filter-scroll", "filter-sharpen", "filter-3band-eq", "filter-compressor", "filter-expander", "filter-gain", "filter-invert-polarity", "filter-limiter", "filter-noise-gate", "filter-noise-suppression", "filter-vst-plugin"]);
+const missingRoles = ["dock-stats","dock-stream-info","ui-stream","ui-record","ui-replay-buffer","ui-virtual-cam","ui-studio-mode"];
+ids.push(...missingRoles);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
@@ -28,6 +30,19 @@ test('all supplied custom OBS glyphs preserve original geometry and use Colorway
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.docks.statsDock, "dock-stats");
+  assert.equal(bindings.docks.twitchStats, "dock-stats");
+  assert.equal(bindings.docks.twitchInfo, "dock-stream-info");
+  assert.equal(bindings.docks.restreamInfo, "dock-stream-info");
+  for (const name of ["scenesDock","sourcesDock","mixerDock","transitionsDock","controlsDock","twitchChat","restreamChat"])
+    assert.equal(bindings.docks[name], undefined, name + ": existing dock glyph retained");
+  const qss = read("themes/Colorway.obt");
+  for (const [widget,glyph] of Object.entries({streamButton:"stream",recordButton:"record",replayBufferButton:"replay_buffer",virtualCamButton:"virtual_cam",modeSwitch:"studio_mode"})) {
+    assert.ok(qss.includes("#"+widget+" { qproperty-icon: var(--cw_icon_ui_"+glyph+"_base); }"));
+  }
+  for (const id of ["ui-settings","ui-add","ui-remove","ui-pause","ui-visible","ui-hidden","ui-locked","ui-unlocked","ui-save-replay","ui-close"])
+    assert.ok(!manifest.includes("icons/colorway/plugins/normal/"+id+".svg"), id+": existing icon not replaced");
+
   assert.equal(bindings.sources.color_source_v3, "source-color");
   assert.equal(bindings.sources.ffmpeg_source, "source-media");
   assert.equal(bindings.sources.scene, "source-scene");
