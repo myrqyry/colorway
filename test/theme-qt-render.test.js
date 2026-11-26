@@ -175,3 +175,13 @@ for (const file of ['Colorway-FluffyDark.ovt', 'Colorway-CatppuccinLatte-Blue.ov
     });
   }
 }
+
+
+for (const file of ['Colorway-DarkHorizon.ovt','Colorway-CatppuccinLatte-Blue.ovt']) {
+  for (const padding of [1, 4, 8]) {
+    test(`compact dock title proportion: ${file}, padding ${padding}`, { skip: !available }, () => {
+      const result = probe(base, readFileSync(new URL('themes/' + file, root), 'utf8'), ['dock-title-proportion'], padding);
+      assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+    });
+  }
+}

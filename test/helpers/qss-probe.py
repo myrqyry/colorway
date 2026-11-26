@@ -141,6 +141,33 @@ frame = group.style().subControlRect(QStyle.ComplexControl.CC_GroupBox, opt_grou
 if 'group' in checks:
     assert frame.top() >= 10, ('group title reservation', frame.top())
 
+if 'dock-title-proportion' in checks:
+    from PyQt6.QtWidgets import QMainWindow, QDockWidget, QStyleOptionDockWidget
+    from PyQt6.QtGui import QFontMetrics
+    main = QMainWindow()
+    main.setCentralWidget(QLabel("Preview"))
+    dock = QDockWidget("Sources", main)
+    dock.setWidget(QLabel("Native contents"))
+    dock.setMinimumWidth(240)
+    main.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
+    main.resize(650,400)
+    main.show()
+    app.processEvents()
+    # QSS sets the subcontrol font, not necessarily the widget font.
+    # Compare actual rendered title pixels with the same title omitted.
+    rect = QRect(0,0,dock.width(),dock.widget().geometry().top())
+    before = dock.grab().toImage()
+    dock.setWindowTitle("")
+    app.processEvents()
+    blank = dock.grab().toImage()
+    ys = [y for y in range(rect.height()) if any(before.pixel(x,y)!=blank.pixel(x,y) for x in range(0,100))]
+    assert ys, "visible title ink"
+    ink = max(ys)-min(ys)+1
+    print(f"dock title height={rect.height()}, ink={ink}",file=sys.stderr)
+    assert ink >= 10, ("larger dock title ink",ink)
+    assert rect.height()<=32 and ink/rect.height()>=.47, ("compact title proportion",ink,rect.height())
+    main.close()
+
 if 'floating-section-title' in checks:
     class OBSPropertiesView(QScrollArea):
         pass
