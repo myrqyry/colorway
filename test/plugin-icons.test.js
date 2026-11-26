@@ -17,16 +17,26 @@ ids.push(...["source-dock","source-inspector-dock","scene-collection-manager","s
 ids.push(...["aftermarket","hypershader","hyperdsp","emulens","framerot","live-latent-lab-sight","live-latent-lab-sound"]);
 ids.push(...["unscene","streaming-media-source"]);
 ids.push("svg-source", "quick-access-utility");
+ids.push(...["source-app-audio", "source-audio-input", "source-audio-output", "source-browser", "source-color", "source-display-capture", "source-game-capture", "source-group", "source-image", "source-image-slideshow", "source-media", "source-scene", "source-text", "source-video-capture", "source-vlc-video", "source-window-capture", "filter-apply-lut", "filter-chroma-key", "filter-color-correction", "filter-color-key", "filter-crop-pad", "filter-hdr-tone-mapping", "filter-image-mask-blend", "filter-luma-key", "filter-render-delay", "filter-scaling-aspect-ratio", "filter-scroll", "filter-sharpen", "filter-3band-eq", "filter-compressor", "filter-expander", "filter-gain", "filter-invert-polarity", "filter-limiter", "filter-noise-gate", "filter-noise-suppression", "filter-vst-plugin"]);
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all seventy-six custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all supplied custom OBS glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.sources.color_source_v3, "source-color");
+  assert.equal(bindings.sources.ffmpeg_source, "source-media");
+  assert.equal(bindings.sources.scene, "source-scene");
+  assert.equal(bindings.filters.color_filter, "filter-color-correction");
+  assert.equal(bindings.filters.gain_filter, "filter-gain");
+  assert.equal(bindings.filters.basic_eq_filter, "filter-3band-eq");
+  assert.equal(bindings.sources.audio_capture, "win-capture-audio");
+  assert.match(read("themes/Colorway.obt"), /qproperty-imageIcon: var\(--cw_icon_source_image_base\)/);
+
   assert.equal(bindings.sources.svg_source, "svg-source");
   assert.equal(bindings.dockClasses.QuickAccessDock, "quick-access-utility");
   assert.equal(bindings.sources.obs_noise_source, "obs-noise");
@@ -159,7 +169,7 @@ test('all seventy-six custom plugin glyphs preserve original geometry and use Co
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 152);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, ids.length * 2);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));

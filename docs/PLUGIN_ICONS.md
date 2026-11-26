@@ -1,6 +1,6 @@
 # Custom OBS plugin icons
 
-The 76 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 113 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -214,3 +214,54 @@ The nine additional glyphs map to 67 exact local source, filter and dock identit
 ## SVG Source and Quick Access Utility
 
 Verified [SVG Source](https://github.com/FiniteSingularity/svg-source) registers the input ID `svg_source`. [Quick Access Utility](https://github.com/FiniteSingularity/obs-quick-access-utility) registers dynamic `quick-access-dock_<id>` docks with Qt content class `QuickAccessDock`; bind the class rather than the user-supplied name. Noise reuses the existing `obs-noise` artwork and bindings.
+
+## Built-in OBS artwork
+
+37 supplied glyphs cover 16 source designs, 12 video filters and nine audio filters. The native OBS source-category QSS properties use the same fixed-ink designs with palette-derived polarity even without Aftermarket. The per-type registry distinguishes VLC from Media Source and preserves existing third-party IDs. Aftermarket renders the mapped source/filter types with live palette tinting; stock OBS does not provide per-filter QSS icons. IDs and version aliases are based on OBS source registrations (local OBS 31.1.1 checkout, Linux runtime tested separately). Windows and macOS bindings are source-verified, not runtime-tested.
+
+### Sources
+
+| Glyph | Registered IDs |
+| --- | --- |
+| `source-app-audio` | `wasapi_process_output_capture` |
+| `source-audio-input` | `wasapi_input_capture`, `pulse_input_capture`, `alsa_input_capture`, `coreaudio_input_capture` |
+| `source-audio-output` | `wasapi_output_capture`, `pulse_output_capture`, `coreaudio_output_capture`, `sck_audio_capture` |
+| `source-browser` | `browser_source` |
+| `source-color` | `color_source`, `color_source_v2`, `color_source_v3` |
+| `source-display-capture` | `monitor_capture`, `xshm_input`, `xshm_input_v2`, `pipewire-desktop-capture-source`, `pipewire-screen-capture-source`, `display_capture`, `screen_capture` |
+| `source-game-capture` | `game_capture` |
+| `source-group` | `group` |
+| `source-image` | `image_source` |
+| `source-image-slideshow` | `slideshow`, `slideshow_v2` |
+| `source-media` | `ffmpeg_source` |
+| `source-scene` | `scene` |
+| `source-text` | `text_gdiplus`, `text_gdiplus_v2`, `text_gdiplus_v3`, `text_ft2_source`, `text_ft2_source_v2` |
+| `source-video-capture` | `dshow_input`, `v4l2_input`, `pipewire-camera-source`, `macos-avcapture`, `macos-avcapture-fast`, `av_capture_input` |
+| `source-vlc-video` | `vlc_source` |
+| `source-window-capture` | `window_capture`, `xcomposite_input`, `pipewire-window-capture-source` |
+
+### Filters
+
+| Glyph | Registered IDs |
+| --- | --- |
+| `filter-apply-lut` | `clut_filter` |
+| `filter-chroma-key` | `chroma_key_filter`, `chroma_key_filter_v2` |
+| `filter-color-correction` | `color_filter`, `color_filter_v2` |
+| `filter-color-key` | `color_key_filter`, `color_key_filter_v2` |
+| `filter-crop-pad` | `crop_filter` |
+| `filter-hdr-tone-mapping` | `hdr_tonemap_filter` |
+| `filter-image-mask-blend` | `mask_filter`, `mask_filter_v2` |
+| `filter-luma-key` | `luma_key_filter`, `luma_key_filter_v2` |
+| `filter-render-delay` | `gpu_delay` |
+| `filter-scaling-aspect-ratio` | `scale_filter` |
+| `filter-scroll` | `scroll_filter` |
+| `filter-sharpen` | `sharpness_filter`, `sharpness_filter_v2` |
+| `filter-3band-eq` | `basic_eq_filter` |
+| `filter-compressor` | `compressor_filter` |
+| `filter-expander` | `expander_filter` |
+| `filter-gain` | `gain_filter` |
+| `filter-invert-polarity` | `invert_polarity_filter` |
+| `filter-limiter` | `limiter_filter` |
+| `filter-noise-gate` | `noise_gate_filter` |
+| `filter-noise-suppression` | `noise_suppress_filter`, `noise_suppress_filter_v2` |
+| `filter-vst-plugin` | `vst_filter` |

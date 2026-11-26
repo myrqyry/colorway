@@ -532,6 +532,21 @@
     --cw_icon_download_primary_hover: 'url(theme:icons/colorway/mingcute/selected/download.svg)';
     --on_primary_dark: var(--text_inverse);
     --on_base: var(--text);
+    --cw_icon_source_image_base: 'url(theme:icons/colorway/plugins/normal/source-image.svg)';
+    --cw_icon_source_color_base: 'url(theme:icons/colorway/plugins/normal/source-color.svg)';
+    --cw_icon_source_image_slideshow_base: 'url(theme:icons/colorway/plugins/normal/source-image-slideshow.svg)';
+    --cw_icon_source_audio_input_base: 'url(theme:icons/colorway/plugins/normal/source-audio-input.svg)';
+    --cw_icon_source_audio_output_base: 'url(theme:icons/colorway/plugins/normal/source-audio-output.svg)';
+    --cw_icon_source_display_capture_base: 'url(theme:icons/colorway/plugins/normal/source-display-capture.svg)';
+    --cw_icon_source_window_capture_base: 'url(theme:icons/colorway/plugins/normal/source-window-capture.svg)';
+    --cw_icon_source_game_capture_base: 'url(theme:icons/colorway/plugins/normal/source-game-capture.svg)';
+    --cw_icon_source_video_capture_base: 'url(theme:icons/colorway/plugins/normal/source-video-capture.svg)';
+    --cw_icon_source_text_base: 'url(theme:icons/colorway/plugins/normal/source-text.svg)';
+    --cw_icon_source_media_base: 'url(theme:icons/colorway/plugins/normal/source-media.svg)';
+    --cw_icon_source_browser_base: 'url(theme:icons/colorway/plugins/normal/source-browser.svg)';
+    --cw_icon_source_group_base: 'url(theme:icons/colorway/plugins/normal/source-group.svg)';
+    --cw_icon_source_scene_base: 'url(theme:icons/colorway/plugins/normal/source-scene.svg)';
+    --cw_icon_source_app_audio_base: 'url(theme:icons/colorway/plugins/normal/source-app-audio.svg)';
     --cw_icon_arrow_down_base: 'url(theme:icons/colorway/mingcute/normal/arrow-down.svg)';
     --cw_icon_arrow_up_base: 'url(theme:icons/colorway/mingcute/normal/arrow-up.svg)';
     --cw_icon_audio_base: 'url(theme:icons/colorway/mingcute/normal/audio.svg)';
@@ -1357,22 +1372,22 @@ OBSHotkeyWidget QPushButton {
 }
 
 OBSBasic {
-    qproperty-imageIcon: var(--cw_icon_image_base);
-    qproperty-colorIcon: var(--cw_icon_brush_base);
-    qproperty-slideshowIcon: var(--cw_icon_slideshow_base);
-    qproperty-audioInputIcon: var(--cw_icon_microphone_base);
-    qproperty-audioOutputIcon: var(--cw_icon_audio_base);
-    qproperty-desktopCapIcon: var(--cw_icon_display_base);
-    qproperty-windowCapIcon: var(--cw_icon_window_base);
-    qproperty-gameCapIcon: var(--cw_icon_gamepad_base);
-    qproperty-cameraIcon: var(--cw_icon_video_base);
-    qproperty-textIcon: var(--cw_icon_text_base);
-    qproperty-mediaIcon: var(--cw_icon_media_play_base);
-    qproperty-browserIcon: var(--cw_icon_globe_base);
-    qproperty-groupIcon: var(--cw_icon_group_base);
-    qproperty-sceneIcon: var(--cw_icon_scene_base);
+    qproperty-imageIcon: var(--cw_icon_source_image_base);
+    qproperty-colorIcon: var(--cw_icon_source_color_base);
+    qproperty-slideshowIcon: var(--cw_icon_source_image_slideshow_base);
+    qproperty-audioInputIcon: var(--cw_icon_source_audio_input_base);
+    qproperty-audioOutputIcon: var(--cw_icon_source_audio_output_base);
+    qproperty-desktopCapIcon: var(--cw_icon_source_display_capture_base);
+    qproperty-windowCapIcon: var(--cw_icon_source_window_capture_base);
+    qproperty-gameCapIcon: var(--cw_icon_source_game_capture_base);
+    qproperty-cameraIcon: var(--cw_icon_source_video_capture_base);
+    qproperty-textIcon: var(--cw_icon_source_text_base);
+    qproperty-mediaIcon: var(--cw_icon_source_media_base);
+    qproperty-browserIcon: var(--cw_icon_source_browser_base);
+    qproperty-groupIcon: var(--cw_icon_source_group_base);
+    qproperty-sceneIcon: var(--cw_icon_source_scene_base);
     qproperty-defaultIcon: var(--cw_icon_default_base);
-    qproperty-audioProcessOutputIcon: var(--cw_icon_audio_base);
+    qproperty-audioProcessOutputIcon: var(--cw_icon_source_app_audio_base);
 }
 
 /* Scene Tree Grid Mode */

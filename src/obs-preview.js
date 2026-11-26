@@ -17,7 +17,7 @@ const ICON_ROOTS = {
 };
 
 function iconPath(name, source = 'colorway') {
-  const root = source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
+  const root = name.startsWith('source-') ? '/icons/colorway/plugins/normal' : source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
   return `${root}/${name}.svg`;
 }
 
@@ -41,9 +41,9 @@ function setIcon(node, name, source = 'colorway') {
 
 const scenes = ['Scene', 'Gameplay', 'Starting Soon'];
 const sources = [
-  { name: 'Browser', icon: 'globe' },
-  { name: 'IMG_3158.GIF', icon: 'image' },
-  { name: 'Media Source', icon: 'media-play' },
+  { name: 'Browser', icon: 'source-browser' },
+  { name: 'IMG_3158.GIF', icon: 'source-image' },
+  { name: 'Media Source', icon: 'source-media' },
 ];
 
 function buttonIcon(iconName, title, extra = '') {

@@ -13,8 +13,8 @@ OBS Appearance workflow, downloads single themes or complete ZIP packages, conve
 
 ## Optional plugin icon collection
 
-Colorway ships 76 custom OBS plugin glyphs, with 152 fixed-color SVGs and
-191 verified source, filter and dock identity bindings. The light and dark
+Colorway ships 113 custom OBS glyphs, with 226 fixed-color SVGs and
+261 source, filter and dock identity bindings. The light and dark
 ink variants are included in every theme package. No Aftermarket installation
 is required to use Colorway.
 

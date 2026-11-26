@@ -156,6 +156,11 @@ export function stateTokens(vars) {
     const polarity = matching.length ? matching[0][0]
       : candidates.sort((a, b) => contrast(b[1], bg) - contrast(a[1], bg))[0][0];
     if (role === 'primary_dark') continue;
+    // Native OBS source-category icons use the custom artwork, with
+    // exactly the same contrast polarity as the existing base glyphs.
+    if (role === 'base') for (const file of ["source-image.svg", "source-color.svg", "source-image-slideshow.svg", "source-audio-input.svg", "source-audio-output.svg", "source-display-capture.svg", "source-window-capture.svg", "source-game-capture.svg", "source-video-capture.svg", "source-text.svg", "source-media.svg", "source-browser.svg", "source-group.svg", "source-scene.svg", "source-app-audio.svg"]) {
+      tokens.set(iconToken(file, role), `url(theme:icons/colorway/plugins/${polarity}/${file})`);
+    }
     // State glyphs use existing fixed-color assets; no SVG currentColor assumption.
     for (const file of role === 'button' ? ['cogs.svg', 'filter.svg'] : ICON_FILES) {
       tokens.set(iconToken(file, role), `url(theme:icons/colorway/mingcute/${polarity}/${file})`);

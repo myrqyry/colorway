@@ -85,8 +85,8 @@ test('OBS base does not leak unrelated widget selectors into item-view backgroun
 
 test('OBS base source icon roles distinguish slideshow and media from monitor output', () => {
   const qss = read('themes/Colorway.obt');
-  assert.match(qss, /qproperty-slideshowIcon:\s*var\(--cw_icon_slideshow_base\)/);
-  assert.match(qss, /qproperty-mediaIcon:\s*var\(--cw_icon_media_play_base\)/);
+  assert.match(qss, /qproperty-slideshowIcon:\s*var\(--cw_icon_source_image_slideshow_base\)/);
+  assert.match(qss, /qproperty-mediaIcon:\s*var\(--cw_icon_source_media_base\)/);
 });
 
 test('installed libobs lexer accepts all distributed function strings', { timeout: 25000 }, (t) => {
