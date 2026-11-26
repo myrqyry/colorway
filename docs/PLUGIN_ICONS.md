@@ -12,8 +12,11 @@ copy script. Qt SVG files do not inherit widget text color reliably.
 - `theme:icons/colorway/plugins/normal/<id>.svg` — light ink (#e0def4)
 - `theme:icons/colorway/plugins/selected/<id>.svg` — dark ink (#191724)
 
-Select polarity according to the actual background, not the name of the
-theme or the selected state alone. The original SVGs can also be used inline
+For standalone OBS/QSS and older consumers, select polarity according to
+the actual background, not the name of the theme or selected state alone.
+Aftermarket uses the monochrome SVG alpha mask to render the actual Qt
+foreground, selected-text and disabled-text colors at runtime. It does not
+rewrite either packaged SVG polarity. The original SVGs can also be used inline
 with currentColor by cooperating plugin UI code.
 
 - `move-transition`
@@ -102,8 +105,7 @@ category icons or guess widget selectors.
 Colorway's `bindings.json` registry is an optional native theme asset for
 Aftermarket. It maps exact registered input/filter type IDs and OBS frontend dock
 IDs to glyph filenames. Aftermarket consumes this through OBS's `theme:`
-search paths in its source picker, source inspector, Quick Find, native Sources and Filters rows, and dock title renderer, choosing
-the ink that matches the current palette foreground. Unknown IDs, missing
+search paths in its source picker, source inspector, Quick Find, native Sources and Filters rows, and dock title renderer, tinting the artwork to the current widget palette. Existing decorations update on palette changes. Unknown IDs, missing
 assets, and unavailable registry files retain their native/generic icons.
 No plugin binaries, translated labels, or video pipeline are modified.
 

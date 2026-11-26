@@ -28,9 +28,11 @@ and **`THEME_CREDITS.md`** with original palette/source attribution and any
 unverified or historically diverging adaptations. Colorway creates the OBS
 port; it does not claim to have authored upstream palettes.
 The package also ships 76 custom plugin glyphs in
-`themes/icons/colorway/plugins/{normal,selected}/`. Aftermarket automatically uses verified identity bindings on supported surfaces;
-OBS alone does not automatically replace arbitrary plugin-owned icons. Plugin developers
-can use the light-ink normal or dark-ink selected SVG according to their actual
+`themes/icons/colorway/plugins/{normal,selected}/`. Aftermarket automatically uses verified identity bindings and live palette
+tinting on supported surfaces. Both fixed-ink polarities remain in every
+package for standalone OBS/QSS and older consumers. OBS alone does not
+automatically replace arbitrary plugin-owned icons. Plugin developers can
+use the light-ink normal or dark-ink selected SVG according to their actual
 widget background.
 The base expects `patterns/pattern.svg`. For easy pattern changes, **use the optional
 Colorway Pattern Manager** instead of replacing SVG files manually.
