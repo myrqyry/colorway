@@ -11,6 +11,16 @@ OBS Appearance workflow, downloads single themes or complete ZIP packages, conve
 
 ![Six Colorway theme variants cycling through the native OBS Studio interface](docs/assets/obs-colorway-themes.webp)
 
+## Compact control sizing
+
+The shared base theme keeps ordinary buttons, dropdowns, text inputs and
+numeric/date fields at a minimum usable height even at OBS's tightest
+density. Pixel-based minimums grow with the selected font size; standard
+controls have a 24px overall floor in the tested Qt layouts, while compact
+icon toolbars use their own smaller bounds. The intentionally miniature
+preview scaling overlay and fixed-size native icon controls retain their
+special geometry. No palette or icon artwork is changed.
+
 ## Optional plugin icon collection
 
 Colorway ships 120 custom OBS glyphs, with 240 fixed-color SVGs and

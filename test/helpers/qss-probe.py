@@ -651,6 +651,60 @@ if 'output-track-radio-shape' in checks:
                                 radio.objectName(), contrast, corner.name(), side.name())
     dialog.close()
 
+if 'control-height-floor' in checks:
+    from PyQt6.QtWidgets import QDateTimeEdit, QFormLayout
+    class OBSBasicSettings(QDialog):
+        pass
+    class OBSPropertiesView(QScrollArea):
+        pass
+    for parent in (QDialog(), OBSBasicSettings(), OBSPropertiesView()):
+        panel = QWidget(parent)
+        if isinstance(parent, QScrollArea):
+            parent.setWidget(panel)
+            parent.setWidgetResizable(True)
+        else:
+            QVBoxLayout(parent).addWidget(panel)
+        form = QFormLayout(panel)
+        controls = [QPushButton("Apply"), QToolButton(), QComboBox(), QComboBox(),
+                    QLineEdit("Filename"), QSpinBox(), QDoubleSpinBox(), QDateTimeEdit()]
+        controls[1].setText("Edit")
+        controls[2].addItem("Select")
+        controls[3].setEditable(True)
+        controls[3].addItem("Editable")
+        for n, field in enumerate(controls):
+            field.setObjectName("height-test-"+str(n))
+            form.addRow("Field", field)
+        parent.resize(380, 100)
+        parent.show()
+        app.processEvents()
+        for field in controls:
+            required = max(24, field.fontMetrics().height()+6)
+            print(parent.metaObject().className(), field.metaObject().className(),
+                  field.minimumHeight(), field.height(), required, file=sys.stderr)
+            assert field.minimumHeight() >= required, ("control minimum height", parent.metaObject().className(), field.metaObject().className(), field.minimumHeight(), required)
+            assert field.height() >= required, ("control clipped", field.objectName())
+        parent.close()
+    from PyQt6.QtWidgets import QToolBar
+    class OBSDock(QFrame):
+        pass
+    dock = OBSDock()
+    dock_layout = QVBoxLayout(dock)
+    toolbar = QToolBar(dock)
+    dock_layout.addWidget(toolbar)
+    action = toolbar.addAction("Icon")
+    toolbar_button = toolbar.widgetForAction(action)
+    dock.show()
+    app.processEvents()
+    assert toolbar_button.minimumHeight() >= 18, ("compact toolbar control height", toolbar_button.minimumHeight())
+    assert toolbar_button.minimumHeight() <= toolbar_button.maximumHeight(), "contradictory toolbar height"
+    assert toolbar.rect().contains(toolbar_button.geometry()), ("toolbar clipping", toolbar.rect(), toolbar_button.geometry())
+    dock.close()
+    # Native control-dock icon buttons are not tiny preview overlay glyphs.
+    for name in ("pauseRecordButton", "saveReplayButton", "virtualCamConfigButton"):
+        b = QPushButton(); b.setObjectName(name); b.show();app.processEvents()
+        assert b.minimumHeight() >= 22, ("control dock icon minimum",name,b.minimumHeight())
+        b.close()
+
 if 'transition-dock-combo-height' in checks:
     # The actual OBS main-window selector is QComboBox#transitions inside
     # QFrame#transitionsFrame inside OBSDock#transitionsDock.
@@ -705,18 +759,24 @@ if 'control-polish' in checks:
     separation = sum(abs(a-b) for a, b in zip(corner.getRgb()[:3], surface.getRgb()[:3]))
     assert separation < 30, ('checkbox corner is visually square', separation, corner.name(), surface.name())
 
-    # This is the actual 20px OBS compact control, not just an SVG snapshot.
-    # The old 24x24 source paths rasterize down to barely four pixels across.
+    # Render at the actual compact minimum rather than forcing a height
+    # that conflicts with the theme's minimum. Inspect each native arrow
+    # subcontrol independently; the old paths rendered tiny glyphs.
     spin = QSpinBox()
-    spin.setFixedSize(260, 20)
+    spin.ensurePolished()
+    spin.setFixedSize(260, max(24, spin.minimumHeight()))
     spin.show()
     app.processEvents()
     pixels = spin.grab().toImage()
     polarity = 'selected' if '/selected/' in token('--cw_spin_chevron_up') else 'normal'
     color = QColor('#191724' if polarity == 'selected' else '#e0def4')
     bounds = []
-    for top, bottom in [(0, 10), (10, 20)]:
-        marks = [(x, y) for y in range(top, bottom) for x in range(244, 259)
+    opt = QStyleOptionSpinBox()
+    spin.initStyleOption(opt)
+    for control in (QStyle.SubControl.SC_SpinBoxUp, QStyle.SubControl.SC_SpinBoxDown):
+        r = spin.style().subControlRect(QStyle.ComplexControl.CC_SpinBox, opt, control, spin).intersected(spin.rect())
+        top, bottom = r.top(), r.bottom() + 1
+        marks = [(x, y) for y in range(top, bottom) for x in range(r.left(), r.right()+1)
                  if sum(abs(a - b) for a, b in zip(
                      pixels.pixelColor(x, y).getRgb()[:3], color.getRgb()[:3])) < 85]
         span = max((x for x, y in marks), default=-1) - min((x for x, y in marks), default=0) + 1

@@ -3,7 +3,7 @@ import re
 
 
 def compose_qss(payload):
-    variables = {'--obsFontScale': '10', '--obsPadding': str(payload.get('obsPadding', 4))}
+    variables = {'--obsFontScale': str(payload.get('obsFontScale', 10)), '--obsPadding': str(payload.get('obsPadding', 4))}
     css = []
     for source in [payload['base'], *payload.get('ancestors', []), payload.get('variant', '')]:
         source = re.sub(r'/\*.*?\*/', '', source, flags=re.S)

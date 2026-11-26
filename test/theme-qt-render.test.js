@@ -8,9 +8,9 @@ const root = new URL('../', import.meta.url);
 const python = process.env.COLORWAY_QT_PYTHON || '/usr/bin/python3';
 const available = spawnSync(python, ['-c', 'import PyQt6.QtWidgets'], { encoding: 'utf8' }).status === 0;
 const base = readFileSync(new URL('themes/Colorway.obt', root), 'utf8');
-const probe = (source, variant = '', checks, obsPadding = 4) => spawnSync(python,
+const probe = (source, variant = '', checks, obsPadding = 4, obsFontScale = 10) => spawnSync(python,
   [fileURLToPath(new URL('test/helpers/qss-probe.py', root))], {
-    input: JSON.stringify({ base: source, variant, checks, obsPadding, root: fileURLToPath(root) }),
+    input: JSON.stringify({ base: source, variant, checks, obsPadding, obsFontScale, root: fileURLToPath(root) }),
     encoding: 'utf8', timeout: 15000, env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
   });
 for (const padding of [1, 4, 8]) {
@@ -181,6 +181,16 @@ for (const file of ['Colorway-DarkHorizon.ovt','Colorway-CatppuccinLatte-Blue.ov
   for (const padding of [1, 4, 8]) {
     test(`compact dock title proportion: ${file}, padding ${padding}`, { skip: !available }, () => {
       const result = probe(base, readFileSync(new URL('themes/' + file, root), 'utf8'), ['dock-title-proportion'], padding);
+      assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+    });
+  }
+}
+
+for (const file of ['Colorway-DarkHorizon.ovt', 'Colorway-CatppuccinLatte-Blue.ovt']) {
+  for (const [font, padding] of [[8, .25], [10, .25], [14, .25], [10, 2], [10, 4], [10, 6]]) {
+    test(`control height floor: ${file}, font ${font}, padding ${padding}`, { skip: !available }, () => {
+      const variant = readFileSync(new URL('themes/' + file, root), 'utf8');
+      const result = probe(base, variant, ['control-height-floor'], padding, font);
       assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
     });
   }

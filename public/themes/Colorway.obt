@@ -148,13 +148,20 @@
 
     /* Precomputed widget geometry.
        OBS evaluates calc/min/max only while parsing @OBSThemeVars. */
-    --button_min_height: calc(1.8pt * var(--font_base_value));
-    --compact_control_min_height: calc(1.6pt * var(--font_base_value));
-    --input_min_height: calc(2.0pt * var(--font_base_value));
-    --settings_combo_min_height: calc(1.8px * var(--font_base_value));
-    --shared_combo_min_height: calc(1.9px * var(--font_base_value));
-    --settings_form_min_height: var(--settings_combo_min_height);
-    --spinbox_min_height: calc(2.6pt * var(--font_base_value));
+    /* Qt box geometry uses pixels, not font points. The content floor
+       excludes border/padding; ordinary controls remain at least 24px
+       overall at compact density, and grow with the selected font. */
+    --control_min_height: max(20px, calc(2.1px * var(--font_base_value)));
+    --button_min_height: var(--control_min_height);
+    --compact_control_min_height: max(18px, calc(1.8px * var(--font_base_value)));
+    --tool_control_min_height: max(22px, calc(2.2px * var(--font_base_value)));
+    --input_min_height: var(--control_min_height);
+    --settings_combo_min_height: var(--control_min_height);
+    --shared_combo_min_height: var(--control_min_height);
+    --settings_form_min_height: var(--control_min_height);
+    --spinbox_min_height: var(--control_min_height);
+    --compact_icon_min_height: max(16px, calc(1.5px * var(--font_base_value)));
+    --dock_toolbar_height: max(32px, calc(calc(var(--icon_base) + calc(2 * var(--padding_large))) + 8px));
 
     --spinbox_min_width: calc(var(--input_height) * 2.5);
     --spinbox_arrow_size: 9px;
@@ -265,7 +272,7 @@
 
     --separator_hover: var(--text_light);
 
-    --action_row_base: calc(var(--input_height_base) * 0.75);
+    --action_row_base: max(var(--tool_control_min_height), calc(var(--input_height_base) * 0.75));
     --action_row_height: calc(var(--action_row_base) + calc(var(--action_row_padding) * 2px));
     --action_row_border: 3px;
     --action_row_input_width: calc(var(--action_row_base) * 4);
@@ -2311,6 +2318,7 @@ AlignmentSelector::indicator:checked:disabled {
 
  QToolButton,
 .btn-tool {
+    min-height: var(--tool_control_min_height);
     background-color: var(--button_bg);
     padding: var(--padding_base);
     margin: 0;
@@ -3043,6 +3051,7 @@ QTabBar::tab:focus {
 }
 
 QTabBar QToolButton {
+    min-height: var(--compact_icon_min_height);
     background: var(--button_bg);
     border: none;
     border-radius: var(--border_radius_small);
@@ -3171,6 +3180,7 @@ QToolBar {
 }
 
 QToolBar QToolButton {
+    min-height: var(--compact_icon_min_height);
     background: transparent;
     border: none;
     padding: var(--padding_small);
@@ -3622,8 +3632,8 @@ OBSDock > QWidget {
 OBSDock QToolBar {
     padding: 1px;
     margin: 0px;
-    height: 32px;
-    max-height: 32px;
+    height: var(--dock_toolbar_height);
+    max-height: var(--dock_toolbar_height);
     border-top: 1px solid var(--border_color);
     spacing: 0;
 }
@@ -3636,7 +3646,8 @@ OBSDock QToolBar QToolButton {
     margin-top: 2px;
     padding: var(--padding_large);
     max-width: var(--icon_small);
-    max-height: var(--icon_small);
+    min-height: var(--compact_icon_min_height);
+    max-height: var(--compact_icon_min_height);
 }
 
 OBSDock QToolBar QToolButton:hover {
