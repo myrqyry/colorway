@@ -139,7 +139,7 @@
     --padding_xlarge: min(max(2px, calc(1.75px * var(--padding_base_value))), 10px);
     --padding_small: max(0px, calc(0.25px * var(--padding_base_value)));
 
-    --padding_container: max(4px, var(--padding_base));
+    --padding_container: calc(2px + var(--padding_base));
     --padding_wide: min(calc(12px + max(var(--padding_base_value), 4)), 24px);
     --padding_menu: calc(4px + calc(2 * var(--padding_base_value)));
     --padding_menubar: max(6px, calc(2px + calc(1.25 * var(--padding_base_value))));
@@ -151,17 +151,19 @@
     /* Qt box geometry uses pixels, not font points. The content floor
        excludes border/padding; ordinary controls remain at least 24px
        overall at compact density, and grow with the selected font. */
-    --control_min_height: max(20px, calc(2.1px * var(--font_base_value)));
+    --density_height_extra: calc(1px * var(--padding_base_value));
+    --control_height_floor: max(20px, calc(2.1px * var(--font_base_value)));
+    --control_min_height: calc(var(--control_height_floor) + var(--density_height_extra));
     --button_min_height: var(--control_min_height);
-    --compact_control_min_height: max(18px, calc(1.8px * var(--font_base_value)));
-    --tool_control_min_height: max(22px, calc(2.2px * var(--font_base_value)));
+    --compact_control_min_height: calc(max(18px, calc(1.8px * var(--font_base_value))) + var(--density_height_extra));
+    --tool_control_min_height: calc(max(22px, calc(2.2px * var(--font_base_value))) + var(--density_height_extra));
     --input_min_height: var(--control_min_height);
     --settings_combo_min_height: var(--control_min_height);
     --shared_combo_min_height: var(--control_min_height);
     --settings_form_min_height: var(--control_min_height);
     --spinbox_min_height: var(--control_min_height);
-    --compact_icon_min_height: max(16px, calc(1.5px * var(--font_base_value)));
-    --dock_toolbar_height: max(32px, calc(calc(var(--icon_base) + calc(2 * var(--padding_large))) + 8px));
+    --compact_icon_min_height: calc(max(16px, calc(1.5px * var(--font_base_value))) + var(--density_height_extra));
+    --dock_toolbar_height: max(32px, calc(calc(var(--compact_icon_min_height) + calc(2 * var(--padding_large))) + 8px));
 
     --spinbox_min_width: calc(var(--input_height) * 2.5);
     --spinbox_arrow_size: 9px;
@@ -3006,6 +3008,7 @@ QTabBar::tab {
     color: var(--on_base_muted);
     padding: var(--padding_base) var(--padding_large);
     min-width: 50px;
+    min-height: var(--compact_control_min_height);
     border-top-left-radius: var(--shape_sm);
     border-top-right-radius: var(--shape_sm);
     margin-right: 2px;
@@ -3508,7 +3511,7 @@ SourceTreeItem {
 QListView::item,
 QListWidget::item,
 SourceTreeItem {
-    min-height: var(--padding_menu);
+    min-height: var(--compact_control_min_height);
     border: 1px solid transparent;
 }
 

@@ -133,7 +133,7 @@ test('Qt hover probe catches the original no-op icon-tool generator and Adapta i
 test('Qt control probe rejects clipped arrows and misleading group checkbox glyphs', { skip: !available }, () => {
   const variant = readFileSync(new URL('themes/Colorway-RosePineMoon-Gold.ovt', root), 'utf8');
   for (const [mutation, failure] of [
-    ['QSpinBox::up-button, QSpinBox::down-button { height: 14px; }', 'spinbox button overlap'],
+    ['QSpinBox::up-button, QSpinBox::down-button { height: 50px; }', 'spinbox button overlap'],
     ['QGroupBox::indicator:unchecked { image: var(--cw_icon_checkbox_line_base); }', 'unchecked group indicator has a check glyph'],
     ['QGroupBox::indicator:checked { image: var(--cw_icon_checkbox_fill_base); border-color: transparent; }', 'checked group indicator missing accent outline'],
   ]) {
@@ -194,4 +194,20 @@ for (const file of ['Colorway-DarkHorizon.ovt', 'Colorway-CatppuccinLatte-Blue.o
       assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
     });
   }
+}
+
+for (const file of ['Colorway-DarkHorizon.ovt', 'Colorway-CatppuccinLatte-Blue.ovt']) {
+  test(`all OBS density options have distinct usable control heights: ${file}`, { skip: !available }, () => {
+    const variant = readFileSync(new URL('themes/' + file, root), 'utf8');
+    let previous;
+    for (const padding of [.25, 2, 4, 6]) {
+      const result = probe(base, variant, ['density-progression'], padding);
+      assert.equal(result.status, 0, result.stderr);
+      const heights = JSON.parse(result.stderr.split(String.fromCharCode(10)).find(line => line.startsWith("DENSITY_HEIGHTS:")).slice(16));
+      if (previous) for (let i=0; i<heights.length; ++i) {
+        assert.ok(heights[i] >= previous[i]+1, `density ${padding} control ${i}: ${previous[i]} -> ${heights[i]}`);
+      }
+      previous=heights;
+    }
+  });
 }

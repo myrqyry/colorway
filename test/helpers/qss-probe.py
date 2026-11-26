@@ -651,6 +651,35 @@ if 'output-track-radio-shape' in checks:
                                 radio.objectName(), contrast, corner.name(), side.name())
     dialog.close()
 
+if 'density-progression' in checks:
+    from PyQt6.QtWidgets import QFormLayout, QToolBar, QTabBar, QMenu
+    host = QWidget()
+    form = QFormLayout(host)
+    fields = [QPushButton("Button"), QToolButton(), QComboBox(), QLineEdit("Input"), QSpinBox()]
+    fields[1].setText("Tool")
+    fields[2].addItem("Dropdown")
+    for field in fields:
+        form.addRow("Field", field)
+    tabs = QTabBar(host)
+    tabs.addTab("Tab")
+    form.addRow(tabs)
+    items = QListWidget(host)
+    items.addItem("List row")
+    form.addRow(items)
+    menu = QMenu(host)
+    action = menu.addAction("Menu item")
+    menu.ensurePolished()
+    host.resize(420,500)
+    host.show()
+    app.processEvents()
+    menu.show()
+    app.processEvents()
+    heights = [f.minimumHeight() for f in fields] + [
+        tabs.tabRect(0).height(), items.sizeHintForRow(0), menu.actionGeometry(action).height()]
+    print("DENSITY_HEIGHTS:"+json.dumps(heights),file=sys.stderr)
+    host.close()
+    menu.close()
+
 if 'control-height-floor' in checks:
     from PyQt6.QtWidgets import QDateTimeEdit, QFormLayout
     class OBSBasicSettings(QDialog):

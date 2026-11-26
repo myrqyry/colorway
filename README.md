@@ -19,7 +19,12 @@ density. Pixel-based minimums grow with the selected font size; standard
 controls have a 24px overall floor in the tested Qt layouts, while compact
 icon toolbars use their own smaller bounds. The intentionally miniature
 preview scaling overlay and fixed-size native icon controls retain their
-special geometry. No palette or icon artwork is changed.
+special geometry. The native Appearance density options (Classic, Compact,
+Normal, Comfortable) add progressively more spacing above the same safe
+font-scaled floor. At font scale 10 on Linux Qt/OBS 32.2, the measured
+standard dropdown heights are 27, 31, 33 and 37 logical pixels respectively.
+The theme reads OBS's own density value; no duplicate preference is required.
+No palette or icon artwork is changed.
 
 ## Optional plugin icon collection
 

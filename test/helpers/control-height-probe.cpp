@@ -13,6 +13,9 @@
 #include <QFormLayout>
 #include <QTimer>
 #include <QAction>
+#include <QButtonGroup>
+#include <QAbstractButton>
+#include <QSettings>
 #include <QPointer>
 #include <QListWidget>
 #include <QDockWidget>
@@ -46,6 +49,11 @@ static void start(){
     QDialog *dialog=nullptr;
     for(auto *w:QApplication::topLevelWidgets())if(w->inherits("OBSBasicSettings")&&w->isVisible())dialog=qobject_cast<QDialog*>(w);
     if(!dialog){check("settings",false);mainWindow->close();return;}
+    auto *group=dialog->findChild<QButtonGroup*>("appearanceDensityButtonGroup");
+    QSettings config(qEnvironmentVariable("XDG_CONFIG_HOME")+"/obs-studio/user.ini",QSettings::IniFormat);
+    const int expected=config.value("Appearance/Density").toInt();
+    blog(LOG_INFO,"HEIGHTDETAIL density id=%d label=%s",group?group->checkedId():0,group&&group->checkedButton()?qPrintable(group->checkedButton()->text()):"missing");
+    check("density_selection",group&&group->checkedId()==expected);
     int count=0;bool result=true;
     // Only visible, ordinary interactive fields; tiny preview overlay
     // and intentionally fixed-size icon glyphs are not Settings inputs.
