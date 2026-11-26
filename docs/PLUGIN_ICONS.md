@@ -204,7 +204,8 @@ alternative, Audio Level Dock and Shader Transition
 remain assets only: the first five lack a verified identity and suitable
 surface here, and Shader Transition's registered transition type has no
 consumer in the current source/filter/dock integration. Stock OBS preview captures are
-unchanged. Native OBS widgets outside Aftermarket are not altered.
+unchanged. Without Aftermarket, native OBS does not consume the registry.
+With it, only supported native rows and other registered surfaces are decorated.
 
 ## First-party plugin artwork
 
