@@ -16,16 +16,20 @@ ids.push(...["waveform","tuna","atkaudio","audio-move","audio-pan-filter","stere
 ids.push(...["source-dock","source-inspector-dock","scene-collection-manager","scene-notes-dock","source-copy","transition-table","transition-matrix","obs-timeline","filter-hotkeys","ptz-controls","aitum-multistream","aitum-stream-suite","zoominator","obs-command-source","obs-ocr-text-recognition","obs-midi"]);
 ids.push(...["aftermarket","hypershader","hyperdsp","emulens","framerot","live-latent-lab-sight","live-latent-lab-sound"]);
 ids.push(...["unscene","streaming-media-source"]);
+ids.push("svg-source", "quick-access-utility");
 const inks = JSON.parse(read('icons/mingcute-map.json'));
 const fetcher = async url => {
   try { return new Response(readFileSync(new URL('public' + url, root))); }
   catch { return new Response('', {status: 404}); }
 };
-test('all seventy-four custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
+test('all seventy-six custom plugin glyphs preserve original geometry and use Colorway ink polarities', () => {
   const manifest = JSON.parse(read('public/theme-assets.json'));
   const bindingsPath = 'icons/colorway/plugins/bindings.json';
   const bindings = JSON.parse(read(bindingsPath));
   assert.equal(bindings.version, 1);
+  assert.equal(bindings.sources.svg_source, "svg-source");
+  assert.equal(bindings.dockClasses.QuickAccessDock, "quick-access-utility");
+  assert.equal(bindings.sources.obs_noise_source, "obs-noise");
   assert.equal(bindings["sources"]["hypershader_source"], "hypershader");
   assert.equal(bindings["sources"]["ai_image_generator"], "live-latent-lab-sight");
   assert.equal(bindings["sources"]["sight_native_vrm_source"], "live-latent-lab-sight");
@@ -155,7 +159,7 @@ test('all seventy-four custom plugin glyphs preserve original geometry and use C
       assert.ok(manifest.includes(path), path);
     }
   }
-  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 148);
+  assert.equal(manifest.filter(p => p.startsWith('icons/colorway/plugins/') && p.endsWith('.svg')).length, 152);
 });
 test('plugin glyphs survive both ZIP export and the direct theme installer', async () => {
   const zip = unzipSync(await buildThemePackage('Colorway-Monokai.ovt', true, fetcher));

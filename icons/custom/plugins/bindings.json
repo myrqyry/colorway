@@ -56,7 +56,8 @@
     "musicgen_source": "live-latent-lab-sound",
     "whisper_text_source": "live-latent-lab-sound",
     "sound_tts_source": "live-latent-lab-sound",
-    "sound_audio_diffusion_source": "live-latent-lab-sound"
+    "sound_audio_diffusion_source": "live-latent-lab-sound",
+    "svg_source": "svg-source"
   },
   "docks": {
     "AudioMonitorDock": "audio-monitor",
@@ -195,6 +196,7 @@
     "mediapipe_filter": "live-latent-lab-sound"
   },
   "dockClasses": {
-    "SourceDock": "source-dock"
+    "SourceDock": "source-dock",
+    "QuickAccessDock": "quick-access-utility"
   }
 }

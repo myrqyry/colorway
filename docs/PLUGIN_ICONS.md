@@ -1,6 +1,6 @@
 # Custom OBS plugin icons
 
-The 74 glyphs were supplied by Mat, generated with Gemini for Colorway.
+The 76 glyphs were supplied by Mat, generated with Gemini for Colorway.
 Original 24×24, currentColor, predominantly rounded 1.75-unit paths are preserved under
 `icons/custom/plugins/`. They are not MingCute upstream artwork.
 
@@ -90,6 +90,8 @@ with currentColor by cooperating plugin UI code.
 - `live-latent-lab-sound`
 - `unscene`
 - `streaming-media-source`
+- `svg-source`
+- `quick-access-utility`
 
 ## Integration boundary
 
@@ -100,7 +102,7 @@ category icons or guess widget selectors.
 Colorway's `bindings.json` registry is an optional native theme asset for
 Aftermarket. It maps exact registered input/filter type IDs and OBS frontend dock
 IDs to glyph filenames. Aftermarket consumes this through OBS's `theme:`
-search paths in its source picker, source inspector, Quick Find and dock title renderer, choosing
+search paths in its source picker, source inspector, Quick Find, native Sources and Filters rows, and dock title renderer, choosing
 the ink that matches the current palette foreground. Unknown IDs, missing
 assets, and unavailable registry files retain their native/generic icons.
 No plugin binaries, translated labels, or video pipeline are modified.
@@ -205,3 +207,7 @@ unchanged. Native OBS widgets outside Aftermarket are not altered.
 ## First-party plugin artwork
 
 The nine additional glyphs map to 67 exact local source, filter and dock identities. Verified against local HyperShader, HyperDSP, emulens, framerot, Live Latent Lab Sight/Sound, Aftermarket, Unscene and Streaming Media Source registrations (including opt-in build variants). Aftermarket’s existing Source Inspector retains its dedicated icon; its Preview dock uses the Aftermarket artwork. The old Streaming Media video source ID remains `streaming_media_youtube` even for multi-provider playback. HyperShader transition and obsolete visualizer registrations are not mapped by this batch. Registrations in optional builds do not establish working model inference or runtime availability.
+
+## SVG Source and Quick Access Utility
+
+Verified [SVG Source](https://github.com/FiniteSingularity/svg-source) registers the input ID `svg_source`. [Quick Access Utility](https://github.com/FiniteSingularity/obs-quick-access-utility) registers dynamic `quick-access-dock_<id>` docks with Qt content class `QuickAccessDock`; bind the class rather than the user-supplied name. Noise reuses the existing `obs-noise` artwork and bindings.
