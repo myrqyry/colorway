@@ -208,6 +208,9 @@
     --slider_handle_margin: 0px;      /* Set to 0px since no vertical centering offset is needed */
     --properties_slider_min_height: calc(var(--slider_handle_size) + calc(var(--slider_handle_radius) * 2));
     --group_title_margin: calc(2.2px * var(--font_base_value));
+    --property_group_title_margin: calc(1.2px * var(--font_base_value));
+    --property_group_title_offset: calc(0.4px * var(--font_base_value));
+    --property_group_title_padding: max(var(--padding_large), calc(0.8px * var(--font_base_value)));
 
     /* Inputs & Layout Controls */
     --input_font_scale: calc(var(--font_base_value) * 2.2);
@@ -3030,6 +3033,20 @@ QGroupBox::title {
     color: var(--on_section_heading);
     font-weight: bold;
     font-size: var(--font_small);
+}
+
+/* Native property section legends straddle their top outline.
+   Qt clips the frame behind the legend, so patterned parents stay visible. */
+OBSPropertiesView QGroupBox {
+    margin-top: var(--property_group_title_margin);
+    padding-top: var(--property_group_title_padding);
+}
+
+OBSPropertiesView QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    position: relative;
+    top: var(--property_group_title_offset);
 }
 
 /* Checkable headings (e.g. Replay Buffer) are QGroupBox indicators.

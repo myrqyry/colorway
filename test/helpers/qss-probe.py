@@ -141,6 +141,40 @@ frame = group.style().subControlRect(QStyle.ComplexControl.CC_GroupBox, opt_grou
 if 'group' in checks:
     assert frame.top() >= 10, ('group title reservation', frame.top())
 
+if 'floating-section-title' in checks:
+    class OBSPropertiesView(QScrollArea):
+        pass
+    area = OBSPropertiesView()
+    area.setWidgetResizable(True)
+    panel = QWidget()
+    form = QVBoxLayout(panel)
+    section = QGroupBox("Camera Controls")
+    section_form = QVBoxLayout(section)
+    nested = QGroupBox("Exposure")
+    nested_form = QVBoxLayout(nested)
+    field = QSpinBox()
+    nested_form.addWidget(field)
+    section_form.addWidget(nested)
+    form.addWidget(section)
+    area.setWidget(panel)
+    area.resize(500, 300)
+    area.show()
+    app.processEvents()
+    for box in (section, nested):
+        option = QStyleOptionGroupBox()
+        box.initStyleOption(option)
+        style = box.style()
+        cc = QStyle.ComplexControl.CC_GroupBox
+        outline = style.subControlRect(cc, option, QStyle.SubControl.SC_GroupBoxFrame, box)
+        title = style.subControlRect(cc, option, QStyle.SubControl.SC_GroupBoxLabel, box)
+        assert abs(title.center().y() - outline.top()) <= 2, ("title on outline", title.getRect(), outline.getRect())
+        assert title.top() >= 0 and title.right() < box.width(), ("title contained", title.getRect())
+        img = box.grab().toImage()
+        assert img.pixelColor(box.width()//2, outline.top()).name() == QColor(token('--border_base')).name(), "outline visible"
+        assert img.pixelColor(title.left()+1, outline.top()).name() != QColor(token('--border_base')).name(), "outline interrupted by title"
+    assert field.mapTo(nested, QPoint()).y() > title.bottom(), "field clears title"
+    assert frame.top() >= 10, "unrelated group reservation unchanged"
+
 if 'picker' in checks:
     assert picker_name.palette().color(QPalette.ColorRole.WindowText).name() == QColor(token('--text')).name(), 'normal source label'
 picker.setChecked(True)

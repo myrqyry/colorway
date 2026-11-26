@@ -164,3 +164,14 @@ test('Qt probe rejects deliberate reintroductions of the reviewed defects', { sk
     assert.match(result.stderr, new RegExp(message));
   }
 });
+
+
+for (const file of ['Colorway-FluffyDark.ovt', 'Colorway-CatppuccinLatte-Blue.ovt']) {
+  for (const padding of [1, 4, 8]) {
+    test(`nested property titles interrupt the outline: ${file}, padding ${padding}`, { skip: !available }, () => {
+      const variant = readFileSync(new URL('themes/' + file, root), 'utf8');
+      const result = probe(base, variant, ['floating-section-title'], padding);
+      assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+    });
+  }
+}
