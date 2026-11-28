@@ -41,7 +41,13 @@ automatically apply arbitrary plugin identity mappings.
 See [plugin icon coverage](docs/PLUGIN_ICONS.md) for supported registrations
 and integration limits.
 
-## Quick start
+## Get a theme
+
+Browse the catalog and export an individual theme or a complete package. Extract the package into the OBS themes directory using the [installation guide](docs/INSTALL.md), then select Colorway and a variant in **Settings → Appearance**. The standalone base, assets and chosen variant must stay together; the browser workbench does not need to run while OBS is open.
+
+[Aftermarket](https://github.com/myrqyry/aftermarket) is optional for live plugin-icon tinting, and [Unscene](https://github.com/myrqyry/unscene) can use the same OBS theme without requiring either integration.
+
+## Developer quick start
 
 ```bash
 pnpm install --frozen-lockfile   # pnpm 11.17.0 is pinned via packageManager
@@ -105,6 +111,8 @@ pnpm check:companion   # build the companion, then render the offline dock in Ch
 pnpm check:obs-native  # native OBS/Qt probe; requires obs, xvfb-run, Qt6Widgets headers
 pnpm check:obs-upstream # upstream OBS theme-format drift watch
 ```
+
+The [current hosted CI run](https://github.com/myrqyry/colorway/actions/runs/45903738820) for `505b3ab` is not green. The native density measurements above describe the tested Linux setup; they are not proof of complete browser/native parity.
 
 Read the current pass/skip summary from `pnpm test` rather than a number written in a document.
 The single skipped test (`fromLospecPalette`) is network-gated by design and is not a failure.
