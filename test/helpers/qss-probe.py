@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QDialog, QVBoxLayout, QPushB
                             QHBoxLayout, QSizePolicy, QSlider,
                             QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox, QCheckBox, QRadioButton, QListWidget, QScrollBar, QScrollArea, QStackedWidget, QFrame, QGroupBox, QLabel, QStyle,
                             QStyleOptionSlider, QStyleOptionGroupBox, QStyleOptionSpinBox, QAbstractButton,
-                            QStyleOptionButton)
+                            QStyleOptionButton, QTabBar, QStyleOptionTab)
 
 payload = json.load(sys.stdin)
 checks = set(payload.get('checks', ['icons', 'focus', 'scroll', 'group', 'picker']))
@@ -865,6 +865,68 @@ if 'hover-feedback' in checks:
                 for x in range(widget.width()))
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
+
+if 'text-room' in checks:
+    # Reproduce compact source context buttons with no Aftermarket loaded.
+    # Measure native style content, not the entire painted widget rectangle.
+    host = QWidget()
+    host.setObjectName('contextContainer')
+    button = QPushButton('Filters', host)
+    button.setObjectName('sourceFiltersButton')
+    button.ensurePolished()
+    # Leave room for the native icon and a compact border/padding budget.
+    button.setIcon(QIcon(token('--cw_icon_plus_base').removeprefix('url(').removesuffix(')')))
+    button.setIconSize(QSize(16, 16))
+    text = button.fontMetrics().horizontalAdvance(button.text())
+    button.resize(text + 16 + 4 + 20, button.sizeHint().height())
+    opt = QStyleOptionButton()
+    button.initStyleOption(opt)
+    content = button.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, opt, button)
+    assert content.width() >= text + 16 + 4, ('source context text loses room to theme padding', content.width(), text, button.width())
+
+    regular = QPushButton('Apply changes')
+    regular.ensurePolished()
+    text = regular.fontMetrics().horizontalAdvance(regular.text())
+    regular.resize(text + 24, regular.sizeHint().height())
+    opt = QStyleOptionButton()
+    regular.initStyleOption(opt)
+    content = regular.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, opt, regular)
+    assert content.width() >= text, ('button text loses room to theme padding', content.width(), text, regular.width())
+
+    class ProbeTabs(QTabBar):
+        def visibleText(self, index):
+            opt = QStyleOptionTab()
+            self.initStyleOption(opt, index)
+            return opt.text
+    tabs = ProbeTabs()
+    tabs.setUsesScrollButtons(False)
+    tabs.setElideMode(Qt.TextElideMode.ElideMiddle)
+    tabs.addTab('Monitoring')
+    tabs.addTab('Properties')
+    tabs.addTab('FX')
+    tabs.ensurePolished()
+    tabs.setExpanding(False)
+    tabs.resize(350, tabs.sizeHint().height())
+    tabs.show()
+    app.processEvents()
+    assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), ('tab text shortened with spare bar space', [(tabs.tabRect(i).width(), tabs.visibleText(i)) for i in range(tabs.count())])
+    tabs.setExpanding(True)
+    # Each label gets its actual font width plus compact spacing.
+    widths = [tabs.fontMetrics().horizontalAdvance(tabs.tabText(i)) for i in range(tabs.count())]
+    tabs.resize(sum(widths) + 3 * 16, tabs.sizeHint().height())
+    tabs.show()
+    app.processEvents()
+    assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), ('tab text shortened unnecessarily', [(tabs.tabRect(i).width(), tabs.visibleText(i)) for i in range(tabs.count())])
+    tabs.setCurrentIndex(1)
+    app.processEvents()
+    assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), 'changing selected tab must not shorten the labels'
+    tabs.resize(100, tabs.height())
+    app.processEvents()
+    assert any(tabs.visibleText(i) != tabs.tabText(i) for i in range(tabs.count())), 'genuinely narrow tabs still elide'
+    tabs.resize(350, tabs.height())
+    app.processEvents()
+    assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), 'full tabs restore when widened'
+    tabs.close()
 
 print(json.dumps({'qt': 'passed', 'icon_states': ['normal', 'pressed', 'checked', 'checked-hover', 'checked-tool'],
                   'combo_focus_border': border, 'scroll_page': page_color,

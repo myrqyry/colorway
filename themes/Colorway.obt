@@ -2273,7 +2273,7 @@ AlignmentSelector::indicator:checked:disabled {
      border: 2px solid var(--button_bg);
      border-radius: var(--border_radius); /* Propagates 9px rounding globally */
      min-height: var(--button_min_height);
-     padding: var(--padding_small) var(--padding_wide);
+     padding: var(--padding_small) var(--padding_large);
      margin: var(--spacing_small);
      font-weight: 500;
  }
@@ -3006,20 +3006,19 @@ QTabWidget::pane {
 QTabBar::tab {
     background: var(--bg_base);
     color: var(--on_base_muted);
-    padding: var(--padding_base) var(--padding_large);
-    min-width: 50px;
+    padding: var(--padding_base) var(--spacing_large);
+    min-width: 0px;
     min-height: var(--compact_control_min_height);
     border-top-left-radius: var(--shape_sm);
     border-top-right-radius: var(--shape_sm);
     margin-right: 2px;
-    font-size: var(--font_small);
+    /* Use the bar font consistently for Qt size hints and elision. */
 }
 
 QTabBar::tab:selected {
     background: var(--surface1);
     color: var(--on_panel_accent);
     border-bottom: 2px solid var(--primary);
-    font-weight: bold;
 }
 
 QTabBar::tab:bottom {
@@ -3744,8 +3743,8 @@ OBSDock QScrollBar:vertical {
 }
 
 #contextContainer QPushButton {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: var(--padding_large);
+    padding-right: var(--padding_large);
 }
 
 QPushButton#sourcePropertiesButton {

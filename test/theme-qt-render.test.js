@@ -211,3 +211,10 @@ for (const file of ['Colorway-DarkHorizon.ovt', 'Colorway-CatppuccinLatte-Blue.o
     }
   });
 }
+
+for (const padding of [1, 4, 8]) {
+  test(`tab and button text fit compact horizontal space at density ${padding}`, { skip: !available }, () => {
+    const result = probe(base, '', ['text-room'], padding);
+    assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+  });
+}
