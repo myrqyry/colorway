@@ -44,10 +44,21 @@ export function softTouchVariant(file,catalog=referenceCatalog()){
   };
   roles.ink=fitInk(color('--on_button'),['raisedLight','raisedDark'],surface);
   roles.inputInk=fitInk(color('--on_input'),['wellDark','wellLight'],well);
+  // Cross-section of a molded track: dark lip, colored bed, soft reflected edge.
+  const track=color('--button_bg'), signal=color('--primary');
+  Object.assign(roles,{
+    trackDark:mix(track,'#000000',dark?.32:.15),
+    trackMid:track,
+    trackLight:mix(track,'#ffffff',dark?.09:.26),
+    signalDark:mix(signal,'#000000',.16),
+    signalMid:signal,
+    signalLight:mix(signal,'#ffffff',.12),
+  });
   const token=k=>'var(--cw_soft_'+k+')';
   const gradient=(a,b,c)=>'qlineargradient(x1:0,y1:0,x2:0.8,y2:1,stop:0 '+token(a)+',stop:0.46 '+token(b)+',stop:1 '+token(c)+')';
   const raised=gradient('raisedLight','raisedMid','raisedDark');
   const recessed=gradient('wellDark','wellMid','wellLight');
+  const channel=(a,b,c,vertical)=>'qlineargradient(x1:0,y1:0,x2:'+(vertical?1:0)+',y2:'+(vertical?0:1)+',stop:0 '+token(a)+',stop:0.45 '+token(b)+',stop:1 '+token(c)+')';
   const rim='border-top-color: '+token('rimLight')+'; border-left-color: '+token('rimLight')+'; border-bottom-color: '+token('rimDark')+'; border-right-color: '+token('rimDark')+';';
   const reversed='border-top-color: '+token('rimDark')+'; border-left-color: '+token('rimDark')+'; border-bottom-color: '+token('rimLight')+'; border-right-color: '+token('rimLight')+';';
   const source=`@OBSThemeMeta {
@@ -86,6 +97,22 @@ QDoubleSpinBox:enabled:!focus:!hover {
     background: ${recessed};
     color: ${token('inputInk')};
     ${reversed}
+}
+QSlider::groove:horizontal:enabled,
+QSlider::add-page:horizontal:enabled,
+#hVolumeWidgets VolumeControl QSlider::groove:horizontal:enabled {
+    background: ${channel('trackDark','trackMid','trackLight',false)};
+}
+QSlider::sub-page:horizontal:enabled {
+    background: ${channel('signalDark','signalMid','signalLight',false)};
+}
+QSlider::groove:vertical:enabled,
+#vVolumeWidgets VolumeControl QSlider::groove:vertical:enabled {
+    background: ${channel('trackDark','trackMid','trackLight',true)};
+}
+QSlider::add-page:vertical:enabled,
+QSlider::sub-page:vertical:enabled {
+    background: ${channel('signalDark','signalMid','signalLight',true)};
 }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed {

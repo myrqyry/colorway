@@ -21,6 +21,11 @@ for (const file of ['Colorway-RosePine-Love.ovt','Colorway-RosePineDawn-Pine.ovt
     assert.match(source,/QPushButton:pressed/);
     assert.match(source,/QLineEdit/);
     assert.match(source,/QSlider::handle/);
+    assert.match(source,/QSlider::add-page:horizontal:enabled/);
+    assert.match(source,/QSlider::sub-page:horizontal:enabled/);
+    assert.match(source,/QSlider::groove:vertical:enabled/);
+    assert.ok(contrast(roles.trackLight,roles.trackDark)>1.08);
+    assert.ok(contrast(roles.signalLight,roles.signalDark)>1.04);
     assert.doesNotMatch(source,/\b(?:min-height|padding|margin|font-size)\s*:/);
     assert.equal(softTouchVariant(file).source,source);
   });
