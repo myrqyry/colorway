@@ -106,6 +106,8 @@ export const LEGIBILITY_ROLES = [
   ['--on_input_hover', '--text', ['--input_bg_hover'], 4.5],
   ['--on_input_focus', '--text', ['--input_bg_focus'], 4.5],
   ['--on_nav_hover', '--text_light', ['--bg_preview'], 4.5],
+  ['--on_warning_hover', '--warning', ['--bg_hover'], 4.5],
+  ['--on_success_hover', '--success', ['--bg_hover'], 4.5],
   ['--on_mixer_muted', '--danger', ['--bg_base'], 3],
   ['--on_mixer_monitor', '--success', ['--bg_base'], 3],
   ['--on_mixer_warning', '--warning', ['--bg_base'], 3],
@@ -125,6 +127,58 @@ export function stateTokens(vars) {
   for (const [name, foreground, backgrounds, minimum] of LEGIBILITY_ROLES) {
     tokens.set(name, legibleInk(resolveAlias(vars, foreground),
       backgrounds.map((key) => flattenSurface(vars, key)), minimum));
+  }
+  // Active controls retain their semantic hue, but must have readable ink
+  // over the entire gradient rather than just over the ordinary dock.
+  const dock = flattenSurface(vars, '--bg_dock');
+  const base = flattenSurface(vars, '--bg_base');
+  const hover = flattenSurface(vars, '--button_bg_hover');
+  const tint = (key, fallback) => {
+    if (!vars.has(key)) return fallback;
+    const value = resolveAlias(vars, key);
+    const m = value.match(/^rgba\(\s*(\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\s*\)$/);
+    if (m) {
+      const rgb = '#' + m.slice(1,4).map(n=>Number(n).toString(16).padStart(2,'0')).join('');
+      return mixHex(dock, rgb, Number(m[4]));
+    }
+    if (/^#[\da-f]{8}$/i.test(value)) return mixHex(dock,value.slice(0,7),parseInt(value.slice(7),16)/255);
+    if (/^#[\da-f]{6}$/i.test(value)) return value;
+    return fallback;
+  };
+  for (const [role, seedKey, fallbackKey] of [
+    ['live','--live','--primary'], ['recording','--recording','--danger']
+  ]) {
+    const seed = flattenSurface(vars, vars.has(seedKey) ? seedKey : fallbackKey);
+    const live = role === 'live';
+    let start = live ? tint('--live_bg_start', tint('--accent_bg_start',mixHex(dock,seed,.3)))
+      : tint('--recording_bg_start',flattenSurface(vars,'--bg_hover'));
+    let end = live ? tint('--live_bg_end',tint('--accent_bg_end',mixHex(dock,seed,.1)))
+      : tint('--recording_bg_end',base);
+    // Fixed native SVGs follow the base ink polarity. Keep that silhouette
+    // visible when a strong tint would otherwise erase it.
+    const baseInk = resolveAlias(vars,'--text');
+    const glyph = ['#e0def4','#191724'].filter(c=>contrast(c,base)>=3)
+      .sort((a,b)=>contrast(a,baseInk)-contrast(b,baseInk))[0]
+      || (contrast('#e0def4',base)>contrast('#191724',base)?'#e0def4':'#191724');
+    let ink;
+    for(let i=0;i<=12;i++){
+      const ramp = Array.from({length:17},(_,j)=>mixHex(start,end,j/16));
+      try {
+        const candidate = legibleInk(seed,ramp,4.5);
+        if (ramp.every(c=>contrast(glyph,c)>=Math.min(3,contrast(glyph,base)))) {
+          ink=candidate;break;
+        }
+      } catch(error) {
+        if(!error.message.startsWith('no shared accessible ink'))throw error;
+      }
+      start=mixHex(start,base,i===11?1:.4);
+      end=mixHex(end,base,i===11?1:.4);
+    }
+    if (!ink) throw Error('Unable to fit '+role+' control gradient');
+    tokens.set('--cw_'+role+'_start',start);
+    tokens.set('--cw_'+role+'_end',end);
+    tokens.set('--cw_'+role+'_ink',ink);
+    tokens.set('--cw_'+role+'_hover_border',legibleInk(seed,[hover],3));
   }
   // Meter track seeds often equal their fill seeds. Keep authored pairs
   // when usable; otherwise recess the track into the channel surface and

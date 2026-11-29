@@ -97,6 +97,10 @@
     --cw_view_focus_border: #ebbcba;
     --on_section_heading: #ebbcba;
     --on_panel_accent: #ebbcba;
+    --cw_live_start: #5c4d58;
+    --cw_live_end: #332d3c;
+    --cw_live_ink: #ebbcba;
+    --cw_live_hover_border: #ebbcba;
     --cw_meter_fill_nom: #ebbcba;
     --chip_bg_primary: #514556;
     --chip_fg_primary: #ebbcba;

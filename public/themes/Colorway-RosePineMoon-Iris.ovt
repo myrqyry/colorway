@@ -93,6 +93,12 @@
     --cw_input_hover_border: #828094;
     --on_panel_disabled: #73708a;
     --on_panel_outline: #737085;
+    --cw_live_start: #584d71;
+    --cw_live_end: #393450;
+    --cw_live_ink: #d2bded;
+    --cw_recording_start: #393552;
+    --cw_recording_end: #232136;
+    --cw_recording_ink: #ed7f9e;
     --cw_meter_track_nom: #393552;
     --cw_meter_track_war: #433940;
     --cw_meter_track_err: #412d44;

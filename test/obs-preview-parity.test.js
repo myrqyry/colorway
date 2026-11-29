@@ -49,12 +49,12 @@ test('selected tree rows and palette picker match OBS selection ink and hover se
 
 test('streaming, recording, virtual camera, and studio states reflect the real OBS QSS roles', () => {
   for (const [selector, border] of [
-    ['stream', 'live'], ['record', 'recording'], ['virtualcam', 'lavender_accent'],
+    ['stream', 'cw_live_ink'], ['record', 'cw_recording_ink'], ['virtualcam', 'cw_live_ink'],
     ['studio', 'primary'],
   ]) assert.match(css, new RegExp('\\.obs-sim-control\\[data-control="' + selector
     + '"\\]\\.active\\s*\\{[^}]*border-color:\\s*var\\(--' + border + '\\)', 's'));
-  assert.match(qss, /#streamButton\.state-active[^{}]*\{[^}]*border-color:\s*var\(--live\)/s);
-  assert.match(qss, /#recordButton\.state-active[^{}]*\{[^}]*border-color:\s*var\(--recording\)/s);
+  assert.match(qss, /#streamButton\.state-active[^{}]*\{[^}]*border-color:\s*var\(--cw_live_ink\)/s);
+  assert.match(qss, /#recordButton\.state-active[^{}]*\{[^}]*border-color:\s*var\(--cw_recording_ink\)/s);
   assert.match(preview, /data-control="stream"/);
   assert.match(preview, /data-control="record"/);
   assert.match(preview, /data-control="virtualcam"/);

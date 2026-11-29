@@ -428,9 +428,19 @@
     --on_input_hover: #e0def4;
     --on_input_focus: #e0def4;
     --on_nav_hover: #ffffff;
+    --on_warning_hover: #f6c177;
+    --on_success_hover: #37d247;
     --on_mixer_muted: #eb6f92;
     --on_mixer_monitor: #37d247;
     --on_mixer_warning: #f6c177;
+    --cw_live_start: #514666;
+    --cw_live_end: #302b41;
+    --cw_live_ink: #cab0e9;
+    --cw_live_hover_border: #c4a7e7;
+    --cw_recording_start: #26233a;
+    --cw_recording_end: #191724;
+    --cw_recording_ink: #eb6f92;
+    --cw_recording_hover_border: #eb6f92;
     --cw_meter_track_nom: #26233a;
     --cw_meter_fill_nom: #c4a7e7;
     --cw_meter_track_war: #3a3130;
@@ -900,44 +910,44 @@
 
 /* Primary Control Button Active States */
 #streamButton.state-active, #broadcastButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--live_bg_start), stop:1 var(--live_bg_end));
-    border-color: var(--live);
-    color: var(--live);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_live_start), stop:1 var(--cw_live_end));
+    border-color: var(--cw_live_ink);
+    color: var(--cw_live_ink);
     font-weight: bold;
 }
 
 #recordButton.state-active, #pauseRecordButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--recording_bg_start), stop:1 var(--recording_bg_end));
-    border-color: var(--recording);
-    color: var(--recording);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_recording_start), stop:1 var(--cw_recording_end));
+    border-color: var(--cw_recording_ink);
+    color: var(--cw_recording_ink);
     font-weight: bold;
 }
 
 #replayBufferButton.state-active, #virtualCamButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--accent_bg_start), stop:1 var(--accent_bg_end));
-    border-color: var(--lavender_accent);
-    color: var(--lavender_accent);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_live_start), stop:1 var(--cw_live_end));
+    border-color: var(--cw_live_ink);
+    color: var(--cw_live_ink);
 }
 
 /* Primary Control Button Active Hover States */
 #streamButton:hover:!pressed.state-active,
 #broadcastButton:hover:!pressed.state-active {
     background: var(--button_bg_hover);
-    border-color: var(--live);
+    border-color: var(--cw_live_hover_border);
     color: var(--button_hover_text);
 }
 
 #recordButton:hover:!pressed.state-active,
 #pauseRecordButton:hover:!pressed.state-active {
     background: var(--button_bg_hover);
-    border-color: var(--recording);
+    border-color: var(--cw_recording_hover_border);
     color: var(--button_hover_text);
 }
 
 #replayBufferButton:hover:!pressed.state-active,
 #virtualCamButton:hover:!pressed.state-active {
     background: var(--button_bg_hover);
-    border-color: var(--lavender_accent);
+    border-color: var(--cw_live_hover_border);
     color: var(--button_hover_text);
 }
 
@@ -1222,7 +1232,7 @@ VolumeControl.volume-hidden .mixer-category {
 
 VolumeControl.volume-unassigned .mixer-category {
     background: var(--bg_hover);
-    color: var(--warning);
+    color: var(--on_warning_hover);
 }
 
 VolumeControl.volume-inactive .mixer-category {
@@ -1232,7 +1242,7 @@ VolumeControl.volume-inactive .mixer-category {
 
 VolumeControl.volume-preview .mixer-category {
     background: var(--bg_hover);
-    color: var(--success);
+    color: var(--on_success_hover);
 }
 
 #stackedMixerArea VolumeControl.volume-hidden QSlider::groove,

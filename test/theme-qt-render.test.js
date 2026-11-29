@@ -226,3 +226,11 @@ for (const file of ['NOPAL12','Dracula','RosePineDawn-Pine']) {
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for (const file of ['NOPAL12','ScreenBurnMonitor','CatppuccinLatte-Blue']) {
+  test('Qt active control text and gradients stay readable: '+file, {skip: !available}, () => {
+    const variant = readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8');
+    const result = probe(base,variant,['semantic-controls']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

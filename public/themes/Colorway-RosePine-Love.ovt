@@ -102,6 +102,10 @@
     --on_section_heading: #eb6f92;
     --on_panel_accent: #eb6f92;
     --on_nav_hover: #e0def4;
+    --cw_live_start: #5c364c;
+    --cw_live_end: #332538;
+    --cw_live_ink: #f092ac;
+    --cw_live_hover_border: #eb6f92;
     --cw_meter_fill_nom: #eb6f92;
     --chip_bg_primary: #51344d;
     --chip_fg_primary: #ef89a5;

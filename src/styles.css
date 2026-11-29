@@ -644,7 +644,7 @@
 .demo-button:hover { background: var(--button_bg_hover); border-color: var(--primary); color: var(--text_light); }
 .demo-button.primary { background: var(--primary_dark); border-color: var(--primary); color: var(--text_light); }
 .demo-button.primary:hover { background: var(--primary); border-color: var(--primary_light); }
-.demo-button.recording { background: var(--recording_bg_start); border-color: var(--recording); color: var(--recording); }
+.demo-button.recording { background: linear-gradient(to bottom, var(--cw_recording_start), var(--cw_recording_end)); border-color: var(--cw_recording_ink); color: var(--cw_recording_ink); }
 .demo-button.recording:hover { background: var(--recording_bg_end); }
 .demo-button:disabled { background: var(--button_bg_disabled); border-color: var(--button_bg_disabled); color: var(--text_disabled); }
 

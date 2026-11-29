@@ -928,6 +928,47 @@ if 'text-room' in checks:
     assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), 'full tabs restore when widened'
     tabs.close()
 
+if 'semantic-controls' in checks:
+    semantic_host=QWidget()
+    semantic_host.setFixedSize(280,80)
+    semantic_host.move(410,180)
+    semantic_host.show()
+    semantic_host.raise_()
+    semantic_host.activateWindow()
+    app.processEvents()
+    for widget_id, role in [('streamButton','live'), ('recordButton','recording'),
+                            ('replayBufferButton','live'), ('virtualCamButton','live')]:
+        control = QPushButton('Active control',semantic_host)
+        control.setObjectName(widget_id)
+        control.setProperty('class', ['state-active'])
+        control.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        control.setFixedSize(240,44)
+        control.show()
+        QTest.mouseMove(semantic_host,QPoint(275,75))
+        app.processEvents()
+        image = control.grab().toImage()
+        ink = QColor(token('--cw_'+role+'_ink'))
+        assert control.palette().color(QPalette.ColorRole.ButtonText).name() == ink.name(), (
+            'semantic active label',widget_id,control.palette().color(QPalette.ColorRole.ButtonText).name(),ink.name())
+        # Read pixels well inside the gradient, away from text and icon.
+        def luminance(color):
+            def linear(v):
+                return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
+            return sum(linear(v)*w for v,w in zip((color.redF(),color.greenF(),color.blueF()),(.2126,.7152,.0722)))
+        for y in [8,22,35]:
+            sample=image.pixelColor(190,y)
+            a,b=luminance(sample),luminance(ink)
+            ratio=(max(a,b)+.05)/(min(a,b)+.05)
+            assert ratio>=4.45, ('semantic active gradient',widget_id,y,sample.name(),ink.name(),ratio)
+        QTest.mouseMove(control,QPoint(150,22))
+        app.processEvents()
+        assert control.underMouse()
+        image=control.grab().toImage()
+        assert image.pixelColor(190,22).name()==QColor(token('--button_bg_hover')).name(), (
+            'semantic hover surface',widget_id,image.pixelColor(190,22).name())
+        control.close()
+    semantic_host.close()
+
 if 'material-rails' in checks:
     def luminance(color):
         def linear(v):

@@ -120,7 +120,14 @@
     --on_input: #efeff1;
     --on_input_hover: #efeff1;
     --on_input_focus: #efeff1;
+    --on_warning_hover: #ffb000;
     --on_mixer_warning: #ffb000;
+    --cw_live_start: #3c265f;
+    --cw_live_end: #241d32;
+    --cw_live_ink: #b37fff;
+    --cw_live_hover_border: #381b63;
+    --cw_recording_end: #0e0e10;
+    --cw_recording_hover_border: #f7c2d1;
     --cw_meter_fill_nom: #9146ff;
     --cw_meter_track_war: #32260e;
     --cw_meter_fill_war: #ffb000;

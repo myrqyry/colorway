@@ -1,6 +1,32 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Active control semantic contrast (2026-11-29)
+
+**Checkpoint:** Derive opaque active gradients from authored tints and
+neutral recording surfaces, with readable semantic label/outline ink and
+separate hover-border colors. Reduce tint toward the base only if needed
+for text and existing fixed glyph contrast. Streaming, replay and virtual
+camera share the live treatment; recording retains its own seed. Native
+and browser controls use the same derived roles. Mixer unassigned and
+preview category labels use surface-corrected warning/success ink.
+
+**Evidence:** All 167 curated base/variant palettes pass 17 gradient
+samples per role at 4.5:1 text and 3:1 actual stream/record SVG ink,
+plus 3:1 hover borders and 4.5:1 mixer labels. No curated palette has
+identical live/recording ink. Three real Qt tests cover active labels,
+painted gradient pixels and hover surfaces on NOPAL12, ScreenBurnMonitor
+and Latte Blue. 813 passing tests, zero failures, one existing network
+skip; all 166 native OBS screenshots regenerated; production build,
+Chromium replica parity and deterministic theme sync pass.
+
+**Remaining:** Status-bar timers, generic text utility classes, pressed
+and disabled active-control states, plugin-specific semantic controls
+and filled-track slider thumb contrast are not comprehensively verified.
+Actual stream/record operations were not started; native captures use
+isolated OBS. Original palette seeds and personal configuration remain
+unchanged.
+
 ## Surface-specific focus and selection (2026-11-29)
 
 **Checkpoint:** Shared state generation now derives separate input hover,

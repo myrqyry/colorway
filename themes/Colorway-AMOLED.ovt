@@ -126,8 +126,17 @@
     --on_input: #ffffff;
     --on_input_hover: #ffffff;
     --on_input_focus: #ffffff;
+    --on_warning_hover: #ffea00;
     --on_mixer_muted: #ff1744;
     --on_mixer_warning: #ffea00;
+    --cw_live_start: #36294d;
+    --cw_live_end: #120e1a;
+    --cw_live_ink: #b388ff;
+    --cw_live_hover_border: #b388ff;
+    --cw_recording_start: #252525;
+    --cw_recording_end: #000000;
+    --cw_recording_ink: #ff4065;
+    --cw_recording_hover_border: #ff1744;
     --cw_meter_track_nom: #252525;
     --cw_meter_fill_nom: #b388ff;
     --cw_meter_track_war: #262300;

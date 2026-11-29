@@ -108,6 +108,13 @@
     --on_section_heading: #f6c177;
     --on_panel_accent: #f6c177;
     --on_nav_hover: #e0def4;
+    --cw_live_start: #675550;
+    --cw_live_end: #3e3645;
+    --cw_live_ink: #f7c885;
+    --cw_live_hover_border: #f6c177;
+    --cw_recording_start: #393552;
+    --cw_recording_end: #232136;
+    --cw_recording_ink: #ed7f9e;
     --cw_meter_track_nom: #393552;
     --cw_meter_fill_nom: #f6c177;
     --cw_meter_track_war: #433940;

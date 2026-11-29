@@ -53,7 +53,7 @@ function inspect() {
   for (const button of document.querySelectorAll('.obs-sim-control[data-control]')) {
     if (button.getAttribute('aria-pressed') !== 'true') button.click();
   }
-  const roles = { stream: '--live', record: '--recording', virtualcam: '--lavender_accent', studio: '--primary' };
+  const roles = { stream: '--cw_live_ink', record: '--cw_recording_ink', virtualcam: '--cw_live_ink', studio: '--primary' };
   const controls = [...document.querySelectorAll('.obs-sim-control[data-control]')].map((button) => {
     probe.style.color = 'var(' + roles[button.dataset.control] + ')';
     root.append(probe);

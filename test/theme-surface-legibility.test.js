@@ -158,3 +158,28 @@ test('native properties dropdown and focus outlines consume corrected roles', ()
   assert.match(qss,/QTableView:focus\s*\{[^}]*border: 2px solid var\(--cw_view_focus_border\)/);
   assert.match(qss,/QDoubleSpinBox:hover, QLineEdit:hover\s*\{[^}]*border-color: var\(--cw_input_hover_border\)/);
 });
+
+test('active control labels and state borders are readable over sampled semantic gradients and hover surfaces', () => {
+  const failures=[];
+  for (const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
+    const map={...base,...vars(file)};
+    for (const role of ['live','recording']) {
+      const keys=['start','end','ink','hover_border'].map(k=>'--cw_'+role+'_'+k);
+      if(keys.some(k=>!map[k])) {failures.push(file+' missing '+role+' roles');continue;}
+      const [start,end,ink,hover]=keys.map(k=>resolve(map,k));
+      const icon=resolve(map,role==='live'?'--cw_icon_ui_stream_base':'--cw_icon_ui_record_base');
+      const asset=icon.match(/^url\(theme:([^)]*)\)$/)[1];
+      const glyph=read(asset).match(/(?:stroke|fill)="(#[0-9a-f]{6})"/i)[1];
+      for(let i=0;i<=16;i++){
+        const surface='#'+toRGB(start).map((v,j)=>Math.round(255*(v+(toRGB(end)[j]-v)*i/16)).toString(16).padStart(2,'0')).join('');
+        if(contrast(ink,surface)<4.5)failures.push(file+' '+role+' gradient');
+        if(contrast(glyph,surface)<3)failures.push(file+' '+role+' glyph');
+      }
+      if(contrast(hover,resolve(map,'--button_bg_hover'))<3)failures.push(file+' '+role+' hover');
+    }
+    for(const [fg,bg] of [['--on_warning_hover','--bg_hover'],['--on_success_hover','--bg_hover']]){
+      if(!map[fg]||contrast(resolve(map,fg),resolve(map,bg))<4.5)failures.push(file+' '+fg);
+    }
+  }
+  assert.equal(failures.length,0,failures.slice(0,12).join('\n')+'\nTotal '+failures.length);
+});
