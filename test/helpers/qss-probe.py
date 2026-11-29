@@ -998,6 +998,67 @@ if 'semantic-controls' in checks:
         control.close()
     semantic_host.close()
 
+if 'material-interactions' in checks:
+    host=QWidget()
+    host.setFixedSize(320,260)
+    host.move(410,180)
+    box=QVBoxLayout(host)
+    button=QPushButton('',host)
+    tool=QToolButton(host)
+    line=QLineEdit('',host)
+    combo=QComboBox(host)
+    combo.addItem('')
+    for widget in [button,tool,line,combo]:
+        widget.setFixedSize(240,44)
+        box.addWidget(widget)
+    button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+    tool.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    def grab(widget):
+        app.processEvents()
+        return widget.grab().toImage()
+    def luminance(color):
+        def linear(v):
+            return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
+        return sum(linear(v)*w for v,w in zip((color.redF(),color.greenF(),color.blueF()),(.2126,.7152,.0722)))
+    def distance(a,b):
+        return sum(abs(x-y) for x,y in zip(a.getRgb()[:3],b.getRgb()[:3]))
+    def check_well(widget,im,role):
+        center=im.pixelColor(140,22)
+        upper=im.pixelColor(140,4)
+        lower=im.pixelColor(140,39)
+        # Preserve the flat central bed; the opposing lips carry depth.
+        assert distance(center,QColor(token('--cw_soft_'+role+'Mid')))<=3, ('material center',role,center.name())
+        assert distance(upper,lower)>2, ('flat material well',role,upper.name(),lower.name())
+    QTest.mouseMove(host,QPoint(315,255))
+    line.clearFocus()
+    combo.clearFocus()
+    for widget in [button,tool]:
+        normal=grab(widget)
+        QTest.mouseMove(widget,QPoint(120,22))
+        hover=grab(widget)
+        assert widget.underMouse()
+        assert distance(normal.pixelColor(140,22),hover.pixelColor(140,22))>1, ('hover face not changed',widget.metaObject().className())
+        assert distance(hover.pixelColor(120,4),hover.pixelColor(120,39))>2, ('hover face lost relief',widget.metaObject().className())
+        QTest.mousePress(widget,Qt.MouseButton.LeftButton,pos=QPoint(120,22))
+        pressed=grab(widget)
+        check_well(widget,pressed,'press')
+        assert luminance(pressed.pixelColor(140,4))<luminance(pressed.pixelColor(140,39)), 'pressed relief direction'
+        QTest.mouseRelease(widget,Qt.MouseButton.LeftButton,pos=QPoint(120,22))
+        QTest.mouseMove(host,QPoint(315,255))
+    for widget in [line,combo]:
+        widget.clearFocus()
+        QTest.mouseMove(widget,QPoint(120,22))
+        check_well(widget,grab(widget),'inputHover')
+        QTest.mouseMove(host,QPoint(315,255))
+        widget.setFocus()
+        check_well(widget,grab(widget),'inputFocus')
+        widget.clearFocus()
+    host.close()
+
 if 'material-rails' in checks:
     def luminance(color):
         def linear(v):

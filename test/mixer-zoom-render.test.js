@@ -54,3 +54,12 @@ for (const file of ['NOPAL12','DevilsMachine','CatppuccinLatte-Blue']) {
     assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
   });
 }
+
+for (const file of ['CatppuccinMacchiato-Rosewater','CatppuccinLatte-Blue','NOPAL12']) {
+  test('Neumorphic relief remains through hover, neutral press and focused input: '+file,{skip:!available},()=>{
+    const bundle=neumorphicBundle();
+    const result=probe(read('themes/Colorway.obt'),bundle.get('Colorway-Neumorphic-'+file+'.ovt'),
+      ['material-interactions'],[bundle.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

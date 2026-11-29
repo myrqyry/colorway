@@ -21,6 +21,21 @@
     --cw_soft_raisedDark: var(--button_bg);
     --cw_soft_ink: var(--on_button);
     --cw_soft_inputInk: var(--on_input);
+    --cw_soft_hoverLight: var(--button_bg);
+    --cw_soft_hoverMid: var(--button_bg);
+    --cw_soft_hoverDark: var(--button_bg);
+    --cw_soft_hoverRim: var(--primary);
+    --cw_soft_pressLight: var(--button_bg);
+    --cw_soft_pressMid: var(--button_bg);
+    --cw_soft_pressDark: var(--button_bg);
+    --cw_soft_inputHoverLight: var(--input_bg_hover);
+    --cw_soft_inputHoverMid: var(--input_bg_hover);
+    --cw_soft_inputHoverDark: var(--input_bg_hover);
+    --cw_soft_inputHoverInk: var(--on_input_hover);
+    --cw_soft_inputFocusLight: var(--input_bg_focus);
+    --cw_soft_inputFocusMid: var(--input_bg_focus);
+    --cw_soft_inputFocusDark: var(--input_bg_focus);
+    --cw_soft_inputFocusInk: var(--on_input_focus);
     --cw_soft_activeInk: var(--on_primary);
     --cw_soft_activeLight: var(--primary);
     --cw_soft_activeMid: var(--primary);
@@ -73,9 +88,14 @@ QToolButton:enabled:!checked:!pressed:!hover:!focus {
 }
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
-    background: qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 var(--cw_soft_raisedLight),stop:0.48 var(--cw_soft_raisedMid),stop:0.8 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    background: qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 var(--cw_soft_hoverLight),stop:0.48 var(--cw_soft_hoverMid),stop:0.8 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
     color: var(--cw_soft_ink);
-    border-color: var(--primary);
+    border-top-color: var(--cw_soft_rimLight);
+    border-left-color: var(--cw_soft_rimLight);
+    border-bottom-color: var(--cw_soft_rimDark);
+    border-right-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_hoverRim);
+    border-right-color: var(--cw_soft_hoverRim);
 }
 QPushButton:enabled:pressed, QToolButton:enabled:pressed {
     border-top-color: var(--cw_soft_rimDark);
@@ -83,7 +103,18 @@ QPushButton:enabled:pressed, QToolButton:enabled:pressed {
     border-bottom-color: var(--cw_soft_rimLight);
     border-right-color: var(--cw_soft_rimLight);
 }
-QPushButton:enabled:!flat:pressed,
+/* Momentary controls compress into their own material, not the
+   selected accent fill. Checked controls retain their semantic accent. */
+QPushButton:enabled:!flat:!checked:pressed,
+QToolButton:enabled:!checked:pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_pressDark),stop:0.24 var(--cw_soft_pressMid),stop:0.76 var(--cw_soft_pressMid),stop:1 var(--cw_soft_pressLight));
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+QPushButton:enabled:!flat:checked:pressed,
 QPushButton:enabled:!flat:checked:!hover {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
     color: var(--cw_soft_activeInk);
@@ -172,7 +203,7 @@ QLineEdit:enabled:!read-only:!focus:!hover,
 QSpinBox:enabled:!focus:!hover,
 QDoubleSpinBox:enabled:!focus:!hover,
 QDateTimeEdit:enabled:!focus:!hover {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellDark),stop:0.32 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellDark),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
     color: var(--cw_soft_inputInk);
     border-top-color: var(--cw_soft_rimDark);
     border-left-color: var(--cw_soft_rimDark);
@@ -182,9 +213,36 @@ QDateTimeEdit:enabled:!focus:!hover {
 /* A shallow, continuous highlight gives the selector a molded face
    without a dark upper band or abrupt internal gradient stops. */
 QComboBox:enabled:!focus:!hover:!on {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellLight),stop:0.5 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellDark));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellLight),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellDark));
     color: var(--cw_soft_inputInk);
     border-color: var(--input_border);
+}
+QLineEdit:enabled:!read-only:hover:!focus,
+QSpinBox:enabled:hover:!focus,
+QDoubleSpinBox:enabled:hover:!focus,
+QDateTimeEdit:enabled:hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverDark),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverLight));
+    color: var(--cw_soft_inputHoverInk);
+    border-color: var(--cw_input_hover_border);
+}
+QComboBox:enabled:hover:!focus:!on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverLight),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverDark));
+    color: var(--cw_soft_inputHoverInk);
+    border-color: var(--cw_input_hover_border);
+}
+QLineEdit:enabled:!read-only:focus,
+QSpinBox:enabled:focus,
+QDoubleSpinBox:enabled:focus,
+QDateTimeEdit:enabled:focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusDark),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusLight));
+    color: var(--cw_soft_inputFocusInk);
+    border-color: var(--cw_input_focus_border);
+}
+QComboBox:enabled:focus,
+QComboBox:enabled:on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusLight),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusDark));
+    color: var(--cw_soft_inputFocusInk);
+    border-color: var(--cw_input_focus_border);
 }
 QCheckBox::indicator:enabled:unchecked:!hover,
 QRadioButton::indicator:enabled:unchecked:!hover,

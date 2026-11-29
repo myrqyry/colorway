@@ -17,7 +17,11 @@ const rim=(reverse=false)=>`border-top-color: ${token(reverse?'rimDark':'rimLigh
     border-right-color: ${token(reverse?'rimLight':'rimDark')};`;
 const line=(a,b,c,vertical=false)=>`qlineargradient(x1:0,y1:0,x2:${vertical?1:0},y2:${vertical?0:1},stop:0 ${token(a)},stop:0.32 ${token(b)},stop:0.76 ${token(b)},stop:1 ${token(c)})`;
 const raised=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('raisedLight')},stop:0.48 ${token('raisedMid')},stop:0.8 ${token('raisedMid')},stop:1 ${token('raisedDark')})`;
-const well=line('wellDark','wellMid','wellLight');
+// Qt cannot blur arbitrary outer shadows like Compose/CSS. Approximate the
+// opposing inset shadows with narrow, directional lips and a quiet bed.
+const lip=(prefix,recessed=true)=>`qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 ${token(prefix+(recessed?'Dark':'Light'))},stop:0.24 ${token(prefix+'Mid')},stop:0.76 ${token(prefix+'Mid')},stop:1 ${token(prefix+(recessed?'Light':'Dark'))})`;
+const well=lip('well');
+const raisedHover=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('hoverLight')},stop:0.48 ${token('hoverMid')},stop:0.8 ${token('hoverMid')},stop:1 ${token('hoverDark')})`;
 const active=line('activeDark','activeMid','activeLight');
 const selectedTab=line('tabLight','tabMid','tabDark');
 const idleTab=line('idleTabDark','idleTabMid','idleTabLight');
@@ -58,14 +62,24 @@ QToolButton:enabled:!checked:!pressed:!hover:!focus {
 }
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
-    background: ${raised};
+    background: ${raisedHover};
     color: ${token('ink')};
-    border-color: var(--primary);
+    ${rim()}
+    border-left-color: ${token('hoverRim')};
+    border-right-color: ${token('hoverRim')};
 }
 QPushButton:enabled:pressed, QToolButton:enabled:pressed {
     ${rim(true)}
 }
-QPushButton:enabled:!flat:pressed,
+/* Momentary controls compress into their own material, not the
+   selected accent fill. Checked controls retain their semantic accent. */
+QPushButton:enabled:!flat:!checked:pressed,
+QToolButton:enabled:!checked:pressed {
+    background: ${lip('press')};
+    color: ${token('ink')};
+    ${rim(true)}
+}
+QPushButton:enabled:!flat:checked:pressed,
 QPushButton:enabled:!flat:checked:!hover {
     background: ${active};
     color: ${token('activeInk')};
@@ -105,9 +119,36 @@ QDateTimeEdit:enabled:!focus:!hover {
 /* A shallow, continuous highlight gives the selector a molded face
    without a dark upper band or abrupt internal gradient stops. */
 QComboBox:enabled:!focus:!hover:!on {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 ${token('wellLight')},stop:0.5 ${token('wellMid')},stop:1 ${token('wellDark')});
+    background: ${lip('well',false)};
     color: ${token('inputInk')};
     border-color: var(--input_border);
+}
+QLineEdit:enabled:!read-only:hover:!focus,
+QSpinBox:enabled:hover:!focus,
+QDoubleSpinBox:enabled:hover:!focus,
+QDateTimeEdit:enabled:hover:!focus {
+    background: ${lip('inputHover')};
+    color: ${token('inputHoverInk')};
+    border-color: var(--cw_input_hover_border);
+}
+QComboBox:enabled:hover:!focus:!on {
+    background: ${lip('inputHover',false)};
+    color: ${token('inputHoverInk')};
+    border-color: var(--cw_input_hover_border);
+}
+QLineEdit:enabled:!read-only:focus,
+QSpinBox:enabled:focus,
+QDoubleSpinBox:enabled:focus,
+QDateTimeEdit:enabled:focus {
+    background: ${lip('inputFocus')};
+    color: ${token('inputFocusInk')};
+    border-color: var(--cw_input_focus_border);
+}
+QComboBox:enabled:focus,
+QComboBox:enabled:on {
+    background: ${lip('inputFocus',false)};
+    color: ${token('inputFocusInk')};
+    border-color: var(--cw_input_focus_border);
 }
 QCheckBox::indicator:enabled:unchecked:!hover,
 QRadioButton::indicator:enabled:unchecked:!hover,
@@ -184,6 +225,10 @@ QDockWidget::title {
 const safe={
  raisedLight:'var(--button_bg)',raisedMid:'var(--button_bg)',raisedDark:'var(--button_bg)',
  ink:'var(--on_button)',inputInk:'var(--on_input)',
+ hoverLight:'var(--button_bg)',hoverMid:'var(--button_bg)',hoverDark:'var(--button_bg)',hoverRim:'var(--primary)',
+ pressLight:'var(--button_bg)',pressMid:'var(--button_bg)',pressDark:'var(--button_bg)',
+ inputHoverLight:'var(--input_bg_hover)',inputHoverMid:'var(--input_bg_hover)',inputHoverDark:'var(--input_bg_hover)',inputHoverInk:'var(--on_input_hover)',
+ inputFocusLight:'var(--input_bg_focus)',inputFocusMid:'var(--input_bg_focus)',inputFocusDark:'var(--input_bg_focus)',inputFocusInk:'var(--on_input_focus)',
  activeInk:'var(--on_primary)',activeLight:'var(--primary)',activeMid:'var(--primary)',activeDark:'var(--primary)',
  tabInk:'var(--on_panel_accent)',tabLight:'var(--surface1)',tabMid:'var(--surface1)',tabDark:'var(--surface1)',
  idleTabInk:'var(--on_base_muted)',idleTabLight:'var(--bg_base)',idleTabMid:'var(--bg_base)',idleTabDark:'var(--bg_base)',
@@ -239,12 +284,15 @@ function mix(a,b,t){
  return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 }
 function preserveInk(seed,surface,stops){
- let result=stops;
- for(let i=0;i<20;i++){
-   if(result.every(c=>contrast(seed,c)>=4.5))return result;
-   result=result.map(c=>mix(c,surface,.4));
- }
- return stops.map(()=>surface);
+ // Fit each lip independently. When ink is near the contrast floor, the
+ // opposing lip can still retain relief instead of collapsing both edges.
+ return stops.map(stop=>{
+   for(let i=0;i<20;i++){
+     if(sampledRamp([stop,surface,surface]).every(c=>contrast(seed,c)>=4.5))return stop;
+     stop=mix(stop,surface,.4);
+   }
+   return surface;
+ });
 }
 // Check the interpolated sRGB ramp, not just the authored stops. A light
 // edge on a dark rail (or a shadow on a light rail) can erase the handle.
@@ -297,6 +345,25 @@ export function neumorphicBundle(catalog=referenceCatalog()){
        [roles.raisedLight,roles.raisedMid,roles.raisedDark]);
    fit('inputInk','--on_input','--input_bg',['wellLight','wellMid','wellDark'],
        [roles.wellLight,roles.wellMid,roles.wellDark]);
+   // Neutral press keeps the same glyph polarity and places shading at the
+   // edges. Hover adds a small material tint without flattening the rim.
+   const button=color('--button_bg'), buttonInk=roles.ink;
+   const pole=contrast(buttonInk,'#ffffff')>contrast(buttonInk,'#000000')?'#ffffff':'#000000';
+   // Choose a visible safe hover tint, falling back to the ink-opposed pole
+   // when a palette's primary would consume its remaining contrast budget.
+   let hover=mix(button,color('--primary'),.12);
+   if(contrast(buttonInk,hover)<4.5||hover===button)hover=mix(button,pole,.12);
+   if(contrast(buttonInk,hover)<4.5)hover=button;
+   for(const [prefix,surface,ink] of [
+     ['hover',hover,buttonInk],['press',button,buttonInk],
+     ['inputHover',color('--input_bg_hover'),color('--on_input_hover')],
+     ['inputFocus',color('--input_bg_focus'),color('--on_input_focus')]
+   ]){
+     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',dark?.13:.29),surface,mix(surface,'#000000',dark?.32:.18)]);
+     ['Light','Mid','Dark'].forEach((suffix,i)=>roles[prefix+suffix]=stops[i]);
+     if(prefix.startsWith('input'))roles[prefix+'Ink']=ink;
+   }
+   roles.hoverRim=legibleInk(color('--primary'),[button,hover],3);
    for(const [prefix,ink,seed,mid] of [
        ['active','activeInk','--on_primary','--primary'],
        ['tab','tabInk','--on_panel_accent','--surface1'],

@@ -44,7 +44,8 @@ test('material shading preserves existing icon ink and gives tabs and active fac
  const base=bundle.get('Colorway-Neumorphic.obt');
  assert.match(base,/QTabBar::tab:selected:enabled/);
  assert.match(base,/QTabBar::tab:enabled:!selected/);
- assert.match(base,/QPushButton:enabled:!flat:pressed/);
+ assert.match(base,/QPushButton:enabled:!flat:!checked:pressed/);
+ assert.match(base,/QPushButton:enabled:!flat:checked:pressed/);
  for(const [file] of catalog){
   if(!file.endsWith('.ovt'))continue;
   const original=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
@@ -115,5 +116,27 @@ test('Neumorphic hovered and pressed controls retain contrast against their shad
      const ink=resolveAlias(vars,'--cw_soft_'+role);
      for(const stop of ['Light','Mid','Dark'])assert.ok(contrast(ink,resolveAlias(vars,'--cw_soft_'+background+stop))>=3,file+' '+role+' '+stop);
    }
+ }
+});
+
+test('neutral button and input interaction relief fits each lip independently across all palettes',()=>{
+ const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+     ...Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars)]);
+   const role=k=>resolveAlias(vars,'--cw_soft_'+k);
+   for(const [prefix,ink,mid] of [
+     ['hover','ink',null],['press','ink','--button_bg'],
+     ['inputHover','inputHoverInk','--input_bg_hover'],['inputFocus','inputFocusInk','--input_bg_focus']
+   ]){
+     const stops=['Light','Mid','Dark'].map(k=>role(prefix+k));
+     if(mid)assert.equal(stops[1],resolveAlias(vars,mid),file+' '+prefix+' central bed');
+     for(let i=0;i<2;i++)for(let j=0;j<=16;j++)
+       assert.ok(contrast(role(ink),mix(stops[i],stops[i+1],j/16))>=4.5,file+' '+prefix+' '+i+' '+j);
+     assert.notEqual(stops[0],stops[2],file+' '+prefix+' relief flattened');
+   }
+   assert.notEqual(role('hoverMid'),role('raisedMid'),file+' unchanged hover face');
  }
 });

@@ -1,6 +1,17 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Fork-informed Neumorphic interaction relief (2026-11-29)
+
+**References:** RikkaHub local (011bf4142), docs/ui/neumorphic-lighting-polish-2026-10-29.md and NeumorphicShadowModifier.kt; OpenCode meristem-desktop (eca71e1b61), packages/app/src/index.css soft-material elevation/active rules. Adapt mechanisms, not source: opposing edge relief, quiet centers, momentary compression, preserved icon polarity and geometry.
+
+**Checkpoint:** Neutral hover has its own tinted sculpted face and retains directional top/bottom rims; momentary presses recess into neutral material rather than the checked accent. Input and combo hover/focus retain localized relief and corrected ink. Each gradient lip is fitted independently so a near-threshold palette can retain the opposite edge. Curated OVT seeds and standard base unchanged; separate material base regenerated.
+
+**Evidence:** RED native Qt interaction tests reproduced unchanged hover faces; GREEN on Macchiato Rosewater, Latte Blue and NOPAL12; all 166 generated variants pass sampled interaction gradients at 4.5:1. Full suite 822 passed, 0 failed, 1 existing network skip. Isolated native OBS dark/light/drop-in smoke passed. Inspected dark/light captures; light selected Sources row still shows a dark label against teal, requiring investigation of the actual source-row child selector. Native Qt QSS relief is an approximation, not Compose/CSS blurred outer shadow.
+
+**Remaining:** Improve true paired contact shadows with bounded native Aftermarket painters, tonal selection and pill segmentation, checked hover/focus, source row selection contrast and independently measured control icons. Drop-in aliases cannot fit per-palette gradients without generated variants. No installation or push in this slice; regenerate family when installing.
+
+
 ## Standalone feedback and status indicators (2026-11-29)
 
 **Checkpoint:** Seven shared status foregrounds fit base/dock/window
