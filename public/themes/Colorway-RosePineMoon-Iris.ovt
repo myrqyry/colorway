@@ -89,6 +89,8 @@
     --on_scrollbar_down: #9ccfd8;
     --on_panel_muted: #908daa;
     --on_preview_muted: #908daa;
+    --on_list_selected: #464646;
+    --cw_input_hover_border: #828094;
     --on_panel_disabled: #73708a;
     --on_panel_outline: #737085;
     --cw_meter_track_nom: #393552;

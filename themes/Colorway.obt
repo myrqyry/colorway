@@ -411,6 +411,10 @@
     --on_base_muted: #908caa;
     --on_preview_muted: #908caa;
     --on_preview: #ffffff;
+    --on_list_selected: #191724;
+    --cw_input_focus_border: #c4a7e7;
+    --cw_input_hover_border: #8a8898;
+    --cw_view_focus_border: #c4a7e7;
     --on_list_hover: #ffffff;
     --on_hover: #ffffff;
     --on_panel_disabled: #6e6a86;
@@ -1659,14 +1663,17 @@ OBSBasicAdvAudio #scrollAreaWidgetContents {
     border: 1px solid var(--border_color);
 }
 
-#previewScalingMode:hover,
+#previewScalingMode:hover {
+    border-color: var(--cw_input_hover_border);
+}
+
 #previewScalingMode:focus {
-    border-color: var(--input_border_hover);
+    border-color: var(--cw_input_focus_border);
 }
 
 #previewScalingMode:on {
     background-color: var(--input_bg_focus);
-    border-color: var(--input_border_focus);
+    border-color: var(--cw_input_focus_border);
 }
 
 #previewXScrollBar,
@@ -1940,6 +1947,7 @@ idian--Row QComboBox QAbstractItemView::item {
 idian--Row QComboBox QAbstractItemView.hover::item,
 idian--Row QComboBox QAbstractItemView::item:selected {
     background-color: var(--list_item_bg_selected);
+    color: var(--on_list_selected);
     padding: var(--padding_base) var(--padding_large);
 }
 
@@ -2433,14 +2441,14 @@ QSpinBox, QDoubleSpinBox {
 }
 
 QComboBox:focus, QDateTimeEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QLineEdit:focus {
-    border: 2px solid var(--border_focus);
+    border: 2px solid var(--cw_input_focus_border);
     background-color: var(--input_bg_focus);
     color: var(--on_input_focus);
 }
 
 QPlainTextEdit:focus, QTextEdit:focus,
 QTreeView:focus, QListWidget:focus, QTableView:focus {
-    border: 2px solid var(--border_focus);
+    border: 2px solid var(--cw_view_focus_border);
 }
 
 QPlainTextEdit:focus, QTextEdit:focus {
@@ -2449,14 +2457,14 @@ QPlainTextEdit:focus, QTextEdit:focus {
 
  QComboBox:hover, QDateTimeEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover, QLineEdit:hover {
      background: var(--input_bg_hover);
-     border-color: var(--input_border_hover);
+     border-color: var(--cw_input_hover_border);
      color: var(--on_input_hover);
  }
 
  QPlainTextEdit:hover,
  QTextEdit:hover {
      background: var(--input_bg_hover);
-     border-color: var(--input_border_hover);
+     border-color: var(--cw_input_hover_border);
      color: var(--on_input_hover);
  }
 
@@ -2479,7 +2487,7 @@ QPlainTextEdit:focus, QTextEdit:focus {
  QPlainTextEdit:!editable:hover,
  QPlainTextEdit:!editable:focus {
      background: var(--bg_base);
-     border-color: var(--input_border_hover);
+     border-color: var(--cw_input_hover_border);
  }
 
 /* Dropdown Arrow Area */
@@ -3617,7 +3625,7 @@ QListWidget QLineEdit {
 
 QListView QLineEdit:focus,
 QListWidget QLineEdit:focus {
-    border: 1px solid var(--input_border_focus);
+    border: 1px solid var(--cw_input_focus_border);
 }
 
 /* Settings QList */
@@ -3825,13 +3833,13 @@ QComboBox:hover,
 QDateTimeEdit:hover,
 QDateTimeEdit:selected {
     background-color: var(--input_bg_hover);
-    border-color: var(--input_border_hover);
+    border-color: var(--cw_input_hover_border);
 }
 
 QComboBox:focus,
 QDateTimeEdit:focus {
     background-color: var(--input_bg_focus);
-    border-color: var(--border_focus);
+    border-color: var(--cw_input_focus_border);
 }
 
 QComboBox:on {
@@ -3852,14 +3860,14 @@ QComboBox::down-arrow{
 
 QComboBox:editable:hover {
     background-color: var(--input_bg_hover);
-    border-color: var(--input_border_hover);
+    border-color: var(--cw_input_hover_border);
 }
 
 QComboBox:on,
 QDateTimeEdit:on,
 QComboBox:editable:focus {
     background-color: var(--input_bg_focus);
-    border-color: var(--input_border_focus);
+    border-color: var(--cw_input_focus_border);
 }
 
 QComboBox::drop-down:editable,

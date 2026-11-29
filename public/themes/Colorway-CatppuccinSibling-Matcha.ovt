@@ -142,6 +142,10 @@
     --on_base_muted: #7f8a7c;
     --on_preview_muted: #7e897b;
     --on_preview: #f2e2dc;
+    --on_list_selected: #0e140c;
+    --cw_input_focus_border: #c8aaec;
+    --cw_input_hover_border: #c8aaec;
+    --cw_view_focus_border: #c8aaec;
     --on_list_hover: #f2e2dc;
     --on_hover: #f2e2dc;
     --on_panel_disabled: #a6b3a2;

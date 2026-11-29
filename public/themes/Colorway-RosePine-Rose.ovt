@@ -92,6 +92,9 @@
     --on_link_visited: #ebbcba;
     --on_scrollbar_hover: #ebbcba;
     --on_scrollbar_down: #eb6f92;
+    --on_list_selected: #535353;
+    --cw_input_focus_border: #ebbcba;
+    --cw_view_focus_border: #ebbcba;
     --on_section_heading: #ebbcba;
     --on_panel_accent: #ebbcba;
     --cw_meter_fill_nom: #ebbcba;

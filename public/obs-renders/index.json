@@ -6,12 +6,12 @@
       "name": "90s Anime",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "bd500022b63ce7e57daeb38e9d2b5f3063f1e8b2fca123bed5f8b9d31b6fbb8a",
+      "sourceDigest": "0abedd08fca0efade91a75ce59e16958c6faf086cb1e2180d463abdf4a5adc88",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "23c32e693ad5eca7cde7ca6e5572b8dc57336a39b1217e574c9fcb7c20e88a19"
+      "sha256": "8f2bda47cd4aba81a3c06c9c6097912075a65047c01182ab6eb66943685ea550"
     },
     {
       "file": "Colorway-AdaptaEvergreen.ovt",
@@ -19,12 +19,12 @@
       "name": "Adapta Evergreen",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "1467408bff6955d229cca745f2567de2be3aacc490cc8a8c6bab2412be7d4acc",
+      "sourceDigest": "73a5d518222de129ac7036fbd3837cffb75bcc6bf7c1b04413db18d7aec260aa",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "63cc1182bac4dd53eef5b99e26ff2dd91040da5bde293e982044fca828fc79dc"
+      "sha256": "f5f5ddab215fc5a0e185d744f087508877996a72451fd3354fd062f536a96545"
     },
     {
       "file": "Colorway-AMOLED.ovt",
@@ -32,7 +32,7 @@
       "name": "AMOLED",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5fd10f11bb266b90a81d561220087bf34e8433385a7dcde9780f473b2aa5f832",
+      "sourceDigest": "c95b36bb2649d9419c60f987b71fc52e2ff4e6b5bb52c13b351f2f0c0f021e99",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -45,12 +45,12 @@
       "name": "Aura",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d809dfe17436bcb8277becf29d777bfff8f99be3d2d92ec90e8cbaeb42b0177a",
+      "sourceDigest": "3e6604dfb74da5794a8a36e2fdedd280f62bfe96b498e04708fe233c2a421db0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "36b5893d5fe647116aa5807231c11d9dbd531d4945163cdf6037fac1c44352e9"
+      "sha256": "c9a92a7a443bfbee0ddd44e20e08b1edaa0b73b65279896f903291ac8f578b79"
     },
     {
       "file": "Colorway-Ayu.ovt",
@@ -58,12 +58,12 @@
       "name": "Ayu",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7e1c1ffcc043e30d251f6668d048044efcf7b6429de1d3ee6a602a769f8df6c1",
+      "sourceDigest": "ab7abbfd44d356c246662dbbd41c03fd420c096c5f3fa892a8ac6c9bcbc24ae0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "7ae01cff90bba15467dbdca7a9cfae4bb2b0f6c62192e03ee3a488934db60c95"
+      "sha256": "7d9609edba479ba76a5339b0cb5416b9a016f507d6208d3344de6fa3894c6561"
     },
     {
       "file": "Colorway-BerryNebula.ovt",
@@ -71,12 +71,12 @@
       "name": "Berry Nebula",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "c2d16dd65f25dd53562dfc084956a538e0c04cbea13e2c5f6c8746bd0b102132",
+      "sourceDigest": "8637610b87aa3675482d28ff0cebe203de52bd7c4ccca98a57886ba0fe982e7d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f39a62d1c3191a6501d53791b40b06662baea5559aa9d45e7de6c131d3903586"
+      "sha256": "9319d4e352b7777346442606807f13dfef55fc465877554e9217ba27638704b3"
     },
     {
       "file": "Colorway-Carbonfox.ovt",
@@ -84,12 +84,12 @@
       "name": "Carbonfox",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d4c93a04a3cd7681f43f73acc7ce52199675ca60ebb3ce3bc7eb87ac859fd8ef",
+      "sourceDigest": "0ccade5a90b8990ab562bec7ae51b49a43f3212dc10b1d4d01635da42182c237",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "572f50a9e394ff103fd068d1c2175d4441670f48d440e7f5cac1a44bb606b21b"
+      "sha256": "5b18633cfc59af9df11a40fb9139000aacd574b0f3553b18023afbf1cfc13cfa"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Blue.ovt",
@@ -97,12 +97,12 @@
       "name": "Catppuccin Frappé — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7d33a68abec54ef7feba1e244f9e03027d762913c2108901cf4a8448d071d4da",
+      "sourceDigest": "53da1031b4d6adea93aaf870e07b9ccc9e0b6d97419ad707ada477db1988cd0f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "5e72f7080fe1fb0bc0666b69a73842f338094eceef9792aaa5cdf137743196db"
+      "sha256": "eb99c1b924fa5495b358aafd1e39a2feff0b304b9af925da38282e01f449db85"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Green.ovt",
@@ -110,12 +110,12 @@
       "name": "Catppuccin Frappé — Green",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e3f92b71eb05abd3b09d7ae1c467fceb8e48f0d639ac17c99ec249630c46daf6",
+      "sourceDigest": "4ff04bfa41c5605735f206811c0b9c9ef68f787ee03238c5003235d51e2699d0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "3eb51607f6068f5d980a0aee1714f138dade2a161c1beb439381eb1d23af0219"
+      "sha256": "336fb95416c559ad3c637ba2fc25ba5017e159ef366164acbc903777821af45c"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Lavender.ovt",
@@ -123,12 +123,12 @@
       "name": "Catppuccin Frappé — Lavender",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "11e5ebcbdda6dc72b2845be07f9acabb4937b9e5c2ce9a66478a6c8c54552939",
+      "sourceDigest": "ec509752f88371dfd58966d3c4dfaa396f317d298ac92370d52549ae940629ff",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c11bf883e3975e28b738504955979e4e4a100d801a2da687b9bb2822b9d6ea6a"
+      "sha256": "6a180db3db5c9dadc4931d1b56a88a20a4350ff1473f89a82bcaf03f0840d9ef"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Maroon.ovt",
@@ -136,12 +136,12 @@
       "name": "Catppuccin Frappé — Maroon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7033f3c590a6bb5af819a6583591a34891dc9f8a76351b20b2201e78e6c2ae06",
+      "sourceDigest": "ff075d37c304af5bf708666f77084fdc11322bc636b408b1d35acba219017e1a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "e0f5125d87cb0a10478c718021e4b7e369dd2ddf9043acf2e69a41e7da54cefc"
+      "sha256": "652d0971020125e4321d0dc6c7b1e8736683967fb123a28644552b30f19ebe41"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Peach.ovt",
@@ -149,12 +149,12 @@
       "name": "Catppuccin Frappé — Peach",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a150a93515c5c116b33dfaa236431b9e090e8f59bf0d5c2f3002fcd98174883c",
+      "sourceDigest": "6b14eac9aaf07187cf9aa66a2897aae96bcb2e4bfb2cd4ca4a5309bcae53e829",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0095c393d679c3cd4c626ee8f34879b995e9450426de8d0e489a8fcffd31ec00"
+      "sha256": "1a888a686a1284092bfe9b8d2b33342f25f8357f384f18075c83c203cdbbecb6"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Pink.ovt",
@@ -162,12 +162,12 @@
       "name": "Catppuccin Frappé — Pink",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ef13a9342753715cd7f92a846698989d01e5b63f8741024d9cbb1c8c160d5308",
+      "sourceDigest": "f76a01943217880529909432e13e9e80578f88ba8b9445e0c6c3f76daffcdd6c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "361475309fda4f9f0a010b7e0e807b6c0fccb0e84e42921b700b3ec0b531b0c4"
+      "sha256": "8966731ebb099abe026072bc60b132581b389ef249769da4df7b1852e81aac9d"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Red.ovt",
@@ -175,12 +175,12 @@
       "name": "Catppuccin Frappé — Red",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "8ab3e8bf4d4844151e25d97f7a56c7840125c23436a9bfd4b4eb6b454991340d",
+      "sourceDigest": "2fa6643a89756cb5b806be3707d3c590d932e17415c60eb1c62e4179364d9317",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "7a0720dc228aaea4f5158f947655aada75af18a625ef8cb18c68122960a98b32"
+      "sha256": "f2486f260109d05e0bb22768e0df82eb5d0cf358a6c900b9f448cea41c65f579"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Rosewater.ovt",
@@ -188,12 +188,12 @@
       "name": "Catppuccin Frappé — Rosewater",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "edcc5a85c41f6e453a6155fc8688a82d9864e5db9834360027a6ba896b016c91",
+      "sourceDigest": "3761f2e5c79437034d6284df18d52f6f76b19f569936b32022e93ac90d98255a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "da43ca4fd6bd071de53142144e1d3def93cd7966b3b4cee4dcb77107cdb25893"
+      "sha256": "092d604ed8f8e56c68627ef63d68b9f64e1c6c3b200d87c38044461ff265ee36"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Teal.ovt",
@@ -201,12 +201,12 @@
       "name": "Catppuccin Frappé — Teal",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "36faba3449a8da23209dc067ad6bcc87eefd9777cc18fbf491ced3d0411cdb82",
+      "sourceDigest": "e77423f395dcf9af7bf969fbff73340260926bb01d9e4adfb09a396d00c64039",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "59e28c140653d5aad85203e283548c4502bcab1e3b74baa34f3dcb1c00d7e07d"
+      "sha256": "8ab0d261f975ebfaff9416a3f54936be6353cb5ef34820d71f46a13a8724f733"
     },
     {
       "file": "Colorway-CatppuccinFrappe-Yellow.ovt",
@@ -214,12 +214,12 @@
       "name": "Catppuccin Frappé — Yellow",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "aeffa4424cdedd7ef4d564b88b8ea0bf3572962ef995b9ba0791ecbb04e800ed",
+      "sourceDigest": "bdc9bb7cc1fb23da16949f4e37b0b44ce31107b22a13338d70323b097330d280",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "88985be6f39469bc6af319b7c10ba9636e3ffe8ab908191f0eb65258cb1735d8"
+      "sha256": "e703309ae3868fe70398bd7b7847872b7e47895c22c575571060709b37ecfd20"
     },
     {
       "file": "Colorway-CatppuccinLatte-Blue.ovt",
@@ -227,12 +227,12 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e04643244cc44340b6677ada916a395a2e904c28b10e6034c9f9f707a52b2f31",
+      "sourceDigest": "55e9e2844022e9456ecb4e0759fe5f4a8897708fc08c3bbc889ff9808a27a413",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "a360bddb9ba0a6b2c1b3455be38bd3bc2b1a8dd3bf6db670e789f964dabb319a"
+      "sha256": "f814e3af314b1124641c7223154cddd79e4684a4ce9f15a7778d9b3621a7677e"
     },
     {
       "file": "Colorway-CatppuccinLatte-Green.ovt",
@@ -240,12 +240,12 @@
       "name": "Catppuccin Latte — Green",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "41a21165341e53653da5cea2b23825a42faf133ab00f312d2ebe3ddefcb3294d",
+      "sourceDigest": "a7bf7d6faec930442910ef20166bf8872cbe882ceba0e4583a8d1f746a118127",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "d8efafe4efe9c9addcf3d17d469cc3d5a3985d8cd55e3ab0a052a55c83dbeae5"
+      "sha256": "1ae5015818dab7c565abe51bab7e979918e5bb93e72313aeded9d990364fbd29"
     },
     {
       "file": "Colorway-CatppuccinLatte-Lavender.ovt",
@@ -253,12 +253,12 @@
       "name": "Catppuccin Latte — Lavender",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2138d1ffba52daa51c60495e330a3654675796b3c6b5ce5d7beddfe053dbddc3",
+      "sourceDigest": "733f5c7a6205d35bff6df29b565519f1b9aabace456c98a2f2ed27613055fbf4",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f057b44eb37f445dacd02eea64f229e886ce3a98754a5ad72bf12d33f49003af"
+      "sha256": "0ea0065f844eb14dd1f977819be57db91e27c4e780b3d03a7e98157261e29437"
     },
     {
       "file": "Colorway-CatppuccinLatte-Maroon.ovt",
@@ -266,7 +266,7 @@
       "name": "Catppuccin Latte — Maroon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "81c0c4f190b74ffefadab964f2bd9e8eb464a6267e636c258d4f793e1d91da50",
+      "sourceDigest": "cc9a5f24ce648107863fd0c98e74ac90583fb8c0c3a862e34029bafeae4b590e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -279,12 +279,12 @@
       "name": "Catppuccin Latte — Peach",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ccf8837f58ed5ff279624fd0d5251adb6ff00fe1238c598b6be5ac55b38abe38",
+      "sourceDigest": "7116274a00045a53811daf0cf4d3dd94d4bea78a49609908df066a173b740cbb",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "11d8e00f7401c223a7e32ea85b137bf4ef6189fa9dc68ecff35c1a4623278e4a"
+      "sha256": "0f5198a23b6c569824fd6c5e192bb19090d5fa1d5d98a1ebe1bdd931cd1d7068"
     },
     {
       "file": "Colorway-CatppuccinLatte-Pink.ovt",
@@ -292,12 +292,12 @@
       "name": "Catppuccin Latte — Pink",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "6a09685cb6bc8720f121d219d7bc8c585a17db246e61843041968187aeacd2ac",
+      "sourceDigest": "851588b600ddc159831e6379dea92fc58935a0f2d19f2a6ffe95d60145748bcc",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2d4b832306ffbe96829f88a4de5c1ac628ceae6d5a54f8d46c78dbcd6620fc96"
+      "sha256": "cfecb2a0cebc43dfe0345ea8a979878be7fde9f6e03d96a2f90c38809da86eb1"
     },
     {
       "file": "Colorway-CatppuccinLatte-Red.ovt",
@@ -305,12 +305,12 @@
       "name": "Catppuccin Latte — Red",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "70e9c2e4a43c4bbede83684407924ec43c7fd6b90dfa822e1bb8155f824a5c95",
+      "sourceDigest": "fcfcc9a01194e83fb4dd1319956f6a33e9d97e6480d44d3476ac522db8e69305",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c338eeed2761b6ccd9497349dd51c8a0ac228b9ef4d6822cc0aefa70d435dbb7"
+      "sha256": "5900594976b5b33e6acdeb62c15ba05ec2744edf1f84999be79276054504c654"
     },
     {
       "file": "Colorway-CatppuccinLatte-Rosewater.ovt",
@@ -318,12 +318,12 @@
       "name": "Catppuccin Latte — Rosewater",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2db21d730b3255875fc825cc707c81558d0cb3e2085249b16053cc47125fe44d",
+      "sourceDigest": "fe3f9697b819f27b497d57d9989c35e52d4414becdfd97588017c7a561de8f1e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "12ffe922ac8a0d4ef4b25abc13560bdde2eb1a06a1a6119060d74a237507202a"
+      "sha256": "49749d71449bc723e6fdc67b06ede81eabd63c1d704a9e98054895e9d06fec1d"
     },
     {
       "file": "Colorway-CatppuccinLatte-Teal.ovt",
@@ -331,12 +331,12 @@
       "name": "Catppuccin Latte — Teal",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e40999ed93612d58979bbde797b93a1c48b146199713cef7fd37309eda7f64f8",
+      "sourceDigest": "ff366a4c52eaf5cc1d7d67578e28b2efe9d05d26f6afecfb24615799d9ab072d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f6b5a9f67dfc7ce6ddbabc8841ae4dbcfba8e68a1872ce199091fe7286502ad2"
+      "sha256": "0030e649d123457f47e4e8a8acdaa388cf7385b34042c8954a18e437f9b32647"
     },
     {
       "file": "Colorway-CatppuccinLatte-Yellow.ovt",
@@ -344,7 +344,7 @@
       "name": "Catppuccin Latte — Yellow",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d01f5257f50a1ad566ca21079c4ad81729e7c4f2fe250f1fbc15d34229413b31",
+      "sourceDigest": "747f9b4d04c8d7d1753685c1c683302f65e176659c2ce01f264e67c1b161efd7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -357,12 +357,12 @@
       "name": "Catppuccin Macchiato — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d1cd78615a83e704c156ae430f150bc55c5c3c814a36110b3323e2878d446cad",
+      "sourceDigest": "c33a089b42b0c38cf72f412c96d8658ef4558c983c3df161e8ace5eb7124e125",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "e2058e60ec01ce1bf30b4bef0819cf30e932cf8130fd45d3b45ce9d363061a94"
+      "sha256": "7b7e81d228ec3da6171abf48c1994dd51f83ef9bfb5ee56d7c2e76331cc46627"
     },
     {
       "file": "Colorway-CatppuccinMacchiato-Green.ovt",
@@ -370,12 +370,12 @@
       "name": "Catppuccin Macchiato — Green",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "dad57376e08200aa6d03ecfcc3961d9a11e5e68607da1a55c6ad73d3fc01a6ad",
+      "sourceDigest": "f0de3b1b148fd755d599f37751782db9b0567076f0dc0533124dd4337bed361c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "e475485c985ef711cc37dd60155a3eb77bd07220c0f4ce7d704ad129dbca820e"
+      "sha256": "0d1060160e911188c6ec56fcffc484da090275b306ddd2ccfef00dee8a9cb6d2"
     },
     {
       "file": "Colorway-CatppuccinMacchiato-Lavender.ovt",
@@ -383,12 +383,12 @@
       "name": "Catppuccin Macchiato — Lavender",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "f2214b3698dbf3ed192eeea37a16dcca4e9e36e5c5424c0a34aae3646f194123",
+      "sourceDigest": "7757b97e752891ea8d9d86ce1236d9e7badc22b9fe4458fbb6bcb2ad5b6248c4",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "62895bfc18196b5048c3f02ba57536ddf9df1c6f3e0a949cb151701b09437c53"
+      "sha256": "fd3d7231e4666ba610470103768aa93a452494a501e72b4362ce76d09f454983"
     },
     {
       "file": "Colorway-CatppuccinMacchiato-Maroon.ovt",
@@ -396,12 +396,12 @@
       "name": "Catppuccin Macchiato — Maroon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ba33d5f82bbfcbddaa81049e206cec4e16e488583920718995348dc55ca71b4f",
+      "sourceDigest": "d912f6888ef0ed6de4156315a799a67f3d87c626e9b3c8405088fd8788bda299",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c71f868b48c48a302ec2f58b2694f84d9fb1a785f06800090a3e852389000815"
+      "sha256": "397c31f6b901ee8826dacfb34eede83161044da549c38e4cd558f3d63e1e4c50"
     },
     {
       "file": "Colorway-CatppuccinMacchiato-Peach.ovt",
@@ -409,7 +409,7 @@
       "name": "Catppuccin Macchiato — Peach",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d33b2b9d64d93d48f954b2193531dc2549d88e33bcc2f2eb93c45daab74fc10d",
+      "sourceDigest": "3b0d85b80fd85d530cdb24e09fd7364aeb0b4f8365edc5115998210975bf955c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -422,7 +422,7 @@
       "name": "Catppuccin Macchiato — Pink",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a799732cc89c051ecd140257585eda56ab0b152e5c47585068b18dcde2b3ce28",
+      "sourceDigest": "7707ddd7dfadbe5819bf5fb354bfd7050f59d702f2bdf5f82f479ac74d798480",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -435,12 +435,12 @@
       "name": "Catppuccin Macchiato — Red",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "96d2be1e514490d73d5a0a4fd7760f431209671cddbc92b7af3be7dd9eef9df6",
+      "sourceDigest": "26e423325f63ce9cb67d46e679627f79f45c2ce28b55238294a9568b734d4d37",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0cb8f6fc0604703b19d7b53e892a30b0438c99ec139ad7d4b6e30e7ca7578960"
+      "sha256": "d118481dee038d4510626b2eafba3cbe091b631feebfe1c7cdd0ca3521df6d79"
     },
     {
       "file": "Colorway-CatppuccinMacchiato-Rosewater.ovt",
@@ -448,7 +448,7 @@
       "name": "Catppuccin Macchiato — Rosewater",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e1e17cf415e1e29f27a2df8d32e3cb3e9a384ed477df9a37af2671429b86518f",
+      "sourceDigest": "b43b18b41f9ee81e9b375939c0d2333a5a3b3b4fa49cb1c857b8965d9e16618e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -461,7 +461,7 @@
       "name": "Catppuccin Macchiato — Teal",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "eb0379aeb055b7fd0f43415c0e52385fff9d6ef60d0b891c9acce5b2716d2973",
+      "sourceDigest": "1347096043c132bc80b6d1e29738b0e357d298175f2cad29721b4c5c5dac7f8c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -474,12 +474,12 @@
       "name": "Catppuccin Macchiato — Yellow",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "57f58f020532d9c3223a62fd41899cd037dd923cb3aa17e8d882f1e8e4b1f9c5",
+      "sourceDigest": "29890d6326ba0653ffe38afcda8ac1d32365f93e118e265167b94a7f6c5defa7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c65b6050e17a5a93f939d6021b2083fa6bd9369eefd1852989884d2231f1bcfd"
+      "sha256": "4657d4bcd50e52cb31b2a600bae56ca663dd7972c1b39b937f79095dc42559ac"
     },
     {
       "file": "Colorway-CatppuccinMocha-Blue.ovt",
@@ -487,12 +487,12 @@
       "name": "Catppuccin Mocha — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "8c215d694e6b1e3cd5d6e0f7256e71e64c0dbeaf0df7b0caa1c2972324684316",
+      "sourceDigest": "1fd22d7867dcfa41b740c20d9d4557ad878280ad8a1742fcb12bdcb4f0542bda",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "5c38bda227a991bab79484719a7fe12d2735dcb33f95db4b924f4bd0f6ebb676"
+      "sha256": "7c6d8d461690b855772ef003bb3778a9f83c541dfeaa2055772255ad126a18e6"
     },
     {
       "file": "Colorway-CatppuccinMocha-Green.ovt",
@@ -500,12 +500,12 @@
       "name": "Catppuccin Mocha — Green",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9f0a3d389f409a320659d08cbfa69a8f748db359c3df59ef1d0300b47efd8604",
+      "sourceDigest": "1b0dc59dc24a8b3c64cb250dabcce7265cc8022f97c6a52067604419efe41f28",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4a8457b1e9ef45adcb20f371bd6f69efad6fe15cb447c8b97e59100a7118d934"
+      "sha256": "1267b87ca1687ac622d3ea0f9e50e5e9d43ea2bcf5a3ac123ebd6d3c70a04ff0"
     },
     {
       "file": "Colorway-CatppuccinMocha-Lavender.ovt",
@@ -513,12 +513,12 @@
       "name": "Catppuccin Mocha — Lavender",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "b2f4dc6720f81862a6bfdf309f8eab73046ddf7225abf0d0e74d0e84c97d56a7",
+      "sourceDigest": "52759e6cbf956408051a80cf0ccb58ec78d73868744a7167642f4b96f5b8498e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "eda6dc85e9ba7ba8f4f71921d11bcaf4474c08d6f92667114464359bca545dd9"
+      "sha256": "c0a1c4cac315d0ac2fbc3000efba701a372016ded4fcf30606552c1e53dad0c0"
     },
     {
       "file": "Colorway-CatppuccinMocha-Maroon.ovt",
@@ -526,12 +526,12 @@
       "name": "Catppuccin Mocha — Maroon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ac4532b7d28cbcf9b200dabf16d5ed1a52d263f27d5ecd0c9d03a6d53df997c3",
+      "sourceDigest": "cfea774e028862a177f1334a8b854bb5389187aaaf0e61b54fa411433627cb48",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "e87415de8c8dff78dd218297bb77cc84a4db3d6c2814fdd5de965ac277deb124"
+      "sha256": "72a4228c1e6bd9cef89a232697eaed705fdd519f2cd70bc407f6ba4e51d89503"
     },
     {
       "file": "Colorway-CatppuccinMocha-Peach.ovt",
@@ -539,12 +539,12 @@
       "name": "Catppuccin Mocha — Peach",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ce878ef15409050dedcd7e0867de6e87a6c1f71128c21618e5881c1daac5ff84",
+      "sourceDigest": "b7a8367a14435178e123e02fcbe1f0500483acf07b5e1c7ff394abd5b8c716a8",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "dd74684e665c94b2f89c1e91503f1ece37b9e6820363bf3c9f02bdaddf7dbf50"
+      "sha256": "7a2e2abb5e53e8f080eb53f3a5b81a78e712f236e1ebceaf5ba9640ee79d31eb"
     },
     {
       "file": "Colorway-CatppuccinMocha-Pink.ovt",
@@ -552,7 +552,7 @@
       "name": "Catppuccin Mocha — Pink",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a90ecb4001ce0e715d3b0d9f2b07385e134f2b7a891d8867103162794b1719f7",
+      "sourceDigest": "b4a859b112a16d6fcff6bf055e9e3c4059b8ec4db44fe63310f4905c4dfd75e8",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -565,12 +565,12 @@
       "name": "Catppuccin Mocha — Red",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ffb73e0a678213883217070ab59abceab0814e84a1f68d95f871e8d46cfb7075",
+      "sourceDigest": "18133f936ca5856acffff873fb3117069e05346053100b24493eaab1845552bc",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "53b83693295b9c87eec59fc9f5f0d260df5a9f999321890b12eb1c82a86b99ac"
+      "sha256": "0a776bd2230c6b1731e55a07c10b50da0a91d9ed3661f3629f07a829ae4cce5c"
     },
     {
       "file": "Colorway-CatppuccinMocha-Rosewater.ovt",
@@ -578,7 +578,7 @@
       "name": "Catppuccin Mocha — Rosewater",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "314a4e9f85d48b6ad4c6b2d4817f382528c731e39331e9b3ef451b6397135e44",
+      "sourceDigest": "4fa78d0a8f7449803238951009f89290206a518e537a51a68e05fe75ef3dbcd2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -591,12 +591,12 @@
       "name": "Catppuccin Mocha — Teal",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "24f21d189783a65498548e3da188e18f231e9e97a0ed93d685aa6b69f4e4b564",
+      "sourceDigest": "4db66fa042f4f55f6ea2f71e6a0493054955d40b35aebf5e8705b01509855abb",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "b9b8747358657671b5dd5c41eded617b6b5443abdae6624123e48a71ae80b8a4"
+      "sha256": "431a2d84cd5c1123c896185df4e00517cbb5270f955ecdf32af9ffb08d45386b"
     },
     {
       "file": "Colorway-CatppuccinMocha-Yellow.ovt",
@@ -604,12 +604,12 @@
       "name": "Catppuccin Mocha — Yellow",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a4f8d2e2b5f90fcf1e6cb9153ab9046e235af86774ed4064f0977639e5ffe80d",
+      "sourceDigest": "6099a60f3937ac22c487d85b86727fa70c9a2fcc5613b15aeb9abc363cce96c2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "1dd0cb3567fa661eb1bf691d9a95356d4cb172f96e5b231fca10a4781a62abbd"
+      "sha256": "b0ed3a346b18d4ecd44214f34f9e41c96d95400ff3a4bdde5b3216e24bfcea9b"
     },
     {
       "file": "Colorway-CatppuccinMocha.ovt",
@@ -617,12 +617,12 @@
       "name": "Catppuccin Mocha",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "519f133daffffa4bd0f44d186098eec667486ca4a24641cf173502849a4561fd",
+      "sourceDigest": "0fe1cd10072c6318b5852c93dcce8d7413f11cf98fa2e2589517fef19c77a06c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6b894e2bc933738ead8c9a1476bb3d12ffcfe3fe4cf5f1788957e5980acf1a54"
+      "sha256": "122f8675485b6a90d4dcb6dbe0a05d90d81209ff69f485fe4a3c18b3246205f9"
     },
     {
       "file": "Colorway-CatppuccinSibling-Affogato.ovt",
@@ -630,12 +630,12 @@
       "name": "Catppuccin Sibling — Affogato",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "83e74dc75d483e4f4147cf22657fddf1e6e297a72f7e9c20b6204a8f9fdf70c7",
+      "sourceDigest": "2ba7ada8ebd2f02ef00553bdabfc4e1f35f167ee26ca458bd828def87336447f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4c45abec8877673d0c9321604d46624a471aff48066261ef2fb3f67ec1300ba6"
+      "sha256": "72f5aa9ab949b0254354baf2680e5d1fa5c3bdc57752c1e1d58a4b5bfefd1183"
     },
     {
       "file": "Colorway-CatppuccinSibling-Garnet.ovt",
@@ -643,7 +643,7 @@
       "name": "Catppuccin Sibling — Garnet",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "0cef2675669708dd81bf9b5d26f117b6dcfe0d950ef791531e2c32cfdff45c47",
+      "sourceDigest": "b50163e4aeb25c39f2882de4e17bb68f97e079559fb1237c0636ea05b527beae",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -656,7 +656,7 @@
       "name": "Catppuccin Sibling — Lichen",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "c827e714b6cc6f7274779d8dc7c4428167c1acc08a25268d66ea3622cdc2e2c7",
+      "sourceDigest": "1550fa83e107fd416bcf1b0c228114343de4b11ca0f4ee7ae4299f8d8e5b45f9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -669,7 +669,7 @@
       "name": "Catppuccin Sibling — Matcha",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "f6ce0b62529b2716c4d896bba346f9a2ba925bcf3e4d4982871c5987aaeab68c",
+      "sourceDigest": "8fbd5198c5ba9167d589d869db6f3fffb3cd83c23030f8e5306d72c757281fb8",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -682,7 +682,7 @@
       "name": "Catppuccin Sibling — Petal",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d1fe962e0f97f8b5cce5182f8e0a108d1b7ced9c01fd12bbaecc3e4495f91b84",
+      "sourceDigest": "2cb8354152fc889dddb1b7aa74725f24d09c719ce940f5fa07a9397fa86ce004",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -695,12 +695,12 @@
       "name": "Catppuccin Sibling — Sesame",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "60acec45264e6ee641ebb5566abd2611a51422d35c68e9071f1d81968b114c70",
+      "sourceDigest": "7a3cd9e140e8ab833b5245c8eb4d6456ada6953307dbdb82085bbddf62f6088f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "1ebb947052c172a69a4671f5f773265422c7d66ea895ad57accedb845edeb171"
+      "sha256": "4cdb54b62d33adf9979bb71ad2c34618596b1617fe94cc22932d44b0ff241a0d"
     },
     {
       "file": "Colorway-CatppuccinSibling-Terracotta.ovt",
@@ -708,12 +708,12 @@
       "name": "Catppuccin Sibling — Terracotta",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2a7af96ea9ee22f496fbb7c830299fc5ba08ec261c1ae3d9cabd2d233e29abd1",
+      "sourceDigest": "3b4faf93ea8d06e229bccd5b2cc9b5510c07a7f85a7426ef08757dbdcd98ce5c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "94d17aa02e06b1f84e1e178cb83bd30559ae94db54c9af6c2a7d3b540dd5d583"
+      "sha256": "b9a8f616bef2087146459dec67b52560680f7699fb4c6c18ad65b90895706256"
     },
     {
       "file": "Colorway-CatppuccinSibling-Ube.ovt",
@@ -721,12 +721,12 @@
       "name": "Catppuccin Sibling — Ube",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7b6d213b3680538715161cd93653dd47a1ee27d505143f09177120dbab5f1721",
+      "sourceDigest": "9b58ef742e4a39a8477327a61b2493bc12f5403932601653e4ac5e42e80acac1",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "ab4a5b57cd6cadf4d68279791028456cc4581701c21dc9e0abac39fa20501c0e"
+      "sha256": "a1eb46b93a7b3e5eac276a665cb897ff4d5f7c2b6a4d418e965fca0449660cf6"
     },
     {
       "file": "Colorway-CaveOfThePast.ovt",
@@ -734,12 +734,12 @@
       "name": "EarthBound — Cave of the Past",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "425ecaf0204c1b3afa1a6768f5d68f2c248966fe6f6b4e864f6f7d4dce60529b",
+      "sourceDigest": "d360937d92ed37354c0e4f6b4a495bca97b08c1a359999a45bd89e9e50845f85",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "521d88e04a8015a10e89ad954df477cdcbdb9139c91ad2ff441634e453af9da7"
+      "sha256": "8cb5bcca5a32cd17ce55452018b51ced6584f991210e2ff988ceee63226e699b"
     },
     {
       "file": "Colorway-ClaudeCode.ovt",
@@ -747,7 +747,7 @@
       "name": "Claude Code",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5be66a4e0aec7220042e0a6b028e62fd7d242c05b11ad70906d17bf859a39b35",
+      "sourceDigest": "e17e79fd80fc1fa156e661cd96988ff49381f1d1aa1a85bbf3f8430018535fa2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -760,7 +760,7 @@
       "name": "Claude Code Warm",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "890895dc3bccdd0a555b74b8626c6ae6f5cdb097f1c2a9cb8a86cdcbd201e9c6",
+      "sourceDigest": "81ed207fc2864a693fcb91d8dd1c08965b00e61cea8d80798c2ed623512b54d0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -773,12 +773,12 @@
       "name": "Claude Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "3a6e834ed841b63b4ea9d6040ed4e4bdb1647501a3238a701c110ccc5c2dd480",
+      "sourceDigest": "8f17b493f88fc6b9e516b75bc50fc008b9fef88673f8878f9ec38236247875c4",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4b6e80772b25aabf3e3cf2072c5c63c922407cf96e8ac5e04e5ff14acf51c3cc"
+      "sha256": "d7f5ec464d2ab125c8e55c86beda0953a45198fe1841537c67431bf62dcce370"
     },
     {
       "file": "Colorway-Cobalt2.ovt",
@@ -786,12 +786,12 @@
       "name": "Cobalt2",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "85eba0a41cede47062793465097a21584def5d48e1319f9015c803750dd355f4",
+      "sourceDigest": "c771b287c63a8193d7eece79f4563b0e5a924e9ddf7e86133de8a54a8d4ea613",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "daed212f3cfc2e37c74a1c37e241c73a298357f6f07e534279daab2039611032"
+      "sha256": "3ad3e0a19d786a094066448721f8aeb98d28aeb608f668c24d9d6fe481013979"
     },
     {
       "file": "Colorway-Cursor.ovt",
@@ -799,12 +799,12 @@
       "name": "Cursor",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "257eeded915b52614599727f12834033e5ba4a0650d3773ce8df8999caf28188",
+      "sourceDigest": "fa47fec8013bdc260de8011f1f0a1da4f8c05ea9e7efd56c7a8b99df79cfb97a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "ef4626cb44541e47535fb852302914e8a963219ba0f77458636c55c55bf1fde4"
+      "sha256": "bbd4be83dbbfa38acfb05b034524695bdf5cc7c953c4cff8d6cd6b1fc76112bb"
     },
     {
       "file": "Colorway-Cyclope6.ovt",
@@ -812,12 +812,12 @@
       "name": "Cyclope6",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9086b32081e52f4705900b6d7bf91958fa60cbef1871cfa6c9978fe298c5033d",
+      "sourceDigest": "f035c0a33cbacc829a4b6cbc9da65883b3661e8fc2a35fd21444e3a907b5c5e9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "e4e3b0ea76bf1852e6b3c0a7ec637f23fe6feb74d0bc0426bf78592e48e67ca6"
+      "sha256": "5a1dc2ae8283e997a12569b9b11f097d3ebefa357a61060f5fe6cd7d8214d9fb"
     },
     {
       "file": "Colorway-DarkHorizon.ovt",
@@ -825,12 +825,12 @@
       "name": "Dark Horizon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7a340d576741a0bad8e8fe505cf80c1e1d412881d90e933974b6f3b2320b65cb",
+      "sourceDigest": "5adf41538058c1749bc4f4ba0cf809ad7880502e77e6286831287e5ad57db250",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0b23a81f6f3f88fef7b323972619912c7a194d1df6d7a1f94086e14905b82142"
+      "sha256": "659c0eb33df800559cb57696717f607596e4a6ed580a6acfdc3a80ca91b244b2"
     },
     {
       "file": "Colorway-DarkMagic.ovt",
@@ -838,12 +838,12 @@
       "name": "Dark Magic",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "82f1ccf0c425f4c54caac618c7eebf9b3d55f350d18259c1dbefad16f49eca90",
+      "sourceDigest": "66e9501ecdfb9fbe1307ae7749d91092e01f4f4920cd2da7cace78257cccc607",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "cf72513f73276626ef1c55aaefbb03cbd44b76754011bd86aacb03834189d830"
+      "sha256": "2c06c2426433d422d3412b9409f12eaea99830446768e35262dfc2c3ae01ee7a"
     },
     {
       "file": "Colorway-DevilsMachine.ovt",
@@ -851,12 +851,12 @@
       "name": "EarthBound — Devil’s Machine",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "976fe7833eb20dfbd3fc3f6d048436ddd0070155b7b8856beb21b4e2c2941f97",
+      "sourceDigest": "ca0f044b31de7121e16105443a93fa6e48385b3629b0ca2d246559b954074cad",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c3e5ce5d6cdda48636fc2eafc674d608074c47bb0e13273a57dedca6a64b1322"
+      "sha256": "cc950362d50a9e134d43f1f9b2372e74924dce3d0db0099d095f708a44a258ae"
     },
     {
       "file": "Colorway-Dracula.ovt",
@@ -864,12 +864,12 @@
       "name": "Dracula",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2ff76abd895aa930db03391778bf1634e0e79b7eab79dc61c1af836e50840d56",
+      "sourceDigest": "c63b3df90c90ed8d0c121fce2391d87a1956ae5bb1d76cd37ebb4eb2ad9aea0a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2ee5490e4c3eed2b3c80304e5e4607805c0b2beb2dce44541aa0d876a746d3d8"
+      "sha256": "665da262c69abb292e3907bfac2e57da320fc90c2b4ca5f65bd39cfe21830c11"
     },
     {
       "file": "Colorway-DraculaRefined.ovt",
@@ -877,7 +877,7 @@
       "name": "Dracula Refined",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "0d022afcdc7359ad4a7c29def984c2c5d86f2666d400c86b901849bd24bc4d1a",
+      "sourceDigest": "d29000b805287607c117c2654f6d5e5c7028ca2111e74481f0bf775ba0aaee5e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -890,7 +890,7 @@
       "name": "EarthBound — Dusty Dunes Darker",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9bad8194cdf03f9bfdc2defe8420b82611993f21c9047f1eb3c8aad1e8e6ea80",
+      "sourceDigest": "afe6b5b298cf1e0a75e34d003321b58cd4897f9d9405a7fa26d51134b9620f41",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -903,12 +903,12 @@
       "name": "EarthBound — Dusty Dunes",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7fd33ddf7805518d570f5193b36a99456bfd740f656b104ec334f121b6406393",
+      "sourceDigest": "1799b717471ab8c70f49a00e0c3526b8e0829bf8ec7eea0fef41fb788f79a8f2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "43365f4a2a44f4781a8ad802b32ed8422f0944bf560fc7d100d5cf951b7caccb"
+      "sha256": "8c22bc89e3feb40230e5b4a0672488ed5be33e41d223cd36cf03fb4a2d795b25"
     },
     {
       "file": "Colorway-EarthBound-Darker.ovt",
@@ -916,7 +916,7 @@
       "name": "EarthBound — Darker",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ab406f8c9d503307892eea679ef2652a93d9a6da893a428fb328cd77ededd812",
+      "sourceDigest": "b4ca289fceb39376c059efe22e34aa52be4f3823e3fb24825a4f17760a88eb46",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -929,12 +929,12 @@
       "name": "EarthBound",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2578f61fdc87697f20c13c4291a59bc319cf2b5c169983968255f1e0642b5c61",
+      "sourceDigest": "f0a5286881b429563d7324dbf3faea4844383cec538d2f29d744839528a470a7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "deb3b2a2dbaea32b8aa7e637ebb682a60d3f9401c69715edb2ea3fb14e10e595"
+      "sha256": "3b780698e47508d500e282480e2b58101d43db82649f021103d61d9eeb1839a9"
     },
     {
       "file": "Colorway-EtherealDefault.ovt",
@@ -942,12 +942,12 @@
       "name": "Ethereal Default",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "4955e1cbe34f44a58f22753a8aaec35c0a42db0770dc98dda7b9e5693a7d6443",
+      "sourceDigest": "9506d599ed4124fad6fb0e501532ecaa1abfc14d632fbeb886f03bf4ec4ff130",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2c97cb432e9af127d4efddfd177138d9044b85ef4d291f73205b0ea7cedcf695"
+      "sha256": "a410434490087285c6d7dd3521ace002c3ddc6a8f62dc0733ed7e18c2f1918ca"
     },
     {
       "file": "Colorway-EtherealFallenAngel.ovt",
@@ -955,12 +955,12 @@
       "name": "Ethereal Fallen Angel",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d606272139c48bad18a1287e17aad562b4ad93324898932a11d764affec8cbda",
+      "sourceDigest": "877a9a1e6e45602a83f541a64fd3215bf9e878f45d27fd2dd8fb8632b4e81d41",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0295a1a6949746af339117ca8c1b0632c7493913b733ee65d8c0fe4029a593b1"
+      "sha256": "aff6f868480b0d81d46e23a8df9ea6a6662e104d12f6ceb5160b933407fe590d"
     },
     {
       "file": "Colorway-EtherealFrutiger.ovt",
@@ -968,12 +968,12 @@
       "name": "Ethereal Frutiger",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "0b8f70dd4b6524fb84cfe2d1b73f051fd8bd0747e85055d14f25a85174f6a488",
+      "sourceDigest": "e754b5d8162644c84de8634cf3b10da59a5e900ecd80793904d7db021f82f428",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "1901bf9aa602082592530c37d7726d42a5e1df70981ceaded8b831c1de38637a"
+      "sha256": "24c920edd9684387188f0454bfa549e321de6be52d031463fa7eb45fdd052221"
     },
     {
       "file": "Colorway-EtherealGothicAngel.ovt",
@@ -981,12 +981,12 @@
       "name": "Ethereal Gothic Angel",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e9bdc4e8cbcefb231166f862f0c85be54a0ecf4f015dbdd8b75de753f5682261",
+      "sourceDigest": "5dd14cd95471586157fe4eadf1eaa089e37e765f9a425ce3977c7dbc75071465",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6ecf297c254501c483ae98c5d6a6a0b76879ae0846e1675edc0b677f2e760853"
+      "sha256": "8e51f7854646a65dcd09b10cd6a45a4477a5f5ef6db9bfeb3f9f5e0d87e035f9"
     },
     {
       "file": "Colorway-EtherealKerubin.ovt",
@@ -994,12 +994,12 @@
       "name": "Ethereal Kerubin",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "76083f90d3b395f642cd2d5c6786d410d67903a43e1f46539870760e54880f78",
+      "sourceDigest": "9f05f24bd4c1743fd1b8273963504ea4fa9ac6e9b23495771f1c82630c9590b1",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "d1304ec538fc67fbbe239eaba8da66a01f7b1283b7adad70002a7c26872585d2"
+      "sha256": "b1c5fc9415488ed074124645829271f81a57c644894a02e34dd291fa14a31a62"
     },
     {
       "file": "Colorway-EtherealLuminousSpace.ovt",
@@ -1007,7 +1007,7 @@
       "name": "Ethereal Luminous Space",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "3cb8cf8abf608710b0238cfb1686ec5ba8db50d2cb08238c751f8e9b24d6dbc1",
+      "sourceDigest": "86bd9d312077db1bac31333dce033236f1ba7a5049226580039a1587b69df7f9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1020,12 +1020,12 @@
       "name": "Ethereal Windows 7",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e1f0f08830eda146ba6fa50c3e60fb7e75bf2759512dc8ba03c06ebabe118f63",
+      "sourceDigest": "17d653c7f71a1379138221a9d5c4d7210bde477020bfeff5bcef582f46722f7b",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "3f5057099b5457f0656eba5ead5cf10d362e18cffe28932d0765495b9d76d30c"
+      "sha256": "2dd46820b2c1f15764638c58ed1f1abd25c549554a9044e4f750c51aaf6cb10e"
     },
     {
       "file": "Colorway-EtherealY2KAero.ovt",
@@ -1033,7 +1033,7 @@
       "name": "Ethereal Y2K Aero",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "b7d0e73780d55af89460347d968a77f79b22d9a44b3317d425188da42ea00df2",
+      "sourceDigest": "17426e0f738a97fb36923a8d680ae3927f1c064ef8c5f189e9aae958119686d7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1046,7 +1046,7 @@
       "name": "Everforest Dark Hard",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "323320b2ecac1cf62884420e99e98a4a8483c1a7ca05528b3158831a823ac47d",
+      "sourceDigest": "71c329dbf37552b604b175a4ca5f94a9437c8a1ed9c3a370f3f5cc18d20495e0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1059,12 +1059,12 @@
       "name": "Everforest Light Hard",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "73aa188b7b17e4980371fa875d81ff57085eb906f4cd83d1ce543b41573cc53d",
+      "sourceDigest": "186d49f255b1deeb4299fbfb062495870e902cf33e43f7a4415cedc583c13ec3",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "42acee5e30e055d6192eeda44ce8f2e14d3004f9418af768c209a27791512b85"
+      "sha256": "336337a3699961c64efc7a36d9429fa3b12a5afbf3737e84851153ba13bc71be"
     },
     {
       "file": "Colorway-Everforest-Light-Soft.ovt",
@@ -1072,12 +1072,12 @@
       "name": "Everforest Light Soft",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d7fd3c09f433a84a98452d782f7eb8be0414e1b038f933c9cc9369665ad9cd30",
+      "sourceDigest": "d1d21a11c874c8a439bb079d8758daa3488de635e7f7722db8781c051d6e5b50",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4985ffb956359edbb37dabe5608f8b8a5a0f32cd2016729464823efc76e0792e"
+      "sha256": "cd0bf4aabdab43dd360b19a2a954c1817031bcdfc462d446065133e2b7de2deb"
     },
     {
       "file": "Colorway-Everforest-Light.ovt",
@@ -1085,7 +1085,7 @@
       "name": "Everforest Light",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "6a59e1167255ba9d223df3e91e8668e36d0502c3a6fda2d3ccd5f06bc307b762",
+      "sourceDigest": "1a3eb662a1e309bc57ad52c095773152cde180366056cd8a3f94df3487231a37",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1098,12 +1098,12 @@
       "name": "Everforest Dark Soft",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a59bdde9609fb7d51f690113efea9ff812efbffc009bdb0d18d3722ccf92826b",
+      "sourceDigest": "20f051db063e92d939963b231456fde7e8cf476b48444dcc910cf43a12b4e875",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2351d26b864511ba9eebff6ba0c219b6846349f57b68c8e99bc7564bd55af8e7"
+      "sha256": "f6a1d8fc99f654fffddf5df6d27e8b5b087cc8f4a126ac4525a198e048917919"
     },
     {
       "file": "Colorway-EvondevDracula-Author.ovt",
@@ -1111,12 +1111,12 @@
       "name": "Evondev Author Contrast",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5bc1f9f6a25f40e9e26f96371eb22c29b81054472ac1528daf5bd2148d20ae34",
+      "sourceDigest": "956c5657731d0a704ffd986a1d0da0a9bd06c8095a26847df97ebadbfa60c059",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "a9b32e5a0573c1e756d4c7ff455e88c56f460452d31fc6253ef148add4e67df8"
+      "sha256": "863c18edd2f7c7aa6d8e6c11a0701e47479375c6627ef8eafd2ff83265b70c65"
     },
     {
       "file": "Colorway-EvondevDracula-New.ovt",
@@ -1124,12 +1124,12 @@
       "name": "Evondev New Contrast",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "35e36a3fdcea310623a2f3bbabe5f47044d422afce99226e1089850286dbfffb",
+      "sourceDigest": "c64fce20366957f40ecb6b1e42d6a4b39963dfcad5810a48c17d7396d43d05bc",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "58aa952e5fd07ee92ad85b556b4bf1f6babcdee3481886ae13046e0aed9d8c93"
+      "sha256": "cce09ca1d00cb96e00f7c1efdec634caa5e4babf277a705339b1ba829334ffd8"
     },
     {
       "file": "Colorway-EvondevDracula-Night.ovt",
@@ -1137,12 +1137,12 @@
       "name": "Evondev Night Contrast",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "b575763736d2068163e31c843badaa4c0878a487df8a6f9cb759f8b9d2ad25e1",
+      "sourceDigest": "54c4fb99b7bebbaf3297d187f9084c1bd9d878f8b181108f47f50f9e379d3223",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "d94577017b110cf64dc4ee5ff0b23a555c73c1b753883f87fe5cef5e5476080d"
+      "sha256": "2c3fcb86e79f865983b59d5857f5d95bc9a8e73fe3f63177a748076e7f3bf4ac"
     },
     {
       "file": "Colorway-EvondevDracula.ovt",
@@ -1150,12 +1150,12 @@
       "name": "Evondev Dracula",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "44653aba3d03bb776773c6a895eeff677de9fefefde2694d278579fc5f4bf77f",
+      "sourceDigest": "09a39dfd9d2f69b47f732e30ab28f44b59beb6e8ab5f673193ed52df870b221f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "523ce8275cdca0e03baf9d4219c2a465b5371fe50ff2aba39bc04665a86d06ed"
+      "sha256": "e325956a2af5c167c529ab591b9db3225bcf4d37b65ecc1eeb1a37b31fc17bb6"
     },
     {
       "file": "Colorway-Fairyfloss.ovt",
@@ -1163,12 +1163,12 @@
       "name": "Fairyfloss",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "fc7113e51fb310ce07e650ad26eae1e54f7b31bdbab6839de52373490cf5539c",
+      "sourceDigest": "51dc2a484fcc10f601695b50a84fffdd7340fa78f75f5256df352f704212cd81",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "8dba0532c0269f3e60c184cc3c4165460d7c8db0d6c87c06d7f052b4ce13c977"
+      "sha256": "fd56ef4bc1790e91d3c8962e449b3d1c846bc63baeb3c046351dcadb2ff0af9b"
     },
     {
       "file": "Colorway-FireSpring-Darker.ovt",
@@ -1176,12 +1176,12 @@
       "name": "EarthBound — Fire Spring Darker",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "25fa9fb3b01ab2dfae0fecb7c54935441b0c0eff8a6e8c356ac96f097cc433ce",
+      "sourceDigest": "344d5692937170381aafef57a06ea67c6ae42f4fa7ff0cfda8e3ef9b2b6d2322",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f9b99963560ecdc04e1cbe23e3bf7e22e23182ed064fdef7e538c5b245f3df20"
+      "sha256": "9e9ce4e377b5409067631854dbb51236a5a77ab88c15dcd9ccfceaaecf803a82"
     },
     {
       "file": "Colorway-FireSpring.ovt",
@@ -1189,7 +1189,7 @@
       "name": "EarthBound — Fire Spring",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ffe47b15c803a4f8ebe05fe7f8bcbc68197c2d72ac7c7d860c741492634913cb",
+      "sourceDigest": "189ed53a85973076901c81b5109920f06ed7d1a7c530f280eb8648cb74369db2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1202,12 +1202,12 @@
       "name": "Flexoki",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "790ac81d035d89182404620c4a4170b771d49d702f2fddc50351fc28e65f31fa",
+      "sourceDigest": "16082f8c581451030068f55eb06c55ca2bff5a5350cc0cd4e2d541966900267a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "656ebe76b48f51c4f13217b7d942e284fc813422e92c1cc87f622adfc13a76fe"
+      "sha256": "a853bcafde2ccb8acba9d7c493e14cec743acc29024a6cca68c86e1d619ca414"
     },
     {
       "file": "Colorway-FluffyDark.ovt",
@@ -1215,12 +1215,12 @@
       "name": "Fluffy Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5a3241449505474aaa79afb0ba2c2f688719dea4c80f68e78d13dc89e4d03c0e",
+      "sourceDigest": "74316bfee0fcaa5f5c1bf5bb60d317ea9ba51cefd3facd025788e6b8885a200a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "81d2e315e131cad5a8f81f32847b96313b30030bda2e08ec03540c8af6849750"
+      "sha256": "98e1147b71b40f27178d187e155fececc9cd88af25b40da2d7e0920cc2173ef0"
     },
     {
       "file": "Colorway-Fogfire.ovt",
@@ -1228,12 +1228,12 @@
       "name": "Fogfire",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "97bcc44864c5487aac3d1f5e1fc2498d29c2a3b9841aed3bf972a770bbdb89b9",
+      "sourceDigest": "019e8de0ac3d2073d84e720d2e081a81b513c099c6c31704312c3a68a78a604c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "94caadb73067a3f36b89136914dbd73dd86210380f2ed66111739554049fd269"
+      "sha256": "3a0a554ee2cca8040f20d640e92b4d168ddfcd8513055c43c3b94d62877bef9b"
     },
     {
       "file": "Colorway-GitHub.ovt",
@@ -1241,12 +1241,12 @@
       "name": "GitHub",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "463c2c9a812358d334c5bd90371c0300046f742b3e70cd8ccd5ed2eb926da62f",
+      "sourceDigest": "253e281099320faa06f3d32084aa9d1c46c0970afc49d6f5117d7fe9590c9ed9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "431251bb323d3116db5d9219d006389dc8e7069bafedba600ca1d73ddfc3d6a7"
+      "sha256": "f056e0e6df07908d643c61e98d44562b96a70703c85ea20b55b5e3429b4669b8"
     },
     {
       "file": "Colorway-Gruvbox.ovt",
@@ -1254,12 +1254,12 @@
       "name": "Gruvbox",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d8cb4b1575eb73f4b462c90e469e0f93859ff64f7650c25da963e51851d3f387",
+      "sourceDigest": "df3e021f2a0368fbea72db1d5eb581c1e25151428bfb19aa9fab7bc4ee64eda7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "d38205fd3ef3b1425ae41dcd56cac609a6cf881dcc5464aea47af6ecf7419e25"
+      "sha256": "a2347d1c7e965252d82e624efd444b628e1782077a10e6a037b8d1cf7e05ba56"
     },
     {
       "file": "Colorway-HatsuneMiku.ovt",
@@ -1267,7 +1267,7 @@
       "name": "Hatsune Miku",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "64a73536037171fe34d8516ca2fdef4b4bcde9f48c9ead0aacfb99f756241b65",
+      "sourceDigest": "e3bc8c1cbdbf673ad05063b98eefcf80897f4089fde05d71fae7e607f24822f3",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1280,12 +1280,12 @@
       "name": "Hydrangea 11",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "cdec687fd64459875cecd1c8444c28d59d6cd95fbfb2704b9219d9ab3c525d9b",
+      "sourceDigest": "86e083a9401b878c64f828a22d75f0072fe414535f5d914c4f2d752dba6890bc",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "25ecacc85d6401a49b306e193d8d8040f22be91042d4aa3040c0987f8b87b7ab"
+      "sha256": "3f3843844132fb14e3f472bdc3a62ecf2409893995ecddba081e070c4f399e76"
     },
     {
       "file": "Colorway-InkCrimson.ovt",
@@ -1293,12 +1293,12 @@
       "name": "Ink Crimson",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "78b1cd7c6ae8278f1947dfcd09c9c0385f2b13f2f046216aa7de5943544f3d39",
+      "sourceDigest": "02eb4645375f2afdf62d6cabd1f3c83fcae34a1870aead2c9d1cb8b7c6dcae47",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "02866417cf1ed6ebb509ef126c9d0ae0d2cb01d9e451659ec9df5eaae64e00ce"
+      "sha256": "4871b299597259ffc7d1360e224a5f2efea68bb5d5e0feb4336697a64f6d063e"
     },
     {
       "file": "Colorway-Kanagawa.ovt",
@@ -1306,12 +1306,12 @@
       "name": "Kanagawa",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "dd22fc44b8001495c7855705761732e4e2f2ed73e06c827a3e0863dce9e43a37",
+      "sourceDigest": "5262a295eac6b1b959bb01e0b1d1ca86f2baa3f8d017f11b035cc406a04c41a7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6f88cdd517c08d0afc7c5bb595f5594124030799a903a6451fbb39217028a08d"
+      "sha256": "34985680728123adfe57000100bdd2fa7ac168667da06994789acd067a64594c"
     },
     {
       "file": "Colorway-Kawaii.ovt",
@@ -1319,12 +1319,12 @@
       "name": "Kawaii",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ddfa3bb68931b7c54097b2ff052eb4016e4a0dbcb6c0a3b3d9259977a3ff8ac9",
+      "sourceDigest": "21694b4bb7991073f27a5866dbb045bd2c7e107f86455cb275c26335dab234e2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "9a7aff5f6f2e822ffd34545b41a59d9490246bfb3b87f51dc2d62b14924649a1"
+      "sha256": "9b1ed538dadb15dfcfa34d92664f63f0f549e5c40c71e84644911bc6eb354953"
     },
     {
       "file": "Colorway-KickDark.ovt",
@@ -1332,12 +1332,12 @@
       "name": "Kick Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "c8a0dde87f6038ed2c3d9b339e4b728ddc10a0b42c207d80aa22d5afebe556ca",
+      "sourceDigest": "7ec581f131737c155cf436bdad465448df820ff25574439dacf0ad6e8be7b36a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6fcc00350f67b65ca5db91b32df84351342eada113b710322de4c576ca16db61"
+      "sha256": "ac0c6caa10400eea61b7f09c28f155c9fa802b22bc99da2e2553b408de369c82"
     },
     {
       "file": "Colorway-LoFiGreenDark.ovt",
@@ -1345,12 +1345,12 @@
       "name": "Lo-Fi Green Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "de1c4a7ce07167d79a1ea91ffea925c1f80fc1af953180225ab019ac4aa50c0b",
+      "sourceDigest": "e1f8ca6c86d9170cd99225977d88c05e6bfdc9813dd9fc35110b824e3abac2e7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "fba2a8166499b54d8fee8fc0906dddef8f4585763444b6a7a8f08da81cb24488"
+      "sha256": "8e0839c474e58c640c217961007a174787224046e1d0c015b4cb5fed1826aae6"
     },
     {
       "file": "Colorway-LucentOrng.ovt",
@@ -1358,12 +1358,12 @@
       "name": "Lucent Orng",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "3cc551412f208727ae246ee6be5cfe23ae2168c5963bb3aad280f3ef54ae1731",
+      "sourceDigest": "c28224c6196da4399bd68c1eb388299c10d21a2dcd23a2e6b14e23a8b5e44e3c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f5b79ca04fe448eab17cefdde703726c9cf1374aec6717ac6823ac73b7c9deb2"
+      "sha256": "cfcd59777ff140bdefa972bcfa3fa9ed6f286afed27d22ae9c592aa51e7192e5"
     },
     {
       "file": "Colorway-Macaroon.ovt",
@@ -1371,12 +1371,12 @@
       "name": "Pink Glaze Macaroon",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "63c981fbaf6f9accf32e78f77dc04f1538a62ffa9da39e8ee1e22a21ba13e028",
+      "sourceDigest": "6553e25390ff8e6c525808c93c3daa7c6b7b18c53290dfbe44d3007ec5c3b21e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "a78eb82998cb5f56cf7db97c51e15db414c120fb6b8e0b53edf1ee6e2f97f652"
+      "sha256": "c0be048067a8c890519b9417fec512940ce7795b09daa36764ec333219c82889"
     },
     {
       "file": "Colorway-Magicant.ovt",
@@ -1384,12 +1384,12 @@
       "name": "EarthBound — Magicant",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "61a87d27312046705a60040344beeabc2baf9aa6d5aced3791aa72ddfdea9717",
+      "sourceDigest": "496fd0d70001b31afaa306c9a545970375ad33379c79076ccc17d566e8612f1c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0274b802b57950039141e99557c956d0ba7719feec7ebede184f1e1b39ce413c"
+      "sha256": "a2f7caab6238bc9b981ca454a1de8bd17aa6084bd64b7b94da405aaa9f4d280b"
     },
     {
       "file": "Colorway-matchalk.ovt",
@@ -1397,7 +1397,7 @@
       "name": "matchalk",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a9518b471669959058a1e43ceadd3971c71f4a078dd9876071a9f35876e0c88e",
+      "sourceDigest": "54579dbe8295548edee24a382017302fd5cfe25b3920054b63fdf5a2e1c62185",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1410,12 +1410,12 @@
       "name": "Material",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "39e839af76816abd5223b2634fd5ea84e433a4a82d1af8eb26118fc0bb6a41f5",
+      "sourceDigest": "08433f469e9782810aebf38050cffce7cae479bd661423ba4b69f2e646b59d6c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c75b7ceac463f820aa65772d9a367db7268e8ed34063372b08c42fc1a935b0bb"
+      "sha256": "bfd130a2304273ef41e9879667b7a7521eedd58cdc55c11da2bea772caaa2deb"
     },
     {
       "file": "Colorway-Matrix.ovt",
@@ -1423,12 +1423,12 @@
       "name": "Matrix",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5f51987c62a1106b7f5973bdcbba86c12fa9e8625056d1a368db4136560527e5",
+      "sourceDigest": "7f1d2f463aa48ff7b8800fce5ff6f8d11acc0c2b091576801d53da7016ed03d0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "30e34ef023c33ebe03ac8ad5847e298408cac76ad436a9e3d1e16af13586457d"
+      "sha256": "fa07c878b0ded7622efe9b0f83da9031ee4bacc0da320e6bb1fb442a2242a4d3"
     },
     {
       "file": "Colorway-Mercury.ovt",
@@ -1436,12 +1436,12 @@
       "name": "Mercury",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "edb2c94ad63e23d63dcaf394cb2cc574655690e0fe3efed96398c567d7e00ffc",
+      "sourceDigest": "36fa5151126b7568c7151f8ae611067ff923f322a7336d11c4452c4ad2f7b078",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "80b3208df6fda5d2970c8a4060ed600fb516a20b6b571044b1e675638c8b93f1"
+      "sha256": "bd2e37acf05c9bf5d86957c3866db172b4aa0167d013d49625d210783722d15b"
     },
     {
       "file": "Colorway-MikuBetter.ovt",
@@ -1449,12 +1449,12 @@
       "name": "Miku Better",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "82c719fd7f0141597914543d3f725968204c2f51c89fcf1cb4a17c6424d0a65d",
+      "sourceDigest": "4ec58c2945f83cbf089d3be128a598f632e7c3c0a55fdb969921f5b263c7da70",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "db4dd9b7a1374881900ad8e33c2b2e9b3d9fffa66a074561deb136ddc08d8ca5"
+      "sha256": "ecdb421961e6498485fd8bc2be21cfad642d871caf8fbf7379f223b7604479e6"
     },
     {
       "file": "Colorway-ModernPurple.ovt",
@@ -1462,12 +1462,12 @@
       "name": "Modern Purple",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "aada8db5e1cb9f21f03d0ce8ea9f5a0f43874ab847ca2fccdf8b79eb9a3be609",
+      "sourceDigest": "77f8d86dd5a2fefd6390eb9453f1ef23420d3a9156e899b567cf7460d7161cda",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "334f0682bbc15c96a6e9105243a2f0514378d22605209b37c338770079a25b9e"
+      "sha256": "78e756bc0e0c7b77412eb4f7ad98f4cf8d617975da64d82aeb8d365c978615f5"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -1475,12 +1475,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "56d708cde35a5a1215bbc8055942b1d3a815b2a0f25ebc3d7248469e80c2ddcc",
+      "sourceDigest": "06c32e8050a20d7e50ea05044cd141e4a8fa4d4209734584cd9377d5b33d0f76",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "07b2571ffb4aaecff4d5ed3de2faf0ceb726d0ad06d5eeef3b49ef224cf29e72"
+      "sha256": "b028ddf6c0c917b6013d9ff2c663cd73e3b145ec59add036e15919efb3486c76"
     },
     {
       "file": "Colorway-Moonside.ovt",
@@ -1488,12 +1488,12 @@
       "name": "EarthBound — Moonside",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "1de64dba8e32de329044319f2ce47652f50d9d3cc97db8dfdbb1c6d2e70ebc09",
+      "sourceDigest": "effd3360cdfff9f0d86850161ab2d04eabe4df436ae738896a2652c235d63375",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4cfb1471ddcf0d0f980ccebac7e28eedcc84a1b8eb2d201354cb04f2749b8c5e"
+      "sha256": "96f6b193aef93a034a036b161082d18914373bfd32b7c5e4adc061e5d007cebf"
     },
     {
       "file": "Colorway-NightOwl.ovt",
@@ -1501,12 +1501,12 @@
       "name": "Night Owl",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "38f207c7ba3d486875d10fd050d0818b1ebbff9a52f77d72e5b963d598afd512",
+      "sourceDigest": "0173c75062e2263b67eec0b16721c22f30e0020103f0f2b550a03691af6f07a9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "1a6ef03426fb03bb04fbc3ae37ec74a28202f2581724edeb92c298923a57080e"
+      "sha256": "630f2f5d68f667604d3e3c43fa78147513200115b2142038d72011f60a2ec1e6"
     },
     {
       "file": "Colorway-NOPAL12.ovt",
@@ -1514,12 +1514,12 @@
       "name": "NOPAL-12",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9eeda25bf68b7490b575b171e5ba0cbd00f848f6acf41ba58a3a2b57323e542a",
+      "sourceDigest": "106ead183989eb4a451d345331f49bf1d20e9a6d1908d99a76c9aefa006aaa0d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6a21f05cf2972e4586165da32f26cea36bc752dccd083e7aabad34cfd3d998fc"
+      "sha256": "9a80bea2397533af249fab8891900be6422bb2bed7155475fc429bfa45a873dd"
     },
     {
       "file": "Colorway-Nord.ovt",
@@ -1527,12 +1527,12 @@
       "name": "Nord",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "55f1baf8198cf0132def09bb1c60c2bbf9edaa15cceecd48b9bf5c96526063e4",
+      "sourceDigest": "aacdab3bc901bf6932ecaa6e524dddf4a9ab8eff19ddd7620b802fccce7e3933",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "8ed2d8ebc5fd138bada9f24b2fa11b3a0e8316587920306d29deda0a5c7412d2"
+      "sha256": "5442225e8d527c7ba1aac814305309a1c2849af3ad4888eb654f5b133d5885e4"
     },
     {
       "file": "Colorway-OC2.ovt",
@@ -1540,12 +1540,12 @@
       "name": "OC-2",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "8d237d34e1f4df4a0e25e125c22b15f23debe3ce7a58d53325b207b0c15aac06",
+      "sourceDigest": "a82544c2a53ac74fbf1fe8e28461c20552c262f61f2135128c009f246653143b",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f197ec3090d6a505782a824f75afa95981ba47d6fb71e88b12b82e91bb3d3cca"
+      "sha256": "f9f097aacfa87f56818be42055a000e94526e39cdf39a69b05304e5295876d61"
     },
     {
       "file": "Colorway-OminousOlives.ovt",
@@ -1553,7 +1553,7 @@
       "name": "Ominous Olives",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "4a0aecbda8e67fdf747fcb44bc6bb3efb7fc2fef9ecaef48680722cc945d7168",
+      "sourceDigest": "3bcc9d8d9140edc60d455ee6beb99422849b45e7b6fe4c939d29341d82c0ff78",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1566,12 +1566,12 @@
       "name": "One Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "c939f441ae3aacca35f16542b1f2778960f344ed2ff9dacee4e41e3e4ebfcb20",
+      "sourceDigest": "5357fc13a49e4ca4a3a7a44a3d3f195356c028a177b8447240678610bcbce29d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "845ba3e694616147ce13d25ff5fbded97d05ec03d9ec272b526bab74850108de"
+      "sha256": "063693e853e7409d9bffb03c73fa84da19242c86fd7181ba1bb3526a257b0a16"
     },
     {
       "file": "Colorway-OneDarkPro.ovt",
@@ -1579,12 +1579,12 @@
       "name": "One Dark Pro",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "87919a98d298041ade71abc035bcd5f9e4f419509455a4a45fa7cd504a20b07f",
+      "sourceDigest": "a148b91962948f384d8634aa998d5bede922c984477d1869751ab2e353608d01",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "54e1f62adb80cf5c1076643a616d226a0c2e687f62f15544801875a253c84a55"
+      "sha256": "978c6258f84382b4e95b0d639254dac31d3d84f58abf31d575f8cc75fb81b7e4"
     },
     {
       "file": "Colorway-OpenCode.ovt",
@@ -1592,7 +1592,7 @@
       "name": "OpenCode",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "0aae65d6c8a4e4df3fa5e39496d118bd84dd9f10b129b8b458e851b8b2261333",
+      "sourceDigest": "88ee38dba867ae59655e23e8aa70eca136bd078b549210474124c2ec12bd909b",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1605,12 +1605,12 @@
       "name": "Orng",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9c637faacb5642de3047ed36ba75aae56e68caa8573b9c7fb9b5e9c6c62d8db5",
+      "sourceDigest": "4c9a31dd18942c509b60c28656e93980cbdabcddc89dfc6d74705c39380536d9",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "3c1674a05aa8319f880d1396ffb9b451ab3d4d4043e0c16585bc9e04f5ab2200"
+      "sha256": "6114aa7668d74a4ad5e199096d3fc76aaa22be1baeb826511524074f08d9c31c"
     },
     {
       "file": "Colorway-OsakaJade.ovt",
@@ -1618,12 +1618,12 @@
       "name": "Osaka Jade",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "73d182daecf32181b23ac97974b5755510ef0b66308fb93f8c12b65ce0a2b808",
+      "sourceDigest": "a0b3422c46599db8f19c02e74a2af293ea34fa5032307b80a974417ad781c496",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "12e0d207ece54191343595ae93edf0385a4ce3d48bab6c915288ee66541464cd"
+      "sha256": "f5043a9d3b9ac9583b88f42e969dbe3186946d4866380e192aecf7b02fdfa4d7"
     },
     {
       "file": "Colorway-Palenight.ovt",
@@ -1631,12 +1631,12 @@
       "name": "Palenight",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "cc4fea25a50eb7c78fd16a570ab4d1de1dff6198fcc099894d76c82433e442f3",
+      "sourceDigest": "a120f5670f19c731fa01b64ee98f7389be4c917fc8df2dbd0ee0eaf12f2a2f52",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "a97dd6905ed6ec421a05e8efe5183722946da04d88d1d7b6861eff0d88c2b3a4"
+      "sha256": "c54869e138ad4d838e2df0377838d103547f4df1308d725ccaab765e33a56065"
     },
     {
       "file": "Colorway-PastelPixels.ovt",
@@ -1644,12 +1644,12 @@
       "name": "Pastel Pixels",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "998aa0f8ab5c11429b90c71c1066e46205fe17e644835103a9759c6ebbc400d7",
+      "sourceDigest": "932b185af471d302ee2e03280a3551929871a3acd139a2f180107061c6a7154a",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0e02cd77376023f4a0afdac551329d5ae67fbc1ef487aa544e34b6e1a7c45c68"
+      "sha256": "78195d7f8ddd087423553f74cdaf7fad68008827e0056996b5722a64837a257b"
     },
     {
       "file": "Colorway-PumpkinBrew.ovt",
@@ -1657,12 +1657,12 @@
       "name": "Pumpkin Brew",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "78c94ff0a79dc16bd70ab0b6aaf4f74d460aaaaf6fe59d7685bb501b06780b18",
+      "sourceDigest": "e5a15e7524e98ac358c021d23dcc142c179b5c8ce4a8fa340bbdc078e81bf680",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4c758ba941892890bc05699769e200fc2921b07daf917cb3afa1ba3e4de195ed"
+      "sha256": "5fff6c0ad1a6b0c17fcd18ad6596822a37bf98fe87cc8ee3b5884d0872f668c0"
     },
     {
       "file": "Colorway-RosePine-Foam.ovt",
@@ -1670,7 +1670,7 @@
       "name": "Rosé Pine — Foam",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d374d68a745c2a51db8824c6ca4874441a27ca00e388bb34d1c7c1543981bc20",
+      "sourceDigest": "e214a4c49501a7396a51788385fb098ebd39a68cb378c1a330fbc68e00216b02",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1683,7 +1683,7 @@
       "name": "Rosé Pine — Gold",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "dc44935a11b0ad9de5cc1e15c88bcbbec44e4a2e4d910202ce2615796dd02767",
+      "sourceDigest": "0b12d4519d55d88371f3d53a2fd06c6956a654ed84c93ec76de2401ca2f3d509",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1696,12 +1696,12 @@
       "name": "Rosé Pine — Iris",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "7d174522140875a49dcca85abdcaa86f47a9a429fcfb4b9ea187128a68079805",
+      "sourceDigest": "85c7853257f92ac370b9dce1cf6f64e9c8d44e6e309bad602ecdd194e7aeb39e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "fcebc5d0859b79c287e55a37d66b482cd7348f001e27a9c0e5f9da6d75ec9af7"
+      "sha256": "53135d3f2398aa4ad5409106659e98446cfa56e07fd6e6f1c967fc2361a887b4"
     },
     {
       "file": "Colorway-RosePine-Love.ovt",
@@ -1709,12 +1709,12 @@
       "name": "Rosé Pine — Love",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "1158dfa0ab801062abbf9aea57f0be503dff4ceedffc6cfaca2954b9a4aee7f3",
+      "sourceDigest": "4e7bc6679e252fb6759bea0c8e11c60829b0aed80de058f766097afca0a1dc4e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6edefd7c7499859ad9dbeddf9672baebfe1030b7e15942a8c4454bcab3ecf8bb"
+      "sha256": "e1676c54e26621da8841b34fb85e58795e8de92ea5ff8014b96a0ebebf9bac6f"
     },
     {
       "file": "Colorway-RosePine-Pine.ovt",
@@ -1722,7 +1722,7 @@
       "name": "Rosé Pine — Pine",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "551a1817e0da0a0406106ef9ebf366f6b793a2515bcb480b604404eea9745952",
+      "sourceDigest": "27e237a57a70dd5d36e3898d77c6becb26e540b6cd313ca183a69517807399ae",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1735,12 +1735,12 @@
       "name": "Rosé Pine — Rose",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "40f8a38eda554a1dfe9d6d802aa72a8ea1b97d42dc3ecebbc6abd820b2281867",
+      "sourceDigest": "cf017f62ae46e7191e7d381083c5b7a6cfcfe0c56921558e608cea47690026e6",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "60fd0641e73fff7a17bf3bd2d11659eaef0233d3eb8cc3d61d1813e1cb5be67f"
+      "sha256": "6eb39a8e6e09fbdbb1b560b15e0a3e1502665e3caa175b50983db2629c39e86c"
     },
     {
       "file": "Colorway-RosePineDawn-Foam.ovt",
@@ -1748,12 +1748,12 @@
       "name": "Rose Pine Dawn — Foam",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "72e379295904f181b1ce66ae338931116dfe06a692cca0e1fe89006c495b5a3f",
+      "sourceDigest": "80f82c1de67c54e2c6876a3931127e6670725d673fdb97196040a8cac34e4930",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "da2b3e96f9b2138792903cd84d615d7758c9258fa5be798d489de5a557b9d024"
+      "sha256": "70157933a79cb429cb6cc3847e92804bc58062b930796f2ada232a76be472c02"
     },
     {
       "file": "Colorway-RosePineDawn-Gold.ovt",
@@ -1761,7 +1761,7 @@
       "name": "Rose Pine Dawn — Gold",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5ca03a0b83f3bf98f9f0cb3e08a882455af04a8cdefe67dfadf7426143d87926",
+      "sourceDigest": "8ab1be7ada9cbf03dd94662f27db8d2faaf5752654a271c40e84197acba65de7",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1774,7 +1774,7 @@
       "name": "Rose Pine Dawn — Iris",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9d0a0bf55c5c843d8193660ef2c21aebf2a76504209e75ab1072f04e467421dc",
+      "sourceDigest": "0ddc1c833e635fff4a8feb47305af5c3cc5d1fae4f161e5ab7c8c499d7e0a3c3",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1787,7 +1787,7 @@
       "name": "Rose Pine Dawn — Love",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "b6467e771601db2cef9f5231a2c81d55dcf6bcfa6393ec1f61516fc7486014a1",
+      "sourceDigest": "4e0d3f9d31d07e69f738a77fa2e8965672c93286e10a6862532b135d2d465116",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1800,12 +1800,12 @@
       "name": "Rose Pine Dawn — Pine",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "34ac85aace8b0a3a3fcfbd14800326a2a440919c7cbcfeaa1733d21794194ceb",
+      "sourceDigest": "7815ec87c5f2b5cfa0a657bd09e84bbe776d292c9619bd50970d1e931eb212ea",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "b05a0342c4dbfc176cb3e14c1dd9abcfc922946a04b21d676a647f25f01468b3"
+      "sha256": "a6f0b3cf6e6ae033c9ad091b8695a45e0c47dbcd2b1679364cf5e697db7d4c45"
     },
     {
       "file": "Colorway-RosePineDawn-Rose.ovt",
@@ -1813,12 +1813,12 @@
       "name": "Rose Pine Dawn — Rose",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "fae8d46926e7ce3adc9b4d61cdb496c5effa5cbf878dc229c4aebea3a0656570",
+      "sourceDigest": "b9e9348e6a6000ffe3f3abe33e9ee9ba3f40f04ecc56481635b25cea3af3b90f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "fbdb0336e31119c7e1b9e0cee0516af1dcde001fd60d1cd6f07a922395ea2039"
+      "sha256": "52ed3a80a790dae8682e8e8ac99c6f5b1e9c7bc9f63f0578e405cae4e7a25004"
     },
     {
       "file": "Colorway-RosePineMoon-Foam.ovt",
@@ -1826,12 +1826,12 @@
       "name": "Rose Pine Moon — Foam",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2d079b7c7695117d37b9fefdac39c8c5b0e8c67805a83d260110ea3eb06c9499",
+      "sourceDigest": "fceeb509a38f73c86e237dc376448b9a07aa7062aa00ec6d279a50b3b45d7ad6",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "7b52528a3221582a87bd7eb5a278cee9799dd2c97a1207d9f3bc6f6aacc709fb"
+      "sha256": "b0f0bb6ab07a61619d0b6dbcde53d06ffeb9138f43afdb40e30f7d47d013619e"
     },
     {
       "file": "Colorway-RosePineMoon-Gold.ovt",
@@ -1839,12 +1839,12 @@
       "name": "Rose Pine Moon — Gold",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "38d5777cef45a95a0c0609fc5a1ec6391a8634ab105606f272f876bb02e73ea1",
+      "sourceDigest": "e84db618a5f7479fbea4d8479c167d2b19590f0309ceb16fe9861598fa51c9fb",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "ee9ddf9e31589130e29ca90eb77833fc3de29ca7482ca66e76b76eff971a4bc3"
+      "sha256": "d3ed1505cfa899d239d62b14067c5ae52d94a3eef339b90100790e31ba642d76"
     },
     {
       "file": "Colorway-RosePineMoon-Iris.ovt",
@@ -1852,7 +1852,7 @@
       "name": "Rose Pine Moon — Iris",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9b045f5c0aeb4404099c901cb2bdc8ebc57b003a05600ec2a50f13a7c63f4f07",
+      "sourceDigest": "3f6c71426e343afd2c27fbf0652981e1b28a9f5fb4fba2975dac28f40665591d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1865,7 +1865,7 @@
       "name": "Rose Pine Moon — Love",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "33c19bc1d87df51ec846d9783f8a36197d8939d3023b73d9cde222bd9146972c",
+      "sourceDigest": "13aabd6bc0f8f021a7688d1e5f22e22612f23da6e6551bc216a219453b5c2624",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1878,12 +1878,12 @@
       "name": "Rose Pine Moon — Pine",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "f35b004e239eaa2821980c91d71bf5efd6487cbc543145837b57c745c741360e",
+      "sourceDigest": "6634a5c046c7e2a29aaf59faf9cdafd3ac1d732657feecc09b23735ad3de3a09",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "9a3098497deaf3deace124b975ec46015affc740821f6f003364606fc065d2cd"
+      "sha256": "d48f8bb555009c2611269868ca7d6b5489e599bf92243dfdee37ffd620b90021"
     },
     {
       "file": "Colorway-RosePineMoon-Rose.ovt",
@@ -1891,12 +1891,12 @@
       "name": "Rose Pine Moon — Rose",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "932e438355e590fd7a34e6bf5af1f82541d447909b870da937751c9db13796d2",
+      "sourceDigest": "edca526b9ca037142b5823900d545ddc268ff670f45194feb8eabd8e2f92efda",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6dadb068c46820f7288ad65bceb58d0dbb0f31821b7e25a1ee27bc2de30d37e5"
+      "sha256": "b65cf4d644c14e2b3191ddc0ea2ceeb0f6fd31d2891b98111070856fba65cde5"
     },
     {
       "file": "Colorway-SailorMoonBackground.ovt",
@@ -1904,7 +1904,7 @@
       "name": "Sailor Moon Background",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "24aff0a41377cf1d003c89638b17361c4cd8e91389df7b571690f73b797a4461",
+      "sourceDigest": "d8cf14140dfd4b12dbf3bf6adc54e5c95fa3b8ffa540b41d457b11a57690d89d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1917,12 +1917,12 @@
       "name": "Screen Burn Monitor",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ae99f5f9ca6599c39b810d4b984971a78ea8395b79c889871367de57c9b5a867",
+      "sourceDigest": "349a474b1e15923834cead184873505dc648feff13d3307fa7c063ca035f6957",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "7daa20d99a848fa5b4c733994575e653803ad35a24aaab15565baff99880af68"
+      "sha256": "8e6489ddd00b6c2460a140df88f7369400fa41e71de7de3411be0fc82af98ff4"
     },
     {
       "file": "Colorway-Seafoam.ovt",
@@ -1930,12 +1930,12 @@
       "name": "Seafoam",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e3060cea3d761088f6eb3d6743c8c6bff8ae16ee36d934673c0646c4f4e47490",
+      "sourceDigest": "eb26c3a6027464b2dc5b9cd738f1250232659e8184677d3c0e787066e3ae77e2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2f51dfce2a506538e577cfddcf52580182f8533daf309be0a8a1b54c1ccc736d"
+      "sha256": "591daa541022a0db9623949e9ff0951588e5f98aed2dcc25f052b347ee124cc6"
     },
     {
       "file": "Colorway-ShadesofPurple.ovt",
@@ -1943,12 +1943,12 @@
       "name": "Shades of Purple",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "58c99dd0a14a7563a2ad21266935fbafaac327f144404f8903a45a0cdb163ca7",
+      "sourceDigest": "fb91519104e73ed4d65087ff0f442b305e993aecc71e281fe0b7ab4981b56958",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2e9e13eccf49e81b5bffdd916e2eb22b92f61acdfe83e3356b2d58abdf64f88a"
+      "sha256": "124eb533b3db52004327057904b32a3c8984fc086aba0bc246746d8a6e5f2078"
     },
     {
       "file": "Colorway-Silkpukian24.ovt",
@@ -1956,7 +1956,7 @@
       "name": "Silkpukian 24",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2aca866c2dd610e190cc1a0e157fce5986097c6ce7d54b70a14f1bb1cb2cdaaa",
+      "sourceDigest": "b1be65943308af98cfb7710d9f8c5cb8cfc28ea45a0325a7934a56e00f0b68d0",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -1969,12 +1969,12 @@
       "name": "SLSO8 Pixels",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "63e6c760236db855ed1ff4741b17a5d926bfa79b6b54c10716e7c80c4cc7cd3e",
+      "sourceDigest": "dc4882e872028a04dc8a462dde4cb09e67be5284cedf5368e65e1797f3451b06",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "6ce8226594a2ff4ccd2bed26ce8e526bacb7e15e1a431fba2bc32acb4b769c98"
+      "sha256": "571675f0e00980669753107cc2d618b072b93e96fd83d5eccd6d379cd2dc3dc5"
     },
     {
       "file": "Colorway-Soapy10.ovt",
@@ -1982,12 +1982,12 @@
       "name": "soapy 10",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "912435939394bc7018a01627d0198793ee8ff99acb16d1661ed8a9c6639f2bc5",
+      "sourceDigest": "be5c26891bab929eec35ac390e265be5d046d940827ecae75e8825be246f2eb6",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "91f28e17d2b9b8c7401bc5c49f064b8f6f47738d393d90b4b8a2e5ff299d8bb3"
+      "sha256": "9ff2a30c51514493545c9d115b1d78321584dbaa1bf604486844a328670d5d74"
     },
     {
       "file": "Colorway-SolarizedDark.ovt",
@@ -1995,12 +1995,12 @@
       "name": "Solarized Dark+",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "1a1a8dc942a2e46727dfa7736b14fcee80b84129ebfdd9aa7f8248e3d1170d51",
+      "sourceDigest": "3bef8782f1cd3c1f0e33278029fed6e52ec7c72030300cc1f7d81b041ba40fa2",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "81a7bae8beda02e45e90ec5b46ae0bb678c5d76914d21b89e3c5dc5f5d0ca5fa"
+      "sha256": "5d21f296b34d0768833479a9fb1f02d6eb790b133abd2f91e60775b8e9658005"
     },
     {
       "file": "Colorway-SolarizedLight.ovt",
@@ -2008,12 +2008,12 @@
       "name": "Solarized Light+",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "600a7f3534c6a6b86c2d566d1b347d35cad0228abdc0aabe6fa152c9b83d8712",
+      "sourceDigest": "c7dd76cd690603c89cce3fe92269e82de8fc92a4514d102449914cd88da33948",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "afcbc080af0119146e36fb6ead80560fb39c8041e7953c022e7925592b8238d2"
+      "sha256": "7119eb5e2bf01612af4767138114cd8eab5294a1472c507abdcdc50096a3d887"
     },
     {
       "file": "Colorway-SpiritedAway.ovt",
@@ -2021,12 +2021,12 @@
       "name": "Spirited Away",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "918474c94809da2b9cf49593223bd539c1dedc3ba815cbee4a890dcb979d23db",
+      "sourceDigest": "cf100b6adaa58274d7b29f8c8b4fe5b1edb318b9b0cfeaee94dbbd952bbff62b",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "ad2a08dde13b4daa3b8ccc8dba07d82b4168220db4a3ed11eb66da8279b5737b"
+      "sha256": "51b7540eb7231e48bc7fd28488d99f37b3fd6a0d697aa61c6b48bdddb81cfb55"
     },
     {
       "file": "Colorway-Synthwave84.ovt",
@@ -2034,7 +2034,7 @@
       "name": "Synthwave 84",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "4e81640f1092e0618d1133fb9dd12313b3c2bdfa91aae1331f711864a5831653",
+      "sourceDigest": "3bda3ba5a65a13d283ea75aed5f67a934e87e08c3b279001264ba413d2280e77",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -2047,12 +2047,12 @@
       "name": "Tokyonight",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "4fd20f2b8440c502fca71893e042f16b2ca3a26ff8a118c96dcf70b011c8e899",
+      "sourceDigest": "02d2449ad347a4bd9b697f5a42bc96fc64d34bf4cccea5a975b613cbcfa95a9c",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "5d679b8859cb88778193bed6119978cefa4c2afc0a522260e6dc7e6ee78956bf"
+      "sha256": "cb710f7598e668999c1cc3337bdcc41ca557a6a9f047a8161b7edebbaa81f75a"
     },
     {
       "file": "Colorway-TwitchDark.ovt",
@@ -2060,7 +2060,7 @@
       "name": "Twitch Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "3ea9e81b7c2950410da946da245e7c382889e7c17e2c3de12bbec5a41b51721d",
+      "sourceDigest": "a150c995b279941c85e95bac022b08a3f041bf9da0d453062fc88575c3652b3f",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -2073,7 +2073,7 @@
       "name": "Vanitas",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "55fe6776f7dd7d4c67a1f6981c81ad85b28e3c468e42044abbc77f51934f3583",
+      "sourceDigest": "5d357c30ddc5b99a5e9d164a4f49e75742388ed561a19176e5e3660cc6b3a220",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -2086,12 +2086,12 @@
       "name": "Vercel",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "2db33b37c3686fa1bec0fa9fba7e4e6c07ceaa867f374759688a9b75ea906c62",
+      "sourceDigest": "9f0e1c945f4a112d9cef9921bdcf360f9637d92201be70b5c05a6fddddb78aa5",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c9a0f3b26283287ef42d2d61ad08bafad3266338de9e68825fa0e0abc6259985"
+      "sha256": "b9f5e82761ce532a81bf5d52c5baf63bee060b1b389bc8283185aaad483360c6"
     },
     {
       "file": "Colorway-Vesper.ovt",
@@ -2099,7 +2099,7 @@
       "name": "Vesper",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "6c49b3e4161587c56b113dabb80b64d20f9d122adbb55a157e40f829163aae22",
+      "sourceDigest": "82340ad8642d7cff3d536ce707f7a5ce738a6dc6bac910addb1608212e53668d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -2112,7 +2112,7 @@
       "name": "YouTube Dark",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "1ea7cfbcba45bfbe5cae23963b5e3bf941251565bbfad91b0d2996d74a01dc28",
+      "sourceDigest": "562809ce33f6ea17b51749c21086dcade601b5d4d60088480a83d5dda20f08d3",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -2125,12 +2125,12 @@
       "name": "Zenburn",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "fcfb03bf7779acf7ed6f5a6a123e87ddc3c5ef634ffac00535c424e67f744829",
+      "sourceDigest": "b85056a2cfecb88c6e0465132b5269854b4b0cd5006aa8bd80f943c12089b97d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "2d3760e2f50c7fdc27bac478f938bfa65b7adfcaef59ab149ebde6d2efa17193"
+      "sha256": "52f26b6c93599a3f172b353e43b70ad61e01b219a3c205dd8bc4a92887bf4f32"
     },
     {
       "file": "Colorway-ZombieThreed-Darker.ovt",
@@ -2138,12 +2138,12 @@
       "name": "EarthBound — Zombie Threed Darker",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d3aff9d5e55dd30b09fbab45aef6355817d3ffb35ca46b540094ef4a0112b7c5",
+      "sourceDigest": "a11a7b5279635ad7cceebcb081ae277969119ae3709bb91238370313812b9c3d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f4a531c410ccce77f6199c62018ac3598bb0dd4c4eb00fec0afa527991715f05"
+      "sha256": "fa49797561c7ec9230e91a5606f5f88a97166991ddbc8cb329a932f975f980ac"
     },
     {
       "file": "Colorway-ZombieThreed.ovt",
@@ -2151,12 +2151,12 @@
       "name": "EarthBound — Zombie Threed",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "763441bdce79f2a5b92894bda23bdbf23a90d281ed08abd586cf5b014c3e555d",
+      "sourceDigest": "9ecd924ccfbaabdab8df5b82f70abd1725a120468753becf5fe6cef09a63f8f8",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0e9a9820f2c831c0404231f8c4837ecdab2e75cb70bb06e38bd76773fe9527c6"
+      "sha256": "0950539dbf400e16f0731329ba78e4841f75d0b9c6eb19bb373244e906567f5d"
     }
   ]
 }

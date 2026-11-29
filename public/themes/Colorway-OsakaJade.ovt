@@ -112,6 +112,10 @@
     --on_panel_muted: #73857a;
     --on_base_muted: #75867b;
     --on_preview_muted: #8d9b93;
+    --on_list_selected: #4d4d4d;
+    --cw_input_focus_border: #2DD5B7;
+    --cw_input_hover_border: #2DD5B7;
+    --cw_view_focus_border: #2DD5B7;
     --on_panel_disabled: #59695f;
     --on_base_disabled: #59695f;
     --on_panel_outline: #5f6764;

@@ -218,3 +218,11 @@ for (const padding of [1, 4, 8]) {
     assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
   });
 }
+
+for (const file of ['NOPAL12','Dracula','RosePineDawn-Pine']) {
+  test('Qt focus border is painted using the contrast-corrected palette: '+file, {skip: !available}, () => {
+    const variant = readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8');
+    const result = probe(base,variant,['focus']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

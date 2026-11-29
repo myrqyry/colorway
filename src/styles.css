@@ -223,7 +223,7 @@
 
 .showcase-picker select:hover {
   background: var(--input_bg_hover);
-  border-color: var(--input_border_hover);
+  border-color: var(--cw_input_hover_border, var(--input_border_hover));
 }
 
 .showcase-picker select:focus-visible {
@@ -658,8 +658,8 @@
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-.demo-input:hover { background: var(--input_bg_hover); border-color: var(--input_border_hover); }
-.demo-input:focus { background: var(--input_bg_focus); border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 15%, transparent); outline: none; }
+.demo-input:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border, var(--input_border_hover)); }
+.demo-input:focus { background: var(--input_bg_focus); border-color: var(--cw_input_focus_border, var(--primary)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 15%, transparent); outline: none; }
 .demo-input:disabled { background: var(--button_bg_disabled); border-color: var(--button_bg_disabled); color: var(--text_disabled); }
 
 .demo-select {
@@ -670,8 +670,8 @@
   cursor: pointer;
 }
 
-.demo-select:hover { background: var(--input_bg_hover); border-color: var(--input_border_hover); }
-.demo-select:focus { background: var(--input_bg_focus); border-color: var(--primary); outline: none; }
+.demo-select:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border, var(--input_border_hover)); }
+.demo-select:focus { background: var(--input_bg_focus); border-color: var(--cw_input_focus_border, var(--primary)); outline: none; }
 
 .sliders-demo { gap: 8px; }
 

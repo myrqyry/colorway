@@ -126,3 +126,35 @@ test('browser meter and accent consumers use the same corrected roles as native 
   assert.ok(template.includes("'cw_meter_fill_nom':'--meter'"));
   assert.ok(template.includes("'cw_meter_track_nom':'--meter-track'"));
 });
+
+test('focus and selection ink follows the actual widget surface rather than raw accent seeds', () => {
+  const failures = [];
+  for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
+    const map = {...base,...vars(file)};
+    for (const [fg,bg,min] of [
+      ['--on_list_selected','--list_item_bg_selected',4.5],
+      ['--cw_input_focus_border','--input_bg_focus',3],
+      ['--cw_input_hover_border','--input_bg_hover',3],
+      ['--cw_view_focus_border','--bg_base',3],
+      ['--cw_view_focus_border','--bg_dock',3],
+    ]) {
+      if (!map[fg]) { failures.push(file+' missing '+fg); continue; }
+      let surface=resolve(map,bg);
+      if(surface.length===9){
+        const alpha=parseInt(surface.slice(7),16)/255;
+        surface='#'+toRGB(surface).map((v,i)=>Math.round(255*(v*alpha+toRGB(resolve(map,'--bg_base'))[i]*(1-alpha))).toString(16).padStart(2,'0')).join('');
+      }
+      const ratio=contrast(resolve(map,fg),surface);
+      if(ratio<min) failures.push(file+' '+fg+'/'+bg+' '+ratio.toFixed(2));
+    }
+  }
+  assert.equal(failures.length,0,failures.slice(0,12).join('\n'));
+});
+
+test('native properties dropdown and focus outlines consume corrected roles', () => {
+  const qss=read('themes/Colorway.obt');
+  assert.match(qss,/idian--Row QComboBox QAbstractItemView::item:selected\s*\{[^}]*color: var\(--on_list_selected\)/);
+  assert.match(qss,/QDoubleSpinBox:focus, QLineEdit:focus\s*\{[^}]*border: 2px solid var\(--cw_input_focus_border\)/);
+  assert.match(qss,/QTableView:focus\s*\{[^}]*border: 2px solid var\(--cw_view_focus_border\)/);
+  assert.match(qss,/QDoubleSpinBox:hover, QLineEdit:hover\s*\{[^}]*border-color: var\(--cw_input_hover_border\)/);
+});

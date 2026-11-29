@@ -94,6 +94,9 @@
     --on_scrollbar_down: #31748f;
     --on_meter_tick: #e0def4;
     --on_preview: #e0def4;
+    --on_list_selected: #535353;
+    --cw_input_focus_border: #9ccfd8;
+    --cw_view_focus_border: #9ccfd8;
     --on_list_hover: #e0def4;
     --on_hover: #e0def4;
     --on_section_heading: #9ccfd8;

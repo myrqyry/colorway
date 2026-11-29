@@ -111,6 +111,10 @@
     --on_base_muted: #4d8aa0;
     --on_preview_muted: #4d8aa0;
     --on_preview: #d0f4ff;
+    --on_list_selected: #5f5f5f;
+    --cw_input_focus_border: #00f0ff;
+    --cw_input_hover_border: #4d8aa0;
+    --cw_view_focus_border: #00f0ff;
     --on_list_hover: #d0f4ff;
     --on_hover: #d0f4ff;
     --on_panel_disabled: #5d6973;

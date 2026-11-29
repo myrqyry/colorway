@@ -1,6 +1,31 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Surface-specific focus and selection (2026-11-29)
+
+**Checkpoint:** Shared state generation now derives separate input hover,
+input focus, view focus and selected-dropdown foreground roles. Inputs
+and native properties dropdowns consume the corrected roles rather than
+assuming the primary accent or inverse text is readable everywhere.
+Browser input and selected list fallbacks use the same roles. Curated
+palette seeds and geometry remain intact.
+
+**Evidence:** All 167 base/variant palettes meet the checked thresholds
+(3:1 focus and hover outlines, 4.5:1 selected-dropdown ink); prior failures
+were 87 hover borders, 29 input focus borders, 14 focus/base pairs and
+8 selection pairs. 809 passing tests, zero failures, one existing live
+network skip. Actual Qt focus paint probes pass for NOPAL12, Dracula and
+Rose Pine Dawn Pine. All 166 native OBS captures regenerated; production
+build and Chromium replica-reference parity passed. Theme sync is a
+fixed point.
+
+**Remaining:** Native properties-popup interaction is checked at the
+selector/token level, not exhaustively rendered. Other focus/hover
+selectors (especially plugin widgets), semantic recording/streaming
+states, translucent patterns and filled-track thumb contrast remain
+open. Arbitrary imports with incompatible mixed-polarity surfaces may
+require a more granular fallback. Personal OBS unchanged.
+
 ## Neumorphic rail contrast (2026-11-29)
 
 **Checkpoint:** Fit scrollbar, slider signal and slider thumb color ramps

@@ -122,7 +122,7 @@ assert combo.hasFocus()
 image = combo.grab().toImage()
 border = image.pixelColor(1, image.height() // 2).name()
 if 'focus' in checks:
-    assert border == QColor(token('--border_focus')).name(), ('combo focus border', border, token('--border_focus'))
+    assert border == QColor(token('--cw_input_focus_border')).name(), ('combo focus border', border, token('--cw_input_focus_border'))
 
 opt = QStyleOptionSlider()
 scroll.initStyleOption(opt)
@@ -321,7 +321,7 @@ if 'sidebar-focus' in checks:
     assert inactive == expected, ('settings sidebar idle edge', inactive, expected)
     # Qt may repaint the patterned pixels after focus changes; compare against
     # the actual accent frame, not a flat background that no longer exists.
-    focus_ink = QColor(token('--border_focus')).name()
+    focus_ink = QColor(token('--cw_view_focus_border')).name()
     assert active != focus_ink, ('settings sidebar focus frame', active, focus_ink)
     base_rgb = QColor(expected)
     active_rgb = QColor(active)
