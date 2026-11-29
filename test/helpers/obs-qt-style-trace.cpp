@@ -235,9 +235,9 @@ extern "C" void _ZN12QApplication13setStyleSheetERK7QString(void *app, const QSt
   }
   call(app, source);
   static bool scheduled = false;
-  if (!scheduled && !source.isEmpty() && std::getenv("COLORWAY_CONTEXT_CAPTURE")) {
+  if (!scheduled && !source.isEmpty() && (std::getenv("COLORWAY_CONTEXT_CAPTURE") || std::getenv("COLORWAY_MIXER_CAPTURE"))) {
     scheduled = true;
-    QTimer::singleShot(5000, qApp, captureContextButtons);
+    if (std::getenv("COLORWAY_CONTEXT_CAPTURE")) QTimer::singleShot(5000, qApp, captureContextButtons);
     if (std::getenv("COLORWAY_MIXER_CAPTURE")) QTimer::singleShot(6000, qApp, captureMixerAndZoom);
     if (std::getenv("COLORWAY_FILTERS_CAPTURE")) {
       QTimer::singleShot(7000, qApp, openFiltersFixture);

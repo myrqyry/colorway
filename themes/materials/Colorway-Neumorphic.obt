@@ -88,6 +88,62 @@ QPushButton:enabled:!flat:checked:!hover {
     border-bottom-color: var(--cw_soft_rimLight);
     border-right-color: var(--cw_soft_rimLight);
 }
+/* OBS mixer glyphs are pre-colored for bg_base, not active button faces.
+   Restore their neutral surface and state-colored outlines. */
+QPushButton.btn-mute:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute:enabled:pressed,
+QPushButton.btn-mute:enabled:checked:!hover,
+QPushButton.btn-mute:enabled:checked:hover,
+QPushButton.btn-monitor:enabled:!checked:!pressed:!hover,
+QPushButton.btn-monitor:enabled:!checked:hover:!pressed,
+QPushButton.btn-monitor:enabled:pressed,
+QPushButton.btn-monitor:enabled:checked:!hover,
+QPushButton.btn-monitor:enabled:checked:hover {
+    background: var(--bg_base); color: var(--on_base); border-color: transparent;
+}
+QPushButton.btn-mute:enabled:hover:!checked:!pressed,
+QPushButton.btn-mute:enabled:focus:!checked:!pressed,
+QPushButton.btn-monitor:enabled:hover:!checked:!pressed,
+QPushButton.btn-monitor:enabled:focus:!checked:!pressed {
+    border-color: var(--primary_lighter);
+}
+QPushButton.btn-mute:enabled:checked:!hover,
+QPushButton.btn-mute:enabled:checked:hover,
+QPushButton.btn-mute:enabled:checked:pressed {
+    icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);
+}
+QPushButton.btn-monitor:enabled:checked:!hover,
+QPushButton.btn-monitor:enabled:checked:hover,
+QPushButton.btn-monitor:enabled:checked:pressed {
+    icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);
+}
+QPushButton.btn-mute.checked:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.checked:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.checked:enabled:pressed,
+QPushButton.btn-mute.checked:enabled:checked:!hover,
+QPushButton.btn-mute.checked:enabled:checked:hover {
+    icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);
+}
+QPushButton.btn-monitor.checked:enabled:!checked:!pressed:!hover,
+QPushButton.btn-monitor.checked:enabled:!checked:hover:!pressed,
+QPushButton.btn-monitor.checked:enabled:pressed,
+QPushButton.btn-monitor.checked:enabled:checked:!hover,
+QPushButton.btn-monitor.checked:enabled:checked:hover {
+    icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);
+}
+QPushButton.btn-mute.mute-warning:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.mute-warning:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.mute-warning:enabled:pressed,
+QPushButton.btn-mute.mute-warning:enabled:checked:!hover,
+QPushButton.btn-mute.mute-warning:enabled:checked:hover,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:!hover,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:hover {
+    icon: var(--cw_mixer_warning); color: var(--on_mixer_warning); border-color: var(--on_mixer_warning);
+}
 QPushButton#appearanceDensity1:enabled:!checked:!pressed:!hover,
 QPushButton#appearanceDensity2:enabled:!checked:!pressed:!hover,
 QPushButton#appearanceDensity3:enabled:!checked:!pressed:!hover,

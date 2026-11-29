@@ -111,7 +111,8 @@ static void capture() {
   report.write(QJsonDocument(QJsonObject{{"iconRefs",icons},{"visibleIndicators",visibleIndicators},
     {"width",im.width()},{"height",im.height()}}).toJson());
   report.close();
-  qApp->quit();
+  if (!qgetenv("COLORWAY_MIXER_CAPTURE").isEmpty()) QTimer::singleShot(6500, qApp, []{qApp->quit();});
+  else qApp->quit();
 }
 extern "C" void _ZN12QApplication13setStyleSheetERK7QString(void *app,const QString &source){
   using Original=void(*)(void *,const QString &);

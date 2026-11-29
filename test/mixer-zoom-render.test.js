@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { neumorphicBundle } from '../scripts/neumorphic-base.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const python = process.env.COLORWAY_QT_PYTHON || '/usr/bin/python3';
 const available = spawnSync(python, ['-c', 'import PyQt6.QtWidgets']).status === 0;
-const probe = (base, variant, checks) => spawnSync(python,
+const probe = (base, variant, checks, ancestors = []) => spawnSync(python,
   [fileURLToPath(new URL('test/helpers/qss-probe.py', root))], {
-    input: JSON.stringify({ base, variant, checks, root: fileURLToPath(root), obsPadding: 1 }),
+    input: JSON.stringify({ base, variant, checks, ancestors, root: fileURLToPath(root), obsPadding: 1 }),
     encoding: 'utf8', timeout: 15000, env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
   });
 
@@ -35,3 +36,12 @@ test('mixer/zoom render probes reject dark fallback icons and fractional-pixel z
     assert.match(result.stderr, new RegExp(message));
   }
 });
+
+for (const file of ['CatppuccinMacchiato-Rosewater', 'CatppuccinLatte-Blue']) {
+  test('Neumorphic preserves native mixer glyphs in every enabled state: ' + file, { skip: !available }, () => {
+    const bundle = neumorphicBundle();
+    const result = probe(read('themes/Colorway.obt'), bundle.get('Colorway-Neumorphic-' + file + '.ovt'),
+      ['mixer'], [bundle.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+  });
+}

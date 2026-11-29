@@ -30,6 +30,21 @@ const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDar
     border-left-color: ${token(recessed?'panelRimDark':'panelRimLight')};
     border-bottom-color: ${token(recessed?'panelRimLight':'panelRimDark')};
     border-right-color: ${token(recessed?'panelRimLight':'panelRimDark')};`;
+const mixerStates=[
+ 'enabled:!checked:!pressed:!hover', 'enabled:!checked:hover:!pressed',
+ 'enabled:pressed', 'enabled:checked:!hover', 'enabled:checked:hover',
+];
+const mixerSelectors=(classes,states=mixerStates)=>classes.flatMap(c=>states.map(s=>'QPushButton.'+c+':'+s)).join(',\n');
+const mixerRule=(classes,body,states)=>mixerSelectors(classes,states)+' {\n    '+body+'\n}';
+const mixerMaterial=[
+ mixerRule(['btn-mute','btn-monitor'],'background: var(--bg_base); color: var(--on_base); border-color: transparent;'),
+ mixerRule(['btn-mute','btn-monitor'],'border-color: var(--primary_lighter);',['enabled:hover:!checked:!pressed','enabled:focus:!checked:!pressed']),
+ mixerRule(['btn-mute'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:pressed']),
+ mixerRule(['btn-monitor'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:pressed']),
+ mixerRule(['btn-mute.checked'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);'),
+ mixerRule(['btn-monitor.checked'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);'),
+ mixerRule(['btn-mute.mute-warning','btn-mute.mute-unassigned'],'icon: var(--cw_mixer_warning); color: var(--on_mixer_warning); border-color: var(--on_mixer_warning);')
+].join('\n');
 // Colors only. Keep original dimensions, icon state mappings and special
 // source/recording button selectors. Selected/pressed accent fills retain
 // their native ink pairs; directional rims communicate depression.
@@ -56,6 +71,9 @@ QPushButton:enabled:!flat:checked:!hover {
     color: ${token('activeInk')};
     ${rim(true)}
 }
+/* OBS mixer glyphs are pre-colored for bg_base, not active button faces.
+   Restore their neutral surface and state-colored outlines. */
+${mixerMaterial}
 QPushButton#appearanceDensity1:enabled:!checked:!pressed:!hover,
 QPushButton#appearanceDensity2:enabled:!checked:!pressed:!hover,
 QPushButton#appearanceDensity3:enabled:!checked:!pressed:!hover,

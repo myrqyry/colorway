@@ -15,6 +15,7 @@ c++ -shared -fPIC scripts/obs-screenshot-capture.cpp -o "$root/capture.so" $(pkg
 c++ -shared -fPIC test/helpers/obs-qt-style-trace.cpp -o "$root/trace.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 /usr/bin/python3 -c 'import wave,sys; w=wave.open(sys.argv[1],"wb"); w.setparams((1,2,48000,0,"NONE","not compressed")); w.writeframes(bytes(96000)); w.close()' "$root/silence.wav"
 modes=(dark light dropin)
+if [[ "${NEUMORPHIC_MIXER_ONLY:-0}" == 1 ]]; then modes=(macchiato latte); fi
 if [[ -n "${NEUMORPHIC_LEGACY_BASE:-}" ]]; then modes+=(legacy); fi
 for mode in "${modes[@]}"; do
  cfg="$root/$mode/config/obs-studio"
@@ -25,8 +26,14 @@ for mode in "${modes[@]}"; do
  case "$mode" in
  dark|legacy) theme=com.myrqyry.Colorway.Neumorphic.RosePine.Love; expected='#191724';;
  light) theme=com.myrqyry.Colorway.Neumorphic.RosePineDawn.Pine; expected='#faf4ed';;
+ macchiato) theme=com.myrqyry.Colorway.Neumorphic.CatppuccinMacchiato.Rosewater; expected='#24273a';;
+ latte) theme=com.myrqyry.Colorway.Neumorphic.CatppuccinLatte.Blue; expected='#eff1f5';;
  dropin) theme=com.myrqyry.Colorway.RosePine.Love; expected='#191724';;
  esac
+ if [[ "$mode" == macchiato || "$mode" == latte ]]; then
+   if [[ "$mode" == macchiato ]]; then variant=CatppuccinMacchiato-Rosewater; else variant=CatppuccinLatte-Blue; fi
+   cp "$root/generated/Colorway-Neumorphic-$variant.ovt" "$cfg/themes/"
+ fi
  if [ "$mode" = legacy ]; then cp "$NEUMORPHIC_LEGACY_BASE" "$cfg/themes/Colorway.obt"; fi
  if [ "$mode" = dropin ]; then
    cp "$root/drop-in/Colorway.obt" "$cfg/themes/Colorway.obt"
@@ -37,6 +44,20 @@ for mode in "${modes[@]}"; do
  printf '[Appearance]\nTheme=%s\nFontScale=10\nDensity=1\n[General]\nFirstRun=true\nConfirmOnExit=false\n[Basic]\nConfigOnNewProfile=false\n' "$theme" > "$cfg/user.ini"
  (
  export HOME="$root/$mode/home" XDG_CONFIG_HOME="$root/$mode/config" XDG_CACHE_HOME="$root/$mode/cache" XDG_DATA_HOME="$root/$mode/data" XDG_RUNTIME_DIR="$root/$mode/runtime" QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 QT_XCB_GL_INTEGRATION=none LP_NUM_THREADS=2
+ if [[ "$mode" == macchiato || "$mode" == latte ]]; then
+   export COLORWAY_MIXER_CAPTURE="$root/$mode.mixer"
+   export COLORWAY_NATIVE_ASSETS="$cfg/themes"
+   export COLORWAY_MIXER_EXPECTED="$(node --input-type=module - "$variant" <<'JS'
+import {referenceCatalog,themeLayers} from './scripts/build-qt-reference-atlas.mjs';
+import {parseOVT} from './src/theme-loader.js';
+import {resolveAlias} from './scripts/theme-state-tokens.mjs';
+const vars=new Map(themeLayers(referenceCatalog(),'Colorway-'+process.argv[2]+'.ovt').flatMap(t=>Object.entries(parseOVT(t.source).vars)));
+const expected={background:resolveAlias(vars,'--bg_base')};
+for(const [key,token] of Object.entries({unmuted:'--cw_icon_volume_high_base',monitorOff:'--cw_icon_headphone_off_base',muted:'--cw_mixer_muted',monitor:'--cw_mixer_monitor',warning:'--cw_mixer_warning','zoom-plus':'--cw_zoom_plus','zoom-minus':'--cw_zoom_minus'}))expected[key]=resolveAlias(vars,token).replace(/^url\(theme:/,'').replace(/\)$/,'');
+console.log(JSON.stringify(expected));
+JS
+)"
+ fi
  timeout -k 5 35 xvfb-run -a -s '-screen 0 1280x960x24' env LD_PRELOAD="$root/trace.so:$root/capture.so" COLORWAY_QSS_CAPTURE="$root/$mode.qss" COLORWAY_SILENCE="$root/silence.wav" COLORWAY_SCREENSHOT="$root/$mode" COLORWAY_EXPECTED_COLOR="$expected" obs --multi --safe-mode --disable-missing-files-check >"$root/$mode.log" 2>&1
  )
  test -s "$root/$mode.png"
@@ -56,5 +77,11 @@ if sys.argv[2]=='dropin':
 else:
     assert 'rgba(255, 255, 255, 0.26)' not in layer
 PY
+ if [[ "$mode" == macchiato || "$mode" == latte ]]; then
+   test -s "$root/$mode.mixer"
+   ! grep -q 'FAIL' "$root/$mode.mixer"
+   test "$(grep -c 'PASS ' "$root/$mode.mixer")" = 23
+   echo "PASS 21 native mixer glyph/state renders and two zoom glyphs ($mode)"
+ fi
  echo "PASS native $mode $(cat "$root/$mode.json")"
 done
