@@ -199,6 +199,10 @@ QScrollBar::handle:vertical:enabled:!hover:!pressed {
 QScrollBar::handle:horizontal:enabled:!hover:!pressed {
     background: ${scroll(false)};
 }
+/* Numeric gain is primary information, not disabled or decorative text. */
+VolumeControl #volLabel {
+    color: var(--on_status_text);
+}
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
 QTabBar::tab:selected:enabled:!pressed:!focus {
     background: ${selectedTab};

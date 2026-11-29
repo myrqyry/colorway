@@ -63,3 +63,12 @@ for (const file of ['CatppuccinMacchiato-Rosewater','CatppuccinLatte-Blue','NOPA
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for (const file of ['CatppuccinMacchiato-Rosewater','CatppuccinLatte-Blue','NOPAL12']) {
+  test('Neumorphic mixer dB values use readable ordinary text: '+file,{skip:!available},()=>{
+    const bundle=neumorphicBundle();
+    const result=probe(read('themes/Colorway.obt'),bundle.get('Colorway-Neumorphic-'+file+'.ovt'),
+      ['material-mixer-text'],[bundle.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

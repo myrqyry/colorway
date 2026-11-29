@@ -302,6 +302,10 @@ QScrollBar::handle:vertical:enabled:!hover:!pressed {
 QScrollBar::handle:horizontal:enabled:!hover:!pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_scrollLight),stop:0.32 var(--cw_soft_scrollMid),stop:0.76 var(--cw_soft_scrollMid),stop:1 var(--cw_soft_scrollDark));
 }
+/* Numeric gain is primary information, not disabled or decorative text. */
+VolumeControl #volLabel {
+    color: var(--on_status_text);
+}
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
 QTabBar::tab:selected:enabled:!pressed:!focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_tabLight),stop:0.32 var(--cw_soft_tabMid),stop:0.76 var(--cw_soft_tabMid),stop:1 var(--cw_soft_tabDark));

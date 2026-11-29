@@ -998,6 +998,20 @@ if 'semantic-controls' in checks:
         control.close()
     semantic_host.close()
 
+if 'material-mixer-text' in checks:
+    class VolumeControl(QWidget):
+        pass
+    volume=VolumeControl()
+    label=QLabel('-7.5 dB',volume)
+    label.setObjectName('volLabel')
+    label.resize(100,24)
+    volume.show()
+    app.processEvents()
+    actual=label.palette().color(QPalette.ColorRole.WindowText)
+    expected=QColor(token('--on_status_text'))
+    assert actual.name()==expected.name(), ('native mixer dB ink',actual.name(),expected.name())
+    volume.close()
+
 if 'material-interactions' in checks:
     host=QWidget()
     host.setFixedSize(320,260)

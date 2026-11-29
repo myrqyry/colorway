@@ -1,6 +1,22 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Readable Neumorphic gain readouts (2026-11-29)
+
+Numeric gain readouts use on_status_text rather than raw text_muted in
+the material base. The shared role is contrast-fitted across base,
+dock and window for all curated variants; no ordinary Colorway base
+or palette changes. Three RED Qt fixtures (Macchiato Rosewater, Latte
+Blue, NOPAL12) reproduced raw muted ink; all GREEN after correction.
+Full suite 825 passed, zero failures, one existing network skip;
+generated all 167 material files. Combined isolated native Aftermarket
+rotary checks passed 14 each in dark/light, measured label contrast
+9.92:1 and 6.57:1 against actual sampled channel backgrounds.
+No install or push. Remaining: ordinary Colorway dB label mapping,
+selected native Sources row contrast, recessed tracks and selected
+state treatment.
+
+
 ## Fork-informed Neumorphic interaction relief (2026-11-29)
 
 **References:** RikkaHub local (011bf4142), docs/ui/neumorphic-lighting-polish-2026-10-29.md and NeumorphicShadowModifier.kt; OpenCode meristem-desktop (eca71e1b61), packages/app/src/index.css soft-material elevation/active rules. Adapt mechanisms, not source: opposing edge relief, quiet centers, momentary compression, preserved icon polarity and geometry.
