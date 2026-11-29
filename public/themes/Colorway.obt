@@ -3883,6 +3883,13 @@ OBSBasicSettings QLineEdit {
 }
 
 /* colorway:shape-rules:start */
+/* The density choices are independent buttons, not a joined segmented bar.
+   Use the larger radius even in Classic; Qt clamps it to the box height. */
+QPushButton#appearanceDensity1, QPushButton#appearanceDensity2,
+QPushButton#appearanceDensity3, QPushButton#appearanceDensity4 {
+    border-radius: var(--shape_panel);
+}
+
 QMenu, QMenu > QMenu {
     border-radius: var(--shape_panel);
 }

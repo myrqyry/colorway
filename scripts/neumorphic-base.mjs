@@ -56,6 +56,18 @@ QPushButton:enabled:!flat:checked:!hover {
     color: ${token('activeInk')};
     ${rim(true)}
 }
+QPushButton#appearanceDensity1:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity2:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity3:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity4:enabled:!checked:!pressed:!hover {
+    border-color: var(--input_border);
+}
+QPushButton#appearanceDensity1:enabled:checked:!hover,
+QPushButton#appearanceDensity2:enabled:checked:!hover,
+QPushButton#appearanceDensity3:enabled:checked:!hover,
+QPushButton#appearanceDensity4:enabled:checked:!hover {
+    border-color: var(--primary_light);
+}
 QToolButton:enabled:checked:!pressed:!hover:!focus {
     background: ${line('raisedDark','raisedMid','raisedLight')};
     color: ${token('ink')};
@@ -65,13 +77,19 @@ QToolButton:enabled:checked:!pressed:!hover:!focus {
     border-right-color: ${token('rimDark')};
 }
 QLineEdit:enabled:!read-only:!focus:!hover,
-QComboBox:enabled:!focus:!hover:!on,
 QSpinBox:enabled:!focus:!hover,
 QDoubleSpinBox:enabled:!focus:!hover,
 QDateTimeEdit:enabled:!focus:!hover {
     background: ${well};
     color: ${token('inputInk')};
     ${rim(true)}
+}
+/* A closed selector is a shallow well, not a deep input slot. Keeping
+   its upper face at the neutral input tone eliminates the dark band. */
+QComboBox:enabled:!focus:!hover:!on {
+    background: ${line('wellMid','wellMid','wellLight')};
+    color: ${token('inputInk')};
+    border-color: var(--input_border);
 }
 QCheckBox::indicator:enabled:unchecked:!hover,
 QRadioButton::indicator:enabled:unchecked:!hover,

@@ -88,6 +88,18 @@ QPushButton:enabled:!flat:checked:!hover {
     border-bottom-color: var(--cw_soft_rimLight);
     border-right-color: var(--cw_soft_rimLight);
 }
+QPushButton#appearanceDensity1:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity2:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity3:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity4:enabled:!checked:!pressed:!hover {
+    border-color: var(--input_border);
+}
+QPushButton#appearanceDensity1:enabled:checked:!hover,
+QPushButton#appearanceDensity2:enabled:checked:!hover,
+QPushButton#appearanceDensity3:enabled:checked:!hover,
+QPushButton#appearanceDensity4:enabled:checked:!hover {
+    border-color: var(--primary_light);
+}
 QToolButton:enabled:checked:!pressed:!hover:!focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedDark),stop:0.32 var(--cw_soft_raisedMid),stop:0.76 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedLight));
     color: var(--cw_soft_ink);
@@ -97,7 +109,6 @@ QToolButton:enabled:checked:!pressed:!hover:!focus {
     border-right-color: var(--cw_soft_rimDark);
 }
 QLineEdit:enabled:!read-only:!focus:!hover,
-QComboBox:enabled:!focus:!hover:!on,
 QSpinBox:enabled:!focus:!hover,
 QDoubleSpinBox:enabled:!focus:!hover,
 QDateTimeEdit:enabled:!focus:!hover {
@@ -107,6 +118,13 @@ QDateTimeEdit:enabled:!focus:!hover {
     border-left-color: var(--cw_soft_rimDark);
     border-bottom-color: var(--cw_soft_rimLight);
     border-right-color: var(--cw_soft_rimLight);
+}
+/* A closed selector is a shallow well, not a deep input slot. Keeping
+   its upper face at the neutral input tone eliminates the dark band. */
+QComboBox:enabled:!focus:!hover:!on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellMid),stop:0.32 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
+    color: var(--cw_soft_inputInk);
+    border-color: var(--input_border);
 }
 QCheckBox::indicator:enabled:unchecked:!hover,
 QRadioButton::indicator:enabled:unchecked:!hover,
@@ -177,6 +195,13 @@ QTabBar::tab:enabled:pressed {
 }
 QDockWidget::title {
     border-bottom-color: var(--cw_soft_rimDark);
+}
+
+/* The density choices are independent buttons, not a joined segmented bar.
+   Use the larger radius even in Classic; Qt clamps it to the box height. */
+QPushButton#appearanceDensity1, QPushButton#appearanceDensity2,
+QPushButton#appearanceDensity3, QPushButton#appearanceDensity4 {
+    border-radius: var(--shape_panel);
 }
 
 QMenu, QMenu > QMenu {
