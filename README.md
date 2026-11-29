@@ -11,7 +11,7 @@ OBS Appearance workflow, downloads single themes or complete ZIP packages, conve
 
 ![Six Colorway theme variants cycling through the native OBS Studio interface](docs/assets/obs-colorway-themes.webp)
 
-[Get a theme](#get-a-theme) · [Soft Touch](#soft-touch-material) ·
+[Get a theme](#get-a-theme) · [Neumorphic](#neumorphic-base-theme) · [Soft Touch](#soft-touch-material) ·
 [Plugin icons](#optional-plugin-icon-collection) · [Development](#developer-quick-start) ·
 [Verification](#verification)
 
@@ -22,6 +22,27 @@ Extract the package into the OBS themes directory using the
 [installation guide](docs/INSTALL.md). Restart OBS if necessary and select
 **Colorway → Style** in **Settings → Appearance**. Keep the base, chosen
 variant and assets together. The browser does not need to remain open.
+
+## Neumorphic base theme
+
+Colorway Neumorphic refines Soft Touch into a separate selectable OBT,
+with palette-derived raised faces, recessed inputs, molded fader tracks
+and softer scrollbar handles. Generate the complete family with all 166
+current palettes, without editing the ordinary Colorway theme files.
+
+| Dark | Light |
+| :---: | :---: |
+| ![Native Rosé Pine Neumorphic](docs/assets/neumorphic-dark.png) | ![Native Rosé Pine Dawn Neumorphic](docs/assets/neumorphic-light.png) |
+
+```sh
+node scripts/neumorphic-base.mjs --output /tmp/colorway-neumorphic
+```
+
+Copy the generated theme files into the OBS themes directory, restart
+OBS and choose **Colorway Neumorphic** in Appearance. The matching normal
+Colorway base and assets must remain installed. A separate drop-in mode
+can reuse the original OVT files unchanged, with more conservative relief.
+See [Neumorphic installation, compatibility and verification](docs/NEUMORPHIC.md).
 
 ## Soft Touch material
 
