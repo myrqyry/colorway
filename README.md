@@ -1,15 +1,58 @@
 # Colorway
 
-Colorway is a browser-based workbench for authoring, previewing, and installing OBS Studio
-color themes. The product is the theme corpus: 166 curated `.ovt` variants layered on one
-standalone base theme (`themes/Colorway.obt`), with their generated `public/` mirrors and
-documented palette provenance kept provably consistent.
+Colorway brings 166 curated color styles to OBS Studio through one shared
+base theme, with a browser workbench for previewing, customizing and
+exporting themes. Each palette has documented provenance; the native
+theme sources and their generated web mirrors are checked for consistency.
 
 The site is a Vite single-page app with no backend. It previews every variant in a simulated
 OBS Appearance workflow, downloads single themes or complete ZIP packages, converts an uploaded
 `.ovt` into the Colorway format, and generates a theme from any Lospec palette.
 
 ![Six Colorway theme variants cycling through the native OBS Studio interface](docs/assets/obs-colorway-themes.webp)
+
+[Get a theme](#get-a-theme) · [Soft Touch](#soft-touch-material) ·
+[Plugin icons](#optional-plugin-icon-collection) · [Development](#developer-quick-start) ·
+[Verification](#verification)
+
+## Get a theme
+
+Browse the catalog, then export an individual theme or a complete package.
+Extract the package into the OBS themes directory using the
+[installation guide](docs/INSTALL.md). Restart OBS if necessary and select
+**Colorway → Style** in **Settings → Appearance**. Keep the base, chosen
+variant and assets together. The browser does not need to remain open.
+
+## Soft Touch material
+
+An experimental, optional tactile treatment generated from any of the 166
+curated palettes. Raised buttons, recessed fields and fader tracks,
+directional rim lighting and softly shaded slider thumbs follow the palette
+instead of replacing it. Text contrast is checked against the generated
+surface tones; relief is reduced where needed to retain readable labels.
+
+| Rosé Pine — Love | Rosé Pine Dawn — Pine |
+| :---: | :---: |
+| ![Dark Soft Touch in native OBS](docs/assets/soft-touch-dark.png) | ![Light Soft Touch in native OBS](docs/assets/soft-touch-light.png) |
+
+These two generated styles have been exercised in native Linux OBS32.
+Other palettes pass the generator contracts but have not all been visually
+qualified. Soft Touch is not yet part of the web catalog or standard ZIP.
+
+From a checkout with the normal Colorway themes already installed:
+
+```sh
+node scripts/soft-touch-material.mjs \
+  --theme Colorway-RosePine-Love.ovt \
+  --theme Colorway-RosePineDawn-Pine.ovt \
+  --output ~/.config/obs-studio/themes
+```
+
+Restart OBS and choose the generated Soft Touch style. With
+[Aftermarket](https://github.com/myrqyry/aftermarket), the same treatment
+also activates sculpted mixer knobs and illuminated owned header/toggle
+controls. The base theme works independently; no plugin is required.
+See [Soft Touch setup and limits](docs/SOFT_TOUCH.md).
 
 ## Compact control sizing
 
@@ -24,7 +67,7 @@ Normal, Comfortable) add progressively more spacing above the same safe
 font-scaled floor. At font scale 10 on Linux Qt/OBS 32.2, the measured
 standard dropdown heights are 27, 31, 33 and 37 logical pixels respectively.
 The theme reads OBS's own density value; no duplicate preference is required.
-No palette or icon artwork is changed.
+No palette or icon artwork is changed. Tab text uses the native layout font consistently, with smaller density-aware padding to reduce premature truncation; selected-state styling remains intact.
 
 ## Optional plugin icon collection
 
@@ -41,11 +84,12 @@ automatically apply arbitrary plugin identity mappings.
 See [plugin icon coverage](docs/PLUGIN_ICONS.md) for supported registrations
 and integration limits.
 
-## Get a theme
+## Companion plugins
 
-Browse the catalog and export an individual theme or a complete package. Extract the package into the OBS themes directory using the [installation guide](docs/INSTALL.md), then select Colorway and a variant in **Settings → Appearance**. The standalone base, assets and chosen variant must stay together; the browser workbench does not need to run while OBS is open.
-
-[Aftermarket](https://github.com/myrqyry/aftermarket) is optional for live plugin-icon tinting, and [Unscene](https://github.com/myrqyry/unscene) can use the same OBS theme without requiring either integration.
+[Aftermarket](https://github.com/myrqyry/aftermarket) adds runtime UI
+layout, motion and material rendering. [Unscene](https://github.com/myrqyry/unscene)
+and [Timeline](https://github.com/myrqyry/timeline) use the same OBS theme
+without requiring either integration.
 
 ## Developer quick start
 
@@ -112,10 +156,18 @@ pnpm check:obs-native  # native OBS/Qt probe; requires obs, xvfb-run, Qt6Widgets
 pnpm check:obs-upstream # upstream OBS theme-format drift watch
 ```
 
-The [current hosted CI run](https://github.com/myrqyry/colorway/actions/runs/45903738820) for `505b3ab` is not green. The native density measurements above describe the tested Linux setup; they are not proof of complete browser/native parity.
+The [November 29 hosted CI run](https://github.com/myrqyry/colorway/actions/runs/46234746103)
+for `c3367aa` failed its test gate (694 passed, 1 failed, 91 skipped in
+the hosted environment). The latest local suite recorded 784 passes,
+one screenshot-source provenance failure and one network-gated skip.
+The failing contract checks catalog screenshot source identity. The authored
+base has changed since the checked-in full catalog captures;
+regeneration and qualification are still needed. Soft Touch's focused
+generator contracts and two native OBS captures passed. These results do
+not establish complete browser/native parity.
 
 Read the current pass/skip summary from `pnpm test` rather than a number written in a document.
-The single skipped test (`fromLospecPalette`) is network-gated by design and is not a failure.
+The `fromLospecPalette` test is network-gated; optional Qt checks also skip when dependencies are unavailable. A skipped check is not a pass.
 `check:preview`, `check:exports`, `check:shuffle`, and `check:companion` need a local Chromium
 (`/usr/bin/chromium`, overridable with `CHROMIUM_PATH`); `check:obs-native` needs a real OBS
 install and never touches `~/.config/obs-studio`.
@@ -169,7 +221,7 @@ the interactive catalog preview. The local optional atlas generator creates
 one contact sheet and an index per batch, using the actual inheritance chain.
 See [native reference rendering](docs/OBS_THEME_COMPATIBILITY.md#standalone-qt-preview-reference).
 
-## Installing a theme
+## Local installation and companion tools
 
 See [`docs/INSTALL.md`](docs/INSTALL.md) for package layout, per-platform OBS theme
 directories, the optional Bricolage Grotesque OS-font install, and the companion tools.
@@ -182,6 +234,7 @@ from this checkout into a chosen destination.
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture, OVT format, token tables, color math |
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Installation and export instructions |
+| [`docs/SOFT_TOUCH.md`](docs/SOFT_TOUCH.md) | Optional tactile material generator and integration |
 | [`docs/PLUGIN_ICONS.md`](docs/PLUGIN_ICONS.md) | Custom plugin glyphs, identity bindings and optional live tinting |
 | [`docs/OBS_THEME_COMPATIBILITY.md`](docs/OBS_THEME_COMPATIBILITY.md) | OBS version compatibility and upstream watch |
 | [`docs/THEME_CREDITS.md`](docs/THEME_CREDITS.md) | Per-variant provenance and palette fidelity |
