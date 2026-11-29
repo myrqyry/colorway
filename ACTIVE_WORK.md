@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Neumorphic rail contrast (2026-11-29)
+
+**Checkpoint:** Fit scrollbar, slider signal and slider thumb color ramps
+against the corresponding shaded channel using sampled sRGB interpolation.
+Preserve the palette seeds and material geometry; reduce or correct relief
+where it would obscure the control. Hover and pressed state colors are
+adapted to the same rail. The separate material base includes the new
+selectors; the drop-in base retains compatibility aliases.
+
+**Evidence:** Across 166 generated material variants, 274 failing
+foreground/background ramp pairs became zero (165 scrollbar, 73 signal,
+36 thumb on unfilled track). Sampled intermediate colors meet 3:1.
+Three real Qt render probes (NOPAL12, DevilsMachine, Latte Blue) check
+painted scrollbar/slider pixels. All 804 tests passed, with one existing
+network skip. Native isolated OBS dark/light/drop-in captures and both
+Macchiato/Latte mixer-state and zoom checks passed.
+
+**Remaining:** Thumb contrast against the filled signal, focus indicators,
+selection and semantic status colors, other material modes (drop-in aliases
+are not individually fitted), and plugin-specific states need further
+verification. No changes to the curated flat themes or personal OBS.
+
 
 ## Portable palette adaptation (2026-11-29)
 

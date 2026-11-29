@@ -47,6 +47,10 @@
     --cw_soft_thumbLight: var(--text_bright);
     --cw_soft_thumbMid: var(--text_bright);
     --cw_soft_thumbDark: var(--text_bright);
+    --cw_soft_thumbHover: var(--primary_hover);
+    --cw_soft_thumbPressed: var(--primary);
+    --cw_soft_scrollHover: var(--scrollbar_hover);
+    --cw_soft_scrollPressed: var(--scrollbar_down);
     --cw_soft_scrollLight: var(--scrollbar_handle);
     --cw_soft_scrollMid: var(--scrollbar_handle);
     --cw_soft_scrollDark: var(--scrollbar_handle);
@@ -204,6 +208,10 @@ QSlider::add-page:vertical:enabled,
 QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.76 var(--cw_soft_thumbMid),stop:1 var(--cw_soft_thumbDark)); }
+QSlider::handle:horizontal:enabled:hover:!pressed,
+QSlider::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_thumbHover); }
+QSlider::handle:horizontal:enabled:pressed,
+QSlider::handle:vertical:enabled:pressed { background: var(--cw_soft_thumbPressed); }
 /* Recessed panel edges: retain native text, patterns and item backgrounds. */
 QGroupBox:enabled {
     border-top-color: var(--cw_soft_panelRimLight);
@@ -249,6 +257,10 @@ QTabBar::tab:enabled:pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
     color: var(--cw_soft_activeInk);
 }
+QScrollBar::handle:horizontal:enabled:hover:!pressed,
+QScrollBar::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_scrollHover); }
+QScrollBar::handle:horizontal:enabled:pressed,
+QScrollBar::handle:vertical:enabled:pressed { background: var(--cw_soft_scrollPressed); }
 QDockWidget::title {
     border-bottom-color: var(--cw_soft_rimDark);
 }

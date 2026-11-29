@@ -5,7 +5,7 @@ import {parseArgs} from 'node:util';
 import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
 import {softTouchVariant} from './soft-touch-material.mjs';
 import {parseOVT} from '../src/theme-loader.js';
-import {resolveAlias,contrast} from './theme-state-tokens.mjs';
+import {resolveAlias,contrast,legibleInk} from './theme-state-tokens.mjs';
 
 const id='com.myrqyry.Colorway';
 const materialId=id+'.Neumorphic';
@@ -128,6 +128,10 @@ QSlider::add-page:vertical:enabled,
 QSlider::sub-page:vertical:enabled { background: ${signal(true)}; }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: ${thumb}; }
+QSlider::handle:horizontal:enabled:hover:!pressed,
+QSlider::handle:vertical:enabled:hover:!pressed { background: ${token('thumbHover')}; }
+QSlider::handle:horizontal:enabled:pressed,
+QSlider::handle:vertical:enabled:pressed { background: ${token('thumbPressed')}; }
 /* Recessed panel edges: retain native text, patterns and item backgrounds. */
 QGroupBox:enabled {
     ${panelRim(false)}
@@ -167,6 +171,10 @@ QTabBar::tab:enabled:pressed {
     background: ${active};
     color: ${token('activeInk')};
 }
+QScrollBar::handle:horizontal:enabled:hover:!pressed,
+QScrollBar::handle:vertical:enabled:hover:!pressed { background: ${token('scrollHover')}; }
+QScrollBar::handle:horizontal:enabled:pressed,
+QScrollBar::handle:vertical:enabled:pressed { background: ${token('scrollPressed')}; }
 QDockWidget::title {
     border-bottom-color: ${token('rimDark')};
 }
@@ -184,6 +192,8 @@ const safe={
  trackDark:'var(--bg_base)',trackMid:'var(--button_bg)',trackLight:'var(--input_border)',
  signalDark:'var(--primary)',signalMid:'var(--primary)',signalLight:'var(--primary)',
  thumbLight:'var(--text_bright)',thumbMid:'var(--text_bright)',thumbDark:'var(--text_bright)',
+ thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',
+ scrollHover:'var(--scrollbar_hover)',scrollPressed:'var(--scrollbar_down)',
  scrollLight:'var(--scrollbar_handle)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_handle)',
  panelLight:'var(--bg_base)',panelMid:'var(--bg_base)',panelDark:'var(--bg_base)',
  panelRimLight:"'rgba(255, 255, 255, 0.26)'",panelRimDark:"'rgba(0, 0, 0, 0.42)'"
@@ -236,6 +246,40 @@ function preserveInk(seed,surface,stops){
  }
  return stops.map(()=>surface);
 }
+// Check the interpolated sRGB ramp, not just the authored stops. A light
+// edge on a dark rail (or a shadow on a light rail) can erase the handle.
+const rampKeys=prefix=>['Light','Mid','Dark'].map(s=>prefix+s);
+function sampledRamp(stops){
+ return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>mix(stops[i],stops[i+1],j/8)));
+}
+function fitRamp(roles,foreground,background){
+ const fg=rampKeys(foreground),bg=rampKeys(background);
+ const backgrounds=()=>sampledRamp(bg.map(k=>roles[k]));
+ // Retain the recessed rail unless its own tonal range makes contrast impossible.
+ let surfaces=backgrounds(),mid;
+ for(let i=0;i<12;i++){
+   try{mid=legibleInk(roles[fg[1]],surfaces,3);break;}
+   catch(error){
+     if(!error.message.startsWith('no shared accessible ink'))throw error;
+     bg.forEach(k=>roles[k]=mix(roles[k],roles[bg[1]],i===10?1:.4));
+     surfaces=backgrounds();
+   }
+ }
+ if(!mid)throw Error('No accessible '+foreground+' ramp');
+ const original=fg.map(k=>roles[k]);
+ const adjusted=original.map(c=>legibleInk(c,surfaces,3));
+ adjusted[1]=mid;
+ // Independent ink corrections can select opposite poles on a middle-gray
+ // surface. Pull relief back toward the fitted midpoint until the full
+ // interpolation stays on a readable side.
+ for(let i=0;i<=20;i++){
+   const stops=adjusted.map((c,j)=>j===1?mid:mix(c,mid,i===20?1:i/20));
+   if(sampledRamp(stops).every(c=>surfaces.every(b=>contrast(c,b)>=3))){
+     fg.forEach((k,j)=>roles[k]=stops[j]);return;
+   }
+ }
+ throw Error('Cannot fit '+foreground+' ramp');
+}
 export function neumorphicBundle(catalog=referenceCatalog()){
  const bundle=new Map([['Colorway-Neumorphic.obt',materialBase()]]);
  for(const [file,t] of catalog){
@@ -265,7 +309,7 @@ export function neumorphicBundle(catalog=referenceCatalog()){
    // Shade across the short axis so the handle reads as a molded rail.
    const panel=color('--bg_base'), handle=color('--scrollbar_handle');
    Object.assign(roles,{
-     thumbMid:'var(--text_bright)',
+     thumbMid:color('--text_bright'),
      scrollMid:handle,scrollLight:mix(handle,'#ffffff',dark?.14:.28),
      scrollDark:mix(handle,'#000000',dark?.22:.16),
      panelMid:panel,panelLight:mix(panel,'#ffffff',dark?.07:.20),
@@ -273,6 +317,13 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      panelRimLight:mix(panel,'#ffffff',dark?.18:.50),
      panelRimDark:mix(panel,'#000000',dark?.42:.23)
    });
+   fitRamp(roles,'scroll','panel');
+   fitRamp(roles,'signal','track');
+   fitRamp(roles,'thumb','track');
+   for(const [role,seed,background] of [
+     ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
+     ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
+   ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
    bundle.set(file.replace(/^Colorway-/,'Colorway-Neumorphic-'),insertRoles(remapMeta(t.source),roles));
  }
  return bundle;

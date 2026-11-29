@@ -75,11 +75,45 @@ test('panel rims and scrollbar relief follow the material without changing contr
    if(!file.endsWith('.ovt'))continue;
    const original=new Map(themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
    const roles=new Map(Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars));
-   for(const [role,seed] of [['scrollMid','--scrollbar_handle'],['panelMid','--bg_base']]){
+   for(const [role,seed] of [['panelMid','--bg_base']]){
      assert.equal(resolveAlias(new Map([...original,...roles]),'--cw_soft_'+role),resolveAlias(original,seed),file+' '+role);
    }
    for(const role of ['scrollLight','scrollDark','panelLight','panelDark','panelRimLight','panelRimDark']){
      assert.match(roles.get('--cw_soft_'+role),/^#[0-9a-f]{6}$/i,file+' '+role);
+   }
+ }
+});
+
+test('molded scroll and slider gradients preserve visible separation throughout their color ramps',()=>{
+ const cat=referenceCatalog(), bundle=neumorphicBundle(cat);
+ // Include intermediate interpolated sRGB colors, not just endpoints.
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ const failures=[];
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+      ...Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars)]);
+   const ramp=prefix=>{
+     const stops=['Light','Mid','Dark'].map(k=>resolveAlias(vars,'--cw_soft_'+prefix+k));
+     return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>mix(stops[i],stops[i+1],j/8)));
+   };
+   for(const [foreground,background] of [['scroll','panel'],['signal','track'],['thumb','track']]){
+     const score=Math.min(...ramp(foreground).flatMap(a=>ramp(background).map(b=>contrast(a,b))));
+     if(score<3)failures.push(file+' '+foreground+'/'+background+' '+score.toFixed(2));
+   }
+ }
+ assert.equal(failures.length,0,failures.slice(0,10).join('\n')+'\nTotal: '+failures.length);
+});
+
+test('Neumorphic hovered and pressed controls retain contrast against their shaded rails',()=>{
+ const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+      ...Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars)]);
+   for(const [role,background] of [['scrollHover','panel'],['scrollPressed','panel'],['thumbHover','track'],['thumbPressed','track']]){
+     const ink=resolveAlias(vars,'--cw_soft_'+role);
+     for(const stop of ['Light','Mid','Dark'])assert.ok(contrast(ink,resolveAlias(vars,'--cw_soft_'+background+stop))>=3,file+' '+role+' '+stop);
    }
  }
 });

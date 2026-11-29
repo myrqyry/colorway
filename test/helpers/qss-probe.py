@@ -928,6 +928,55 @@ if 'text-room' in checks:
     assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), 'full tabs restore when widened'
     tabs.close()
 
+if 'material-rails' in checks:
+    def luminance(color):
+        def linear(v):
+            return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        return sum(linear(v) * w for v, w in zip(
+            (color.redF(), color.greenF(), color.blueF()), (.2126, .7152, .0722)))
+    def ratio(a, b):
+        a, b = luminance(a), luminance(b)
+        return (max(a,b)+.05)/(min(a,b)+.05)
+    for orientation in [Qt.Orientation.Horizontal, Qt.Orientation.Vertical]:
+        rail = QScrollBar(orientation)
+        rail.setRange(0,100)
+        rail.setPageStep(25)
+        rail.setValue(50)
+        rail.setFixedSize(240,10) if orientation == Qt.Orientation.Horizontal else rail.setFixedSize(10,240)
+        rail.show()
+        rail.setAttribute(Qt.WidgetAttribute.WA_UnderMouse, False)
+        app.processEvents()
+        option = QStyleOptionSlider()
+        rail.initStyleOption(option)
+        handle = rail.style().subControlRect(QStyle.ComplexControl.CC_ScrollBar, option,
+            QStyle.SubControl.SC_ScrollBarSlider, rail)
+        page = rail.style().subControlRect(QStyle.ComplexControl.CC_ScrollBar, option,
+            QStyle.SubControl.SC_ScrollBarAddPage, rail)
+        img = rail.grab().toImage()
+        h, p = img.pixelColor(handle.center()), img.pixelColor(page.center())
+        assert ratio(h,p) >= 3, ('painted scrollbar contrast', orientation, h.name(),p.name(),ratio(h,p))
+        rail.close()
+    slider = QSlider(Qt.Orientation.Horizontal)
+    slider.setRange(0,100)
+    slider.setFixedSize(350,28)
+    slider.setValue(50)
+    slider.show()
+    slider.clearFocus()
+    slider.setAttribute(Qt.WidgetAttribute.WA_UnderMouse,False)
+    app.processEvents()
+    option=QStyleOptionSlider()
+    slider.initStyleOption(option)
+    handle=slider.style().subControlRect(QStyle.ComplexControl.CC_Slider,option,QStyle.SubControl.SC_SliderHandle,slider)
+    groove=slider.style().subControlRect(QStyle.ComplexControl.CC_Slider,option,QStyle.SubControl.SC_SliderGroove,slider)
+    img=slider.grab().toImage()
+    y=groove.center().y()
+    track=img.pixelColor(groove.left()+3*groove.width()//4,y)
+    signal=img.pixelColor(groove.left()+groove.width()//4,y)
+    thumb=img.pixelColor(handle.center())
+    assert ratio(signal,track)>=3, ('painted signal contrast',signal.name(),track.name(),ratio(signal,track))
+    assert ratio(thumb,track)>=3, ('painted thumb contrast',thumb.name(),track.name(),ratio(thumb,track))
+    slider.close()
+
 print(json.dumps({'qt': 'passed', 'icon_states': ['normal', 'pressed', 'checked', 'checked-hover', 'checked-tool'],
                   'combo_focus_border': border, 'scroll_page': page_color,
                   'group_frame_top': frame.top()}))
