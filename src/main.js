@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { THEMES, DEFAULT_THEME, PATTERNS, DEFAULT_PATTERN } from './theme-catalog.js';
 import { THEME_CATEGORIES, getThemeCategory, filterThemeCatalog, sortThemesByDisplayName } from './theme-categories.js';
 import { PALETTE_VARS, PALETTE_GROUPS, applyTheme, loadTheme } from './theme-loader.js';
-import { toNormalizedTheme, serializeOVT, toYamiOVT, downloadThemeText, importThemeFile, fromLospecPalette, lospecSlugFromUrl } from './theme-workbench.js';
+import { toNormalizedTheme, serializeOVT, toYamiOVT, downloadThemeText, importThemeFile, fromLospecPalette, lospecSlugFromUrl, previewThemeTokens } from './theme-workbench.js';
 import { downloadThemePackage } from './theme-package.js';
 import { installShuffleActivityPause } from './shuffle-activity.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, createNativeBuildKit, exportSlug } from './theme-conversions.js';
@@ -1131,14 +1131,14 @@ function initWorkbench() {
 
   document.querySelector('#workbench-apply')?.addEventListener('click', () => {
     if (!importedTheme) return;
-    applyTheme({ ...importedTheme.tokens, _name: importedTheme.name, _dark: importedTheme.dark });
+    applyTheme(previewThemeTokens(importedTheme));
     const name = document.querySelector('#active-theme-name');
     if (name) name.textContent = importedTheme.name;
     const status = document.querySelector('#theme-status');
     if (status) status.textContent = `Imported — ${Object.keys(importedTheme.tokens).length} vars`;
     const grid = document.querySelector('#palette-grid');
     if (grid) grid.innerHTML = renderPalette();
-    setActiveWorkbenchTheme(null, { ...importedTheme.tokens, _name: importedTheme.name, _dark: importedTheme.dark }, importedTheme);
+    setActiveWorkbenchTheme(null, previewThemeTokens(importedTheme), importedTheme);
   });
 
   const downloadImported = (kind) => {
@@ -1183,18 +1183,7 @@ function initWorkbench() {
       const customTheme = activeWorkbenchTheme.customTheme;
       let source;
       if (customTheme) {
-        let parent = {};
-        const extendsId = customTheme.extendsId;
-        if (extendsId === 'com.myrqyry.Colorway') {
-          parent = await loadTheme('Colorway.obt');
-        } else if (extendsId?.startsWith('com.myrqyry.Colorway.')) {
-          const parentFile = 'Colorway-' + extendsId.slice('com.myrqyry.Colorway.'.length).replaceAll('.', '-') + '.ovt';
-          if (!THEMES.some((theme) => theme.file === parentFile)) {
-            throw new Error('Imported theme references an unavailable Colorway parent: ' + extendsId);
-          }
-          parent = await loadTheme(parentFile);
-        }
-        source = { ...parent, ...customTheme.tokens, _name: customTheme.name, _dark: customTheme.dark };
+        source = previewThemeTokens(customTheme);
       } else {
         source = await loadTheme(file);
       }
@@ -1272,14 +1261,14 @@ function initWorkbench() {
 
   document.querySelector('#workbench-lospec-apply')?.addEventListener('click', () => {
     if (!lospecTheme) return;
-    applyTheme({ ...lospecTheme.tokens, _name: lospecTheme.name, _dark: lospecTheme.dark });
+    applyTheme(previewThemeTokens(lospecTheme));
     const name = document.querySelector('#active-theme-name');
     if (name) name.textContent = `Lospec: ${lospecTheme.name}`;
     const status = document.querySelector('#theme-status');
     if (status) status.textContent = 'Generated — ' + Object.keys(lospecTheme.tokens).length + ' vars';
     const grid = document.querySelector('#palette-grid');
     if (grid) grid.innerHTML = renderPalette();
-    setActiveWorkbenchTheme(null, { ...lospecTheme.tokens, _name: lospecTheme.name, _dark: lospecTheme.dark }, lospecTheme);
+    setActiveWorkbenchTheme(null, previewThemeTokens(lospecTheme), lospecTheme);
   });
 
   const downloadLospec = (kind) => {

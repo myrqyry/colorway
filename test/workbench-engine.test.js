@@ -140,3 +140,22 @@ describe('toYamiOVT', () => {
     }
   });
 });
+
+test('Colorway imports rederive stale state tokens against their actual parent and preserve export geometry boundaries', async () => {
+  const { adaptColorwayImport, previewThemeTokens } = await import('../src/theme-workbench.js');
+  const parent = parseOVT(read('Colorway.obt')).vars;
+  const theme = toNormalizedTheme(FIXTURE_TEXT);
+  theme.tokens['--text'] = '#1a1a2e';
+  theme.tokens['--on_button'] = '#1a1a2e';
+  const adapted = adaptColorwayImport(theme, parent);
+  const preview = previewThemeTokens(adapted);
+  const ratio = (await import('../scripts/theme-state-tokens.mjs')).contrast;
+  assert.ok(ratio(preview['--text'],preview['--bg_base']) >= 4.5);
+  assert.ok(ratio(preview['--on_button'],preview['--button_bg']) >= 4.5);
+  assert.equal(preview['--shape_full'],parent['--shape_full']);
+  assert.equal(adapted.tokens['--shape_full'],undefined,'do not flatten base geometry into a variant');
+  assert.equal(adapted.tokens['--primary'],theme.tokens['--primary']);
+  assert.equal(theme.tokens['--text'],'#1a1a2e','original input stays intact');
+  assert.equal(parseOVT(serializeOVT(adapted)).vars['--on_button'],adapted.tokens['--on_button']);
+  assert.equal(preview._name,theme.name);
+});

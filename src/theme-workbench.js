@@ -1,4 +1,5 @@
-import { parseOVT } from './theme-loader.js';
+import { parseOVT, loadColorwayParent } from './theme-loader.js';
+import { stateTokens, legibleInk, resolveAlias, flattenSurface } from '../scripts/theme-state-tokens.mjs';
 import { encodeObsFunctionValue } from './theme-value-codec.js';
 
 export { parseOVT };
@@ -167,7 +168,45 @@ export function downloadThemeText(text, filename) {
 
 export async function importThemeFile(file) {
   const text = await file.text();
-  return toNormalizedTheme(text);
+  return prepareColorwayTheme(toNormalizedTheme(text));
+}
+
+export function previewThemeTokens(theme) {
+  return { ...(theme.previewTokens || theme.tokens), _name: theme.name, _dark: theme.dark };
+}
+
+export function adaptColorwayImport(theme, parent, assets = new Set()) {
+  const tokens = {...theme.tokens};
+  const composed = new Map(Object.entries({...parent, ...tokens}));
+  const put = (key,value) => { tokens[key] = value; composed.set(key,value); };
+  // Correct the ordinary foreground used by native widgets, while preserving
+  // all other imported palette seeds and never mutating the original file.
+  const ink = resolveAlias(composed, '--text');
+  const base = flattenSurface(composed, '--bg_base');
+  const window = flattenSurface(composed, '--bg_window');
+  let corrected;
+  try { corrected = legibleInk(ink, [base,window], 4.5); }
+  catch { corrected = legibleInk(ink, [base], 4.5); }
+  if (corrected !== ink) put('--text', corrected);
+  put('--palette_windowText', legibleInk(corrected,[window],4.5));
+  put('--button_hover_text', legibleInk(corrected,[flattenSurface(composed,'--button_bg_hover')],4.5));
+  Object.assign(tokens, derivePortableStates(Object.fromEntries(composed), assets));
+  return {...theme, tokens, previewTokens: {...parent, ...tokens}};
+}
+
+let assetManifest;
+async function portableAssets() {
+  if (!assetManifest) assetManifest = fetch('/theme-assets.json')
+    .then(r => r.ok ? r.json() : []).then(paths => new Set(Array.isArray(paths) ? paths : []))
+    .catch(() => new Set());
+  return assetManifest;
+}
+
+export async function prepareColorwayTheme(theme) {
+  if (theme.extendsId !== 'com.myrqyry.Colorway' &&
+      !theme.extendsId?.startsWith('com.myrqyry.Colorway.')) return theme;
+  const [parent, assets] = await Promise.all([loadColorwayParent(theme.extendsId), portableAssets()]);
+  return adaptColorwayImport(theme, parent, assets);
 }
 
 // ---- Colour conversion (sRGB ↔ OKLCH, no deps) ----
@@ -228,89 +267,90 @@ function derive(L, C, h, dL, dC) {
 
 // ---- Role assignment ----
 
-const CORE_ROLES = [
-  ['--bg_window', 'bg', 0],
-  ['--bg_base', 'bg', 0],
-  ['--bg_dock', 'bg', 0.02],
-  ['--bg_preview', 'bg', 0.04],
-  ['--bg_hover', 'bg', 0.08],
-  ['--text', 'text', 0],
-  ['--text_light', 'text', 0.04],
-  ['--text_muted', 'text', -0.07],
-  ['--text_inactive', 'text', -0.15],
-  ['--text_disabled', 'text', -0.2],
-  ['--text_inverse', 'inv', 0],
-  ['--primary', 'accent', 0],
-  ['--primary_light', 'accent', 0.05],
-  ['--primary_lighter', 'accent', 0.1],
-  ['--primary_dark', 'accent', -0.05],
-  ['--primary_darker', 'accent', -0.1],
-  ['--input_bg', 'mid', 0],
-  ['--input_bg_hover', 'mid', 0.04],
-  ['--input_border', 'mid', -0.06],
-  ['--input_border_hover', 'accent', 0],
-  ['--button_bg', 'mid', 0.02],
-  ['--button_bg_hover', 'mid', 0.06],
-  ['--button_bg_disabled', 'mid', -0.04],
-  ['--list_item_bg_hover', 'mid', 0.04],
-  ['--border_color', 'mid', -0.04],
-  ['--ico', 'text', 0],
-  ['--ico_selected', 'inv', 0],
-];
-
-const SEMANTIC_ROLES = [
-  ['--warning', 'warm', 0],
-  ['--danger', 'cool', 0],
-  ['--success', 'ok', 0],
-];
+// Runtime variants cannot mint SVG files on the user's disk. Reuse an exact
+// packaged semantic glyph where available; otherwise use the already-packaged
+// contrasting glyph of the same meaning (the border still carries state ink).
+export function derivePortableStates(tokens, assets = new Set()) {
+  const vars = new Map(Object.entries(tokens));
+  const derived = stateTokens(vars);
+  for (const [role, glyph] of [['muted','volume_mute'], ['monitor','headphone'], ['warning','warning']]) {
+    const key = '--cw_mixer_' + role;
+    const path = derived.get(key).slice('url(theme:'.length, -1);
+    if (!assets.has(path)) derived.set(key, derived.get('--cw_icon_' + glyph + '_base'));
+  }
+  return Object.fromEntries(derived);
+}
 
 export function assignRoles(hexes, paletteName) {
-  const normalizedHexes = hexes.map((h) => h.startsWith('#') ? h : `#${h}`);
-  const parsed = normalizedHexes.flatMap((hex) => /^#[0-9a-f]{6}$/i.test(hex) ? [{ hex, ...hexToOklch(hex) }] : []);
+  const colors = [...new Set(hexes.filter(h => typeof h === 'string')
+    .map(h => (h.startsWith('#') ? h : '#' + h).toLowerCase())
+    .filter(h => /^#[0-9a-f]{6}$/i.test(h)))];
+  const parsed = colors.map(hex => ({hex, ...hexToOklch(hex)}));
   if (parsed.length < 2) return null;
 
   const byLightness = parsed.toSorted((a, b) => a.L - b.L);
-  const darkest = byLightness[0];
-  const secondDarkest = byLightness[1];
-  const lightest = byLightness[byLightness.length - 1];
-  const secondLightest = byLightness[byLightness.length - 1];
-  const byChroma = parsed.toSorted((a, b) => b.C - a.C);
-  const mostChroma = byChroma[0];
-
-  const isDark = darkest.L < 0.55;
-  const bg = isDark ? darkest : lightest;
-  const fg = isDark ? lightest : darkest;
-  const accent = mostChroma.hex === bg.hex || mostChroma.hex === fg.hex ? byChroma[1] : mostChroma;
-
-  const pick = (role, offset) => {
-    const { L, C, h } = accent;
-    if (role === 'bg') return isDark ? derive(bg.L, bg.C, bg.h, offset, 0) : derive(bg.L, bg.C, bg.h, -offset, 0);
-    if (role === 'text') return isDark ? derive(fg.L, fg.C, fg.h, offset, 0) : derive(fg.L, fg.C, fg.h, -offset, 0);
-    if (role === 'accent') return derive(accent.L, accent.C, accent.h, offset, 0);
-    if (role === 'mid') {
-      const mL = (bg.L + fg.L) / 2;
-      return derive(mL, Math.min(bg.C, fg.C), bg.h, offset, 0);
-    }
-    if (role === 'inv') {
-      const invL = isDark ? Math.min(1, bg.L + 0.85) : Math.max(0, bg.L - 0.75);
-      return oklchToHex(invL, 0.02, 0);
-    }
-    if (role === 'warm') return derive(accent.L, accent.C, 60, offset, 0);
-    if (role === 'cool') return derive(accent.L, accent.C, 0, offset, 0);
-    if (role === 'ok') return derive(accent.L, accent.C, 140, offset, 0);
-    return bg.hex;
+  const isDark = byLightness[0].L < 0.55;
+  const bg = isDark ? byLightness[0] : byLightness.at(-1);
+  const fg = isDark ? byLightness.at(-1) : byLightness[0];
+  const accent = parsed.filter(c => c.hex !== bg.hex)
+    .toSorted((a,b) => b.C - a.C)[0];
+  // Keep an anchored tonal ladder instead of making controls halfway between
+  // text and background. Bound narrow palettes so either ink polarity remains
+  // readable across raised and recessed surfaces.
+  const baseL = isDark ? Math.min(bg.L, .40) : Math.max(bg.L, .84);
+  const direction = isDark ? 1 : -1;
+  const surface = offset => derive(baseL, bg.C, bg.h, offset * direction, 0);
+  const tokens = {
+    '--bg_window': surface(0), '--bg_base': surface(0),
+    '--bg_dock': surface(.025), '--bg_preview': surface(.045), '--bg_hover': surface(.075),
+    '--input_bg': surface(.045), '--input_bg_hover': surface(.08), '--input_bg_focus': surface(.065),
+    '--button_bg': surface(.035), '--button_bg_hover': surface(.075), '--button_bg_disabled': surface(.02),
+    '--list_item_bg_hover': surface(.08), '--input_border': surface(.115), '--border_color': surface(.12),
+    '--scrollbar_bg': surface(0),
   };
-
-  const tokens = {};
-  for (const [key, role, offset] of CORE_ROLES) {
-    tokens[key] = pick(role, offset);
+  const surfaces = Object.entries(tokens).filter(([k]) =>
+    /^(--bg_|--input_bg|--button_bg|--list_item_bg_hover)/.test(k)).map(([,v]) => v);
+  const text = legibleInk(fg.hex, surfaces, 4.5);
+  const textTone = hexToOklch(text);
+  const textOffset = n => derive(textTone.L, textTone.C, textTone.h, n * direction, 0);
+  const primary = legibleInk(accent.hex, [tokens['--bg_base']], 3);
+  const a = hexToOklch(primary);
+  const accentTone = n => derive(a.L,a.C,a.h,n,0);
+  const onPrimary = legibleInk(bg.hex,[primary],4.5);
+  const status = hue => legibleInk(oklchToHex(Math.max(.36,Math.min(.78,a.L)),
+    Math.max(.12,Math.min(.20,a.C)), hue), [tokens['--bg_base']], 4.5);
+  Object.assign(tokens, {
+    '--text': text,
+    '--text_light': legibleInk(textOffset(.04), surfaces, 4.5),
+    '--text_muted': legibleInk(textOffset(-.10), surfaces, 4.5),
+    '--text_inactive': legibleInk(textOffset(-.18), surfaces, 3),
+    '--text_disabled': legibleInk(textOffset(-.22), surfaces, 3),
+    '--text_inverse': onPrimary, '--ico': text, '--ico_selected': onPrimary,
+    '--primary': primary, '--primary_light': accentTone(.05),
+    '--primary_lighter': accentTone(.1), '--primary_dark': accentTone(-.05),
+    '--primary_darker': accentTone(-.1),
+    '--warning': status(75), '--danger': status(25), '--success': status(145),
+    '--list_item_bg_selected': primary, '--button_bg_down': primary,
+    '--input_border_hover': legibleInk(primary, [tokens['--input_bg']], 3),
+    '--input_border_focus': legibleInk(primary, [tokens['--input_bg_focus']], 3),
+    '--highlight_color': legibleInk(primary, [tokens['--bg_base']], 3),
+    '--button_hover_text': text,
+  });
+  Object.assign(tokens, {
+    '--meter_bg_nom': tokens['--bg_hover'],
+    '--meter_bg_war': tokens['--bg_hover'],
+    '--meter_bg_err': tokens['--bg_hover'],
+    '--meter_fg_nom': tokens['--primary'],
+    '--meter_fg_war': tokens['--warning'],
+    '--meter_fg_err': tokens['--danger'],
+  });
+  const rgb = [1,3,5].map(i => parseInt(primary.slice(i,i+2),16)).join(', ');
+  for (const [key,alpha] of [['--accent_bg_start',.3],['--accent_bg_end',.1],['--focus_glow',.15]]) {
+    tokens[key] = `rgba(${rgb}, ${alpha})`;
   }
-  for (const [key, role, offset] of SEMANTIC_ROLES) {
-    tokens[key] = pick(role, offset);
-  }
+  Object.assign(tokens, derivePortableStates(tokens));
 
   const slug = paletteName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lospec';
-
   return {
     id: `com.myrqyry.Colorway.${slug}`,
     name: paletteName,
@@ -334,7 +374,7 @@ export async function fromLospecPalette(slug) {
   if (!data.colors || !data.colors.length) throw new Error(`Palette "${slug}" has no colors`);
   if (!data.name) data.name = slug;
   const theme = assignRoles(data.colors, data.name);
-  if (!theme) throw new Error(`Palette "${slug}" has fewer than 2 colors`);
-  return theme;
+  if (!theme) throw new Error(`Palette "${slug}" has fewer than 2 distinct colors`);
+  return prepareColorwayTheme(theme);
 }
 

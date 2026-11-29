@@ -1,11 +1,12 @@
 import './obs-preview-actions.css';
-import { applyTheme, loadTheme } from './theme-loader.js';
+import { applyTheme, loadTheme, loadColorwayParent } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import { downloadThemePackage } from './theme-package.js';
 import {
   downloadThemeText,
   importThemeFile,
+  previewThemeTokens,
   serializeOVT,
   toYamiOVT,
 } from './theme-workbench.js';
@@ -98,18 +99,7 @@ async function resolvedAppliedPalette() {
   }
   const theme = appliedExternalTheme?.theme;
   if (!theme) throw new Error('Apply an imported or generated theme before exporting.');
-  let base = {};
-  if (theme.extendsId === 'com.myrqyry.Colorway') {
-    base = await loadTheme('Colorway.obt');
-  } else if (theme.extendsId?.startsWith('com.myrqyry.Colorway.')) {
-    const file = 'Colorway-' + theme.extendsId.slice('com.myrqyry.Colorway.'.length).replaceAll('.', '-') + '.ovt';
-    if (!THEMES.some((t) => t.file === file)) {
-      throw new Error('Missing Colorway parent for imported palette: ' + theme.extendsId);
-    }
-    base = await loadTheme(file);
-  } else if (theme.extendsId) {
-    throw new Error('Unsupported imported parent theme: ' + theme.extendsId);
-  }
+  const base = theme.previewTokens || (theme.extendsId ? await loadColorwayParent(theme.extendsId) : {});
   return {
     source: { ...base, ...theme.tokens, _name: theme.name, _dark: theme.dark },
     sourceOVT: serializeOVT(theme),
@@ -265,7 +255,7 @@ function refreshPaletteGrid() {
 }
 
 function applyExternalTheme(theme, kind = 'imported') {
-  applyTheme({ ...theme.tokens, _name: theme.name, _dark: theme.dark });
+  applyTheme(previewThemeTokens(theme));
   appliedExternalTheme = { kind, theme };
   clearCatalogSelection();
 
@@ -382,6 +372,11 @@ async function importFromSettings(root, file) {
     if (generation !== settingsImportGeneration) return;
     applyExternalTheme(theme, 'imported');
     syncBrand(root);
+  } catch (error) {
+    if (generation === settingsImportGeneration) {
+      const status = root.querySelector('[data-colorway-download-status]');
+      if (status) status.textContent = 'Import failed: ' + error.message;
+    }
   } finally {
     if (generation === settingsImportGeneration && button) {
       button.disabled = false;

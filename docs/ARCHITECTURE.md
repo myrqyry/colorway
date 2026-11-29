@@ -60,8 +60,8 @@ The system is entirely client-side (no server), deployed as a Vite-built static 
 
 1. **Page load**: `renderApp()` renders the shell, including a fixed full-viewport intro overlay (`#colorway-intro`) with a large per-character "Colorway" word (manual char spans, no SplitText). `runIntro()` starts `preloadAllThemes()` (chunks all 166 themes, fetches each `.ovt` from `public/themes/`, parses via `parseOVT()`, resolves inheritance chains, extracts a 6-color palette preview) and the GSAP `playColorwayIntroOpening()` concurrently. Only when both settle (`Promise.all`) does the app prepare the initial random theme under the overlay (`setTheme(initialTheme, { transition: false, animateTitle: false })`), init the workbench, then hand the settled word off into the sticky header title via `handoffColorway()` before `startShuffle()` begins. The handoff lands directly into the final header state; it does not trigger a second title animation.
 2. **Theme selection**: Clicking a theme row calls `setTheme(file, { patternFile })` → `loadTheme(file)` → cache check → `resolveTheme(file)` → fetch raw `.ovt` → `parseOVT()` → recursively resolve `extends:` chain → merge variables → `applyThemeState(file, theme, patternFile)` applies the theme, updates the palette/status, syncs the pattern select (via a dispatched `change` event that also drives the OBS Appearance mirror and ambient generator), and toggles the active theme row. The swap is committed atomically through the View Transition API when available, with a GSAP fade (`crossfadeShowcase`, promise-based) as the fallback; `transition: false` skips animation entirely. After the transition, `animateHeaderColorway()` plays a full per-character 3D turn on the header title; retriggers queue one additional roll rather than snapping an in-flight animation back to its start. The slideshow advances through shuffle bags for both theme and pattern (current pick excluded, `pattern.svg` skipped) so neither repeats until the bag is exhausted. A 12s cadence (`SHUFFLE_MS`) drives it; the circular shuffle button skips to the next theme immediately, the `❚❚` button beside the theme name toggles pause/resume, and a thin linear progress bar (plus the ring) shows time until the next change.
-3. **Import**: Drop a `.ovt` file → `importThemeFile()` → `file.text()` → `toNormalizedTheme()` → `parseOVT()` → preview. "Apply" writes tokens to CSS. "Download" serializes via `serializeOVT()`.
-4. **Lospec generation**: Paste a slug → `fromLospecPalette(slug)` → fetch `https://lospec.com/palette-list/<slug>.json` → `assignRoles()` sorts hexes by OKLCH lightness → maps darkest→bg, lightest→text, most saturated→accent → derives ~30 OBS tokens → preview/download.
+3. **Import**: Drop a `.ovt` file → `importThemeFile()` → `file.text()` → `toNormalizedTheme()` → `parseOVT()` → resolve the actual Colorway parent → rederive surface/state tokens → preview. "Apply" writes the composed preview tokens to CSS. "Download" serializes only the variant overrides via `serializeOVT()`.
+4. **Lospec generation**: Paste a slug → `fromLospecPalette(slug)` → fetch `https://lospec.com/palette-list/<slug>.json` → `assignRoles()` sorts hexes by OKLCH lightness → derives a surface ladder, readable ink and semantic colors → shares the curated state-token generator → composes with the Colorway base for preview/download.
 
 ---
 
@@ -120,7 +120,7 @@ resolveTheme(file):
   5. Resolve `var()` references within the merged map
 ```
 
-The browser-side resolver at `src/theme-workbench.js` uses `parseOVT()` (pure parser, no `var()` resolution) for the imported/Lospec themes since generated themes always emit concrete hex values.
+Colorway imports resolve their actual parent through `loadColorwayParent()` before deriving state tokens. Unknown Colorway parent IDs fail explicitly. The resulting `previewTokens` include inherited geometry and aliases; only `tokens` (variant overrides) are serialized. Imports targeting unrelated theme systems do not receive Colorway-specific state correction.
 
 ---
 
@@ -160,6 +160,7 @@ The shared engine that both the browser UI and any future build pipeline use.
   extendsId: 'com.myrqyry.Colorway',
   tokens:    { '--bg_base': '#1e1e2e', ... },
   sourceFormat: 'colorway' | 'external',
+  previewTokens: { ... }, // prepared Colorway import only; not serialized
 }
 ```
 
@@ -329,45 +330,41 @@ Colors sorted by L (lightness):
 isDark = darkest.L < 0.55
 bg     = isDark ? darkest : lightest      (darkest for dark, lightest for light)
 fg     = isDark ? lightest : darkest      (opposite)
-accent = mostChroma among remaining       (highest saturation, not bg/fg)
+accent = mostChroma excluding bg          (may equal fg for small palettes)
 ```
 
 ### Step 3: Derived Token Generation
 
-Each OBS role is derived from one of the three source colors with OKLCH light/dark offsets:
+The importer anchors a tonal surface ladder to the background seed (dark
+base L capped at 0.40, light base L floored at 0.84). Surface offsets
+move toward the opposite pole in dark/light mode, keeping inputs and
+buttons near the background rather than halfway toward the text.
 
-| Role | Source | L offset | Rationale |
-|---|---|---|---|
-| `--bg_window`, `--bg_base` | bg | 0 | Primary surface |
-| `--bg_dock` | bg | +0.02 | Slightly elevated panel |
-| `--bg_preview` | bg | +0.04 | Preview area |
-| `--bg_hover` | bg | +0.08 | Interactive hover state |
-| `--text` | fg | 0 | Primary text |
-| `--text_light` | fg | +0.04 | Emphasized text |
-| `--text_muted` | fg | -0.07 | Secondary text |
-| `--text_inactive` | fg | -0.15 | Diminished |
-| `--text_disabled` | fg | -0.20 | Lowest contrast |
-| `--text_inverse` | inv | N/A | Near-white on dark, near-black on light |
-| `--primary` | accent | 0 | Main accent |
-| `--primary_light` | accent | +0.05 | Hover/highlight |
-| `--primary_lighter` | accent | +0.10 | Subtle highlight |
-| `--primary_dark` | accent | -0.05 | Pressed state |
-| `--primary_darker` | accent | -0.10 | Strong contrast |
-| `--input_bg` | mid | 0 | Midpoint between bg and fg |
-| `--input_bg_hover` | mid | +0.04 | Hover |
-| `--input_border` | mid | -0.06 | Subtle border |
-| `--input_border_hover` | accent | 0 | Focus indicator |
-| `--button_bg` | mid | +0.02 | Button surface |
-| `--button_bg_hover` | mid | +0.06 | Button hover |
-| `--button_bg_disabled` | mid | -0.04 | Diminished |
-| `--border_color` | mid | -0.04 | Subtle separators |
-| `--warning` | accent | 0, hue=60° | Yellow-orange rotated |
-| `--danger` | accent | 0, hue=0° | Red rotated |
-| `--success` | accent | 0, hue=140° | Green rotated |
+Ordinary, muted and emphasized text are corrected to at least 4.5:1
+against the generated surfaces. Inactive/disabled ink targets 3:1.
+The accent is corrected against the base to 3:1; its inverse ink is
+chosen against the actual accent at 4.5:1. Semantic warning, danger
+and success use distinct hue targets and a minimum chroma even when
+the source is monochromatic.
+
+The same `stateTokens()` implementation used by the curated theme
+sync generates surface-aware control ink, chip colors, meter pairs and
+icon polarities. Runtime variants reuse packaged exact-color mixer
+glyphs when available, otherwise a contrasting packaged glyph of the
+same meaning. This avoids references to nonexistent SVG assets in
+downloaded .ovt files.
 
 ### Step 4: Small Palette Fallback
 
-For palettes with only 2–3 colors, the same derivation system works naturally because all non-source roles are derived by OKLCH offset rather than requiring a distinct color. A 2-color palette produces a functional theme — it just won't have a distinct accent color separate from the text.
+Two distinct valid colors are sufficient. Nearly uniform palettes
+receive expanded tonal contrast and distinct semantic colors. Duplicate
+and malformed entries do not count toward the two-color minimum.
+
+The regression suite exercises 12 targeted edge palettes and 1000
+deterministic mixed-hue palettes. The visible Settings import/export
+smoke verifies inherited preview roles and native variant downloads.
+This is not a guarantee of every native widget state or foreign-theme
+compatibility.
 
 ---
 

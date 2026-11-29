@@ -189,6 +189,54 @@ try {
   assert.equal(JSON.parse(readFileSync(importedFile, 'utf8')).defs.primary, '#eb6f92');
   console.log('PASS visible Settings import exports its applied palette');
 
+  // Sparse, edited OVTs must be composed against the actual parent and
+  // export the same repaired state tokens that the browser applied.
+  const sparse = `@OBSThemeMeta {
+    name: 'Sparse Contrast Fixture';
+    id: 'com.test.SparseContrast';
+    extends: 'com.myrqyry.Colorway';
+    dark: 'true';
+  }
+  @OBSThemeVars {
+    --bg_base: #222222;
+    --text: #222222;
+    --primary: #dd88aa;
+    --on_button: #222222;
+  }`;
+  const importFixture = async source => evaluate(`(() => {
+    const data = new DataTransfer();
+    data.items.add(new File([${JSON.stringify(source)}], 'fixture.ovt', {type:'text/plain'}));
+    const input = document.querySelector('[data-colorway-settings-file]');
+    input.files = data.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  })()`);
+  await importFixture(sparse);
+  await until(()=>evaluate('document.querySelector("#active-theme-name").textContent === "Sparse Contrast Fixture"'), 'sparse Colorway import');
+  const actual = await evaluate(`(() => {
+    const s=getComputedStyle(document.documentElement);
+    const get=k=>s.getPropertyValue(k).trim();
+    return {base:get('--bg_base'), ink:get('--text'), button:get('--on_button'),
+      shape:get('--shape_full'), glyph:get('--cw_mixer_muted'), meter:get('--cw_meter_fill_war')};
+  })()`);
+  assert.equal(actual.base,'#222222');
+  assert.notEqual(actual.ink,actual.base);
+  assert.notEqual(actual.button,'#222222');
+  assert.equal(actual.shape,'999px');
+  assert.match(actual.glyph,/url\("\/icons\/colorway\/mingcute\//);
+  const glyphPath=actual.glyph.match(/url\("([^"]+)"\)/)[1];
+  assert.ok((await fetch('http://127.0.0.1:'+port+glyphPath)).ok,'custom mixer glyph exists');
+  await pointerClick('colorway');
+  const sparseFile = join(profile,'com.test.SparseContrast.ovt');
+  await until(()=>existsSync(sparseFile),'corrected native variant download');
+  const sparseExport=readFileSync(sparseFile,'utf8');
+  assert.ok(sparseExport.includes('--on_button: '+actual.button+';'));
+  assert.ok(sparseExport.includes('--cw_meter_fill_war: '+actual.meter+';'));
+  assert.doesNotMatch(sparseExport,/--shape_full:/);
+  await importFixture(sparse.replace("com.myrqyry.Colorway';","com.myrqyry.Colorway.MissingParent';"));
+  await until(()=>evaluate('document.querySelector("[data-colorway-download-status]").textContent.includes("Unavailable Colorway parent")'),'unavailable parent error');
+  assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Sparse Contrast Fixture');
+  console.log('PASS sparse native variant uses actual parent and exports the repaired roles; missing parent leaves active theme intact');
+
   // The converter cannot build light GTK themes; do not offer an unsupported build.
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-CatppuccinLatte-Blue.ovt"]')+').click()');
   await until(() => evaluate('document.querySelector(".theme-row.active")?.dataset.file === "Colorway-CatppuccinLatte-Blue.ovt"'), 'light theme selection');

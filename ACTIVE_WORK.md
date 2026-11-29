@@ -2,6 +2,30 @@
 # Active Work
 
 
+## Portable palette adaptation (2026-11-29)
+
+**Checkpoint:** Lospec generation uses a bounded tonal surface hierarchy,
+contrast-corrected foregrounds, complementary accent ink and distinct
+semantic hues even for monochrome palettes. Both generated palettes and
+Colorway .ovt imports use the curated state-token engine. Prepared imports
+compose with the verified parent for preview, while downloads contain only
+variant overrides. Runtime mixer glyphs reuse packaged assets rather than
+referencing nonexistent generated SVGs. The original imported file is never
+modified; missing Colorway parents report an error without applying a fallback.
+
+**Evidence:** 799 passing tests, zero failures, one existing network-dependent
+skip; 12 targeted and 1000 deterministic generated palettes; mocked Lospec
+fetch exercises the real preparation flow. Production build and Chromium
+visible Settings import/export smoke passed (including a sparse unreadable
+variant and missing parent). Two generated sparse light/dark palettes loaded
+and rendered at 1280x960 in isolated real OBS sessions.
+
+**Remaining:** Review focus/selection/status mappings and material gradients
+against actual painted surfaces. Imported foreign theme systems and every
+native interaction state remain outside this checkpoint's verified scope.
+The existing hidden Lospec workbench was not exposed or redesigned.
+
+
 ## Surface-aware color correction (2026-11-29)
 
 **Objective:** Preserve palette identity while making foreground, interaction,

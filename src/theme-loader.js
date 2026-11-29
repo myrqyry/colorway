@@ -86,6 +86,8 @@ export function parseOVT(text) {
   const meta = {};
   const vars = {};
 
+  const idMatch = text.match(/\bid:\s*['"]([^'"]+)['"]/);
+  if (idMatch) meta._id = idMatch[1];
   const nameMatch = text.match(/name:\s*['"]([^'"]+)['"]/);
   const darkMatch = text.match(/dark:\s*['"]([^'"]+)['"]/);
   const extendsMatch = text.match(/extends:\s*['"]([^'"]+)['"]/);
@@ -170,13 +172,28 @@ export async function loadTheme(file) {
   return vars;
 }
 
+// Imported variants must use an actual installed/catalog parent; never
+// silently substitute the default palette for an unrecognized theme ID.
+export async function loadColorwayParent(id) {
+  const root = 'com.myrqyry.Colorway';
+  if (id === root) return loadTheme('Colorway.obt');
+  if (!id?.startsWith(root + '.')) throw new Error('Unsupported Colorway parent: ' + id);
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const expected = normalize(id.slice(root.length + 1));
+  const candidates = THEMES.filter(t => normalize(t.file.slice('Colorway-'.length, -'.ovt'.length)) === expected);
+  for (const {file} of candidates) {
+    if ((await loadRaw(file)).meta._id === id) return loadTheme(file);
+  }
+  throw new Error('Unavailable Colorway parent: ' + id);
+}
+
 // OBS resolves `theme:` through its theme-search path. Browsers cannot, so
 // translate only known, packaged assets at the DOM boundary. The .obt/.ovt
 // source and the palette parser retain the original Qt URLs unchanged.
 export function browserThemeAssetValue(value) {
   if (typeof value !== 'string') return value;
   const unquoted = decodeObsFunctionValue(value);
-  const match = unquoted.match(/^url\(theme:((?:icons\/colorway\/mingcute\/(?:normal|selected|status|spin|mixer|zoom)\/[\w-]+\.svg)|(?:patterns\/[\w-]+\.svg))\)$/);
+  const match = unquoted.match(/^url\(theme:((?:icons\/colorway\/mingcute\/(?:normal|selected|status|spin|mixer|zoom)\/[\w-]+\.svg)|(?:icons\/colorway\/plugins\/(?:normal|selected)\/[\w-]+\.svg)|(?:patterns\/[\w-]+\.svg))\)$/);
   return match ? `url("/${match[1]}")` : unquoted;
 }
 
