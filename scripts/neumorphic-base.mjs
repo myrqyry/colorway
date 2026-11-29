@@ -2,8 +2,10 @@ import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
-import {referenceCatalog} from './build-qt-reference-atlas.mjs';
+import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
 import {softTouchVariant} from './soft-touch-material.mjs';
+import {parseOVT} from '../src/theme-loader.js';
+import {resolveAlias,contrast} from './theme-state-tokens.mjs';
 
 const id='com.myrqyry.Colorway';
 const materialId=id+'.Neumorphic';
@@ -16,6 +18,9 @@ const rim=(reverse=false)=>`border-top-color: ${token(reverse?'rimDark':'rimLigh
 const line=(a,b,c,vertical=false)=>`qlineargradient(x1:0,y1:0,x2:${vertical?1:0},y2:${vertical?0:1},stop:0 ${token(a)},stop:0.32 ${token(b)},stop:0.76 ${token(b)},stop:1 ${token(c)})`;
 const raised=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('raisedLight')},stop:0.48 ${token('raisedMid')},stop:0.8 ${token('raisedMid')},stop:1 ${token('raisedDark')})`;
 const well=line('wellDark','wellMid','wellLight');
+const active=line('activeDark','activeMid','activeLight');
+const selectedTab=line('tabLight','tabMid','tabDark');
+const idleTab=line('idleTabDark','idleTabMid','idleTabLight');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
 const thumb=line('thumbLight','thumbMid','thumbDark');
@@ -39,8 +44,14 @@ QToolButton:enabled:!checked:hover:!pressed {
 QPushButton:enabled:pressed, QToolButton:enabled:pressed {
     ${rim(true)}
 }
-QToolButton:enabled:checked:!pressed:!hover {
-    background: ${raised};
+QPushButton:enabled:!flat:pressed,
+QPushButton:enabled:!flat:checked:!hover {
+    background: ${active};
+    color: ${token('activeInk')};
+    ${rim(true)}
+}
+QToolButton:enabled:checked:!pressed:!hover:!focus {
+    background: ${line('raisedDark','raisedMid','raisedLight')};
     color: ${token('ink')};
     border-top-color: var(--primary);
     border-left-color: var(--primary);
@@ -79,7 +90,19 @@ QScrollBar::handle:vertical:enabled:!hover:!pressed,
 QScrollBar::handle:horizontal:enabled:!hover:!pressed {
     background: ${line('scrollLight','scrollMid','scrollDark',true)};
 }
-/* Native selected tab underline, focus and label ink remain untouched. */
+/* Preserve the native underline, focus, icon mapping and tab sizing. */
+QTabBar::tab:selected:enabled:!pressed:!focus {
+    background: ${selectedTab};
+    color: ${token('tabInk')};
+}
+QTabBar::tab:enabled:!selected:!hover:!pressed:!focus {
+    background: ${idleTab};
+    color: ${token('idleTabInk')};
+}
+QTabBar::tab:enabled:pressed {
+    background: ${active};
+    color: ${token('activeInk')};
+}
 QDockWidget::title {
     border-bottom-color: ${token('rimDark')};
 }
@@ -89,6 +112,9 @@ QDockWidget::title {
 const safe={
  raisedLight:'var(--button_bg)',raisedMid:'var(--button_bg)',raisedDark:'var(--button_bg)',
  ink:'var(--on_button)',inputInk:'var(--on_input)',
+ activeInk:'var(--on_primary)',activeLight:'var(--primary)',activeMid:'var(--primary)',activeDark:'var(--primary)',
+ tabInk:'var(--on_panel_accent)',tabLight:'var(--surface1)',tabMid:'var(--surface1)',tabDark:'var(--surface1)',
+ idleTabInk:'var(--on_base_muted)',idleTabLight:'var(--bg_base)',idleTabMid:'var(--bg_base)',idleTabDark:'var(--bg_base)',
  wellDark:'var(--input_bg)',wellMid:'var(--input_bg)',wellLight:'var(--input_bg)',
  rimLight:"'rgba(255, 255, 255, 0.26)'",rimDark:"'rgba(0, 0, 0, 0.42)'",
  trackDark:'var(--bg_base)',trackMid:'var(--button_bg)',trackLight:'var(--input_border)',
@@ -118,11 +144,43 @@ ${declarations(safe)}
 }
 ${material}`;
 }
+// Never change the original ink polarity: fixed SVG icon assets share it.
+function mix(a,b,t){
+ return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+}
+function preserveInk(seed,surface,stops){
+ let result=stops;
+ for(let i=0;i<20;i++){
+   if(result.every(c=>contrast(seed,c)>=4.5))return result;
+   result=result.map(c=>mix(c,surface,.4));
+ }
+ return stops.map(()=>surface);
+}
 export function neumorphicBundle(catalog=referenceCatalog()){
  const bundle=new Map([['Colorway-Neumorphic.obt',materialBase()]]);
  for(const [file,t] of catalog){
    if(!file.endsWith('.ovt'))continue;
    const {roles}=softTouchVariant(file,catalog);
+   const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
+   const color=k=>resolveAlias(vars,k);
+   const dark=parseOVT(t.source).meta._dark;
+   const fit=(ink,seed,mid,keys,stops)=>{
+      roles[ink]=color(seed);
+      const result=preserveInk(roles[ink],color(mid),stops);
+      keys.forEach((key,i)=>roles[key]=result[i]);
+   };
+   fit('ink','--on_button','--button_bg',['raisedLight','raisedMid','raisedDark'],
+       [roles.raisedLight,roles.raisedMid,roles.raisedDark]);
+   fit('inputInk','--on_input','--input_bg',['wellLight','wellMid','wellDark'],
+       [roles.wellLight,roles.wellMid,roles.wellDark]);
+   for(const [prefix,ink,seed,mid] of [
+       ['active','activeInk','--on_primary','--primary'],
+       ['tab','tabInk','--on_panel_accent','--surface1'],
+       ['idleTab','idleTabInk','--on_base_muted','--bg_base']]){
+      const surface=color(mid);
+      fit(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
+          [mix(surface,'#ffffff',dark?.13:.32),surface,mix(surface,'#000000',dark?.22:.12)]);
+   }
    // Preserve the original thumb center and scrollbar semantic colors.
    Object.assign(roles,{thumbMid:'var(--text_bright)',scrollLight:'var(--scrollbar_hover)',
      scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_down)'});

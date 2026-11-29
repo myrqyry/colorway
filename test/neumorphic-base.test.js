@@ -38,3 +38,27 @@ test('drop-in OBT keeps the original identity and tokens and needs no OVT change
  assert.match(modified,/QSlider::groove/);
  assert.equal(dropInBase(cat),modified);
 });
+
+test('material shading preserves existing icon ink and gives tabs and active faces safe relief',()=>{
+ const catalog=referenceCatalog(), bundle=neumorphicBundle(catalog);
+ const base=bundle.get('Colorway-Neumorphic.obt');
+ assert.match(base,/QTabBar::tab:selected:enabled/);
+ assert.match(base,/QTabBar::tab:enabled:!selected/);
+ assert.match(base,/QPushButton:enabled:!flat:pressed/);
+ for(const [file] of catalog){
+  if(!file.endsWith('.ovt'))continue;
+  const original=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
+  const roles=new Map(Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars));
+  for(const [ink,seed,stops] of [
+   ['ink','--on_button',['raisedLight','raisedMid','raisedDark']],
+   ['inputInk','--on_input',['wellLight','wellMid','wellDark']],
+   ['activeInk','--on_primary',['activeLight','activeMid','activeDark']],
+   ['tabInk','--on_panel_accent',['tabLight','tabMid','tabDark']],
+   ['idleTabInk','--on_base_muted',['idleTabLight','idleTabMid','idleTabDark']]
+  ]){
+   const color=resolveAlias(roles,'--cw_soft_'+ink);
+   assert.equal(color.toLowerCase(),resolveAlias(original,seed).toLowerCase(),file+' '+ink);
+   for(const stop of stops)assert.ok(contrast(color,resolveAlias(roles,'--cw_soft_'+stop))>=4.5,file+' '+stop);
+  }
+ }
+});

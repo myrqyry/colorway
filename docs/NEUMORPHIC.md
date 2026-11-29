@@ -47,6 +47,8 @@ an existing Colorway OBT. The side-by-side method is recommended.
 ## Material and limits
 
 - Palette-derived radial highlights and darker edges on native raised controls.
+- Depressed accent faces on active buttons, recessed checked tool buttons, and differentiated selected and idle tab surfaces.
+- Surface shading is attenuated to preserve the original text and fixed SVG icon ink polarity at a minimum 4.5:1 contrast against the tested gradient stops.
 - Recessed input fields, directional pressed rims and checkbox wells.
 - Cross-section grooves and colored inlays on both fader orientations.
 - Softer scrollbar handles and preserved native selected/pressed/focus states.
@@ -63,7 +65,7 @@ preview implementation.
 
 Run `node --test test/neumorphic-base.test.js test/soft-touch-material.test.js`.
 The contracts cover every curated palette, original token preservation,
-generated parent IDs and 4.5:1 button/input face contrast at the gradient stops.
+generated parent IDs, original ink polarity, and 4.5:1 button/input/active/tab face contrast at the gradient stops.
 
 Run `bash scripts/check-neumorphic-native.sh` on Linux with OBS, Xvfb and Qt6
 development headers. The isolated OBS32 probe checks resolved stylesheet
