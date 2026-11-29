@@ -78,3 +78,13 @@ other platforms and all other palettes still need visual qualification.
 | Rosé Pine — Love | Rosé Pine Dawn — Pine |
 | --- | --- |
 | ![Native dark Neumorphic theme](assets/neumorphic-dark.png) | ![Native light Neumorphic theme](assets/neumorphic-light.png) |
+
+## Shared shape language
+
+The ordinary Colorway base owns the shape scale (4px extra-small, 8px
+small, 9px medium, 12px panel, 16px large). The material base imports the
+same radius roles and paint-only menu, dock-title and list rules; existing
+OVTs need no edits. This also works with the previous Colorway parent.
+Connected dropdown and slider segments retain their square joining edges.
+The radii describe painted surfaces; native popup window masks and third-party
+custom painters may still require their own treatment.

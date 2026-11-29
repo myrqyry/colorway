@@ -206,10 +206,21 @@
     --tint_green: 'rgba(74, 222, 128, 0.1)';
     --tint_red: 'rgba(244, 63, 94, 0.1)';
 
+    /* M3 Expressive - Expanded Shape Scale */
+    /* colorway:shape-tokens:start */
+    --shape_xs: 4px;
+    --shape_sm: 8px;
+    --shape_md: 9px;
+    --shape_panel: 12px;
+    --shape_lg: 16px;
+    --shape_xl: 24px;
+    --shape_full: 999px;
+    /* colorway:shape-tokens:end */
+
     /* Material Rounded Corners */
-    --border_radius: 9px;
-    --border_radius_small: 5px;
-    --border_radius_large: 12px;
+    --border_radius: var(--shape_md);
+    --border_radius_small: var(--shape_sm);
+    --border_radius_large: var(--shape_panel);
 
     /* Accessibility Sizing for Sliders (Enlarged and aligned to track height) */
     --slider_groove_thickness: 14px;
@@ -376,14 +387,6 @@
     --on_primary_container: var(--text);
     --secondary_container: var(--surface2);
     --on_secondary_container: var(--text);
-
-    /* M3 Expressive - Expanded Shape Scale */
-    --shape_xs: 3px;
-    --shape_sm: 5px;
-    --shape_md: 9px;
-    --shape_lg: 16px;
-    --shape_xl: 24px;
-    --shape_full: 999px;
 
     /* M3 Expressive - Typography Role Aliases */
     --font_label_size: var(--font_small);
@@ -3878,6 +3881,31 @@ OBSBasicSettings QLineEdit {
 #controlsFrame {
     padding: var(--padding_container);
 }
+
+/* colorway:shape-rules:start */
+QMenu, QMenu > QMenu {
+    border-radius: var(--shape_panel);
+}
+QDockWidget::title {
+    border-top-left-radius: var(--shape_sm);
+    border-top-right-radius: var(--shape_sm);
+}
+/* Keep joined dropdowns and slider segments joined; do not round seams. */
+QTabBar::tab:top {
+    border-top-left-radius: var(--shape_sm);
+    border-top-right-radius: var(--shape_sm);
+}
+QTabBar::tab:bottom {
+    border-bottom-left-radius: var(--shape_sm);
+    border-bottom-right-radius: var(--shape_sm);
+}
+QListWidget, QTreeView, QTableView {
+    border-radius: var(--shape_md);
+}
+QListWidget::item, QTreeView::item {
+    border-radius: var(--shape_sm);
+}
+/* colorway:shape-rules:end */
 
 /* colorway:button-icons:start — generated render-time QPushButton icons */
 QPushButton.icon-plus, QPushButton.icon-plus:hover { background: var(--bg_base); color: var(--text); icon: var(--cw_icon_plus_base); }

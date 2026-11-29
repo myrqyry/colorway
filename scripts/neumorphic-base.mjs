@@ -1,4 +1,4 @@
-import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
+import {mkdirSync,writeFileSync,existsSync,readFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -161,6 +161,15 @@ function insertRoles(source,roles){
 function remapMeta(source){
  return source.replace(/@OBSThemeMeta\s*\{[\s\S]*?\}/,meta=>meta.replace(/((?:id|extends):\s*')com\.myrqyry\.Colorway/g,'$1'+materialId));
 }
+// The root OBT owns the shape scale. Repeat only these paint roles in the
+// separate material base so an older installed parent remains compatible.
+function sharedShapeBlock(kind){
+ const source=readFileSync(join(repo,'themes/Colorway.obt'),'utf8');
+ const start='/* colorway:shape-'+kind+':start */',end='/* colorway:shape-'+kind+':end */';
+ const a=source.indexOf(start),b=source.indexOf(end);
+ if(a<0||b<a)throw Error('Missing shared shape '+kind);
+ return source.slice(a+start.length,b).trim();
+}
 export function materialBase(){
  return `@OBSThemeMeta {
     name: 'Colorway Neumorphic';
@@ -170,9 +179,14 @@ export function materialBase(){
     dark: 'true';
 }
 @OBSThemeVars {
+${sharedShapeBlock("tokens")}
+    --border_radius: var(--shape_md);
+    --border_radius_small: var(--shape_sm);
+    --border_radius_large: var(--shape_panel);
 ${declarations(safe)}
 }
-${material}`;
+${material}
+${sharedShapeBlock("rules")}`;
 }
 // Never change the original ink polarity: fixed SVG icon assets share it.
 function mix(a,b,t){

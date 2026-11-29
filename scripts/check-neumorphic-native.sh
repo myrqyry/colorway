@@ -14,17 +14,20 @@ node scripts/neumorphic-base.mjs --drop-in --output "$root/drop-in"
 c++ -shared -fPIC scripts/obs-screenshot-capture.cpp -o "$root/capture.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 c++ -shared -fPIC test/helpers/obs-qt-style-trace.cpp -o "$root/trace.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 /usr/bin/python3 -c 'import wave,sys; w=wave.open(sys.argv[1],"wb"); w.setparams((1,2,48000,0,"NONE","not compressed")); w.writeframes(bytes(96000)); w.close()' "$root/silence.wav"
-for mode in dark light dropin; do
+modes=(dark light dropin)
+if [[ -n "${NEUMORPHIC_LEGACY_BASE:-}" ]]; then modes+=(legacy); fi
+for mode in "${modes[@]}"; do
  cfg="$root/$mode/config/obs-studio"
  mkdir -p "$cfg/themes" "$root/$mode/home" "$root/$mode/cache" "$root/$mode/data" "$root/$mode/runtime"
  chmod 700 "$root/$mode/runtime"
  cp themes/Colorway.obt themes/Colorway-RosePine-Love.ovt themes/Colorway-RosePineDawn-Pine.ovt "$cfg/themes/"
  cp -a icons patterns "$cfg/themes/"
  case "$mode" in
- dark) theme=com.myrqyry.Colorway.Neumorphic.RosePine.Love; expected='#191724';;
+ dark|legacy) theme=com.myrqyry.Colorway.Neumorphic.RosePine.Love; expected='#191724';;
  light) theme=com.myrqyry.Colorway.Neumorphic.RosePineDawn.Pine; expected='#faf4ed';;
  dropin) theme=com.myrqyry.Colorway.RosePine.Love; expected='#191724';;
  esac
+ if [ "$mode" = legacy ]; then cp "$NEUMORPHIC_LEGACY_BASE" "$cfg/themes/Colorway.obt"; fi
  if [ "$mode" = dropin ]; then
    cp "$root/drop-in/Colorway.obt" "$cfg/themes/Colorway.obt"
    cmp themes/Colorway-RosePine-Love.ovt "$cfg/themes/Colorway-RosePine-Love.ovt"
@@ -46,6 +49,8 @@ qss=Path(sys.argv[1]).read_text()
 layer=qss.split('colorway-soft-touch-v1: shared Neumorphic material for Colorway.',1)[1]
 assert 'qradialgradient' in layer and 'QSlider::groove' in layer
 assert not re.search(r'var\(--[\w-]+\)',layer)
+assert re.search(r'QMenu,\s*QMenu > QMenu\s*\{[^}]*border-radius:\s*12px',qss)
+assert re.search(r'QDockWidget::title\s*\{[^}]*border-top-left-radius:\s*8px',qss)
 if sys.argv[2]=='dropin':
     assert 'rgba(255, 255, 255, 0.26)' in layer
 else:
