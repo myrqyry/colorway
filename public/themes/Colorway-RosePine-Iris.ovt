@@ -87,6 +87,8 @@
     --on_link: #ebbcba;
     --on_scrollbar_down: #9ccfd8;
     --on_list_selected: #464646;
+    --on_status_bright: #ebbcba;
+    --on_mixer_hidden_category: #9ccfd8;
     --chip_bg_secondary: #40495d;
     --chip_fg_secondary: #9ccfd8;
     --on_primary: var(--bg_base);

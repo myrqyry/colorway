@@ -428,6 +428,15 @@
     --on_input_hover: #e0def4;
     --on_input_focus: #e0def4;
     --on_nav_hover: #ffffff;
+    --on_status_text: #e0def4;
+    --on_status_muted: #908caa;
+    --on_status_live: #c4a7e7;
+    --on_status_warning: #f6c177;
+    --on_status_danger: #eb6f92;
+    --on_status_success: #37d247;
+    --on_status_bright: #e0def4;
+    --on_mixer_inactive_name: #908caa;
+    --on_mixer_hidden_category: #907aa9;
     --on_warning_hover: #f6c177;
     --on_success_hover: #37d247;
     --on_mixer_muted: #eb6f92;
@@ -716,23 +725,23 @@
 }
 
 .text-bright {
-    color: var(--primary_light);
+    color: var(--on_status_bright);
 }
 
 .text-muted {
-    color: var(--text_muted);
+    color: var(--on_status_muted);
 }
 
 .text-warning {
-    color: var(--warning);
+    color: var(--on_status_warning);
 }
 
 .text-danger {
-    color: var(--danger);
+    color: var(--on_status_danger);
 }
 
 .text-success {
-    color: var(--success);
+    color: var(--on_status_success);
 }
 
 .frame-notice {
@@ -1209,9 +1218,12 @@ VolumeControl.volume-inactive VolumeMeter {
     background: var(--button_bg_disabled);
 }
 
-VolumeControl.volume-hidden .mixer-name,
+VolumeControl.volume-hidden .mixer-name {
+    color: var(--on_base_muted);
+}
+
 VolumeControl.volume-inactive .mixer-name {
-    color: var(--text_muted);
+    color: var(--on_mixer_inactive_name);
 }
 
 VolumeControl .mixer-category {
@@ -1227,7 +1239,7 @@ VolumeControl.volume-pinned .mixer-category {
 
 VolumeControl.volume-hidden .mixer-category {
     background: var(--bg_base);
-    color: var(--primary_dark);
+    color: var(--on_mixer_hidden_category);
 }
 
 VolumeControl.volume-unassigned .mixer-category {
@@ -3714,6 +3726,7 @@ QAbstractScrollArea {
 
 /* Status Bar Widget Formatting */
 OBSBasicStatusBar {
+    color: var(--on_status_text);
     margin-top: var(--spacing_large);
     border-top: 1px solid var(--border_color);
     background: var(--bg_base);

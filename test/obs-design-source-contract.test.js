@@ -47,9 +47,9 @@ test('MingCute QWidget glyphs use authored inks while status signals remain them
   assert.match(styles, /background-image: var\(--obs-icon\)/);
   assert.match(styles, /\.obs-sim-status-icon\s*\{[^}]*mask: var\(--obs-icon\) center \/ contain no-repeat/s);
   assert.match(styles, /background: currentColor/);
-  assert.match(styles, /--cw-live-primary/);
-  assert.match(styles, /--cw-live-danger/);
-  assert.match(styles, /--cw-live-success/);
+  assert.match(styles, /--on_status_live/);
+  assert.match(styles, /--on_status_danger/);
+  assert.match(styles, /--on_status_success/);
 });
 
 test('reference docs pin provenance and reject mockup-as-spec drift', () => {

@@ -123,6 +123,14 @@
     --on_input: #f0f0f0;
     --on_input_hover: #f0f0f0;
     --on_input_focus: #f0f0f0;
+    --on_status_text: #f0f0f0;
+    --on_status_muted: #888888;
+    --on_status_live: #ffffff;
+    --on_status_warning: #ffd166;
+    --on_status_danger: #ff6b6b;
+    --on_status_bright: #ffb3b3;
+    --on_mixer_inactive_name: #888888;
+    --on_mixer_hidden_category: #cccccc;
     --on_warning_hover: #ffd166;
     --on_mixer_muted: #ff6b6b;
     --on_mixer_warning: #ffd166;

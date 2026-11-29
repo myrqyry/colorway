@@ -97,6 +97,9 @@
     --cw_view_focus_border: #ebbcba;
     --on_section_heading: #ebbcba;
     --on_panel_accent: #ebbcba;
+    --on_status_live: #ebbcba;
+    --on_status_bright: #f6c177;
+    --on_mixer_hidden_category: #eb6f92;
     --cw_live_start: #5c4d58;
     --cw_live_end: #332d3c;
     --cw_live_ink: #ebbcba;

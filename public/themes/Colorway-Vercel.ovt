@@ -126,6 +126,14 @@
     --on_input: #EDEDED;
     --on_input_hover: #EDEDED;
     --on_input_focus: #EDEDED;
+    --on_status_text: #EDEDED;
+    --on_status_muted: #878787;
+    --on_status_live: #0070F3;
+    --on_status_warning: #FFB224;
+    --on_status_danger: #E5484D;
+    --on_status_bright: #52A8FF;
+    --on_mixer_inactive_name: #878787;
+    --on_mixer_hidden_category: #46A758;
     --on_warning_hover: #FFB224;
     --on_mixer_muted: #E5484D;
     --on_mixer_warning: #FFB224;

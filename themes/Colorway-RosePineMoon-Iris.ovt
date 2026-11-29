@@ -93,6 +93,9 @@
     --cw_input_hover_border: #828094;
     --on_panel_disabled: #73708a;
     --on_panel_outline: #737085;
+    --on_status_muted: #908daa;
+    --on_status_bright: #ea9a97;
+    --on_mixer_hidden_category: #9ccfd8;
     --cw_live_start: #584d71;
     --cw_live_end: #393450;
     --cw_live_ink: #d2bded;

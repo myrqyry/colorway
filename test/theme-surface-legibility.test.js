@@ -183,3 +183,28 @@ test('active control labels and state borders are readable over sampled semantic
   }
   assert.equal(failures.length,0,failures.slice(0,12).join('\n')+'\nTotal '+failures.length);
 });
+
+test('standalone status labels are legible across ordinary base, dock and window surfaces', () => {
+  for (const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
+    const map={...base,...vars(file)};
+    for(const role of ['text','muted','live','warning','danger','success','bright']){
+      const ink=resolve(map,'--on_status_'+role);
+      for(const bg of ['--bg_base','--bg_dock','--bg_window'])
+        assert.ok(contrast(ink,resolve(map,bg))>=4.5,file+' '+role+' '+bg);
+    }
+    assert.ok(contrast(resolve(map,'--on_mixer_inactive_name'),resolve(map,'--button_bg_disabled'))>=4.5,file+' inactive mixer name');
+    assert.ok(contrast(resolve(map,'--on_mixer_hidden_category'),resolve(map,'--bg_base'))>=4.5,file+' hidden mixer category');
+  }
+});
+
+test('standalone labels use corrected status roles without overriding tinted InfoChip pairs', () => {
+  const qss=read('themes/Colorway.obt');
+  for(const role of ['muted','warning','danger','success','bright']){
+    assert.ok(qss.includes('.text-'+role+' {\n    color: var(--on_status_'+role+');'),role);
+  }
+  for(const role of ['warning','danger','success'])
+    assert.ok(qss.includes('.bg-'+role+'.text-'+role+' { color: var(--chip_fg_'+role+'); }'),role);
+  const css=read('src/obs-preview.css');
+  assert.ok(css.includes('.obs-sim-status-item[data-state="inactive"] { color: var(--on_status_muted'));
+  assert.ok(css.includes('.obs-sim-record-indicator[data-state="active"] { color: var(--on_status_danger'));
+});

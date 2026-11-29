@@ -50,6 +50,26 @@ function inspect() {
   root.append(probe);
   const expectedInk = getComputedStyle(probe).color;
   probe.remove();
+  const statusRoles = {stream:'--on_status_live',record:'--on_status_danger',network:'--on_status_success'};
+  const readColor = token => {
+    probe.style.color='var('+token+')';
+    root.append(probe);
+    const result=getComputedStyle(probe).color;
+    probe.remove();
+    return result;
+  };
+  const statusColors = () => Object.entries(statusRoles).map(([role,token])=>{
+    const item=document.querySelector('[data-'+role+'-indicator]');
+    const icon=item.querySelector(item.dataset.state==='active'?'.obs-sim-status-icon-active':'.obs-sim-status-icon-inactive');
+    const expected=readColor(item.dataset.state==='active'?token:'--on_status_muted');
+    return {role, state:item.dataset.state, expected, text:getComputedStyle(item.lastElementChild).color, icon:getComputedStyle(icon).backgroundColor};
+  });
+  // Exercise the inactive and active DOM states, even if a previous theme
+  // iteration left the simulated controls active.
+  for(const button of document.querySelectorAll('.obs-sim-control[data-control]')){
+    if(button.getAttribute('aria-pressed')==='true')button.click();
+  }
+  const inactiveStatus=statusColors();
   for (const button of document.querySelectorAll('.obs-sim-control[data-control]')) {
     if (button.getAttribute('aria-pressed') !== 'true') button.click();
   }
@@ -64,7 +84,7 @@ function inspect() {
   return {
     file: document.querySelector('.theme-row.active')?.dataset.file,
     actualAsset, renderedAsset, expectedInk, selectedInk: getComputedStyle(selected).color,
-    pattern, statusMask: getComputedStyle(status).maskImage, controls,
+    pattern, statusMask: getComputedStyle(status).maskImage, controls, inactiveStatus, activeStatus:statusColors(),
     statusActive: [
       document.querySelector('[data-stream-indicator]')?.dataset.state,
       document.querySelector('[data-record-indicator]')?.dataset.state,
@@ -340,6 +360,9 @@ try {
     if (data.selectedInk !== data.expectedInk) fail('QSS selected ink mismatch', data);
     if (data.controls.some((control) => control.border !== control.expectedBorder))
       fail('OBS active-control color mismatch', data);
+    for (const sample of [...data.inactiveStatus,...data.activeStatus]) {
+      if(sample.text!==sample.expected||sample.icon!==sample.expected)fail('Status text/icon role mismatch',sample);
+    }
     if (data.statusActive.some((value) => value !== 'active')) fail('Status states did not react', data);
     console.log('PASS', file, polarity, 'icon, ink, QSS active roles, pattern, statuses');
   }

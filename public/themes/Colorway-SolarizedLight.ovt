@@ -132,6 +132,15 @@
     --on_input_hover: #000000;
     --on_input_focus: #000000;
     --on_nav_hover: #002b36;
+    --on_status_text: #000000;
+    --on_status_muted: #616a6a;
+    --on_status_live: #1e6da5;
+    --on_status_warning: #745800;
+    --on_status_danger: #c52d2a;
+    --on_status_success: #4b5f00;
+    --on_status_bright: #1e746e;
+    --on_mixer_inactive_name: #697373;
+    --on_mixer_hidden_category: #1a6d9e;
     --on_warning_hover: #745800;
     --on_success_hover: #4b5f00;
     --on_mixer_muted: #dc322f;

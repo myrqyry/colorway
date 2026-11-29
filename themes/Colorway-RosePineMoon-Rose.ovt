@@ -103,6 +103,10 @@
     --on_panel_outline: #737085;
     --on_section_heading: #ea9a97;
     --on_panel_accent: #ea9a97;
+    --on_status_muted: #908daa;
+    --on_status_live: #ea9a97;
+    --on_status_bright: #f6c177;
+    --on_mixer_hidden_category: #eb6f92;
     --cw_live_start: #644a59;
     --cw_live_end: #3d3348;
     --cw_live_ink: #f0b6b3;

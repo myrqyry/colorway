@@ -1,6 +1,33 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Standalone feedback and status indicators (2026-11-29)
+
+**Checkpoint:** Seven shared status foregrounds fit base/dock/window
+surfaces at 4.5:1. Generic text classes consume these roles while more
+specific InfoChip background/foreground pairs retain their own ink.
+Inactive mixer names and hidden category labels adapt to their actual
+surfaces. Browser status indicators now share these roles with the
+native palette, and conflicting raw-color important rules are removed.
+The browser status bar uses the native base surface without a pattern
+so its contrast is predictable.
+
+**Evidence:** All 167 base/variant palettes pass the new independent
+surface checks. Actual Qt class and chip cascade probes pass on NOPAL12,
+ScreenBurnMonitor and Latte Blue. Browser runtime checks verify computed
+active/inactive status text and icon colors, including screenshot
+navigation, and all 166 native captures were regenerated. Production
+build and deterministic sync pass. Final suite: 818 passing, zero
+failures, one existing network-dependent skip.
+
+**Remaining:** Seventeen curated variants share live and danger status
+ink (often the same authored red/pink accent), so distinct status icon
+shapes remain important; the roles are independent but not forced to
+different hues. Native OBS timer state transitions, arbitrary patterned
+or plugin-specific backgrounds, pressed/disabled active states and
+filled slider-track thumb contrast are not exhaustively tested.
+No live stream, recording or personal OBS configuration changes.
+
 ## Active control semantic contrast (2026-11-29)
 
 **Checkpoint:** Derive opaque active gradients from authored tints and

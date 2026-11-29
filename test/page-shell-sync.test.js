@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 
 const script = readFileSync(new URL('../src/page-shell-sync.js', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../src/page-shell-sync.css', import.meta.url), 'utf8');
+const previewStyles = readFileSync(new URL('../src/obs-preview.css', import.meta.url), 'utf8');
 const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('Colorway identity lives in the main page header', () => {
@@ -63,8 +64,9 @@ test('page sync loads after preview, product actions, and ambient source', () =>
 });
 
 
-test('streaming and recording timers keep distinct semantic colors', () => {
-  assert.doesNotMatch(styles, /\.obs-sim-status-left \.on\s*\{[\s\S]*--cw-live-danger/s);
-  assert.match(styles, /\.obs-sim-record-indicator \.on\s*\{\s*color: var\(--cw-live-danger, var\(--danger\)\) !important;/s);
-  assert.match(styles, /\.obs-sim-stream-indicator \.on\s*\{\s*color: var\(--cw-live-primary, var\(--primary\)\) !important;/s);
+test('streaming and recording timers keep independent surface-corrected semantic roles', () => {
+  assert.doesNotMatch(previewStyles, /\.obs-sim-status-left \.on\s*\{/);
+  assert.match(previewStyles, /\.obs-sim-record-indicator\[data-state="active"\]\s*\{\s*color: var\(--on_status_danger, var\(--danger\)\)/);
+  assert.match(previewStyles, /\.obs-sim-stream-indicator\[data-state="active"\]\s*\{\s*color: var\(--on_status_live, var\(--primary\)\)/);
+  assert.doesNotMatch(styles, /\.obs-sim-(?:record|stream)-indicator \.on/);
 });

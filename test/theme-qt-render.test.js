@@ -234,3 +234,11 @@ for (const file of ['NOPAL12','ScreenBurnMonitor','CatppuccinLatte-Blue']) {
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for (const file of ['NOPAL12','ScreenBurnMonitor','CatppuccinLatte-Blue']) {
+  test('Qt standalone status labels and tinted chips use separate readable roles: '+file, {skip: !available}, () => {
+    const variant=readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8');
+    const result=probe(base,variant,['status-labels']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

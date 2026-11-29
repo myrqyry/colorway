@@ -928,6 +928,35 @@ if 'text-room' in checks:
     assert all(tabs.visibleText(i) == tabs.tabText(i) for i in range(tabs.count())), 'full tabs restore when widened'
     tabs.close()
 
+if 'status-labels' in checks:
+    # Native generic text classes must coexist with the more specific
+    # InfoChip class pairs. Exercise Qt's actual property-selector cascade.
+    host=QWidget()
+    layout=QVBoxLayout(host)
+    labels=[]
+    for role in ['muted','bright','warning','danger','success']:
+        label=QLabel('Status label')
+        label.setProperty('class',['text-'+role])
+        layout.addWidget(label)
+        labels.append((label,'--on_status_'+role))
+    for role in ['warning','danger','success']:
+        label=QLabel('Chip label')
+        label.setProperty('class',['bg-'+role,'text-'+role])
+        label.setFixedSize(240,28)
+        layout.addWidget(label)
+        labels.append((label,'--chip_fg_'+role))
+    host.show()
+    app.processEvents()
+    for label,expected in labels:
+        actual=label.palette().color(QPalette.ColorRole.WindowText).name()
+        assert actual==QColor(token(expected)).name(), ('status label cascade',expected,actual,token(expected))
+        if expected.startswith('--chip_fg_'):
+            background='--chip_bg_'+expected.removeprefix('--chip_fg_')
+            image=label.grab().toImage()
+            assert image.pixelColor(200,14).name()==QColor(token(background)).name(), (
+                'status chip background',background,image.pixelColor(200,14).name(),token(background))
+    host.close()
+
 if 'semantic-controls' in checks:
     semantic_host=QWidget()
     semantic_host.setFixedSize(280,80)

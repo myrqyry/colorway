@@ -102,6 +102,9 @@
     --on_section_heading: #eb6f92;
     --on_panel_accent: #eb6f92;
     --on_nav_hover: #e0def4;
+    --on_status_live: #eb6f92;
+    --on_status_bright: #ebbcba;
+    --on_mixer_hidden_category: #c4a7e7;
     --cw_live_start: #5c364c;
     --cw_live_end: #332538;
     --cw_live_ink: #f092ac;
