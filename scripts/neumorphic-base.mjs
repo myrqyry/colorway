@@ -24,6 +24,12 @@ const idleTab=line('idleTabDark','idleTabMid','idleTabLight');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
 const thumb=line('thumbLight','thumbMid','thumbDark');
+const scroll=v=>line('scrollLight','scrollMid','scrollDark',v);
+const channel=v=>line('panelDark','panelMid','panelLight',v);
+const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDark':'panelRimLight')};
+    border-left-color: ${token(recessed?'panelRimDark':'panelRimLight')};
+    border-bottom-color: ${token(recessed?'panelRimLight':'panelRimDark')};
+    border-right-color: ${token(recessed?'panelRimLight':'panelRimDark')};`;
 // Colors only. Keep original dimensions, icon state mappings and special
 // source/recording button selectors. Selected/pressed accent fills retain
 // their native ink pairs; directional rims communicate depression.
@@ -86,9 +92,31 @@ QSlider::add-page:vertical:enabled,
 QSlider::sub-page:vertical:enabled { background: ${signal(true)}; }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: ${thumb}; }
-QScrollBar::handle:vertical:enabled:!hover:!pressed,
+/* Recessed panel edges: retain native text, patterns and item backgrounds. */
+QGroupBox:enabled {
+    ${panelRim(false)}
+}
+QListWidget:enabled:!focus, QTreeView:enabled:!focus, QTableView:enabled:!focus {
+    ${panelRim()}
+}
+QListView::item:selected:enabled:!hover:!focus,
+QListWidget::item:selected:enabled:!hover:!focus,
+QTreeView::item:selected:enabled:!hover:!focus,
+SourceTreeItem:selected:enabled:!hover:!focus {
+    background: ${active};
+    color: ${token('activeInk')};
+}
+QScrollBar:vertical:enabled {
+    background: ${channel(true)};
+}
+QScrollBar:horizontal:enabled {
+    background: ${channel(false)};
+}
+QScrollBar::handle:vertical:enabled:!hover:!pressed {
+    background: ${scroll(true)};
+}
 QScrollBar::handle:horizontal:enabled:!hover:!pressed {
-    background: ${line('scrollLight','scrollMid','scrollDark',true)};
+    background: ${scroll(false)};
 }
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
 QTabBar::tab:selected:enabled:!pressed:!focus {
@@ -120,7 +148,9 @@ const safe={
  trackDark:'var(--bg_base)',trackMid:'var(--button_bg)',trackLight:'var(--input_border)',
  signalDark:'var(--primary)',signalMid:'var(--primary)',signalLight:'var(--primary)',
  thumbLight:'var(--text_bright)',thumbMid:'var(--text_bright)',thumbDark:'var(--text_bright)',
- scrollLight:'var(--scrollbar_hover)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_down)'
+ scrollLight:'var(--scrollbar_handle)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_handle)',
+ panelLight:'var(--bg_base)',panelMid:'var(--bg_base)',panelDark:'var(--bg_base)',
+ panelRimLight:"'rgba(255, 255, 255, 0.26)'",panelRimDark:"'rgba(0, 0, 0, 0.42)'"
 };
 const declarations=roles=>Object.entries(roles).map(([key,value])=>'    --cw_soft_'+key+': '+value+';').join('\n');
 function insertRoles(source,roles){
@@ -181,9 +211,18 @@ export function neumorphicBundle(catalog=referenceCatalog()){
       fit(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
           [mix(surface,'#ffffff',dark?.13:.32),surface,mix(surface,'#000000',dark?.22:.12)]);
    }
-   // Preserve the original thumb center and scrollbar semantic colors.
-   Object.assign(roles,{thumbMid:'var(--text_bright)',scrollLight:'var(--scrollbar_hover)',
-     scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_down)'});
+   // Use the idle scrollbar's own hue, not the hover/pressed accent.
+   // Shade across the short axis so the handle reads as a molded rail.
+   const panel=color('--bg_base'), handle=color('--scrollbar_handle');
+   Object.assign(roles,{
+     thumbMid:'var(--text_bright)',
+     scrollMid:handle,scrollLight:mix(handle,'#ffffff',dark?.14:.28),
+     scrollDark:mix(handle,'#000000',dark?.22:.16),
+     panelMid:panel,panelLight:mix(panel,'#ffffff',dark?.07:.20),
+     panelDark:mix(panel,'#000000',dark?.30:.13),
+     panelRimLight:mix(panel,'#ffffff',dark?.18:.50),
+     panelRimDark:mix(panel,'#000000',dark?.42:.23)
+   });
    bundle.set(file.replace(/^Colorway-/,'Colorway-Neumorphic-'),insertRoles(remapMeta(t.source),roles));
  }
  return bundle;

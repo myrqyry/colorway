@@ -51,7 +51,7 @@ an existing Colorway OBT. The side-by-side method is recommended.
 - Surface shading is attenuated to preserve the original text and fixed SVG icon ink polarity at a minimum 4.5:1 contrast against the tested gradient stops.
 - Recessed input fields, directional pressed rims and checkbox wells.
 - Cross-section grooves and colored inlays on both fader orientations.
-- Softer scrollbar handles and preserved native selected/pressed/focus states.
+- Recessed list and tree edges, raised property-group rims, shaded selected rows, and molded scrollbar channels and neutral handles. Scrollbar highlights run across the short axis. Native hover, focus and disabled states retain their existing treatment.
 - Existing Colorway geometry, icon assets, actions and semantic colors remain
   the foundation. The shared Soft Touch marker also activates Aftermarket's
   existing tactile painters when Aftermarket is installed.

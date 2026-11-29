@@ -37,9 +37,14 @@
     --cw_soft_thumbLight: var(--text_bright);
     --cw_soft_thumbMid: var(--text_bright);
     --cw_soft_thumbDark: var(--text_bright);
-    --cw_soft_scrollLight: var(--scrollbar_hover);
+    --cw_soft_scrollLight: var(--scrollbar_handle);
     --cw_soft_scrollMid: var(--scrollbar_handle);
-    --cw_soft_scrollDark: var(--scrollbar_down);
+    --cw_soft_scrollDark: var(--scrollbar_handle);
+    --cw_soft_panelLight: var(--bg_base);
+    --cw_soft_panelMid: var(--bg_base);
+    --cw_soft_panelDark: var(--bg_base);
+    --cw_soft_panelRimLight: 'rgba(255, 255, 255, 0.26)';
+    --cw_soft_panelRimDark: 'rgba(0, 0, 0, 0.42)';
 }
 
 /* colorway-soft-touch-v1: shared Neumorphic material for Colorway. */
@@ -115,9 +120,37 @@ QSlider::add-page:vertical:enabled,
 QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.76 var(--cw_soft_thumbMid),stop:1 var(--cw_soft_thumbDark)); }
-QScrollBar::handle:vertical:enabled:!hover:!pressed,
-QScrollBar::handle:horizontal:enabled:!hover:!pressed {
+/* Recessed panel edges: retain native text, patterns and item backgrounds. */
+QGroupBox:enabled {
+    border-top-color: var(--cw_soft_panelRimLight);
+    border-left-color: var(--cw_soft_panelRimLight);
+    border-bottom-color: var(--cw_soft_panelRimDark);
+    border-right-color: var(--cw_soft_panelRimDark);
+}
+QListWidget:enabled:!focus, QTreeView:enabled:!focus, QTableView:enabled:!focus {
+    border-top-color: var(--cw_soft_panelRimDark);
+    border-left-color: var(--cw_soft_panelRimDark);
+    border-bottom-color: var(--cw_soft_panelRimLight);
+    border-right-color: var(--cw_soft_panelRimLight);
+}
+QListView::item:selected:enabled:!hover:!focus,
+QListWidget::item:selected:enabled:!hover:!focus,
+QTreeView::item:selected:enabled:!hover:!focus,
+SourceTreeItem:selected:enabled:!hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
+    color: var(--cw_soft_activeInk);
+}
+QScrollBar:vertical:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_panelDark),stop:0.32 var(--cw_soft_panelMid),stop:0.76 var(--cw_soft_panelMid),stop:1 var(--cw_soft_panelLight));
+}
+QScrollBar:horizontal:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_panelDark),stop:0.32 var(--cw_soft_panelMid),stop:0.76 var(--cw_soft_panelMid),stop:1 var(--cw_soft_panelLight));
+}
+QScrollBar::handle:vertical:enabled:!hover:!pressed {
     background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_scrollLight),stop:0.32 var(--cw_soft_scrollMid),stop:0.76 var(--cw_soft_scrollMid),stop:1 var(--cw_soft_scrollDark));
+}
+QScrollBar::handle:horizontal:enabled:!hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_scrollLight),stop:0.32 var(--cw_soft_scrollMid),stop:0.76 var(--cw_soft_scrollMid),stop:1 var(--cw_soft_scrollDark));
 }
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
 QTabBar::tab:selected:enabled:!pressed:!focus {

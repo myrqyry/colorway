@@ -62,3 +62,24 @@ test('material shading preserves existing icon ink and gives tabs and active fac
   }
  }
 });
+
+test('panel rims and scrollbar relief follow the material without changing control geometry',()=>{
+ const cat=referenceCatalog(), bundle=neumorphicBundle(cat),base=bundle.get('Colorway-Neumorphic.obt');
+ assert.match(base,/QGroupBox:enabled\s*\{/);
+ assert.match(base,/QListWidget:enabled:!focus/);
+ assert.match(base,/QScrollBar:vertical:enabled\s*\{/);
+ assert.match(base,/QScrollBar::handle:horizontal:enabled:!hover:!pressed\s*\{[^}]*x2:0,y2:1/);
+ assert.match(base,/QScrollBar::handle:vertical:enabled:!hover:!pressed\s*\{[^}]*x2:1,y2:0/);
+ assert.match(base,/QListView::item:selected:enabled:!hover:!focus/);
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const original=new Map(themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
+   const roles=new Map(Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars));
+   for(const [role,seed] of [['scrollMid','--scrollbar_handle'],['panelMid','--bg_base']]){
+     assert.equal(resolveAlias(new Map([...original,...roles]),'--cw_soft_'+role),resolveAlias(original,seed),file+' '+role);
+   }
+   for(const role of ['scrollLight','scrollDark','panelLight','panelDark','panelRimLight','panelRimDark']){
+     assert.match(roles.get('--cw_soft_'+role),/^#[0-9a-f]{6}$/i,file+' '+role);
+   }
+ }
+});
