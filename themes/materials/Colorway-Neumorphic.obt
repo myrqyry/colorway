@@ -119,10 +119,10 @@ QDateTimeEdit:enabled:!focus:!hover {
     border-bottom-color: var(--cw_soft_rimLight);
     border-right-color: var(--cw_soft_rimLight);
 }
-/* A closed selector is a shallow well, not a deep input slot. Keeping
-   its upper face at the neutral input tone eliminates the dark band. */
+/* A shallow, continuous highlight gives the selector a molded face
+   without a dark upper band or abrupt internal gradient stops. */
 QComboBox:enabled:!focus:!hover:!on {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellMid),stop:0.32 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellLight),stop:0.5 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellDark));
     color: var(--cw_soft_inputInk);
     border-color: var(--input_border);
 }

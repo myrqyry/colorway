@@ -20,7 +20,7 @@ for density in ${APPEAR_DENSITIES:--2}; do
  printf '[General]\nFirstRun=true\nConfirmOnExit=false\n[Appearance]\nTheme=com.myrqyry.Colorway.Neumorphic.%s\nFontScale=10\nDensity=%s\n' "$id" "$density" >"$cfg/user.ini"
  timeout 30s xvfb-run -a -s '-screen 0 1600x1000x24' env APPEAR_ROOT="$home" HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_CACHE_HOME="$home/.cache" XDG_DATA_HOME="$home/.local/share" LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 obs --multi --disable-shutdown-check --no-updater >"$home/obs.log" 2>&1
  grep -E 'APPEARCHECK|APPEARDETAIL' "$home/obs.log"
- [[ $(grep -c 'APPEARCHECK .*=[1]$' "$home/obs.log") == 3 ]]
+ [[ $(grep -c 'APPEARCHECK .*=[1]$' "$home/obs.log") == 4 ]]
  ! grep -q 'APPEARCHECK .*=[0]$' "$home/obs.log"
 done
 done

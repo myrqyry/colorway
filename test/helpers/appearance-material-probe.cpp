@@ -31,7 +31,7 @@ static void capture(){
         const auto *group=dialog->findChild<QButtonGroup*>("appearanceDensityButtonGroup");
         QSettings config(qEnvironmentVariable("XDG_CONFIG_HOME")+"/obs-studio/user.ini",QSettings::IniFormat);
         check("density_selection",group&&group->checkedId()==config.value("Appearance/Density").toInt());
-        bool combos=true,buttons=true;
+        bool combos=true,buttons=true,relief=true;
         for(auto *name:{"theme","themeVariant"}){
             auto *w=page->findChild<QComboBox*>(name);
             if(!w||!w->isVisible()){combos=false;continue;}
@@ -41,6 +41,9 @@ static void capture(){
             auto top=im.pixelColor(x,5),mid=im.pixelColor(x,im.height()/2);
             blog(LOG_INFO,"APPEARDETAIL %s size=%dx%d top=%s mid=%s",name,im.width(),im.height(),qPrintable(top.name()),qPrintable(mid.name()));
             combos &= top.lightnessF()>=mid.lightnessF()-.035;
+            // Upper face should have visible relief, not a flat neutral band.
+            const auto lower=im.pixelColor(x,im.height()-6);
+            relief &= top.lightnessF()-lower.lightnessF()>=.012;
         }
         for(int i=1;i<=4;++i){
             auto name=QString("appearanceDensity%1").arg(i);
@@ -60,6 +63,7 @@ static void capture(){
         }
         check("closed_combo_no_dark_band",combos);
         check("density_endcaps",buttons);
+        check("combo_visible_relief",relief);
         dialog->reject();QTimer::singleShot(200,qApp,[]{mainWindow->close();});
     });
 }
