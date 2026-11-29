@@ -21,7 +21,7 @@ export function captureDigest(catalog,file){
       else if(entry.name.endsWith('.svg'))add(path,readFileSync(join(root,path)));
     }
   }
-  walk('icons/colorway/mingcute');walk('patterns');
+  walk('icons/colorway/mingcute');walk('icons/colorway/plugins');walk('patterns');
   add('capture',readFileSync(join(root,'scripts/obs-screenshot-capture.cpp')));
   return hash.digest('hex');
 }
@@ -50,6 +50,7 @@ async function main(){
   const shared=join(temp,'themes');
   mkdirSync(join(shared,'icons/colorway'),{recursive:true});
   cpSync(join(root,'icons/colorway/mingcute'),join(shared,'icons/colorway/mingcute'),{recursive:true});
+  cpSync(join(root,'icons/colorway/plugins'),join(shared,'icons/colorway/plugins'),{recursive:true});
   cpSync(join(root,'patterns'),join(shared,'patterns'),{recursive:true});
   for(const t of catalog.values())writeFileSync(join(shared,t.file),t.source);
   try{

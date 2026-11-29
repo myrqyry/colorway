@@ -576,7 +576,7 @@
   border-radius: 2px;
   background:
     repeating-linear-gradient(to top, transparent 0 7px, rgb(0 0 0 / 32%) 7px 8px),
-    var(--meter_bg_nom, var(--bg_hover));
+    linear-gradient(to top, var(--cw_meter_track_nom, var(--meter_bg_nom, var(--bg_hover))) 0 70%, var(--cw_meter_track_war, var(--meter_bg_nom, var(--bg_hover))) 70% 90%, var(--cw_meter_track_err, var(--meter_bg_nom, var(--bg_hover))) 90% 100%);
 }
 
 .obs-sim-vmeter-fill {
@@ -586,10 +586,12 @@
   left: 0;
   background: linear-gradient(
     to top,
-    var(--meter_fg_nom, var(--primary)) 0 70%,
-    var(--meter_fg_war, var(--warning)) 70% 90%,
-    var(--meter_fg_err, var(--danger)) 90% 100%
+    var(--cw_meter_fill_nom, var(--meter_fg_nom, var(--primary))) 0 70%,
+    var(--cw_meter_fill_war, var(--meter_fg_war, var(--warning))) 70% 90%,
+    var(--cw_meter_fill_err, var(--meter_fg_err, var(--danger))) 90% 100%
   );
+  background-size: 100% calc(100% * 100 / max(1, var(--meter-level, 100)));
+  background-position: center bottom;
 }
 
 .obs-sim-vmeter-peak {

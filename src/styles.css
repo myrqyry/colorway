@@ -724,8 +724,8 @@
 .demo-check input::after {
   content: '';
   width: 8px; height: 5px;
-  border-left: 2px solid var(--text_inverse);
-  border-bottom: 2px solid var(--text_inverse);
+  border-left: 2px solid var(--on_primary, var(--text_inverse));
+  border-bottom: 2px solid var(--on_primary, var(--text_inverse));
   transform: rotate(-45deg) scale(0);
   transform-origin: center;
   transition: transform 0.12s ease;
@@ -734,7 +734,7 @@
 .demo-radio input::after {
   content: '';
   width: 7px; height: 7px; border-radius: 999px;
-  background: var(--text_inverse);
+  background: var(--on_primary, var(--text_inverse));
   transform: scale(0);
   transition: transform 0.12s ease;
 }
@@ -818,7 +818,7 @@
 }
 
 .demo-tab:hover { background: var(--list_item_bg_hover); color: var(--text); }
-.demo-tab.active { background: var(--primary); color: var(--text_inverse); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.demo-tab.active { background: var(--primary); color: var(--on_primary, var(--text_inverse)); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
 
 .mixer-demo { gap: 8px; padding: 8px 12px; }
 
@@ -834,12 +834,14 @@
 
 .mixer-meter {
   height: 4px; border-radius: 2px; overflow: hidden;
-  background: var(--meter_bg_nom);
+  background: linear-gradient(90deg, var(--cw_meter_track_nom, var(--bg_hover)) 0 70%, var(--cw_meter_track_war, var(--bg_hover)) 70% 90%, var(--cw_meter_track_err, var(--bg_hover)) 90% 100%);
 }
 
 .mixer-meter span {
   display: block; height: 100%;
-  background: linear-gradient(90deg, var(--meter_fg_nom), var(--meter_fg_war), var(--meter_fg_err));
+  background: linear-gradient(90deg, var(--cw_meter_fill_nom, var(--meter_fg_nom)) 0 70%, var(--cw_meter_fill_war, var(--meter_fg_war)) 70% 90%, var(--cw_meter_fill_err, var(--meter_fg_err)) 90% 100%);
+  background-size: calc(100% * 100 / max(1, var(--meter-level, 100))) 100%;
+  background-position: left center;
   transition: width 0.3s;
 }
 
@@ -964,7 +966,7 @@
   transition: background-color 0.15s, color 0.15s;
 }
 
-.workbench-btn:hover { background: var(--primary); color: var(--text_inverse); }
+.workbench-btn:hover { background: var(--primary); color: var(--on_primary, var(--text_inverse)); }
 .workbench-btn:disabled { opacity: 0.5; cursor: default; background: transparent; color: var(--text_disabled); border-color: var(--text_disabled); }
 
 .workbench-drop {
@@ -1125,7 +1127,7 @@
 .theme-download-go:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: var(--text_inverse);
+  color: var(--on_primary, var(--text_inverse));
 }
 
 .theme-shuffle {

@@ -10,7 +10,7 @@ const base = parseOVT(read('themes/Colorway.obt'));
 const provenance = JSON.parse(read('data/theme-provenance.json')).themes;
 const required = ['--bg_window', '--bg_base', '--bg_dock', '--bg_hover', '--primary', '--primary_light',
   '--border_color', '--text', '--text_muted', '--text_inverse', '--button_bg', '--meter_fg_nom',
-  '--on_primary', '--on_base'];
+  '--on_primary', '--on_base', '--cw_meter_fill_nom', '--cw_meter_track_nom'];
 const themeId = (source) => source.match(/^\s*id:\s*['"]([^'"]+)['"]/m)?.[1];
 function resolveColor(vars, name, trail = []) {
   if (trail.includes(name)) throw new Error('Theme token cycle: ' + trail.join(' -> ') + ' -> ' + name);

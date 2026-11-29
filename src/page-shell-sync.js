@@ -164,7 +164,10 @@ function syncMixerChannel(slider) {
   const fill = channel.querySelector('.obs-sim-vmeter-fill');
   const peak = channel.querySelector('.obs-sim-vmeter-peak');
   const level = Math.max(0, Math.min(100, value));
-  if (fill) fill.style.height = `${level}%`;
+  if (fill) {
+    fill.style.height = `${level}%`;
+    fill.style.setProperty('--meter-level', String(level));
+  }
   if (peak) peak.style.bottom = `${Math.min(98, level + 4)}%`;
 }
 

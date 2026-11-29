@@ -79,3 +79,50 @@ test('shared Colorway stylesheet consumes the surface-matched text and control t
     assert.ok(body.includes('var(' + token + ')'), `${selector} must use ${token}`);
   }
 });
+
+test('actual Qt palette roles and meter surfaces meet contrast targets across the catalog', () => {
+  const failures = [];
+  for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/', root)).filter(x => x.endsWith('.ovt'))]) {
+    const map = { ...base, ...vars(file) };
+    for (const [fg, bg, minimum] of [
+      ['--palette_buttonText', '--palette_button', 4.5],
+      ['--palette_link', '--palette_base', 4.5],
+      ['--palette_linkVisited', '--palette_base', 4.5],
+      ['--on_primary_container', '--primary_container', 4.5],
+      ['--on_secondary_container', '--secondary_container', 4.5],
+      ['--scrollbar_handle', '--scrollbar_bg', 3],
+      ['--cw_meter_fill_nom', '--cw_meter_track_nom', 3],
+      ['--cw_meter_fill_war', '--cw_meter_track_war', 3],
+      ['--cw_meter_fill_err', '--cw_meter_track_err', 3],
+    ]) {
+      if (!map[fg] || !map[bg]) { failures.push(file + ': missing ' + fg + '/' + bg); continue; }
+      const score = contrast(resolve(map, fg), resolve(map, bg));
+      if (!(score >= minimum)) failures.push(file + ': ' + fg + '/' + bg + ' ' + score.toFixed(2));
+    }
+  }
+  assert.equal(failures.length, 0, failures.slice(0, 20).join('\n') + '\nTotal failures: ' + failures.length);
+});
+
+test('native dock titles and meters consume the corrected surface roles', () => {
+  const qss = read('themes/Colorway.obt');
+  assert.match(qss, /QDockWidget::title\s*\{[^}]*color: var\(--on_panel_accent\)/);
+  for (const [state, role] of [['Nominal','nom'],['Warning','war'],['Error','err']]) {
+    assert.ok(qss.includes('qproperty-background' + state + 'Color: var(--cw_meter_track_' + role + ')'));
+    assert.ok(qss.includes('qproperty-foreground' + state + 'Color: var(--cw_meter_fill_' + role + ')'));
+  }
+});
+
+test('browser meter and accent consumers use the same corrected roles as native OBS', () => {
+  const css = read('src/styles.css');
+  const syncCss = read('src/page-shell-sync.css');
+  for (const role of ['nom','war','err']) {
+    for (const style of [css,syncCss]) {
+      assert.ok(style.includes('var(--cw_meter_fill_' + role + ','), role + ' fill');
+      assert.ok(style.includes('var(--cw_meter_track_' + role + ','), role + ' track');
+    }
+  }
+  assert.ok(!css.includes('color: var(--text_inverse)'));
+  const template = read('obs-companion/preview.template.html');
+  assert.ok(template.includes("'cw_meter_fill_nom':'--meter'"));
+  assert.ok(template.includes("'cw_meter_track_nom':'--meter-track'"));
+});

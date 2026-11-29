@@ -86,7 +86,7 @@ function resolveValue(value, resolvedVars) {
   }
 }
 
-function resolveTheme(file, graph, seen = new Set()) {
+function resolveTheme(file, graph, seen = new Set(), preserveAliases = false) {
   if (seen.has(file)) {
     throw new Error(`cyclic theme inheritance detected for ${file}`);
   }
@@ -106,13 +106,13 @@ function resolveTheme(file, graph, seen = new Set()) {
       throw new Error(`${file} extends unknown theme id ${parentThemeId}`);
     }
 
-    for (const [key, value] of resolveTheme(parentFile, graph, seen)) {
+    for (const [key, value] of resolveTheme(parentFile, graph, seen, preserveAliases)) {
       resolved.set(key, value);
     }
   }
 
   for (const [key, value] of parsed.vars) {
-    resolved.set(key, resolveValue(value, resolved));
+    resolved.set(key, preserveAliases ? value : resolveValue(value, resolved));
   }
 
   return resolved;
@@ -125,7 +125,7 @@ function syncFile(file, graph) {
   const resolved = resolveTheme(file, graph);
   const commentBlock = buildPaletteComment(graph.parsedByFile.get(file).meta.name, resolved);
   const nextText = quoteObsThemeFunctions(injectStateOverrides(injectCommentBlock(sourceText, commentBlock),
-    renderStateOverrides(resolved, graph.parsedByFile.get('Colorway.obt').vars)));
+    renderStateOverrides(resolveTheme(file, graph, new Set(), true), graph.parsedByFile.get('Colorway.obt').vars)));
 
   writeFileSync(sourcePath, nextText);
   writeFileSync(publicPath, nextText);

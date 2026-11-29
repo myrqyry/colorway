@@ -8,7 +8,7 @@
 <style>
 :root { --canvas:#191724; --base:#26233a; --dock:#1f1d2e; --hover:#343044;
 --primary:#c4a7e7; --primary-light:#e0def4; --border:#403d52; --ink:#e0def4;
---muted:#908caa; --inverse:#191724; --button:#26233a; --meter:#c4a7e7;
+--muted:#908caa; --inverse:#191724; --button:#26233a; --meter:#c4a7e7; --meter-track:#26233a;
 --selected:#191724; --tile:none; }
 *{box-sizing:border-box}
 body{margin:0;background:#15151a;color:#e6e3ef;font:13px/1.4 system-ui,"Segoe UI",sans-serif}
@@ -60,7 +60,7 @@ button{cursor:pointer}
 .dock-toolbar{padding:5px 8px;display:flex;gap:8px;font-size:11px;color:var(--muted);border-top:1px solid var(--border)}
 .dock-panel{padding:9px;display:grid;gap:10px}
 .mixer-label{display:flex;justify-content:space-between;font-size:11px}
-.meter{height:7px;background:var(--base);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.meter{height:7px;background:var(--meter-track);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
 .meter>span{height:100%;display:block;background:var(--meter);width:64%;border-radius:10px}
 .meter.alt>span{width:37%}
 .controls{display:flex;gap:5px;flex-wrap:wrap}
@@ -149,7 +149,7 @@ const root = document.documentElement;
 const labels = {'bg_window':'--canvas','bg_base':'--base','bg_dock':'--dock','bg_hover':'--hover',
   'primary':'--primary','primary_light':'--primary-light','border_color':'--border',
   'text':'--ink','text_muted':'--muted','text_inverse':'--inverse',
-  'button_bg':'--button','meter_fg_nom':'--meter','on_primary':'--selected'};
+  'button_bg':'--button','cw_meter_fill_nom':'--meter','cw_meter_track_nom':'--meter-track','on_primary':'--selected'};
 const state={ theme:data.themes.find(x=>x.file==='Colorway-Everforest-Hard.ovt') || data.themes[0],
   pattern:data.patterns[0],filter:'all',query:'',favorites:new Set()};
 try { state.favorites=new Set(JSON.parse(localStorage.getItem('colorway-dock-favorites-v1') || '[]')); } catch {}

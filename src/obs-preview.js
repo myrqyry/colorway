@@ -96,7 +96,7 @@ function mixerChannel(name, level = 72) {
       <div class="obs-sim-vchannel-stage">
         <input class="obs-sim-vfader" type="range" min="0" max="100" value="${Math.max(20, level - 12)}" aria-label="${name} volume">
         <div class="obs-sim-vmeter" aria-label="${name} level meter">
-          <span class="obs-sim-vmeter-fill" style="height:${level}%"></span>
+          <span class="obs-sim-vmeter-fill" style="height:${level}%;--meter-level:${level}"></span>
           <span class="obs-sim-vmeter-peak" style="bottom:${Math.min(level + 5, 96)}%"></span>
         </div>
         <div class="obs-sim-dbscale" aria-hidden="true">

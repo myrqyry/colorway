@@ -378,13 +378,13 @@ function renderApp() {
           <div class="card-body mixer-demo">
             <div class="mixer-row">
               <div class="mixer-name">Desktop Audio</div>
-              <div class="mixer-meter"><span style="width:72%"></span></div>
+              <div class="mixer-meter"><span style="width:72%;--meter-level:72"></span></div>
               <input class="mixer-slider-mini" type="range" value="72" style="--slider-pct:72%" name="mixer-desktop" aria-label="Desktop Audio volume" />
               <button class="mixer-mute" type="button" aria-label="Mute Desktop Audio">M</button>
             </div>
             <div class="mixer-row">
               <div class="mixer-name">Mic/Aux</div>
-              <div class="mixer-meter"><span style="width:48%"></span></div>
+              <div class="mixer-meter"><span style="width:48%;--meter-level:48"></span></div>
               <input class="mixer-slider-mini" type="range" value="48" style="--slider-pct:48%" name="mixer-mic" aria-label="Mic/Aux volume" />
               <button class="mixer-mute" type="button" aria-label="Mute Mic/Aux">M</button>
             </div>
@@ -947,6 +947,7 @@ document.querySelectorAll('.demo-slider, .mixer-slider-mini').forEach((slider) =
       const muteBtn = row?.querySelector('.mixer-mute');
       if (meter) {
         meter.style.width = `${slider.value}%`;
+        meter.style.setProperty('--meter-level', slider.value);
       }
       if (slider.value > 0 && muteBtn?.classList.contains('muted')) {
         muteBtn.click();
@@ -964,7 +965,7 @@ document.querySelectorAll('.mixer-mute').forEach((btn) => {
     if (btn.classList.contains('muted')) {
       btn.style.setProperty('background', 'var(--danger)');
       btn.style.setProperty('color', 'var(--text_light)');
-      if (meter) meter.style.width = '0%';
+      if (meter) { meter.style.width = '0%'; meter.style.setProperty('--meter-level', '0'); }
       if (slider) {
         slider.dataset.prevVal = slider.value;
         slider.value = 0;
@@ -977,7 +978,7 @@ document.querySelectorAll('.mixer-mute').forEach((btn) => {
         const prev = slider.dataset.prevVal || '72';
         slider.value = prev;
         slider.style.setProperty('--slider-pct', `${prev}%`);
-        if (meter) meter.style.width = `${prev}%`;
+        if (meter) { meter.style.width = `${prev}%`; meter.style.setProperty('--meter-level', prev); }
       }
     }
   });

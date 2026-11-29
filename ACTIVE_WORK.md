@@ -1,6 +1,33 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+
+## Surface-aware color correction (2026-11-29)
+
+**Objective:** Preserve palette identity while making foreground, interaction,
+and meter roles legible on their actual surfaces across the shipped catalog.
+
+**Checkpoint:** State-token derivation now resolves aliases after inherited
+variant overrides. Corrected scrollbar states, Qt button/link roles, container
+and dock-heading ink, meter ticks, and separate nominal/warning/error meter
+track/fill pairs. Browser and offline companion consume corrected roles; meter
+zones use full-scale positions rather than stretching with the filled level.
+The isolated OBS screenshot builder includes and hashes plugin icon assets.
+All 166 native screenshot previews were regenerated. Authored palette seeds
+and historical palette comments were preserved.
+
+**Evidence:** 795 passing tests, zero failures, one existing network-dependent
+skip; production build and Chromium replica-reference parity passed; repeated
+theme sync leaves the generated theme diff unchanged. Contrast checks cover
+all 167 shipped configurations (166 variants plus base), using 4.5:1 for
+ordinary ink and 3:1 for meter/scrollbar contrast.
+
+**Remaining:** Extend the same resolved-role derivation to arbitrary imports
+and edits; audit focus, selection, and semantic status states against their
+actual rendered surfaces, including translucent/patterned backgrounds and
+plugin-specific controls. Native screenshots are one fixed fixture per theme,
+not exhaustive state or accessibility verification.
+
 ## Screenshot-calibrated interactive replica (2026-11-19)
 
 **Objective:** Improve the existing browser replica against actual OBS

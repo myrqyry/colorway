@@ -77,6 +77,14 @@ export function legibleInk(preferred, surfaces, minimum) {
 
 export const LEGIBILITY_ROLES = [
   ['--on_panel', '--text', ['--bg_dock'], 4.5],
+  ['--on_link', '--primary_light', ['--bg_base'], 4.5],
+  ['--on_link_visited', '--primary', ['--bg_base'], 4.5],
+  ['--on_scrollbar', '--border_color', ['--scrollbar_bg'], 3],
+  ['--on_scrollbar_hover', '--primary', ['--scrollbar_bg'], 3],
+  ['--on_scrollbar_down', '--primary_dark', ['--scrollbar_bg'], 3],
+  ['--on_meter_tick', '--text_light', ['--bg_base'], 4.5],
+  ['--on_meter_tick_minor', '--text_disabled', ['--bg_base'], 3],
+
   ['--on_panel_muted', '--text_muted', ['--bg_dock'], 4.5],
   ['--on_base_muted', '--text_muted', ['--bg_base'], 4.5],
   ['--on_preview_muted', '--text_muted', ['--bg_preview'], 4.5],
@@ -113,6 +121,18 @@ export function stateTokens(vars) {
   for (const [name, foreground, backgrounds, minimum] of LEGIBILITY_ROLES) {
     tokens.set(name, legibleInk(resolveAlias(vars, foreground),
       backgrounds.map((key) => flattenSurface(vars, key)), minimum));
+  }
+  // Meter track seeds often equal their fill seeds. Keep authored pairs
+  // when usable; otherwise recess the track into the channel surface and
+  // correct only the rendered fill. Never rewrite the palette seeds.
+  for (const role of ['nom', 'war', 'err']) {
+    const seed = flattenSurface(vars, `--meter_fg_${role}`);
+    let track = flattenSurface(vars, `--meter_bg_${role}`);
+    if (contrast(seed, track) < 3) {
+      track = mixHex(flattenSurface(vars, '--bg_base'), track, 0.15);
+    }
+    tokens.set(`--cw_meter_track_${role}`, track);
+    tokens.set(`--cw_meter_fill_${role}`, legibleInk(seed, [track], 3));
   }
   // OBS 33 InfoChip status classes need palette-specific tinted containers and
   // readable labels. Derive both together; widget QSS cannot do color mixing.
