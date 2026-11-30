@@ -450,6 +450,12 @@
     --cw_recording_end: #191724;
     --cw_recording_ink: #eb6f92;
     --cw_recording_hover_border: #eb6f92;
+    --cw_source_hover: #282436;
+    --cw_source_selected: #3f374f;
+    --cw_source_selected_hover: #4c425f;
+    --on_source_row: #e0def4;
+    --on_source_muted: #b5b2c6;
+    --cw_source_outline: #c4a7e7;
     --cw_meter_track_nom: #26233a;
     --cw_meter_fill_nom: #c4a7e7;
     --cw_meter_track_war: #3a3130;
@@ -1125,7 +1131,7 @@ VolumeControl #volLabel {
     padding: var(--padding_base) 0px var(--padding_base);
     text-align: center;
     font-size: var(--font_small);
-    color: var(--text_muted);
+    color: var(--on_status_text);
 }
 
 /* Horizontal Mixer */
@@ -2678,7 +2684,7 @@ QSlider::add-page:vertical {
 }
 
 QSlider::sub-page:vertical {
-    background: var(--primary);
+    background: var(--button_bg);
     width: var(--slider_groove_thickness);
     border-radius: var(--slider_groove_radius);
 }
@@ -3626,6 +3632,30 @@ SourceTreeItem:selected:hover {
     background: var(--primary_light);
     border: 1px solid var(--primary_lighter);
     color: var(--on_primary_hover);
+}
+
+/* Native SourceTree index widgets do not receive the delegate's selected
+   state. Keep their ordinary text and fixed icon polarity readable on
+   a tinted selection, independently of the generic selected list ink. */
+SourceTreeItem QLabel {
+    color: var(--on_source_row);
+}
+SourceTreeItem QLabel.text-muted {
+    color: var(--on_source_muted);
+}
+#sources::item:hover:!selected {
+    background: var(--cw_source_hover);
+    color: var(--on_source_row);
+}
+#sources::item:selected {
+    background: var(--cw_source_selected);
+    border: 1px solid var(--cw_source_outline);
+    color: var(--on_source_row);
+}
+#sources::item:selected:hover {
+    background: var(--cw_source_selected_hover);
+    border-color: var(--cw_source_outline);
+    color: var(--on_source_row);
 }
 
 QListView::item:disabled,

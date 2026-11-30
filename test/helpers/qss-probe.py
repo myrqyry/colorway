@@ -1122,6 +1122,25 @@ if 'material-rails' in checks:
     assert ratio(thumb,track)>=3, ('painted thumb contrast',thumb.name(),track.name(),ratio(thumb,track))
     slider.close()
 
+    slider = QSlider(Qt.Orientation.Vertical)
+    slider.setRange(0,100)
+    slider.setFixedSize(28,350)
+    slider.setValue(50)
+    slider.show()
+    slider.clearFocus()
+    slider.setAttribute(Qt.WidgetAttribute.WA_UnderMouse,False)
+    app.processEvents()
+    option=QStyleOptionSlider()
+    slider.initStyleOption(option)
+    groove=slider.style().subControlRect(QStyle.ComplexControl.CC_Slider,option,QStyle.SubControl.SC_SliderGroove,slider)
+    img=slider.grab().toImage()
+    x=groove.center().x()
+    upper=img.pixelColor(x,groove.top()+groove.height()//4)
+    lower=img.pixelColor(x,groove.top()+3*groove.height()//4)
+    assert ratio(upper,lower)>=3, ('vertical slider filled/unfilled',upper.name(),lower.name(),ratio(upper,lower))
+    assert ratio(lower,QColor(token('--cw_soft_signalMid')))<1.1, ('vertical slider lower segment must be filled',lower.name())
+    slider.close()
+
 print(json.dumps({'qt': 'passed', 'icon_states': ['normal', 'pressed', 'checked', 'checked-hover', 'checked-tool'],
                   'combo_focus_border': border, 'scroll_page': page_color,
                   'group_frame_top': frame.top()}))

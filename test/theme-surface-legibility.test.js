@@ -208,3 +208,20 @@ test('standalone labels use corrected status roles without overriding tinted Inf
   assert.ok(css.includes('.obs-sim-status-item[data-state="inactive"] { color: var(--on_status_muted'));
   assert.ok(css.includes('.obs-sim-record-indicator[data-state="active"] { color: var(--on_status_danger'));
 });
+
+test('native source rows keep one readable label ink on quiet and selected surfaces',()=>{
+ for(const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]){
+   const map={...base,...vars(file)};
+   const ink=resolve(map,'--on_source_row');
+   const glyph=resolve(map,'--cw_icon_source_color_base').includes('/normal/')?'#e0def4':'#191724';
+   for(const key of ['--bg_base','--cw_source_hover','--cw_source_selected','--cw_source_selected_hover']){
+     const surface=resolve(map,key);
+     assert.ok(contrast(ink,surface)>=4.5,file+' '+key+' label');
+     assert.ok(contrast(glyph,surface)>=3,file+' '+key+' icon');
+   }
+   for(const key of ['--cw_source_selected','--cw_source_selected_hover']){
+     assert.ok(contrast(resolve(map,'--cw_source_outline'),resolve(map,key))>=3,file+' '+key+' outline');
+   }
+   assert.notEqual(resolve(map,'--cw_source_selected'),resolve(map,'--bg_base'),file+' selected tint');
+ }
+});

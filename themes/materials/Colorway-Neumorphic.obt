@@ -262,27 +262,16 @@ QSlider::groove:vertical:enabled,
 #vVolumeWidgets VolumeControl QSlider::groove:vertical:enabled {
     background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight));
 }
-QSlider::add-page:vertical:enabled,
-QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
+QSlider::add-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
+QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight)); }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.76 var(--cw_soft_thumbMid),stop:1 var(--cw_soft_thumbDark)); }
 QSlider::handle:horizontal:enabled:hover:!pressed,
 QSlider::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_thumbHover); }
 QSlider::handle:horizontal:enabled:pressed,
 QSlider::handle:vertical:enabled:pressed { background: var(--cw_soft_thumbPressed); }
-/* Recessed panel edges: retain native text, patterns and item backgrounds. */
-QGroupBox:enabled {
-    border-top-color: var(--cw_soft_panelRimLight);
-    border-left-color: var(--cw_soft_panelRimLight);
-    border-bottom-color: var(--cw_soft_panelRimDark);
-    border-right-color: var(--cw_soft_panelRimDark);
-}
-QListWidget:enabled:!focus, QTreeView:enabled:!focus, QTableView:enabled:!focus {
-    border-top-color: var(--cw_soft_panelRimDark);
-    border-left-color: var(--cw_soft_panelRimDark);
-    border-bottom-color: var(--cw_soft_panelRimLight);
-    border-right-color: var(--cw_soft_panelRimLight);
-}
+/* Content planes retain the quiet native structural border. Save relief
+   for actual controls, selected objects, and inset tracks. */
 QListView::item:selected:enabled:!hover:!focus,
 QListWidget::item:selected:enabled:!hover:!focus,
 QTreeView::item:selected:enabled:!hover:!focus,
@@ -312,7 +301,7 @@ QTabBar::tab:selected:enabled:!pressed:!focus {
     color: var(--cw_soft_tabInk);
 }
 QTabBar::tab:enabled:!selected:!hover:!pressed:!focus {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_idleTabDark),stop:0.32 var(--cw_soft_idleTabMid),stop:0.76 var(--cw_soft_idleTabMid),stop:1 var(--cw_soft_idleTabLight));
+    background: var(--cw_soft_idleTabMid);
     color: var(--cw_soft_idleTabInk);
 }
 QTabBar::tab:enabled:pressed {

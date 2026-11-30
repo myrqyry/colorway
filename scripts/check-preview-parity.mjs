@@ -58,6 +58,15 @@ function inspect() {
     probe.remove();
     return result;
   };
+  const sourceSelected = document.querySelector('.obs-sim-list-row[data-source-row].selected');
+  const sourceColors = {
+    ink: getComputedStyle(sourceSelected).color,
+    expectedInk: readColor('--on_source_row'),
+    background: getComputedStyle(sourceSelected).backgroundColor,
+    expectedBackground: readColor('--cw_source_selected'),
+    db: getComputedStyle(document.querySelector('.obs-sim-vchannel-db')).color,
+    expectedDb: readColor('--on_status_text'),
+  };
   const statusColors = () => Object.entries(statusRoles).map(([role,token])=>{
     const item=document.querySelector('[data-'+role+'-indicator]');
     const icon=item.querySelector(item.dataset.state==='active'?'.obs-sim-status-icon-active':'.obs-sim-status-icon-inactive');
@@ -83,7 +92,7 @@ function inspect() {
   });
   return {
     file: document.querySelector('.theme-row.active')?.dataset.file,
-    actualAsset, renderedAsset, expectedInk, selectedInk: getComputedStyle(selected).color,
+    sourceColors, actualAsset, renderedAsset, expectedInk, selectedInk: getComputedStyle(selected).color,
     pattern, statusMask: getComputedStyle(status).maskImage, controls, inactiveStatus, activeStatus:statusColors(),
     statusActive: [
       document.querySelector('[data-stream-indicator]')?.dataset.state,
@@ -358,6 +367,8 @@ try {
     if (!data.pattern.includes('/patterns/') || !data.statusMask.includes('/mingcute/status/'))
       fail('Pattern or semantic status asset is missing', data);
     if (data.selectedInk !== data.expectedInk) fail('QSS selected ink mismatch', data);
+    const sc=data.sourceColors;
+    if(sc.ink!==sc.expectedInk||sc.background!==sc.expectedBackground||sc.db!==sc.expectedDb)fail('Source selection/gain role mismatch',sc);
     if (data.controls.some((control) => control.border !== control.expectedBorder))
       fail('OBS active-control color mismatch', data);
     for (const sample of [...data.inactiveStatus,...data.activeStatus]) {

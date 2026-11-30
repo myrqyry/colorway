@@ -189,6 +189,40 @@ export function stateTokens(vars) {
     tokens.set('--cw_'+role+'_ink',ink);
     tokens.set('--cw_'+role+'_hover_border',legibleInk(seed,[hover],3));
   }
+  // SourceTree uses transparent index widgets with persistent base-polarity
+  // artwork and labels over a delegate-painted selection. Keep one readable
+  // ink across states and carry the accent into a quiet container instead.
+  const sourceAccent=flattenSurface(vars,'--primary');
+  const sourceSeed=resolveAlias(vars,'--text');
+  const sourceInk=legibleInk(sourceSeed,[base],4.5);
+  const pole=contrast('#ffffff',base)>contrast('#000000',base)?'#ffffff':'#000000';
+  const baseInk=contrast(sourceSeed,base)>=4.5?sourceSeed:pole;
+  const glyphs=['#e0def4','#191724'];
+  const sourceGlyph=glyphs.filter(c=>contrast(c,base)>=3)
+    .sort((a,b)=>contrast(a,baseInk)-contrast(b,baseInk))[0]
+    ??glyphs.sort((a,b)=>contrast(b,base)-contrast(a,base))[0];
+  // Preserve a common readable polarity even for imported midtone palettes.
+  const tintSource=(amount)=>{
+    let target=sourceAccent;
+    if(contrast(target,base)<1.08)target=pole;
+    const passes=c=>contrast(sourceGlyph,c)>=3&&contrast(pole,c)>=4.5;
+    let surface=mixHex(base,target,amount);
+    for(let i=0;i<24&&!passes(surface);i++)surface=mixHex(surface,base,.4);
+    if(!passes(surface)||surface===base){
+      const away=pole==='#ffffff'?'#000000':'#ffffff';
+      const alternative=mixHex(base,away,amount);
+      surface=passes(alternative)?alternative:base;
+    }
+    return surface;
+  };
+  const sourceHover=tintSource(.09),selected=tintSource(.22),selectedHover=tintSource(.30);
+  const sourceSurfaces=[base,sourceHover,selected,selectedHover];
+  tokens.set('--cw_source_hover',sourceHover);
+  tokens.set('--cw_source_selected',selected);
+  tokens.set('--cw_source_selected_hover',selectedHover);
+  tokens.set('--on_source_row',legibleInk(sourceInk,sourceSurfaces,4.5));
+  tokens.set('--on_source_muted',legibleInk(resolveAlias(vars,'--text_muted'),sourceSurfaces,4.5));
+  tokens.set('--cw_source_outline',legibleInk(sourceAccent,sourceSurfaces,3));
   // Meter track seeds often equal their fill seeds. Keep authored pairs
   // when usable; otherwise recess the track into the channel surface and
   // correct only the rendered fill. Never rewrite the palette seeds.

@@ -109,6 +109,11 @@
     --cw_live_end: #212638;
     --cw_live_ink: #77a4b5;
     --cw_live_hover_border: #357791;
+    --cw_source_hover: #1b1f2e;
+    --cw_source_selected: #1e2b3c;
+    --cw_source_selected_hover: #203344;
+    --on_source_muted: #9995b1;
+    --cw_source_outline: #45819a;
     --cw_meter_track_nom: #1b1927;
     --cw_meter_fill_nom: #31748f;
     --chip_bg_primary: #28354d;

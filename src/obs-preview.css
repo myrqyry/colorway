@@ -544,7 +544,7 @@
 }
 
 .obs-sim-vchannel-db {
-  color: var(--text_muted);
+  color: var(--on_status_text, var(--text));
   font-size: 8px;
 }
 

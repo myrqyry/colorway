@@ -64,10 +64,11 @@ test('material shading preserves existing icon ink and gives tabs and active fac
  }
 });
 
-test('panel rims and scrollbar relief follow the material without changing control geometry',()=>{
+test('quiet structural panels and scrollbar relief preserve control geometry',()=>{
  const cat=referenceCatalog(), bundle=neumorphicBundle(cat),base=bundle.get('Colorway-Neumorphic.obt');
- assert.match(base,/QGroupBox:enabled\s*\{/);
- assert.match(base,/QListWidget:enabled:!focus/);
+ assert.doesNotMatch(base,/QGroupBox:enabled\s*\{/);
+ assert.doesNotMatch(base,/QListWidget:enabled:!focus/);
+ assert.match(base,/QTabBar::tab:enabled:!selected:!hover:!pressed:!focus\s*\{\s*background: var\(--cw_soft_idleTabMid\)/);
  assert.match(base,/QScrollBar:vertical:enabled\s*\{/);
  assert.match(base,/QScrollBar::handle:horizontal:enabled:!hover:!pressed\s*\{[^}]*x2:0,y2:1/);
  assert.match(base,/QScrollBar::handle:vertical:enabled:!hover:!pressed\s*\{[^}]*x2:1,y2:0/);

@@ -6,6 +6,10 @@
 #include <QTimer>
 #include <QFile>
 #include <QCheckBox>
+#include <QLabel>
+#include <QAbstractItemView>
+#include <QItemSelectionModel>
+#include <QTextStream>
 #include <QDockWidget>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -14,6 +18,7 @@
 #include <QCursor>
 #include <dlfcn.h>
 #include <cstdlib>
+#include <cmath>
 
 static void addFixture() {
   using GetScene = void *(*)();
@@ -102,6 +107,48 @@ static void capture() {
      qss.contains(QRegularExpression("var\\(--[A-Za-z0-9_]+\\)")) || visibleIndicators<2){
     qWarning("Capture theme validation failed: refs=%d indicators=%d",icons,visibleIndicators);
     qApp->exit(4);return;
+  }
+  if (!qgetenv("COLORWAY_SELECTION_CAPTURE").isEmpty()) {
+    QFile report(path+".selection");
+    if(!report.open(QIODevice::WriteOnly|QIODevice::Text)){qApp->exit(7);return;}
+    QTextStream out(&report);
+    auto lum=[](QColor c){
+      auto lin=[](double v){return v<=.04045?v/12.92:std::pow((v+.055)/1.055,2.4);};
+      return .2126*lin(c.redF())+.7152*lin(c.greenF())+.0722*lin(c.blueF());
+    };
+    auto ratio=[&](QColor a,QColor b){const auto x=lum(a),y=lum(b);return (qMax(x,y)+.05)/(qMin(x,y)+.05);};
+    bool passed=false;
+    for(auto *view:main->findChildren<QAbstractItemView*>()){
+      if(!view->inherits("SourceTree")||!view->model()||view->model()->rowCount()<2)continue;
+      const auto index=view->model()->index(0,0),other=view->model()->index(1,0);
+      view->selectionModel()->setCurrentIndex(index,QItemSelectionModel::ClearAndSelect|QItemSelectionModel::Rows);
+      view->setFocus();qApp->processEvents();
+      auto *selected=view->indexWidget(index);
+      auto *unselected=view->indexWidget(other);
+      if(!selected||!unselected||!view->selectionModel()->isSelected(index))continue;
+      const auto image=main->screen()->grabWindow(main->winId()).toImage();
+      auto backing=[&](QWidget *row){
+        return image.pixelColor(row->mapTo(main,QPoint(row->width()*2/3,row->height()/2)));
+      };
+      const auto bg=backing(selected),idle=backing(unselected);
+      passed=bg!=idle;
+      for(auto *row:{selected,unselected}){
+        bool found=false;
+        for(auto *label:row->findChildren<QLabel*>()){
+          if(label->text().isEmpty())continue;
+          found=true;
+          const auto ink=label->palette().color(QPalette::WindowText);
+          const auto surface=backing(row);
+          const auto score=ratio(ink,surface);
+          out<<label->text()<<" selected="<<(row==selected)<<" ink="<<ink.name()<<" surface="<<surface.name()<<" contrast="<<score<<'\n';
+          passed&=score>=4.5;
+        }
+        passed&=found;
+      }
+      break;
+    }
+    out<<(passed?"PASS":"FAIL")<<" native source selection contrast"<<'\n';out.flush();
+    if(!passed){qApp->exit(8);return;}
   }
   // X11 screenshot includes the OpenGL preview and actual displayed children.
   const QImage im=main->screen()->grabWindow(main->winId()).toImage();

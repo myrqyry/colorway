@@ -24,7 +24,7 @@ const well=lip('well');
 const raisedHover=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('hoverLight')},stop:0.48 ${token('hoverMid')},stop:0.8 ${token('hoverMid')},stop:1 ${token('hoverDark')})`;
 const active=line('activeDark','activeMid','activeLight');
 const selectedTab=line('tabLight','tabMid','tabDark');
-const idleTab=line('idleTabDark','idleTabMid','idleTabLight');
+const idleTab=token('idleTabMid');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
 const thumb=line('thumbLight','thumbMid','thumbDark');
@@ -165,21 +165,16 @@ QSlider::groove:vertical:enabled,
 #vVolumeWidgets VolumeControl QSlider::groove:vertical:enabled {
     background: ${track(true)};
 }
-QSlider::add-page:vertical:enabled,
-QSlider::sub-page:vertical:enabled { background: ${signal(true)}; }
+QSlider::add-page:vertical:enabled { background: ${signal(true)}; }
+QSlider::sub-page:vertical:enabled { background: ${track(true)}; }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
 QSlider::handle:vertical:enabled:!hover:!pressed { background: ${thumb}; }
 QSlider::handle:horizontal:enabled:hover:!pressed,
 QSlider::handle:vertical:enabled:hover:!pressed { background: ${token('thumbHover')}; }
 QSlider::handle:horizontal:enabled:pressed,
 QSlider::handle:vertical:enabled:pressed { background: ${token('thumbPressed')}; }
-/* Recessed panel edges: retain native text, patterns and item backgrounds. */
-QGroupBox:enabled {
-    ${panelRim(false)}
-}
-QListWidget:enabled:!focus, QTreeView:enabled:!focus, QTableView:enabled:!focus {
-    ${panelRim()}
-}
+/* Content planes retain the quiet native structural border. Save relief
+   for actual controls, selected objects, and inset tracks. */
 QListView::item:selected:enabled:!hover:!focus,
 QListWidget::item:selected:enabled:!hover:!focus,
 QTreeView::item:selected:enabled:!hover:!focus,

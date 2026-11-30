@@ -415,6 +415,24 @@
   color: var(--on_primary_hover) !important;
 }
 
+/* The native Sources view uses persistent foreground artwork, unlike
+   ordinary scene-list text; keep its selected surface similarly quiet. */
+.obs-sim-list-row[data-source-row] {
+  color: var(--on_source_row, var(--text)) !important;
+}
+.obs-sim-list-row[data-source-row]:hover:not(.selected) {
+  background: var(--cw_source_hover, var(--list_item_bg_hover)) !important;
+}
+.obs-sim-list-row[data-source-row].selected {
+  color: var(--on_source_row, var(--text)) !important;
+  background: var(--cw_source_selected, var(--primary)) !important;
+  border-color: var(--cw_source_outline, var(--primary_light)) !important;
+}
+.obs-sim-list-row[data-source-row].selected:hover {
+  color: var(--on_source_row, var(--text)) !important;
+  background: var(--cw_source_selected_hover, var(--primary_light)) !important;
+}
+
 @media (max-width: 720px) {
   .colorway-page-header {
     align-items: stretch;

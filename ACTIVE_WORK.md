@@ -1,6 +1,39 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Expressive restraint and native selection correction (2026-11-29)
+
+**Checkpoint:** Apply revised Meristem expressive-interface guidance
+(8e415e7): keep content panels and idle tabs quiet, retain sculpted
+interactive faces, selected tabs and inset rails. Native SourceTree
+index widgets retain base foreground and fixed source icons over the
+delegate-painted selection; use dedicated fitted accent-tinted hover,
+selected and selected-hover surfaces, common label ink and distinct
+outline. Generic scene selection stays unchanged. Both normal and
+Neumorphic vertical sliders use the correct add-page filled (lower)
+and sub-page unfilled (upper) mapping. Ordinary Colorway mixer gain
+labels now use readable status text. Browser preview matches source
+selection and gain roles.
+
+**Evidence:** RED source-role and real Qt vertical rail regression
+(1:1 filled/unfilled in three palettes); GREEN all 167 base/variant
+source roles, three rendered rail checks, 1000 portable palette stress
+cases, full 826 passing tests/one existing network skip, production
+build, 166/166 native screenshots, deterministic sync, Chromium replica
+parity. Isolated OBS selection probe measured 9.57:1 dark Rose Pine Love
+and 5.01:1 light Dawn Pine (both selected, actual captured row backing),
+and passed drop-in mode. Visual light capture inspected. Source probe
+opt-in via COLORWAY_SELECTION_CAPTURE=1, evidence in
+/tmp/cw-gaps-native-final.log and /tmp/cw-gaps-replica.log.
+
+**Remaining:** This is a focused theme pass, not exhaustive cross-UI
+visual acceptance. Check hidden/custom-colored source labels and active
+hover/focus in actual OBS; selected row icons checked by catalog math,
+not exhaustive native pixels. Inactive mixer gain backing, separate
+standalone Soft Touch behavior, and filled-track thumb separation need
+additional work. No production install/restart/push.
+
+
 ## Readable Neumorphic gain readouts (2026-11-29)
 
 Numeric gain readouts use on_status_text rather than raw text_muted in

@@ -136,6 +136,12 @@
     --cw_recording_end: #303446;
     --cw_recording_ink: #ec9fa0;
     --cw_recording_hover_border: #e78284;
+    --cw_source_hover: #403b4c;
+    --cw_source_selected: #584554;
+    --cw_source_selected_hover: #674b59;
+    --on_source_row: #c6d0f5;
+    --on_source_muted: #c2c6d3;
+    --cw_source_outline: #e88687;
     --cw_meter_track_nom: #414559;
     --cw_meter_fill_nom: #e78284;
     --cw_meter_track_war: #4d444d;
