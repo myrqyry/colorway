@@ -111,7 +111,7 @@ try {
     return !!menu && !menu.hidden && getComputedStyle(menu).display !== 'none';
   })()`);
   assert.ok(realMenu, 'visible product Download menu did not open');
-  for (const kind of ['opencode-tui','opencode-desktop','orchis','bibata']) {
+  for (const kind of ['opencode-tui','opencode-desktop','chatterino','orchis','bibata']) {
     assert.ok(await evaluate('!!document.querySelector('+JSON.stringify('[data-colorway-download-kind="'+kind+'"]')+')'), 'missing visible Download option: '+kind);
   }
   await clickExportToggle();
@@ -140,6 +140,7 @@ try {
   for (const [kind, filename] of [
     ['opencode-tui', 'colorway-rose-pine-moon-love-opencode-tui.json'],
     ['opencode-desktop','colorway-rose-pine-moon-love-opencode-desktop.json'],
+    ['chatterino','colorway-rose-pine-moon-love.json'],
     ['orchis','colorway-rose-pine-moon-love-orchis-build-kit.zip'],
     ['bibata','colorway-rose-pine-moon-love-bibata-build-kit.zip'],
   ]) {
@@ -148,8 +149,14 @@ try {
     await until(() => existsSync(path) && readFileSync(path).length > 64, filename + ' download');
     if (filename.endsWith('.json')) {
       const json = JSON.parse(readFileSync(path, 'utf8'));
-      assert.equal(json.$schema, kind === 'opencode-tui' ? 'https://opencode.ai/theme.json' : 'https://opencode.ai/desktop-theme.json');
-      assert.equal(kind === 'opencode-tui' ? json.defs.primary : json.dark.palette.primary, '#eb6f92');
+      if (kind === 'chatterino') {
+        assert.equal(json.metadata.iconTheme, 'light');
+        assert.equal(json.colors.accent, '#eb6f92');
+        assert.equal(json.colors.messages.backgrounds.regular, '#232136');
+      } else {
+        assert.equal(json.$schema, kind === 'opencode-tui' ? 'https://opencode.ai/theme.json' : 'https://opencode.ai/desktop-theme.json');
+        assert.equal(kind === 'opencode-tui' ? json.defs.primary : json.dark.palette.primary, '#eb6f92');
+      }
     } else {
       const entries = unzipSync(readFileSync(path));
       assert.deepEqual(Object.keys(entries).sort(), ['README.md','build.sh','palette.json','source.ovt']);

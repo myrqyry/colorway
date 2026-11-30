@@ -23,6 +23,24 @@ Extract the package into the OBS themes directory using the
 **Colorway → Style** in **Settings → Appearance**. Keep the base, chosen
 variant and assets together. The browser does not need to remain open.
 
+## Chatterino / Chatterino7
+
+Select any Colorway palette (including an applied custom palette), then choose
+**Export → Chatterino / Chatterino7 .json**. Copy the JSON into Chatterino's
+`Themes` directory and select it under Settings → General → Interface → Theme.
+On Linux, the normal data directory is `~/.local/share/chatterino/Themes`;
+portable installations use their own data directory.
+
+To export the entire curated catalog without overwriting existing custom themes:
+
+```sh
+node scripts/export-chatterino-themes.mjs ~/.local/share/chatterino/Themes
+```
+
+The native OBS Chatterino7 dock also offers **Follow OBS theme**, which uses the
+active OBS Qt palette, including Colorway and non-Colorway themes. Native JSON
+exports reproduce palette colors, not OBS-specific QSS shapes or materials.
+
 ## Pokémon collection
 
 Ten original character-inspired Colorway palettes, covering all eight Eeveelutions

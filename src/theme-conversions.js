@@ -202,3 +202,65 @@ export function createNativeBuildKit(kind, snapshot, sourceOVT) {
     'build.sh': strToU8(buildScript),
   }, { level: 6 });
 }
+
+// Chatterino accepts native JSON themes, not QSS or OBS variables.
+// Keep the original palette's semantic roles and choose readable ink on
+// the actual chat surfaces. Qt uses #AARRGGBB, unlike CSS #RRGGBBAA.
+export function toChatterinoTheme(snapshot) {
+  const p = snapshot.palette;
+  const base = p.bg_base, button = p.bg_dock, accent = p.primary;
+  const alternate = mix(base, button, .45);
+  const selected = mix(button, accent, .23);
+  const alpha = (c, a) => '#' + a.toString(16).padStart(2, '0') + c.slice(1);
+  const backgrounds = (regular, hover = regular) => ({regular, hover, unfocused: regular});
+  const tab = (bg, line, ink = p.text) => ({
+    text: readableOn(ink, bg),
+    backgrounds: backgrounds(bg, mix(bg, accent, .08)),
+    line: backgrounds(line),
+  });
+  const inks = (bg, ink = p.text) => ({
+    regular: readableOn(ink, bg), caret: readableOn(ink, bg),
+    link: readableOn(p.primary_light || accent, bg),
+    system: readableOn(p.text_muted, bg), chatPlaceholder: readableOn(p.text_muted, bg),
+  });
+  return {
+    metadata: {iconTheme: snapshot.dark ? 'light' : 'dark', fallbackTheme: snapshot.dark ? 'Dark' : 'Light'},
+    colors: {
+      accent,
+      window: {background: p.bg_window, text: readableOn(p.text, p.bg_window)},
+      tabs: {
+        regular: tab(button, p.border_color, p.text_muted),
+        newMessage: tab(button, p.text_muted),
+        highlighted: tab(p.bg_hover, p.danger),
+        selected: tab(selected, accent),
+        dividerLine: p.border_color, liveIndicator: p.danger, rerunIndicator: p.warning,
+      },
+      messages: {
+        backgrounds: {regular: base, alternate}, textColors: inks(base),
+        disabled: alpha(base,153), selection: alpha(accent,80),
+        highlightAnimationStart: alpha(accent,110), highlightAnimationEnd: alpha(accent,0),
+      },
+      overlayMessages: {
+        backgrounds: {regular: 'transparent', alternate: '#32000000'},
+        textColors: inks('#000000','#ffffff'), disabled: '#64000000',
+        selection: alpha(accent,80), background: '#000000',
+      },
+      scrollbars: {background: 'transparent', thumb: mix(base,p.text,.4), thumbSelected: accent},
+      splits: {
+        background: base, messageSeperator: p.border_color,
+        dropPreview: alpha(accent,48), dropPreviewBorder: accent,
+        dropTargetRect: alpha(accent,32), dropTargetRectBorder: accent,
+        resizeHandle: alpha(accent,112), resizeHandleBackground: alpha(accent,32),
+        header: {
+          background: button, border: p.border_color, text: readableOn(p.text,button),
+          focusedBackground: selected, focusedBorder: accent, focusedText: readableOn(p.text,selected),
+        },
+        input: {
+          background: p.bg_preview, backgroundPulse: mix(base,p.success,.18),
+          searchHighlightBackground: alpha(accent,80), searchFailText: readableOn(p.danger,p.bg_preview),
+          text: readableOn(p.text,p.bg_preview),
+        },
+      },
+    },
+  };
+}

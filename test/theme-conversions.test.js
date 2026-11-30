@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { THEMES } from '../src/theme-catalog.js';
 import { parseOVT } from '../src/theme-loader.js';
 import {
-  resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop,
+  resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme,
   createNativeBuildKit, exportSlug,
 } from '../src/theme-conversions.js';
 const tokens = {
@@ -117,4 +117,34 @@ test('native build ZIP includes frozen palette, source, runnable recipe and no b
   }
   assert.throws(() => createNativeBuildKit('other', palette, ''), /Unsupported/);
   assert.equal(exportSlug('Rose Pine Moon — Love'), 'rose-pine-moon-love');
+});
+
+test('Chatterino JSON uses full palette roles, correct icon polarity and Qt alpha ordering', () => {
+  const result = toChatterinoTheme(resolveExportPalette(tokens));
+  assert.equal(result.metadata.iconTheme, 'light');
+  assert.equal(result.metadata.fallbackTheme, 'Dark');
+  assert.equal(result.colors.accent, '#eb6f92');
+  assert.equal(result.colors.messages.backgrounds.regular, '#232136');
+  assert.equal(result.colors.window.text, '#e0def4');
+  assert.equal(result.colors.messages.selection, '#50eb6f92');
+  assert.equal(result.colors.splits.header.background, '#2a273f');
+  assert.equal(result.colors.tabs.selected.line.regular, '#eb6f92');
+  assert.equal(toChatterinoTheme(resolveExportPalette({...tokens, _dark: false})).metadata.iconTheme, 'dark');
+  for (const section of ['messages','overlayMessages','tabs','splits','window','scrollbars'])
+    assert.ok(result.colors[section]);
+});
+
+test('every catalog palette exports valid Qt color strings for Chatterino', () => {
+  const base = parseOVT(readFileSync(new URL('../themes/Colorway.obt', import.meta.url), 'utf8'));
+  function checkColors(value) {
+    if (typeof value === 'object') Object.values(value).forEach(checkColors);
+    else assert.match(value, /^(#[0-9a-f]{6}|#[0-9a-f]{8}|transparent)$/i);
+  }
+  for (const {file} of THEMES) {
+    const variant = parseOVT(readFileSync(new URL('../themes/' + file, import.meta.url), 'utf8'));
+    const result = toChatterinoTheme(resolveExportPalette({...base.vars, ...variant.vars,
+      _name:variant.meta._name, _dark:variant.meta._dark}));
+    checkColors(result.colors);
+    assert.equal(result.metadata.iconTheme, variant.meta._dark ? 'light' : 'dark', file);
+  }
 });
