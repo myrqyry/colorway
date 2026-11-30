@@ -378,7 +378,8 @@ async function importFromSettings(root, file) {
     const photo = file.type.startsWith('image/') ? await fromPhotoFile(file) : null;
     const theme = photo?.theme ?? await importThemeFile(file);
     if (generation !== settingsImportGeneration) return;
-    applyExternalTheme(theme, photo ? 'generated' : 'imported');
+    if (photo) applyExternalTheme(theme, 'generated');
+    else applyExternalTheme(theme, 'imported');
     syncBrand(root);
     if (status && photo) status.textContent = 'Photo colors: ' + photo.colors.join(' · ') +
       (photo.anchor ? ' · generated contrast anchor ' + photo.anchor : '');
