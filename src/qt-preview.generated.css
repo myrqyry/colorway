@@ -2,7 +2,7 @@
 :where(:root[data-colorway-catalog]) .demo-check input, :where(:root[data-colorway-catalog]) .demo-radio input { opacity: 1; background-repeat: no-repeat; background-position: center; background-size: contain; }
 :where(:root[data-colorway-catalog]) .demo-check input::after, :where(:root[data-colorway-catalog]) .demo-radio input::after { display: none; }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):focus-visible { background: radial-gradient(ellipse at center, var(--button_bg) 0%, var(--button_bg) 50%, var(--primary) 100%); }
-:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording) { background-color: var(--button_bg); color: var(--on_button); border: 2px solid var(--button_bg); border-radius: var(--border_radius); font-weight: 500; }
+:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording) { background-color: var(--button_bg); color: var(--on_button); border: 2px solid var(--button_bg); border-radius: var(--button_cap_radius); font-weight: 500; }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):hover { color: var(--button_hover_text); border-color: var(--primary); background: radial-gradient(ellipse at center, var(--button_bg) 0%, var(--button_bg) 50%, var(--primary) 100%); }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):active { background: var(--primary); border-color: var(--primary); color: var(--on_primary); }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):disabled { background-color: var(--button_bg_disabled); border-color: var(--button_bg_disabled); color: var(--on_button_disabled); }

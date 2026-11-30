@@ -108,3 +108,14 @@ for (const file of ['Kanagawa','90sAnime','Pokemon-Espeon']) {
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for(const file of ['Kanagawa','CatppuccinLatte-Blue']){
+  test('Standalone buttons have round ends in regular and Neumorphic Qt: '+file,{skip:!available},()=>{
+    const base=read('themes/Colorway.obt');
+    const bundle=neumorphicBundle();
+    for(const [variant,ancestors] of [[read('themes/Colorway-'+file+'.ovt'),[]],[bundle.get('Colorway-Neumorphic-'+file+'.ovt'),[bundle.get('Colorway-Neumorphic.obt')]]]){
+      const result=probe(base,variant,['button-capsule'],ancestors);
+      assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+    }
+  });
+}

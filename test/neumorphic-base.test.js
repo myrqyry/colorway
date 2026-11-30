@@ -13,7 +13,8 @@ test('separate OBT shares Colorway and preserves every curated palette and ances
  assert.equal(base,readFileSync(new URL('../themes/materials/Colorway-Neumorphic.obt',import.meta.url),'utf8'));
  assert.equal(parseOVT(base).meta._extends,'com.myrqyry.Colorway');
  assert.match(base,/colorway-soft-touch-v1/);
- assert.match(base,/qradialgradient/);
+ assert.match(base,/qlineargradient[^\n]*var\(--cw_soft_thumbLight\)/);
+ assert.doesNotMatch(base,/thumbRim/);
  assert.match(base,/QScrollBar::handle/);
  assert.match(base,/QCheckBox::indicator/);
  assert.doesNotMatch(base,/\b(?:min-height|padding|margin|font-size)\s*:/);
@@ -142,7 +143,7 @@ test('neutral button and input interaction relief fits each lip independently ac
  }
 });
 
-test('material contact rings contrast with the filled rail, and checked hover gradients preserve text and fixed glyph ink',()=>{
+test('material thumbs have no contrasting contact ring, and checked hover gradients preserve text and fixed glyph ink',()=>{
  const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
  for(const [file] of cat){
@@ -154,7 +155,7 @@ test('material contact rings contrast with the filled rail, and checked hover gr
      const stops=['Light','Mid','Dark'].map(k=>role(prefix+k));
      return [0,1].flatMap(i=>Array.from({length:17},(_,j)=>mix(stops[i],stops[i+1],j/16)));
    };
-   for(const surface of ramp('signal'))assert.ok(contrast(role('thumbRim'),surface)>=3,file+' contact ring');
+   assert.doesNotMatch(bundle.get('Colorway-Neumorphic.obt'), /thumbRim/, 'thumb must not paint a separate outline');
    const glyph=resolveAlias(vars,'--cw_icon_plus_primary_hover').includes('/normal/')?'#e0def4':'#191724';
    for(const surface of ramp('activeHover')){
      assert.ok(contrast(role('activeHoverInk'),surface)>=4.5,file+' checked text');

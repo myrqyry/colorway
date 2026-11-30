@@ -1048,6 +1048,39 @@ if 'material-mixer-text' in checks:
     assert actual.name()==expected.name(), ('native mixer dB ink',actual.name(),expected.name())
     volume.close()
 
+if 'button-capsule' in checks:
+    # Real Qt paint on a known contrasting parent. Use the outside silhouette,
+    # rather than the declared radius (Qt can discard oversized radii).
+    host=QWidget()
+    host.setObjectName("capsuleProbe")
+    host.setStyleSheet("QWidget#capsuleProbe { background: #ff00ff; }")
+    layout=QVBoxLayout(host)
+    for cls in (QPushButton,QToolButton):
+        for h in (24,32,44):
+            b=cls(host)
+            b.setFixedSize(220,h)
+            b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            layout.addWidget(b)
+    host.resize(260,300)
+    host.show()
+    app.processEvents()
+    QTest.mouseMove(host,QPoint(1,1))
+    app.processEvents()
+    raster=host.grab().toImage()
+    def inset(b,y):
+        for x in range(b.width()//2):
+            c=raster.pixelColor(b.x()+x,b.y()+y)
+            if c.name()!="#ff00ff":return x
+        return b.width()//2
+    for b in host.findChildren(QPushButton)+host.findChildren(QToolButton):
+        h=b.height()
+        center=inset(b,h//2)
+        # At ~one quarter of the height a round end is still visibly curved.
+        # At the outer top edge, the inset should approach the half-height.
+        top=next(inset(b,y) for y in range(4) if inset(b,y)<b.width()//2)
+        assert top-center>=6, ('button end too flat',b.metaObject().className(),h,center,top)
+    host.close()
+
 if 'compact-button-material' in checks:
     host=QWidget()
     host.setFixedSize(360,180)
@@ -1260,15 +1293,17 @@ if 'material-rails' in checks:
     thumb=img.pixelColor(handle.center())
     assert ratio(signal,track)>=3, ('painted signal contrast',signal.name(),track.name(),ratio(signal,track))
     assert ratio(thumb,track)>=3, ('painted thumb contrast',thumb.name(),track.name(),ratio(thumb,track))
-    rim=img.pixelColor(handle.left()+1,handle.center().y())
-    assert ratio(rim,signal)>=3, ('filled-side thumb rim',rim.name(),signal.name(),ratio(rim,signal))
+    # A filled-side outline is intentionally absent; the central cross-section
+    # must now be one continuous face.
+    for x in (handle.left()+2,handle.right()-2):
+        assert ratio(img.pixelColor(x,handle.center().y()),thumb)<1.15, ('thumb ring present',x)
     assert handle.width()==handle.height()==int(token('--slider_handle_size').removesuffix('px')), ('thumb geometry changed',handle)
     for pressed in [False,True]:
         QTest.mouseMove(slider,handle.center())
         if pressed: QTest.mousePress(slider,Qt.MouseButton.LeftButton,pos=handle.center())
         app.processEvents()
         state=slider.grab().toImage()
-        assert ratio(state.pixelColor(handle.left()+1,handle.center().y()),signal)>=3, ('interactive filled-side rim',pressed)
+        assert ratio(state.pixelColor(handle.left()+2,handle.center().y()),state.pixelColor(handle.center()))<1.15, ('interactive thumb ring',pressed)
         assert ratio(state.pixelColor(handle.center()),track)>=3, ('interactive thumb face',pressed)
         if pressed: QTest.mouseRelease(slider,Qt.MouseButton.LeftButton,pos=handle.center())
     slider.close()
@@ -1291,7 +1326,7 @@ if 'material-rails' in checks:
     assert ratio(upper,lower)>=3, ('vertical slider filled/unfilled',upper.name(),lower.name(),ratio(upper,lower))
     assert ratio(lower,QColor(token('--cw_soft_signalMid')))<1.1, ('vertical slider lower segment must be filled',lower.name())
     handle=slider.style().subControlRect(QStyle.ComplexControl.CC_Slider,option,QStyle.SubControl.SC_SliderHandle,slider)
-    assert ratio(img.pixelColor(handle.center().x(),handle.bottom()-1),lower)>=3, ('vertical filled-side rim',lower.name())
+    assert ratio(img.pixelColor(handle.center().x(),handle.bottom()-2),img.pixelColor(handle.center()))<1.15, ('vertical thumb ring present',lower.name())
     assert handle.width()==handle.height()==int(token('--slider_handle_size').removesuffix('px')), ('vertical thumb geometry',handle)
     slider.close()
 

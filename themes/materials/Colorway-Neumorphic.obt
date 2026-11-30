@@ -13,6 +13,11 @@
     --shape_lg: 16px;
     --shape_xl: 24px;
     --shape_full: 999px;
+    /* Qt discards corner radii larger than half the painted box. Fit
+       the caps to the ordinary button's minimum painted height; do not
+       change field/panel radii or the button's geometry. */
+    --button_cap_radius: calc(calc(var(--button_min_height) / 2) + 1px);
+    --tool_button_cap_radius: calc(var(--tool_control_min_height) / 2);
     --border_radius: var(--shape_md);
     --border_radius_small: var(--shape_sm);
     --border_radius_large: var(--shape_panel);
@@ -80,7 +85,6 @@
     --cw_soft_thumbDark: var(--text_bright);
     --cw_soft_thumbHover: var(--primary_hover);
     --cw_soft_thumbPressed: var(--primary);
-    --cw_soft_thumbRim: var(--on_primary);
     --cw_soft_scrollHover: var(--scrollbar_hover);
     --cw_soft_scrollPressed: var(--scrollbar_down);
     --cw_soft_scrollLight: var(--scrollbar_handle);
@@ -377,11 +381,11 @@ QSlider::groove:vertical:enabled,
 QSlider::add-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
 QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight)); }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
-QSlider::handle:vertical:enabled:!hover:!pressed { background: qradialgradient(cx:0.5,cy:0.5,radius:0.5,fx:0.5,fy:0.5,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.58 var(--cw_soft_thumbDark),stop:0.72 var(--cw_soft_thumbRim),stop:1 var(--cw_soft_thumbRim)); }
+QSlider::handle:vertical:enabled:!hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.76 var(--cw_soft_thumbMid),stop:1 var(--cw_soft_thumbDark)); }
 QSlider::handle:horizontal:enabled:hover:!pressed,
-QSlider::handle:vertical:enabled:hover:!pressed { background: qradialgradient(cx:0.5,cy:0.5,radius:0.5,fx:0.5,fy:0.5,stop:0 var(--cw_soft_thumbHover),stop:0.32 var(--cw_soft_thumbHover),stop:0.58 var(--cw_soft_thumbHover),stop:0.72 var(--cw_soft_thumbRim),stop:1 var(--cw_soft_thumbRim)); }
+QSlider::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_thumbHover); }
 QSlider::handle:horizontal:enabled:pressed,
-QSlider::handle:vertical:enabled:pressed { background: qradialgradient(cx:0.5,cy:0.5,radius:0.5,fx:0.5,fy:0.5,stop:0 var(--cw_soft_thumbPressed),stop:0.32 var(--cw_soft_thumbPressed),stop:0.58 var(--cw_soft_thumbPressed),stop:0.72 var(--cw_soft_thumbRim),stop:1 var(--cw_soft_thumbRim)); }
+QSlider::handle:vertical:enabled:pressed { background: var(--cw_soft_thumbPressed); }
 /* Content planes retain the quiet native structural border. Save relief
    for actual controls, selected objects, and inset tracks. */
 QListView::item:selected:enabled:!hover:!focus,

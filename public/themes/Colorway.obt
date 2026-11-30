@@ -216,6 +216,11 @@
     --shape_lg: 16px;
     --shape_xl: 24px;
     --shape_full: 999px;
+    /* Qt discards corner radii larger than half the painted box. Fit
+       the caps to the ordinary button's minimum painted height; do not
+       change field/panel radii or the button's geometry. */
+    --button_cap_radius: calc(calc(var(--button_min_height) / 2) + 1px);
+    --tool_button_cap_radius: calc(var(--tool_control_min_height) / 2);
     /* colorway:shape-tokens:end */
 
     /* Material Rounded Corners */
@@ -2334,7 +2339,7 @@ AlignmentSelector::indicator:checked:disabled {
      background-color: var(--button_bg);
      color: var(--on_button);
      border: 2px solid var(--button_bg);
-     border-radius: var(--border_radius); /* Propagates 9px rounding globally */
+     border-radius: var(--button_cap_radius);
      min-height: var(--button_min_height);
      padding: var(--padding_small) var(--padding_large);
      margin: var(--spacing_small);
@@ -2390,7 +2395,7 @@ AlignmentSelector::indicator:checked:disabled {
     padding: var(--padding_base);
     margin: 0;
     border: 1px solid var(--button_border);
-    border-radius: var(--border_radius);
+    border-radius: var(--tool_button_cap_radius);
     icon-size: var(--icon_base);
     color: var(--on_button);
     /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);

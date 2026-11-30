@@ -34,9 +34,8 @@ const selectedTab=line('tabLight','tabMid','tabDark');
 const idleTab=token('idleTabMid');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
-// Paint the outer contact ring inside the existing 14px handle instead
-// of adding a QSS border that would enlarge or clip the circular geometry.
-const thumb=(state='')=>`qradialgradient(cx:0.5,cy:0.5,radius:0.5,fx:0.5,fy:0.5,stop:0 ${token(state?'thumb'+state:'thumbLight')},stop:0.32 ${token(state?'thumb'+state:'thumbMid')},stop:0.58 ${token(state?'thumb'+state:'thumbDark')},stop:0.72 ${token('thumbRim')},stop:1 ${token('thumbRim')})`;
+// A continuous circular face with gentle shading, no separate outline.
+const thumb=(state='')=>state?token('thumb'+state):line('thumbLight','thumbMid','thumbDark');
 const scroll=v=>line('scrollLight','scrollMid','scrollDark',v);
 const channel=v=>line('panelDark','panelMid','panelLight',v);
 const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDark':'panelRimLight')};
@@ -298,7 +297,7 @@ const safe={
  trackDark:'var(--bg_base)',trackMid:'var(--button_bg)',trackLight:'var(--input_border)',
  signalDark:'var(--primary)',signalMid:'var(--primary)',signalLight:'var(--primary)',
  thumbLight:'var(--text_bright)',thumbMid:'var(--text_bright)',thumbDark:'var(--text_bright)',
- thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',thumbRim:'var(--on_primary)',
+ thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',
  scrollHover:'var(--scrollbar_hover)',scrollPressed:'var(--scrollbar_down)',
  scrollLight:'var(--scrollbar_handle)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_handle)',
  panelLight:'var(--bg_base)',panelMid:'var(--bg_base)',panelDark:'var(--bg_base)',
@@ -469,10 +468,6 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
      ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
    ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
-   // The central face is fitted to the unfilled track; the outer ring
-   // remains distinguishable from the filled signal even when the two
-   // backgrounds make a single shared contrasting pigment impossible.
-   roles.thumbRim=legibleInk(roles.thumbMid,sampledRamp(rampKeys('signal').map(k=>roles[k])),3.2);
    bundle.set(file.replace(/^Colorway-/,'Colorway-Neumorphic-'),insertRoles(remapMeta(t.source),roles));
  }
  return bundle;
