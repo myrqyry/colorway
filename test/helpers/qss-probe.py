@@ -791,6 +791,17 @@ if 'spinbox-housing' in checks:
             assert not up.intersects(down), ('spin housing overlap',up,down)
             assert abs(up.height()-down.height())<=1
             assert field.lineEdit().geometry().right()<up.left(), ('editor overlaps stepper',field.lineEdit().geometry(),up)
+            # The arrow column is part of the same field, not two inset
+            # buttons. Compare its unmarked left edge to the adjacent face.
+            field.clearFocus()
+            QTest.mouseMove(field,QPoint(20,height//2))
+            app.processEvents()
+            raster=field.grab().toImage()
+            for y in range(up.top()+2,down.bottom()-1):
+                left=raster.pixelColor(up.left()-1,y)
+                right=raster.pixelColor(up.left()+2,y)
+                diff=sum(abs(a-b) for a,b in zip(left.getRgb()[:3],right.getRgb()[:3]))
+                assert diff<=9, ('separate stepper face',cls.__name__,height,y,left.name(),right.name(),diff)
             for rect,delta in ((up,1),(down,-1)):
                 before=field.value()
                 QTest.mouseClick(field,Qt.MouseButton.LeftButton,pos=rect.center())
@@ -834,7 +845,7 @@ if 'control-polish' in checks:
                  if sum(abs(a - b) for a, b in zip(
                      pixels.pixelColor(x, y).getRgb()[:3], color.getRgb()[:3])) < 85]
         span = max((x for x, y in marks), default=-1) - min((x for x, y in marks), default=0) + 1
-        assert len(marks) >= 6 and span >= 6, ('tiny asymmetric spinbox chevron', top, len(marks), span)
+        assert len(marks) >= 2 and 3 <= span <= 6, ('incorrect small spinbox chevron', top, len(marks), span)
         bounds.append((min(x for x, y in marks), max(x for x, y in marks), span))
     assert abs(bounds[0][2] - bounds[1][2]) <= 1, ('spin chevrons unequal', bounds)
 

@@ -243,7 +243,7 @@ for (const file of ['NOPAL12','ScreenBurnMonitor','CatppuccinLatte-Blue']) {
   });
 }
 
-for (const file of ['Colorway-90sAnime.ovt','Colorway-Pokemon-Espeon.ovt']) {
+for (const file of ['Colorway-Kanagawa.ovt','Colorway-90sAnime.ovt','Colorway-Pokemon-Espeon.ovt']) {
   test('Qt spinbox housing stays inside the frame and remains clickable: '+file,{skip:!available},()=>{
     const result=probe(base,readFileSync(new URL('themes/'+file,root),'utf8'),['spinbox-housing'],1);
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);

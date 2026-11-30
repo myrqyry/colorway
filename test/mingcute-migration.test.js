@@ -41,7 +41,7 @@ test('every Colorway icon shipped to OBS is a real MingCute SVG with both contra
   }
 });
 
-test('spinbox steppers use the dropdown chevron paths with a compact viewport', () => {
+test('spinbox steppers use the pinned upstream small line chevrons', () => {
   const manifest = assets();
   const vars = new Map(Object.entries(parseOVT(base()).vars));
   const generated = stateTokens(vars);
@@ -52,8 +52,8 @@ test('spinbox steppers use the dropdown chevron paths with a compact viewport', 
     for (const ink of ['normal', 'selected']) {
       const path = `icons/colorway/mingcute/spin/chevron-${direction}-${ink}.svg`;
       const svg = read(path);
-      const original = read(`icons/colorway/mingcute/${ink}/chevron-${direction}.svg`);
-      assert.equal(svg, original.replace('width="16" height="16"', 'width="10" height="10"')
+      const original = read(`icons/vendor/mingcute/${direction}-small.svg`);
+      assert.equal(svg, original.replaceAll('currentColor', ink === 'normal' ? mapping.normalInk : mapping.selectedInk).replace('<svg ', '<svg width="10" height="10" ')
         .replace('viewBox="0 0 24 24"', 'viewBox="4 4 16 16"'));
       assert.equal(read('public/' + path), svg);
       assert.ok(manifest.includes(path));

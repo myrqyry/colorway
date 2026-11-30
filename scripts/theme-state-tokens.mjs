@@ -290,17 +290,8 @@ export function stateTokens(vars) {
       tokens.set(iconToken(file, role), `url(theme:icons/colorway/mingcute/${polarity}/${file})`);
     }
   }
-  // Keep the stepper glyph polarity stable, even on palettes whose
-  // normal buttons have much brighter/darker faces than their inputs.
+  // Small chevrons sit on the continuous input face, not button fills.
   const spinPolarity = tokens.get(iconToken('chevron-up.svg')).includes('/normal/') ? 'normal' : 'selected';
-  const spinInk = spinPolarity === 'normal' ? '#e0def4' : '#191724';
-  const spinIdle = legibleInk(mixHex(base,flattenSurface(vars,'--button_bg'),.55),[spinInk],3.2);
-  for (const [state, surface] of [
-    ['idle',spinIdle],
-    ['hover',mixHex(spinIdle,flattenSurface(vars,'--button_bg_hover'),.55)],
-    ['press',mixHex(spinIdle,flattenSurface(vars,'--input_bg_focus'),.75)],
-    ['disabled',mixHex(base,flattenSurface(vars,'--button_bg_disabled'),.55)],
-  ]) tokens.set('--cw_spin_bg_'+state,legibleInk(surface,[spinInk],3.2));
   for (const direction of ['up','down']) {
     tokens.set('--cw_spin_chevron_' + direction,
       `url(theme:icons/colorway/mingcute/spin/chevron-${direction}-${spinPolarity}.svg)`);

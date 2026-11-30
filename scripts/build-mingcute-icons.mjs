@@ -56,10 +56,10 @@ export function buildMingcuteIcons() {
       writeFileSync(file, output(ink));
     }
   }
-  // Same rounded-line MingCute paths as the dropdown, cropped to a
-  // compact square viewport so both stacked steppers remain legible.
+  // Use the actual upstream small line chevrons (not scaled regular
+  // arrows or filled triangles). Preserve the authored paths.
   for (const direction of ['up', 'down']) {
-    const upstream = readFileSync(path.join(vendor, meta.icons['chevron-' + direction] + '.svg'), 'utf8');
+    const upstream = readFileSync(path.join(vendor, direction + '-small.svg'), 'utf8');
     for (const [polarity, ink] of [['normal', meta.normalInk], ['selected', meta.selectedInk]]) {
       const resized = upstream.replaceAll('currentColor', ink)
         .replace('<svg ', '<svg width="10" height="10" ')

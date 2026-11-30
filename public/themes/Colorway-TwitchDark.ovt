@@ -211,10 +211,6 @@
     --cw_icon_window_primary: 'url(theme:icons/colorway/mingcute/normal/window.svg)';
     --cw_icon_download_primary: 'url(theme:icons/colorway/mingcute/normal/download.svg)';
     --on_primary_hover: var(--bg_base);
-    --cw_spin_bg_idle: #17171a;
-    --cw_spin_bg_hover: #5a3198;
-    --cw_spin_bg_press: #28282e;
-    --cw_spin_bg_disabled: #0e0e10;
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-ffb000.svg)';
     /* colorway:state-tokens:end */
 

@@ -215,10 +215,6 @@
     --cw_icon_volume_mute_primary_hover: 'url(theme:icons/colorway/mingcute/normal/volume-mute.svg)';
     --cw_icon_window_primary_hover: 'url(theme:icons/colorway/mingcute/normal/window.svg)';
     --cw_icon_download_primary_hover: 'url(theme:icons/colorway/mingcute/normal/download.svg)';
-    --cw_spin_bg_idle: #1a0019;
-    --cw_spin_bg_hover: #980332;
-    --cw_spin_bg_press: #240020;
-    --cw_spin_bg_disabled: #09010d;
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-ff0546.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-245b9f.svg)';
     /* colorway:state-tokens:end */

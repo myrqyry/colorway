@@ -673,10 +673,6 @@
     --cw_icon_download_base: 'url(theme:icons/colorway/mingcute/normal/download.svg)';
     --cw_icon_cogs_button: 'url(theme:icons/colorway/mingcute/normal/cogs.svg)';
     --cw_icon_filter_button: 'url(theme:icons/colorway/mingcute/normal/filter.svg)';
-    --cw_spin_bg_idle: #1c1a2a;
-    --cw_spin_bg_hover: #221f33;
-    --cw_spin_bg_press: #29263c;
-    --cw_spin_bg_disabled: #1d1c2a;
     --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/chevron-up-normal.svg)';
     --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/chevron-down-normal.svg)';
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-eb6f92.svg)';
@@ -2552,50 +2548,32 @@ QComboBox::down-arrow {
     height: var(--icon_small);
 }
 
-/* Spinbox Buttons */
+/* Two independent hit targets on one continuous field face. Qt
+   paints the input material underneath; no individual button boxes. */
 QSpinBox::up-button, QDoubleSpinBox::up-button {
     subcontrol-origin: padding;
     subcontrol-position: top right;
     width: var(--spinbox_step_width);
-    /* Leave height to Qt: half of the available control, even in Compact. */
     border: none;
-    background: var(--cw_spin_bg_idle);
-    border-top-right-radius: 5px;
+    background: transparent;
 }
-
 QSpinBox::down-button, QDoubleSpinBox::down-button {
     subcontrol-origin: padding;
     subcontrol-position: bottom right;
     width: var(--spinbox_step_width);
-    /* Leave height to Qt: half of the available control, even in Compact. */
     border: none;
-    background: var(--cw_spin_bg_idle);
-    border-bottom-right-radius: 5px;
+    background: transparent;
 }
-
-QSpinBox::up-button:hover,
-QSpinBox::down-button:hover,
-QDoubleSpinBox::up-button:hover,
-QDoubleSpinBox::down-button:hover {
-    background: var(--cw_spin_bg_hover);
-}
-
-QSpinBox::up-button:pressed,
-QSpinBox::down-button:pressed,
-QDoubleSpinBox::up-button:pressed,
-QDoubleSpinBox::down-button:pressed {
-    background: var(--cw_spin_bg_press);
-}
-
-QSpinBox::up-button:disabled,
-QSpinBox::up-button:off,
-QSpinBox::down-button:disabled,
-QSpinBox::down-button:off,
-QDoubleSpinBox::up-button:disabled,
-QDoubleSpinBox::up-button:off,
-QDoubleSpinBox::down-button:disabled,
-QDoubleSpinBox::down-button:off {
-    background: var(--cw_spin_bg_disabled);
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover,
+QSpinBox::up-button:pressed, QDoubleSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed,
+QSpinBox::up-button:disabled, QDoubleSpinBox::up-button:disabled,
+QSpinBox::down-button:disabled, QDoubleSpinBox::down-button:disabled,
+QSpinBox::up-button:off, QDoubleSpinBox::up-button:off,
+QSpinBox::down-button:off, QDoubleSpinBox::down-button:off {
+    border: none;
+    background: transparent;
 }
 
 QSpinBox::up-arrow,
