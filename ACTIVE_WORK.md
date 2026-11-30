@@ -1,6 +1,39 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Compact button material and hover refinement (2026-11-29)
+
+**Reference:** user screenshot of Aftermarket layout management in
+active Neumorphic 90s Anime, density -2. User liked the button shape
+but wanted improved appearance and hover. Preserve geometry and
+apply the Meristem expressive-restraint guidance.
+
+**Checkpoint:** replace uneven radial neutral button highlights with
+short-axis raised lips and uniform center beds. Fit authored hover
+tone with restrained accent, brighter top light, softer lower shadow
+and tone-on-tone side rims; retain reversed press relief. Neutral
+focus has a separate contrast-fitted outline. Disabled controls retain
+a quiet face, rim and readable ink. Mixer semantic selectors explicitly
+preserve neutral background on combined hover/focus. No base palette,
+spacing, or plugin changes.
+
+**Evidence:** RED compact 280x26 Qt fixture reproduced uneven idle
+face on 90s Anime, KickDark and Latte Blue. GREEN verifies consistent
+idle/hover beds, visible hover change, opposing relief on press,
+focus edge contrast, disabled silhouette and unchanged dimensions for
+push/tool buttons. All 166 generated variants pass new focus/disabled
+role checks; 834 suite tests passed, zero failures, one existing
+network skip. Native OBS dark/light/drop-in and 46 mixer/zoom glyph
+checks passed. Logs /tmp/cw-compact-full.log,
+/tmp/cw-compact-native.log and /tmp/cw-compact-mixer.log.
+
+**Remaining:** native QSS changes are immediate, not animated; focus
+applies to mouse focus as well as keyboard focus. Compact fixture
+matches the relevant widget classes but the exact Aftermarket layout
+management dialog has not been visually rechecked. Drop-in aliases
+are not individually fitted. No production install or push.
+
+
 ## Material slider contact rings and checked states (2026-11-29)
 
 **Checkpoint:** Neumorphic slider faces retain their track-fitted ink

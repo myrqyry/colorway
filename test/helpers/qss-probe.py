@@ -1012,6 +1012,59 @@ if 'material-mixer-text' in checks:
     assert actual.name()==expected.name(), ('native mixer dB ink',actual.name(),expected.name())
     volume.close()
 
+if 'compact-button-material' in checks:
+    host=QWidget()
+    host.setFixedSize(360,180)
+    host.move(410,180)
+    layout=QVBoxLayout(host)
+    push=QPushButton('',host)
+    tool=QToolButton(host)
+    for button in (push,tool):
+        button.setFixedSize(280,26)
+        layout.addWidget(button)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    def grab(w):
+        app.processEvents()
+        return w.grab().toImage()
+    def lum(c):
+        def lin(v):return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
+        return sum(lin(v)*w for v,w in zip((c.redF(),c.greenF(),c.blueF()),(.2126,.7152,.0722)))
+    def contrast(a,b):
+        x,y=lum(a),lum(b)
+        return (max(x,y)+.05)/(min(x,y)+.05)
+    def delta(a,b):return sum(abs(x-y) for x,y in zip(a.getRgb()[:3],b.getRgb()[:3]))
+    for button in (push,tool):
+        QTest.mouseMove(host,QPoint(350,175))
+        button.clearFocus()
+        idle=grab(button)
+        # The center band is uniform even on long compact controls.
+        assert delta(idle.pixelColor(75,13),idle.pixelColor(220,13))<=2, ('uneven compact idle bed',button.metaObject().className())
+        QTest.mouseMove(button,QPoint(140,13))
+        hover=grab(button)
+        assert button.underMouse()
+        assert delta(hover.pixelColor(75,13),hover.pixelColor(220,13))<=2, ('uneven compact hover bed',button.metaObject().className())
+        assert delta(idle.pixelColor(140,13),hover.pixelColor(140,13))>=8, 'weak compact hover'
+        assert lum(hover.pixelColor(140,4))>lum(hover.pixelColor(140,21)), 'hover must retain raised relief'
+        QTest.mousePress(button,Qt.MouseButton.LeftButton,pos=QPoint(140,13))
+        pressed=grab(button)
+        assert lum(pressed.pixelColor(140,4))<lum(pressed.pixelColor(140,21)), 'press must reverse relief'
+        QTest.mouseRelease(button,Qt.MouseButton.LeftButton,pos=QPoint(140,13))
+        QTest.mouseMove(host,QPoint(350,175))
+        button.setFocus()
+        focus=grab(button)
+        edge_y=0 if isinstance(button,QToolButton) else 1
+        assert contrast(focus.pixelColor(140,edge_y),focus.pixelColor(140,13))>=3, ('focus border contrast',button.metaObject().className(),focus.pixelColor(140,edge_y).name(),focus.pixelColor(140,13).name())
+        button.setEnabled(False)
+        disabled=grab(button)
+        assert disabled.pixelColor(140,edge_y)!=disabled.pixelColor(140,13), 'disabled shape disappeared'
+        assert disabled.size()==idle.size()==hover.size()==pressed.size()==focus.size()
+        button.setEnabled(True)
+        button.clearFocus()
+    host.close()
+
 if 'material-interactions' in checks:
     host=QWidget()
     host.setFixedSize(320,260)

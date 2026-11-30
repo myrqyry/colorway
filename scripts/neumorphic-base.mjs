@@ -16,12 +16,16 @@ const rim=(reverse=false)=>`border-top-color: ${token(reverse?'rimDark':'rimLigh
     border-bottom-color: ${token(reverse?'rimLight':'rimDark')};
     border-right-color: ${token(reverse?'rimLight':'rimDark')};`;
 const line=(a,b,c,vertical=false)=>`qlineargradient(x1:0,y1:0,x2:${vertical?1:0},y2:${vertical?0:1},stop:0 ${token(a)},stop:0.32 ${token(b)},stop:0.76 ${token(b)},stop:1 ${token(c)})`;
-const raised=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('raisedLight')},stop:0.48 ${token('raisedMid')},stop:0.8 ${token('raisedMid')},stop:1 ${token('raisedDark')})`;
-// Qt cannot blur arbitrary outer shadows like Compose/CSS. Approximate the
-// opposing inset shadows with narrow, directional lips and a quiet bed.
+// Opposing, short-axis relief on wide buttons avoids the unequal left
+// and right face colors of a radial highlight. Keep the central bed quiet.
 const lip=(prefix,recessed=true)=>`qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 ${token(prefix+(recessed?'Dark':'Light'))},stop:0.24 ${token(prefix+'Mid')},stop:0.76 ${token(prefix+'Mid')},stop:1 ${token(prefix+(recessed?'Light':'Dark'))})`;
+const raised=lip('raised',false);
 const well=lip('well');
-const raisedHover=`qradialgradient(cx:0.33,cy:0.18,radius:1.05,fx:0.33,fy:0.18,stop:0 ${token('hoverLight')},stop:0.48 ${token('hoverMid')},stop:0.8 ${token('hoverMid')},stop:1 ${token('hoverDark')})`;
+const raisedHover=lip('hover',false);
+const buttonRim=prefix=>`border-top-color: ${token(prefix+'RimLight')};
+    border-bottom-color: ${token(prefix+'RimDark')};
+    border-left-color: ${token(prefix+'RimSide')};
+    border-right-color: ${token(prefix+'RimSide')};`;
 const active=line('activeDark','activeMid','activeLight');
 const selectedTab=line('tabLight','tabMid','tabDark');
 const idleTab=token('idleTabMid');
@@ -38,13 +42,14 @@ const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDar
     border-right-color: ${token(recessed?'panelRimLight':'panelRimDark')};`;
 const mixerStates=[
  'enabled:!checked:!pressed:!hover', 'enabled:!checked:hover:!pressed',
+ 'enabled:!checked:focus:!pressed:!hover', 'enabled:!checked:focus:hover:!pressed',
  'enabled:pressed', 'enabled:checked:!hover', 'enabled:checked:hover', 'enabled:checked:hover:!pressed',
 ];
 const mixerSelectors=(classes,states=mixerStates)=>classes.flatMap(c=>states.map(s=>'QPushButton.'+c+':'+s)).join(',\n');
 const mixerRule=(classes,body,states)=>mixerSelectors(classes,states)+' {\n    '+body+'\n}';
 const mixerMaterial=[
  mixerRule(['btn-mute','btn-monitor'],'background: var(--bg_base); color: var(--on_base); border-color: transparent;'),
- mixerRule(['btn-mute','btn-monitor'],'border-color: var(--primary_lighter);',['enabled:hover:!checked:!pressed','enabled:focus:!checked:!pressed']),
+ mixerRule(['btn-mute','btn-monitor'],'border-color: var(--primary_lighter);',['enabled:hover:!checked:!pressed','enabled:focus:!checked:!pressed','enabled:!checked:focus:!pressed:!hover','enabled:!checked:focus:hover:!pressed']),
  mixerRule(['btn-mute'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:hover:!pressed','enabled:checked:pressed']),
  mixerRule(['btn-monitor'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:hover:!pressed','enabled:checked:pressed']),
  mixerRule(['btn-mute.checked'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);'),
@@ -60,15 +65,31 @@ QPushButton:enabled:!flat:!checked:!pressed:!hover,
 QToolButton:enabled:!checked:!pressed:!hover:!focus {
     background: ${raised};
     color: ${token('ink')};
-    ${rim()}
+    ${buttonRim('raised')}
 }
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
     background: ${raisedHover};
     color: ${token('ink')};
-    ${rim()}
-    border-left-color: ${token('hoverRim')};
-    border-right-color: ${token('hoverRim')};
+    ${buttonRim('hover')}
+}
+/* Keyboard focus is a distinct outline, not a competing face color. */
+QPushButton:enabled:!flat:!checked:focus:!pressed:!hover,
+QToolButton:enabled:!checked:focus:!pressed:!hover {
+    background: ${raised};
+    color: ${token('ink')};
+    border-color: ${token('buttonFocusRim')};
+}
+QPushButton:enabled:!flat:!checked:focus:hover:!pressed,
+QToolButton:enabled:!checked:focus:hover:!pressed {
+    background: ${raisedHover};
+    color: ${token('ink')};
+    border-color: ${token('buttonFocusRim')};
+}
+QPushButton:disabled:!flat, QToolButton:disabled {
+    background: ${token('disabledFace')};
+    color: ${token('disabledInk')};
+    border-color: ${token('disabledRim')};
 }
 QPushButton:enabled:pressed, QToolButton:enabled:pressed {
     ${rim(true)}
@@ -246,6 +267,9 @@ QDockWidget::title {
 // face/ink pairs intact; depth comes from directional rims and track lips.
 const safe={
  raisedLight:'var(--button_bg)',raisedMid:'var(--button_bg)',raisedDark:'var(--button_bg)',
+ raisedRimLight:'var(--button_border)',raisedRimDark:'var(--button_border)',raisedRimSide:'var(--button_border)',
+ hoverRimLight:'var(--button_border_hover)',hoverRimDark:'var(--button_border)',hoverRimSide:'var(--button_border_hover)',
+ buttonFocusRim:'var(--cw_input_focus_border)',disabledFace:'var(--button_bg_disabled)',disabledInk:'var(--on_button_disabled)',disabledRim:'var(--border_color)',
  ink:'var(--on_button)',inputInk:'var(--on_input)',
  hoverLight:'var(--button_bg)',hoverMid:'var(--button_bg)',hoverDark:'var(--button_bg)',hoverRim:'var(--primary)',
  pressLight:'var(--button_bg)',pressMid:'var(--button_bg)',pressDark:'var(--button_bg)',
@@ -374,18 +398,32 @@ export function neumorphicBundle(catalog=referenceCatalog()){
    const pole=contrast(buttonInk,'#ffffff')>contrast(buttonInk,'#000000')?'#ffffff':'#000000';
    // Choose a visible safe hover tint, falling back to the ink-opposed pole
    // when a palette's primary would consume its remaining contrast budget.
-   let hover=mix(button,color('--primary'),.12);
-   if(contrast(buttonInk,hover)<4.5||hover===button)hover=mix(button,pole,.12);
+   let hover=mix(mix(button,color('--button_bg_hover'),.36),color('--primary'),.045);
+   // Use the actual palette hover tone rather than a bright primary wash.
+   // Keep a visible change even if the authored hover face is identical.
+   const difference=(a,b)=>[1,3,5].reduce((sum,i)=>sum+Math.abs(parseInt(a.slice(i,i+2),16)-parseInt(b.slice(i,i+2),16)),0);
+   if(contrast(buttonInk,hover)<4.5||difference(button,hover)<12)hover=mix(button,pole,.12);
    if(contrast(buttonInk,hover)<4.5)hover=button;
    for(const [prefix,surface,ink] of [
      ['hover',hover,buttonInk],['press',button,buttonInk],
      ['inputHover',color('--input_bg_hover'),color('--on_input_hover')],
      ['inputFocus',color('--input_bg_focus'),color('--on_input_focus')]
    ]){
-     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',dark?.13:.29),surface,mix(surface,'#000000',dark?.32:.18)]);
+     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',prefix==='hover'?(dark?.18:.42):(dark?.13:.29)),surface,mix(surface,'#000000',prefix==='hover'?(dark?.20:.10):(dark?.32:.18))]);
      ['Light','Mid','Dark'].forEach((suffix,i)=>roles[prefix+suffix]=stops[i]);
      if(prefix.startsWith('input'))roles[prefix+'Ink']=ink;
    }
+   // A thinner-looking rim: tone-on-tone sides, stronger top light,
+   // shallow lower contact edge. Focus has its own accessible outline.
+   for(const [prefix,surface] of [['raised',button],['hover',hover]]){
+     roles[prefix+'RimLight']=mix(surface,'#ffffff',prefix==='hover'?(dark?.19:.46):(dark?.12:.34));
+     roles[prefix+'RimDark']=mix(surface,'#000000',prefix==='hover'?(dark?.25:.15):(dark?.32:.17));
+     roles[prefix+'RimSide']=mix(surface,color('--primary'),prefix==='hover'?.15:.035);
+   }
+   roles.buttonFocusRim=legibleInk(color('--primary'),[...sampledRamp(rampKeys('raised').map(k=>roles[k])),...sampledRamp(rampKeys('hover').map(k=>roles[k]))],3);
+   roles.disabledFace=mix(color('--button_bg_disabled'),button,.18);
+   roles.disabledInk=legibleInk(color('--on_button_disabled'),[roles.disabledFace],3);
+   roles.disabledRim=mix(roles.disabledFace,roles.disabledInk,.16);
    roles.hoverRim=legibleInk(color('--primary'),sampledRamp(rampKeys('hover').map(k=>roles[k])),3);
    roles.toolCheckedRim=legibleInk(color('--primary'),sampledRamp(rampKeys('press').map(k=>roles[k])),3);
    for(const [prefix,ink,seed,mid] of [

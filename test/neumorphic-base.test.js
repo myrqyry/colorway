@@ -164,3 +164,20 @@ test('material contact rings contrast with the filled rail, and checked hover gr
    for(const surface of ramp('press'))assert.ok(contrast(role('toolCheckedRim'),surface)>=3,file+' checked tool outline');
  }
 });
+
+test('compact button material keeps focus and disabled ink legible across the catalog',()=>{
+ const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+     ...Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars)]);
+   const role=k=>resolveAlias(vars,'--cw_soft_'+k);
+   for(const prefix of ['raised','hover']){
+     for(const stop of ['Light','Mid','Dark'])
+       assert.ok(contrast(role('buttonFocusRim'),role(prefix+stop))>=3,file+' '+prefix+' focus');
+     assert.notEqual(role(prefix+'RimLight'),role(prefix+'RimDark'),file+' '+prefix+' directional rim');
+   }
+   assert.ok(contrast(role('disabledInk'),role('disabledFace'))>=3,file+' disabled ink');
+   assert.notEqual(role('disabledRim'),role('disabledFace'),file+' disabled outline');
+ }
+});
