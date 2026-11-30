@@ -1042,12 +1042,18 @@ if 'compact-button-material' in checks:
         idle=grab(button)
         # The center band is uniform even on long compact controls.
         assert delta(idle.pixelColor(75,13),idle.pixelColor(220,13))<=2, ('uneven compact idle bed',button.metaObject().className())
+        # Preserve the original palette face, but keep its contour near
+        # the perimeter rather than sculpting the whole short axis.
+        for y in (6,8,13,18,19):
+            assert delta(idle.pixelColor(140,y),idle.pixelColor(140,13))<=2, ('idle bevel too broad',button.metaObject().className(),y)
         QTest.mouseMove(button,QPoint(140,13))
         hover=grab(button)
         assert button.underMouse()
         assert delta(hover.pixelColor(75,13),hover.pixelColor(220,13))<=2, ('uneven compact hover bed',button.metaObject().className())
+        for y in (6,8,13,18,19):
+            assert delta(hover.pixelColor(140,y),hover.pixelColor(140,13))<=2, ('hover bevel too broad',button.metaObject().className(),y)
         assert delta(idle.pixelColor(140,13),hover.pixelColor(140,13))>=8, 'weak compact hover'
-        assert lum(hover.pixelColor(140,4))>lum(hover.pixelColor(140,21)), 'hover must retain raised relief'
+        assert lum(hover.pixelColor(140,2))>lum(hover.pixelColor(140,23)), 'hover must retain raised relief'
         QTest.mousePress(button,Qt.MouseButton.LeftButton,pos=QPoint(140,13))
         pressed=grab(button)
         assert lum(pressed.pixelColor(140,4))<lum(pressed.pixelColor(140,21)), 'press must reverse relief'

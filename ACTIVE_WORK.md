@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Narrower button bevel (2026-11-29)
+
+User clarified that the desired button is a shallow camera-housing-like
+protrusion, while retaining the current texture, colors and particularly
+the pressed state. Refine only neutral raised/hover gradient geometry:
+the central bed now occupies 70% instead of 52% of the gradient, with
+the same fitted endpoints, rims, ink and hover tint. Keep press, checked,
+input and track ramps untouched; no palette or dimensional changes.
+The compact Qt raster regression rejects the previous base and passes
+90s Anime, KickDark and Latte Blue with the revised base. Full suite
+834 passed, zero failures, one existing network skip; native OBS
+dark/light/drop-in checks passed. No production install or push.
+Exact layout-management dialog still requires user visual acceptance.
+
+
 ## Compact button material and hover refinement (2026-11-29)
 
 **Reference:** user screenshot of Aftermarket layout management in

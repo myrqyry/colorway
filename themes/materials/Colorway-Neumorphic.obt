@@ -96,7 +96,7 @@
 /* colorway-soft-touch-v1: shared Neumorphic material for Colorway. */
 QPushButton:enabled:!flat:!checked:!pressed:!hover,
 QToolButton:enabled:!checked:!pressed:!hover:!focus {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.24 var(--cw_soft_raisedMid),stop:0.76 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
     color: var(--cw_soft_ink);
     border-top-color: var(--cw_soft_raisedRimLight);
     border-bottom-color: var(--cw_soft_raisedRimDark);
@@ -105,7 +105,7 @@ QToolButton:enabled:!checked:!pressed:!hover:!focus {
 }
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.24 var(--cw_soft_hoverMid),stop:0.76 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
     color: var(--cw_soft_ink);
     border-top-color: var(--cw_soft_hoverRimLight);
     border-bottom-color: var(--cw_soft_hoverRimDark);
@@ -115,13 +115,13 @@ QToolButton:enabled:!checked:hover:!pressed {
 /* Keyboard focus is a distinct outline, not a competing face color. */
 QPushButton:enabled:!flat:!checked:focus:!pressed:!hover,
 QToolButton:enabled:!checked:focus:!pressed:!hover {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.24 var(--cw_soft_raisedMid),stop:0.76 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
     color: var(--cw_soft_ink);
     border-color: var(--cw_soft_buttonFocusRim);
 }
 QPushButton:enabled:!flat:!checked:focus:hover:!pressed,
 QToolButton:enabled:!checked:focus:hover:!pressed {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.24 var(--cw_soft_hoverMid),stop:0.76 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
     color: var(--cw_soft_ink);
     border-color: var(--cw_soft_buttonFocusRim);
 }

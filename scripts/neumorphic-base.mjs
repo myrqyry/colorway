@@ -19,9 +19,12 @@ const line=(a,b,c,vertical=false)=>`qlineargradient(x1:0,y1:0,x2:${vertical?1:0}
 // Opposing, short-axis relief on wide buttons avoids the unequal left
 // and right face colors of a radial highlight. Keep the central bed quiet.
 const lip=(prefix,recessed=true)=>`qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 ${token(prefix+(recessed?'Dark':'Light'))},stop:0.24 ${token(prefix+'Mid')},stop:0.76 ${token(prefix+'Mid')},stop:1 ${token(prefix+(recessed?'Light':'Dark'))})`;
-const raised=lip('raised',false);
+// A broad, almost planar face with a narrow bevel, like a shallow
+// camera housing. Keep the existing relief colors and the deeper press.
+const bevel=prefix=>`qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 ${token(prefix+'Light')},stop:0.15 ${token(prefix+'Mid')},stop:0.85 ${token(prefix+'Mid')},stop:1 ${token(prefix+'Dark')})`;
+const raised=bevel('raised');
 const well=lip('well');
-const raisedHover=lip('hover',false);
+const raisedHover=bevel('hover');
 const buttonRim=prefix=>`border-top-color: ${token(prefix+'RimLight')};
     border-bottom-color: ${token(prefix+'RimDark')};
     border-left-color: ${token(prefix+'RimSide')};
