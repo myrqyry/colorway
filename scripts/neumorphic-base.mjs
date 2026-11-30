@@ -376,7 +376,7 @@ function fitRamp(roles,foreground,background){
      fg.forEach((k,j)=>roles[k]=stops[j]);return;
    }
  }
- throw Error('Cannot fit '+foreground+' ramp');
+ throw Error('Cannot fitMaterialContrast '+foreground+' ramp');
 }
 export function neumorphicBundle(catalog=referenceCatalog()){
  const bundle=new Map([['Colorway-Neumorphic.obt',materialBase()]]);
@@ -386,14 +386,14 @@ export function neumorphicBundle(catalog=referenceCatalog()){
    const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
    const color=k=>resolveAlias(vars,k);
    const dark=parseOVT(t.source).meta._dark;
-   const fit=(ink,seed,mid,keys,stops)=>{
+   const fitMaterialContrast=(ink,seed,mid,keys,stops)=>{
       roles[ink]=color(seed);
       const result=preserveInk(roles[ink],color(mid),stops);
       keys.forEach((key,i)=>roles[key]=result[i]);
    };
-   fit('ink','--on_button','--button_bg',['raisedLight','raisedMid','raisedDark'],
+   fitMaterialContrast('ink','--on_button','--button_bg',['raisedLight','raisedMid','raisedDark'],
        [roles.raisedLight,roles.raisedMid,roles.raisedDark]);
-   fit('inputInk','--on_input','--input_bg',['wellLight','wellMid','wellDark'],
+   fitMaterialContrast('inputInk','--on_input','--input_bg',['wellLight','wellMid','wellDark'],
        [roles.wellLight,roles.wellMid,roles.wellDark]);
    // Neutral press keeps the same glyph polarity and places shading at the
    // edges. Hover adds a small material tint without flattening the rim.
@@ -435,7 +435,7 @@ export function neumorphicBundle(catalog=referenceCatalog()){
        ['tab','tabInk','--on_panel_accent','--surface1'],
        ['idleTab','idleTabInk','--on_base_muted','--bg_base']]){
       const surface=color(mid);
-      fit(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
+      fitMaterialContrast(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
           [mix(surface,'#ffffff',dark?.13:.32),surface,mix(surface,'#000000',dark?.22:.12)]);
    }
    roles.activeHoverRim=legibleInk(roles.activeHoverInk,sampledRamp(rampKeys('activeHover').map(k=>roles[k])),3);
