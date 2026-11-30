@@ -90,3 +90,13 @@ for (const file of ['90sAnime','KickDark','CatppuccinLatte-Blue']) {
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for (const character of ['Umbreon','Espeon','Vaporeon','Flareon','Leafeon','Glaceon','Jolteon','Sylveon','Gengar','Suicune']) {
+  test('Pokémon Neumorphic native controls retain material and semantic glyph states: '+character,{skip:!available},()=>{
+    const bundle=neumorphicBundle();
+    const result=probe(read('themes/Colorway.obt'),bundle.get('Colorway-Neumorphic-Pokemon-'+character+'.ovt'),
+      ['mixer','zoom','compact-button-material','material-interactions','material-checked','material-rails'],
+      [bundle.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

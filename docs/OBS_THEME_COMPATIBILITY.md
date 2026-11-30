@@ -11,7 +11,7 @@ Compatibility was reviewed against the shipped OBS **33.0.1** Yami base and the 
 
 This establishes source compatibility checks, **not** native OBS 33 runtime verification. The locally installed OBS remains 32.2.0.
 
-OBS's wiki recommends using Yami as a base for custom themes, on the grounds that standalone `.obt` base themes do not automatically receive new widget styling. **Colorway deliberately does not follow that recommendation.** It is its own base theme (`themes/Colorway.obt`) and its 166 variants extend `com.myrqyry.Colorway`.
+OBS's wiki recommends using Yami as a base for custom themes, on the grounds that standalone `.obt` base themes do not automatically receive new widget styling. **Colorway deliberately does not follow that recommendation.** It is its own base theme (`themes/Colorway.obt`) and its 176 variants extend `com.myrqyry.Colorway`.
 
 **This is settled and not up for reconsideration.** Colorway's standalone base carries substantial custom QSS, its own icon set, custom surfaces, mixer, and layout behavior; that is the product, not an accident to be migrated away. Do not propose a `Yami.obt` base, a `Yami.obt → Colorway.ovt → Colorway-*.ovt` inheritance chain, or copying Yami rules into Colorway. Upstream Yami is tracked **only** as a format-drift reference for `pnpm check:obs-upstream`; it is not an architectural target. The cost of owning the base theme is tracked-upstream maintenance, and that is accepted deliberately.
 
@@ -34,7 +34,7 @@ The base theme carries Colorway-styled coverage for newer OBS mechanics while ke
 OBS 33.0.1 adds `InfoChip` plus `.bg-{primary,secondary,info,warning,danger,success}`
 and matching text-pair selectors. Colorway now gives each chip a subtle,
 variant-derived container and a separately contrast-corrected foreground
-(`--chip_bg_*` / `--chip_fg_*`). These are generated for all 166 variants by
+(`--chip_bg_*` / `--chip_fg_*`). These are generated for all 176 variants by
 `pnpm sync:themes`, never patched into each curated palette by hand. Status
 label contrast is independently checked at 4.5:1.
 
@@ -351,7 +351,7 @@ ZIP, separate from the OBS theme search directory:
   unchanged byte of the base triggers OBS 32.2's QFileSystemWatcher; this was
   tested in disposable OBS/Xvfb and confirmed in native logs. Without that
   setting a restart is reported as required.
-- The single-file browser dock embeds **all 166 source palettes** with their
+- The single-file browser dock embeds **all 176 source palettes** with their
   actual `.ovt` ancestry and 14 SVG patterns, rendered without a server.
   It offers search, favorites, light/dark filters, and focused OBS widget
   previews. It is not a native Qt screenshot or theme-changing control.
@@ -443,7 +443,7 @@ checked, pressed and selected states; hover is at the widget center, not
 necessarily at a specific Qt subcontrol. Each contact sheet contains actual
 unscaled widget grabs; labels and composition are generated separately.
 The catalog generator follows declared theme IDs through all ancestors and
-fails on missing parents or cycles. The full 166-variant plus base batch
+fails on missing parents or cycles. The earlier 166-variant plus base batch
 produced 167 PNG sheets (13,360 specimens) on Qt 6.11.
 
 `scripts/generate-preview-css.mjs` projects a whitelist of the base QSS

@@ -46,7 +46,7 @@ const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDar
 const mixerStates=[
  'enabled:!checked:!pressed:!hover', 'enabled:!checked:hover:!pressed',
  'enabled:!checked:focus:!pressed:!hover', 'enabled:!checked:focus:hover:!pressed',
- 'enabled:pressed', 'enabled:checked:!hover', 'enabled:checked:hover', 'enabled:checked:hover:!pressed',
+ 'enabled:pressed', 'enabled:!checked:pressed', 'enabled:checked:pressed', 'enabled:checked:!hover', 'enabled:checked:hover', 'enabled:checked:hover:!pressed',
 ];
 const mixerSelectors=(classes,states=mixerStates)=>classes.flatMap(c=>states.map(s=>'QPushButton.'+c+':'+s)).join(',\n');
 const mixerRule=(classes,body,states)=>mixerSelectors(classes,states)+' {\n    '+body+'\n}';

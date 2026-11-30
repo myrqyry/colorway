@@ -2,6 +2,7 @@ export const THEME_CATEGORIES = [
   ['catppuccin', 'Catppuccin'],
   ['rose-pine', 'Rosé Pine'],
   ['earthbound', 'EarthBound'],
+  ['pokemon', 'Pokémon'],
   ['retro', 'Retro & Analog'],
   ['nature', 'Nature & Earth'],
   ['atmospheric', 'Dreamy & Atmospheric'],
@@ -16,6 +17,7 @@ export const THEME_CATEGORIES = [
 const CATEGORY_PATTERNS = [
   ['catppuccin', /^Catppuccin/],
   ['rose-pine', /^RosePine/],
+  ['pokemon', /^Pokemon-/],
   ['earthbound', /^(CaveOfThePast|DevilsMachine|DustyDunes|EarthBound|FireSpring|Magicant|Moonside|ZombieThreed)(?:-|$)/],
   ['retro', /^(90sAnime|ScreenBurnMonitor|SailorMoonBackground|SpiritedAway|Synthwave84|EtherealWindows7|EtherealY2KAero|SLSO8Pixels|Soapy10|Matrix|HatsuneMiku|MikuBetter|PastelPixels)/],
   ['nature', /^(AdaptaEvergreen|OminousOlives|Silkpukian24|Vanitas|Everforest|Kanagawa|OsakaJade|Gruvbox|matchalk|LoFiGreenDark|Seafoam|Zenburn|Flexoki)/],

@@ -1,16 +1,17 @@
 # Colorway theme provenance and credits
 
-Reviewed: 2026-10-30; 166 shipped OBS color variants.
+Reviewed: 2026-11-29; 176 shipped OBS color variants.
 
-Colorway adapts external palettes into OBS theme roles. A source identity
+Colorway adapts external palettes and authors original fan palettes for OBS. A source identity
 does not certify every OBS color mapping. An inspired-by credit does not
 claim an exact upstream palette. Unverified sources are not invented.
 The original palette creators retain their authorship; Colorway adapts
-the palettes for OBS, but does not claim to have invented them.
+external palettes for OBS; original fan palettes are not official character palettes.
 
 ## Coverage
 
 - brand inspiration only: 5
+- original Colorway fan palette: 10
 - original source not established: 23
 - palette roles checked: 60
 - source identified: 62
@@ -146,6 +147,16 @@ the palettes for OBS, but does not claim to have invented them.
 | Colorway-OsakaJade.ovt | adapted | [Omarchy contributors / Osaka Jade](https://omarchy.gallery/themes/osaka-jade) | source palette identified | Source background #111c18 and foreground #C1C497 match; Colorway accent #2DD5B7 differs from the documented upstream #509475. Needs intentional-adaptation decision; do not claim exact match. |
 | Colorway-Palenight.ovt | adapted | [Olaolu Olawuyi](https://github.com/whizkydee/vscode-palenight-theme) | source identified | Material-inspired original Palenight VS Code theme |
 | Colorway-PastelPixels.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
+| Colorway-Pokemon-Espeon.ovt | inspired | [Pokémon / Espeon (character inspiration)](https://www.pokemon.com/us/pokedex/espeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Flareon.ovt | inspired | [Pokémon / Flareon (character inspiration)](https://www.pokemon.com/us/pokedex/flareon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Gengar.ovt | inspired | [Pokémon / Gengar (character inspiration)](https://www.pokemon.com/us/pokedex/gengar) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Glaceon.ovt | inspired | [Pokémon / Glaceon (character inspiration)](https://www.pokemon.com/us/pokedex/glaceon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Jolteon.ovt | inspired | [Pokémon / Jolteon (character inspiration)](https://www.pokemon.com/us/pokedex/jolteon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Leafeon.ovt | inspired | [Pokémon / Leafeon (character inspiration)](https://www.pokemon.com/us/pokedex/leafeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Suicune.ovt | inspired | [Pokémon / Suicune (character inspiration)](https://www.pokemon.com/us/pokedex/suicune) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Sylveon.ovt | inspired | [Pokémon / Sylveon (character inspiration)](https://www.pokemon.com/us/pokedex/sylveon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Umbreon.ovt | inspired | [Pokémon / Umbreon (character inspiration)](https://www.pokemon.com/us/pokedex/umbreon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Vaporeon.ovt | inspired | [Pokémon / Vaporeon (character inspiration)](https://www.pokemon.com/us/pokedex/vaporeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-PumpkinBrew.ovt | adapted | [g0nebatty](https://lospec.com/palette-list/pumpkin-brew) | source palette identified | Semantic OBS adaptation from exact Lospec swatches; status colors marked as derived where source palette cannot provide distinct status hues. |
 | Colorway-RosePine-Foam.ovt | adapted | [Rosé Pine contributors](https://github.com/rose-pine/rose-pine-palette) | palette roles checked | Base, named accent and foreground compared against official palette |
 | Colorway-RosePine-Gold.ovt | adapted | [Rosé Pine contributors](https://github.com/rose-pine/rose-pine-palette) | palette roles checked | Base, named accent and foreground compared against official palette |
@@ -199,7 +210,7 @@ the palettes for OBS, but does not claim to have invented them.
   authored hex colors. A few Colorway foregrounds are contrast adaptations
   outside the deliberately small source palettes; they are not original swatches.
 - A diff against the pre-October-16 checkpoint found no changes to
-  authored theme palette seeds in any of the then-160 variants.
+  authored theme palette seeds in any of the 160 variants.
 - The incorrect Rosé Pine values shown for unrelated variants came from
   the web parser incorrectly reading commented palette snapshots as
   active declarations, not from native OBS theme overrides.

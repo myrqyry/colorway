@@ -71,9 +71,9 @@ test('OBS 33 property row title and description selectors retain legacy hooks', 
     /color:\s*var\(--on_preview_muted\)/);
 });
 
-test('all 166 Colorway variants produce accessible OBS 33 status chips', () => {
+test('all 176 Colorway variants produce accessible OBS 33 status chips', () => {
   const variants = readdirSync(new URL('themes/', root)).filter((name) => name.endsWith('.ovt'));
-  assert.equal(variants.length, 166);
+  assert.equal(variants.length, 176);
   for (const file of ['Colorway.obt', ...variants]) {
     const map = { ...baseVars, ...parseOVT(read('themes/' + file)).vars };
     for (const role of STATUS) {

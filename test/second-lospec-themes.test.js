@@ -27,7 +27,7 @@ function contrast(a,b){
 }
 
 test('three second-batch themes are attributed and available in the visible catalog', () => {
-  assert.equal(THEMES.length,166);
+  assert.equal(THEMES.length,176);
   for(const c of cases){
     const file='Colorway-'+c.stem+'.ovt';
     assert.deepEqual(THEMES.find(t=>t.file===file),{file,name:c.name});

@@ -1,6 +1,6 @@
 # MingCute icons in Colorway
 
-The **Colorway OBS base theme**, all 166 curated variants, the web preview, ZIP
+The **Colorway OBS base theme**, all 176 curated variants, the web preview, ZIP
 exports and the direct installer use MingCute SVG assets. There is no Iconamoon
 or legacy OBS-design status artwork in the distribution.
 

@@ -75,7 +75,7 @@ await send('Page.enable');
 await send('Runtime.enable');
 await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 await send('Page.navigate',{url:'http://127.0.0.1:' + port + '/'});
-await until(() => evaluate('document.querySelectorAll(".theme-row").length >= 166'), 'theme catalog');
+await until(() => evaluate('document.querySelectorAll(".theme-row").length >= 176'), 'theme catalog');
 await until(() => evaluate('!document.querySelector("#colorway-intro")'), 'intro handoff');
 await until(() => evaluate('document.querySelector("#slideshow-pause")?.getAttribute("aria-pressed") === "false"'), 'initial slideshow playing');
 // System/app initiated pattern changes should not stop it.

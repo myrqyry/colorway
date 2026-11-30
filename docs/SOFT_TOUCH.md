@@ -1,6 +1,6 @@
 # Soft Touch — experimental material layer
 
-For the newer selectable base theme and full 166-palette family, see [Colorway Neumorphic](NEUMORPHIC.md). The original per-palette overlay generator remains available.
+For the newer selectable base theme and full 176-palette family, see [Colorway Neumorphic](NEUMORPHIC.md). The original per-palette overlay generator remains available.
 
 This opt-in native OBS material is derived from the existing palette, not a replacement palette. It adapts Neumorphic UI's raised/recessed geometry and directional lighting, with the restraint of the OpenCode desktop soft material and RikkaHub Material 3 bridge. Normal Colorway variants are unchanged.
 

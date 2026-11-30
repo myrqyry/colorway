@@ -4,7 +4,7 @@
 ## Purpose
 
 Colorway is a browser-based workbench for authoring, previewing, and installing OBS Studio
-color themes (`.ovt`). It ships 166 curated themes plus a generator for Catppuccin-inspired
+color themes (`.ovt`). It ships 176 curated themes plus a generator for Catppuccin-inspired
 sibling palettes, a Lospec palette importer that distills an arbitrary palette into the full
 OBS token set, a live two-way OBS theme mirror, and a set of contracts that treat the theme
 files themselves as the product artifact rather than as generated noise.
@@ -27,6 +27,8 @@ palette provenance mutually consistent and provably so.
 - A light theme whose palette comment carries a parenthesized annotation is a **frozen
   historical record** of upstream source values. `injectCommentBlock` preserves such a comment
   verbatim and never regenerates it. Do not "fix" a frozen comment to match current code.
+  Original Pokémon-inspired Colorway palettes instead carry generated authored snapshots;
+  those are not upstream source values and must not be frozen or described as official.
 - Regeneration must be a no-op on a clean tree. `pnpm sync:themes` on pristine HEAD must leave
   `git status` empty; a first run that dirties the tree is a defect, not a formatting change.
 - The test suite is the only quality gate. There is no lint script; do not claim a lint pass.
@@ -109,10 +111,10 @@ modules under `test/` are not collected as tests that pass on containing no asse
 
 - **Stale figures in `docs/ARCHITECTURE.md` and the theme-count claims.** Corrected against
   measurement: the base declares 489 variables in 4,096 lines (was 274 / 3,659); `styles.css` is
-  1,230 lines (was 1,166); the OBS preview layer is 1,986 of 4,435 lines of `src/` JS (was 2,048 of
+  1,230 lines (was 1,176); the OBS preview layer is 1,986 of 4,435 lines of `src/` JS (was 2,048 of
   3,859); the per-variant property count is a 35–240 range with median 68 (was a flat "72");
   `PALETTE_VARS` is 40 everywhere (three "~30" claims corrected); the five preview-layer per-module
-  line counts were refreshed; and the "160 curated themes" count became 166 across `PROJECT.md`,
+  line counts were refreshed; and the "160 curated themes" count became 176 across `PROJECT.md`,
   `MINGCUTE_MIGRATION.md`, `OBS_THEME_COMPATIBILITY.md`, `THEME_CREDITS.md`, and
   `obs-companion/README.md`. `theme-catalog.js` is hand-maintained, so the claim that
   `sync-theme-mirrors.mjs` generates `THEMES` was removed. The last `npm test` in

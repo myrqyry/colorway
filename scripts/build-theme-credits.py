@@ -6,7 +6,7 @@ repo=Path(__file__).resolve().parent.parent
 data=json.loads((repo/'data/theme-provenance.json').read_text())
 themes=data['themes']
 files=sorted(p.name for p in (repo/'themes').glob('Colorway-*.ovt'))
-assert set(files)==set(themes) and len(files)==166
+assert set(files)==set(themes)
 counts={}
 for entry in themes.values():
     counts[entry['verification']]=counts.get(entry['verification'],0)+1
@@ -15,13 +15,13 @@ tick=chr(96)
 lines=[
     '# Colorway theme provenance and credits',
     '',
-    'Reviewed: '+data['reviewed']+'; 166 shipped OBS color variants.',
+    'Reviewed: '+data['reviewed']+'; '+str(len(files))+' shipped OBS color variants.',
     '',
-    'Colorway adapts external palettes into OBS theme roles. A source identity',
+    'Colorway adapts external palettes and authors original fan palettes for OBS. A source identity',
     'does not certify every OBS color mapping. An inspired-by credit does not',
     'claim an exact upstream palette. Unverified sources are not invented.',
     'The original palette creators retain their authorship; Colorway adapts',
-    'the palettes for OBS, but does not claim to have invented them.',
+    'external palettes for OBS; original fan palettes are not official character palettes.',
     '',
     '## Coverage',
     ''
@@ -74,4 +74,4 @@ lines += [
 ]
 out='\n'.join(lines)
 (repo/'docs/THEME_CREDITS.md').write_text(out)
-print('Generated 166 Colorway credits; coverage:',counts)
+print('Generated',len(files),'Colorway credits; coverage:',counts)

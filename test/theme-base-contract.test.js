@@ -185,6 +185,10 @@ test('light palette comments distinguish source values from accessibility overri
   for (const file of readdirSync(sourceDir).filter((name) => name.endsWith('.ovt'))) {
     const theme = readFileSync(join(sourceDir, file), 'utf8');
     if (!isLightTheme(theme)) continue;
+    if (file.startsWith("Colorway-Pokemon-")) {
+      assert.match(theme, /Colorway authored palette snapshot:/);
+      continue;
+    }
 
     assert.match(
       theme,

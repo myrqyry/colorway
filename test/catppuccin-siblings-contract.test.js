@@ -162,6 +162,13 @@ test('frozen light-theme comments retain source identity when a display name is 
   const unfrozen = [];
   for (const file of lightFiles) {
     const source = readTheme(file);
+    if (file.startsWith('Colorway-Pokemon-')) {
+      // These are Colorway-authored fan palettes, not frozen upstream source values.
+      const snapshot = source.match(/\/\* Colorway authored palette snapshot:([^\n]*)/);
+      assert.ok(snapshot, file + ': authored palette snapshot missing');
+      assert.equal(snapshot[1].trim(), parseMeta(source).name);
+      continue;
+    }
     const frozen = source.match(/\/\* Official palette reference\s*\([^)]*\):([^\n]*)/);
     if (!frozen) {
       unfrozen.push(file);

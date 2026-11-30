@@ -16,7 +16,8 @@ export function buildPaletteComment(themeName, resolvedVars) {
     }
   }
 
-  const lines = [`    /* Official palette reference: ${themeName}`];
+  const label = themeName.startsWith("Pokémon — ") ? "Colorway authored palette snapshot" : "Official palette reference";
+  const lines = [`    /* ${label}: ${themeName}`];
   if (hexLines.length) {
     lines.push('       Hex colors:');
     lines.push(...hexLines);
@@ -33,7 +34,7 @@ export function buildPaletteComment(themeName, resolvedVars) {
 // test/theme-base-contract.test.js: freezing any parenthetical only risks a
 // redundant comment, while failing to freeze one destroys a historical record.
 const PALETTE_COMMENT_RE =
-  /\/\* Official palette reference(?:\s*\([^)]*\))?:[\s\S]*?\*\//g;
+  /\/\* (?:Official palette reference|Colorway authored palette snapshot)(?:\s*\([^)]*\))?:[\s\S]*?\*\//g;
 const SOURCE_VALUES_COMMENT_RE =
   /\/\* Official palette reference\s*\([^)]*\):[\s\S]*?\*\//;
 

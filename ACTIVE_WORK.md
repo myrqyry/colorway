@@ -1,6 +1,38 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Pokémon palette collection (2026-11-29)
+
+Ten original fan palettes: Umbreon Eclipse, Espeon Bloom, Vaporeon
+Tide, Flareon Ember, Leafeon Grove, Glaceon Frost, Jolteon Voltage,
+Sylveon Ribbon, Gengar Nocturne and Suicune Aurora. Six dark/four light.
+Use individualized tinted surfaces, complementary accent colors, and
+existing compact Colorway/Neumorphic geometry. Palette colors are
+authored for OBS rather than extracted from artwork or official
+Pokémon swatches. Character inspiration is credited separately; new
+authored palette snapshots are generated, not frozen upstream records.
+Catalog 176 variants; Pokémon web category, offline companion, public
+mirror and downloadable assets updated.
+
+Verification: original pack contract failed before creation; corrected
+light warning/success/danger hues against hover surfaces (>=4.65).
+New palette surface differences exposed a pressed mixer QSS specificity
+bug (9 of 10 palette fixtures); explicit pressed checked/unchecked
+mixer state selectors restore the neutral semantic glyph background.
+All ten material Qt probes passed (mixer/zoom, compact buttons,
+interactions, checked states and rails). Native OBS 176/176 regular
+captures regenerated because new mixer SVGs affect the global capture
+digest; inspected the ten Pokémon captures. Four native Neumorphic
+captures passed at density -2 (Umbreon, Espeon, Suicune, Sylveon).
+875 tests pass, 0 failures, 1 existing network skip. Vite build and
+Chromium category, native screenshot and replica parity passed,
+including Espeon and Suicune. Full OBS 33 runtime remains unverified.
+Installed 10 regular + 10 Neumorphic OVTs, material base and 30 new
+SVGs under user config only; verified bytes and referenced assets,
+preserved active 90s Anime and other settings, rollback recorded.
+No push or publication. No claim of official Pokémon colors.
+
+
 ## Narrower button bevel (2026-11-29)
 
 User clarified that the desired button is a shallow camera-housing-like

@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-Colorway is a theme system for OBS Studio that distributes custom `.ovt` (OBS Variant Theme) files through a static preview site. A variant theme is a small text file that overrides the 40 tracked palette tokens — backgrounds, text colors, accent hues, borders — on top of a full base theme (`Colorway.obt`, 4,096 lines declaring 489 variables). Each variant also restates layout and state properties on top of those palette tokens — 35–240 custom properties per variant, median 68 — and everything else cascades from the base. The site provides real-time previews of all 166 variants, direct downloads, upload-based conversion from any `.ovt` into the Colorway format, and algorithmic generation of OBS themes from any Lospec palette.
+Colorway is a theme system for OBS Studio that distributes custom `.ovt` (OBS Variant Theme) files through a static preview site. A variant theme is a small text file that overrides the 40 tracked palette tokens — backgrounds, text colors, accent hues, borders — on top of a full base theme (`Colorway.obt`, 4,096 lines declaring 489 variables). Each variant also restates layout and state properties on top of those palette tokens — 35–240 custom properties per variant, median 68 — and everything else cascades from the base. The site provides real-time previews of all 176 variants, direct downloads, upload-based conversion from any `.ovt` into the Colorway format, and algorithmic generation of OBS themes from any Lospec palette.
 
 The system is entirely client-side (no server), deployed as a Vite-built static site on Vercel.
 
@@ -17,7 +17,7 @@ The system is entirely client-side (no server), deployed as a Vite-built static 
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
 │  │  theme-       │  │  theme-      │  │  theme-              │ │
 │  │  catalog.js   │──│  loader.js   │  │  workbench.js        │ │
-│  │  (166 themes) │  │  (parse,     │  │  (normalize,         │ │
+│  │  (176 themes) │  │  (parse,     │  │  (normalize,         │ │
 │  │               │  │   resolve,   │  │   serialize,         │ │
 │  │               │  │   apply)     │  │   Lospec import)     │ │
 │  └──────────────┘  └──────┬───────┘  └──────────┬───────────┘ │
@@ -58,7 +58,7 @@ The system is entirely client-side (no server), deployed as a Vite-built static 
 
 ### Data flow
 
-1. **Page load**: `renderApp()` renders the shell, including a fixed full-viewport intro overlay (`#colorway-intro`) with a large per-character "Colorway" word (manual char spans, no SplitText). `runIntro()` starts `preloadAllThemes()` (chunks all 166 themes, fetches each `.ovt` from `public/themes/`, parses via `parseOVT()`, resolves inheritance chains, extracts a 6-color palette preview) and the GSAP `playColorwayIntroOpening()` concurrently. Only when both settle (`Promise.all`) does the app prepare the initial random theme under the overlay (`setTheme(initialTheme, { transition: false, animateTitle: false })`), init the workbench, then hand the settled word off into the sticky header title via `handoffColorway()` before `startShuffle()` begins. The handoff lands directly into the final header state; it does not trigger a second title animation.
+1. **Page load**: `renderApp()` renders the shell, including a fixed full-viewport intro overlay (`#colorway-intro`) with a large per-character "Colorway" word (manual char spans, no SplitText). `runIntro()` starts `preloadAllThemes()` (chunks all 176 themes, fetches each `.ovt` from `public/themes/`, parses via `parseOVT()`, resolves inheritance chains, extracts a 6-color palette preview) and the GSAP `playColorwayIntroOpening()` concurrently. Only when both settle (`Promise.all`) does the app prepare the initial random theme under the overlay (`setTheme(initialTheme, { transition: false, animateTitle: false })`), init the workbench, then hand the settled word off into the sticky header title via `handoffColorway()` before `startShuffle()` begins. The handoff lands directly into the final header state; it does not trigger a second title animation.
 2. **Theme selection**: Clicking a theme row calls `setTheme(file, { patternFile })` → `loadTheme(file)` → cache check → `resolveTheme(file)` → fetch raw `.ovt` → `parseOVT()` → recursively resolve `extends:` chain → merge variables → `applyThemeState(file, theme, patternFile)` applies the theme, updates the palette/status, syncs the pattern select (via a dispatched `change` event that also drives the OBS Appearance mirror and ambient generator), and toggles the active theme row. The swap is committed atomically through the View Transition API when available, with a GSAP fade (`crossfadeShowcase`, promise-based) as the fallback; `transition: false` skips animation entirely. After the transition, `animateHeaderColorway()` plays a full per-character 3D turn on the header title; retriggers queue one additional roll rather than snapping an in-flight animation back to its start. The slideshow advances through shuffle bags for both theme and pattern (current pick excluded, `pattern.svg` skipped) so neither repeats until the bag is exhausted. A 12s cadence (`SHUFFLE_MS`) drives it; the circular shuffle button skips to the next theme immediately, the `❚❚` button beside the theme name toggles pause/resume, and a thin linear progress bar (plus the ring) shows time until the next change.
 3. **Import**: Drop a `.ovt` file → `importThemeFile()` → `file.text()` → `toNormalizedTheme()` → `parseOVT()` → resolve the actual Colorway parent → rederive surface/state tokens → preview. "Apply" writes the composed preview tokens to CSS. "Download" serializes only the variant overrides via `serializeOVT()`.
 4. **Lospec generation**: Paste a slug → `fromLospecPalette(slug)` → fetch `https://lospec.com/palette-list/<slug>.json` → `assignRoles()` sorts hexes by OKLCH lightness → derives a surface ladder, readable ink and semantic colors → shares the curated state-token generator → composes with the Colorway base for preview/download.
@@ -194,7 +194,7 @@ Single-page app with four screen regions:
 ### 3.4 `src/theme-catalog.js` — Registry
 
 Static catalog containing:
-- `THEMES` — Array of `{ file, name }` for all 166 built-in variants. This catalog is hand-maintained; `scripts/sync-theme-mirrors.mjs` reads it and does not generate it.
+- `THEMES` — Array of `{ file, name }` for all 176 built-in variants. This catalog is hand-maintained; `scripts/sync-theme-mirrors.mjs` reads it and does not generate it.
 - `PATTERNS` — 14 SVG background patterns for the preview backdrop
 - `DEFAULT_THEME` — `'Colorway-CatppuccinMocha.ovt'`
 - `DEFAULT_PATTERN` — `'pattern.svg'`
@@ -403,7 +403,7 @@ All matrix values are the standard OKLab constants from Björn Ottosson's 2020 p
 colorway/
 ├── themes/
 │   ├── Colorway.obt                       # Base theme (4,096 lines, 489 vars)
-│   └── Colorway-*.ovt                     # 166 variant themes (40 palette tokens + layout/state overrides)
+│   └── Colorway-*.ovt                     # 176 variant themes (40 palette tokens + layout/state overrides)
 ├── patterns/                              # 14 SVG background patterns (source of truth)
 ├── fonts/                                 # Bundled font (BricolageGrotesqueVariable.ttf) + OFL.txt
 ├── public/

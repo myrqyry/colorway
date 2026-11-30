@@ -156,7 +156,7 @@ try {
   }
   await send('Page.navigate', { url: 'http://127.0.0.1:' + port + '/' });
   for (let i = 0; i < 120; i++) {
-    if (await evaluate('document.querySelectorAll(".theme-row").length') >= 166) break;
+    if (await evaluate('document.querySelectorAll(".theme-row").length') >= 176) break;
     if (i === 119) throw Error('Theme catalog did not mount');
     await delay(100);
   }
@@ -165,7 +165,15 @@ try {
     await evaluate('document.querySelector("#slideshow-pause").click()');
   }
 
-  for (const file of ['Colorway-CatppuccinLatte-Blue.ovt', 'Colorway-Monokai.ovt']) {
+  await evaluate('document.querySelector("#theme-category-filter").value = "pokemon"');
+  await evaluate('document.querySelector("#theme-category-filter").dispatchEvent(new Event("change",{bubbles:true}))');
+  const visible = await evaluate('Array.from(document.querySelectorAll(".theme-row")).filter(row => !row.hidden && getComputedStyle(row).display !== "none").map(row => ({file:row.dataset.file,active:row.classList.contains("active")}))');
+  // The catalog intentionally preserves the currently applied row outside a filter.
+  const pokemon = visible.filter(row => row.file.startsWith('Colorway-Pokemon-'));
+  if (pokemon.length !== 10 || visible.some(row => !row.file.startsWith('Colorway-Pokemon-') && !row.active))
+    fail('Pokémon collection browser filter mismatch', visible);
+  console.log('Pokémon category PASS', pokemon.length, 'palettes');
+  for (const file of ['Colorway-CatppuccinLatte-Blue.ovt', 'Colorway-Monokai.ovt', 'Colorway-Pokemon-Espeon.ovt', 'Colorway-Pokemon-Suicune.ovt']) {
     await evaluate('document.querySelector("#theme-category-filter").value = "all"');
     await evaluate('document.querySelector("#theme-category-filter").dispatchEvent(new Event("change",{bubbles:true}))');
     await evaluate('document.querySelector("#theme-search").value = ""');
@@ -253,7 +261,7 @@ try {
           selected:picker.value, count:picker.options.length, href:panel.querySelector('[data-obs-capture-full]').getAttribute('href')};
       })()`);
       if(info.src!==expected||info.href!==expected||info.width!==1280||info.height!==960||
-         !info.visible||info.selected!==file||info.count!==166)fail('Wrong or invisible real OBS screenshot',{file,info});
+         !info.visible||info.selected!==file||info.count!==176)fail('Wrong or invisible real OBS screenshot',{file,info});
       const bytes=await evaluate(`(async()=>{
         const response=await fetch(${JSON.stringify(expected)});
         const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());

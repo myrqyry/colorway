@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-10-30",
+  "reviewed": "2026-11-29",
   "themes": {
     "Colorway-90sAnime.ovt": {
       "creator": null,
@@ -882,6 +882,76 @@
       "relation": "unverified",
       "verification": "original source not established",
       "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
+    "Colorway-Pokemon-Espeon.ovt": {
+      "creator": "Pokémon / Espeon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/espeon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Flareon.ovt": {
+      "creator": "Pokémon / Flareon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/flareon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Gengar.ovt": {
+      "creator": "Pokémon / Gengar (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/gengar",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Glaceon.ovt": {
+      "creator": "Pokémon / Glaceon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/glaceon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Jolteon.ovt": {
+      "creator": "Pokémon / Jolteon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/jolteon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Leafeon.ovt": {
+      "creator": "Pokémon / Leafeon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/leafeon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Suicune.ovt": {
+      "creator": "Pokémon / Suicune (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/suicune",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Sylveon.ovt": {
+      "creator": "Pokémon / Sylveon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/sylveon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Umbreon.ovt": {
+      "creator": "Pokémon / Umbreon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/umbreon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Vaporeon.ovt": {
+      "creator": "Pokémon / Vaporeon (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/vaporeon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
     },
     "Colorway-PumpkinBrew.ovt": {
       "creator": "g0nebatty",

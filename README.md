@@ -1,6 +1,6 @@
 # Colorway
 
-Colorway brings 166 curated color styles to OBS Studio through one shared
+Colorway brings 176 curated color styles to OBS Studio through one shared
 base theme, with a browser workbench for previewing, customizing and
 exporting themes. Each palette has documented provenance; the native
 theme sources and their generated web mirrors are checked for consistency.
@@ -23,11 +23,19 @@ Extract the package into the OBS themes directory using the
 **Colorway → Style** in **Settings → Appearance**. Keep the base, chosen
 variant and assets together. The browser does not need to remain open.
 
+## Pokémon collection
+
+Ten original character-inspired Colorway palettes, covering all eight Eeveelutions
+plus Gengar and Suicune. Six dark and four light appearances; select the Pokémon
+category in the web catalog or a Pokémon style in OBS Appearance. The colors
+are authored for readable OBS surfaces, not extracted character artwork or
+official Pokémon palette data. Every theme supports the Neumorphic base.
+
 ## Neumorphic base theme
 
 Colorway Neumorphic refines Soft Touch into a separate selectable OBT,
 with palette-derived raised faces, recessed inputs, molded fader tracks
-and softer scrollbar handles. Generate the complete family with all 166
+and softer scrollbar handles. Generate the complete family with all 176
 current palettes, without editing the ordinary Colorway theme files.
 
 | Dark | Light |
@@ -46,7 +54,7 @@ See [Neumorphic installation, compatibility and verification](docs/NEUMORPHIC.md
 
 ## Soft Touch material
 
-An experimental, optional tactile treatment generated from any of the 166
+An experimental, optional tactile treatment generated from any of the 176
 curated palettes. Raised buttons, recessed fields and fader tracks,
 directional rim lighting and softly shaded slider thumbs follow the palette
 instead of replacing it. Text contrast is checked against the generated
@@ -128,7 +136,7 @@ script and no server-side component.
 
 | Path | Contents |
 |---|---|
-| `themes/` | Source of truth: `Colorway.obt` plus 166 `Colorway-*.ovt` variants |
+| `themes/` | Source of truth: `Colorway.obt` plus 176 `Colorway-*.ovt` variants |
 | `public/` | Generated mirror of themes, patterns, icons, fonts, and package docs |
 | `src/` | Vite app: theme engine, workbench, and the OBS preview layer |
 | `scripts/` | Theme sync, generators, and browser/native verification checks |
