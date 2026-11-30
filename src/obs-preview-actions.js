@@ -2,6 +2,7 @@ import './obs-preview-actions.css';
 import { applyTheme, loadTheme, loadColorwayParent } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { fromPhotoFile } from './photo-palette.js';
 import { downloadThemePackage } from './theme-package.js';
 import {
   downloadThemeText,
@@ -366,16 +367,21 @@ async function importFromSettings(root, file) {
   if (!file) return;
   const generation = ++settingsImportGeneration;
   const button = root.querySelector('[data-colorway-import]');
+  const status = root.querySelector('[data-colorway-download-status]');
+  if (status) status.textContent = '';
   if (button) {
     button.disabled = true;
     button.textContent = 'Importing…';
   }
 
   try {
-    const theme = await importThemeFile(file);
+    const photo = file.type.startsWith('image/') ? await fromPhotoFile(file) : null;
+    const theme = photo?.theme ?? await importThemeFile(file);
     if (generation !== settingsImportGeneration) return;
-    applyExternalTheme(theme, 'imported');
+    applyExternalTheme(theme, photo ? 'generated' : 'imported');
     syncBrand(root);
+    if (status && photo) status.textContent = 'Photo colors: ' + photo.colors.join(' · ') +
+      (photo.anchor ? ' · generated contrast anchor ' + photo.anchor : '');
   } catch (error) {
     if (generation === settingsImportGeneration) {
       const status = root.querySelector('[data-colorway-download-status]');
@@ -384,7 +390,7 @@ async function importFromSettings(root, file) {
   } finally {
     if (generation === settingsImportGeneration && button) {
       button.disabled = false;
-      button.textContent = 'Import';
+      button.textContent = 'Import / photo';
     }
   }
 }
@@ -411,9 +417,9 @@ function ensureActions(root) {
         <strong data-colorway-action-theme></strong>
       </div>
       <div class="colorway-action-spacer"></div>
-      <input type="file" accept=".ovt,text/plain" data-colorway-settings-file hidden>
-      <button type="button" class="colorway-settings-action" data-colorway-import>
-        Import
+      <input type="file" accept=".ovt,text/plain,image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" data-colorway-settings-file hidden>
+      <button type="button" class="colorway-settings-action" data-colorway-import title="Import an OBS theme or generate a palette from a local photo (up to 25 MB)">
+        Import / photo
       </button>
       <div class="colorway-download-split">
         <button type="button" class="colorway-settings-action primary" data-colorway-download-main>
