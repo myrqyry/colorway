@@ -1,6 +1,34 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Material slider contact rings and checked states (2026-11-29)
+
+**Checkpoint:** Neumorphic slider faces retain their track-fitted ink
+with a signal-contrast radial contact ring painted inside the original
+14px circle, including hover/press. Checked push-button hover keeps
+recessed relief with the correct hover ink; checked tool buttons use
+neutral recessed faces and fitted accent edges in idle, hover/focus
+and press. Preserve special neutral mixer surfaces and semantic glyphs
+with explicit checked-hover specificity.
+
+**Evidence:** RED Qt raster checks reproduced near-1:1 filled-side thumb
+contrast on NOPAL12 and Latte Blue. GREEN checks both axes, hover/press,
+unchanged circular bounds, actual painted checked text and relief.
+All 166 generated variants pass sampled ring-to-signal contrast and
+checked-hover text/glyph/outline checks. Full suite 830 passed, zero
+failures, one existing network skip. Isolated OBS dark/light/drop-in
+and 46 mixer/zoom glyph checks on Macchiato Rosewater and Latte Blue
+passed. Evidence /tmp/cw-thumb-full.log, /tmp/cw-thumb-native.log and
+/tmp/cw-thumb-mixer.log. No regular palette/base edits; no need to
+regenerate ordinary screenshot corpus.
+
+**Remaining:** drop-in alias mode does not calculate palette-specific
+contrast rings; standalone Soft Touch still separate; native slider
+drag and arbitrary custom gradients not exhaustively tested. Small
+toolbar icon controls and focus-specific feedback remain a useful next
+pass. No production install or push.
+
+
 ## Expressive restraint and native selection correction (2026-11-29)
 
 **Checkpoint:** Apply revised Meristem expressive-interface guidance

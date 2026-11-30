@@ -27,7 +27,9 @@ const selectedTab=line('tabLight','tabMid','tabDark');
 const idleTab=token('idleTabMid');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
-const thumb=line('thumbLight','thumbMid','thumbDark');
+// Paint the outer contact ring inside the existing 14px handle instead
+// of adding a QSS border that would enlarge or clip the circular geometry.
+const thumb=(state='')=>`qradialgradient(cx:0.5,cy:0.5,radius:0.5,fx:0.5,fy:0.5,stop:0 ${token(state?'thumb'+state:'thumbLight')},stop:0.32 ${token(state?'thumb'+state:'thumbMid')},stop:0.58 ${token(state?'thumb'+state:'thumbDark')},stop:0.72 ${token('thumbRim')},stop:1 ${token('thumbRim')})`;
 const scroll=v=>line('scrollLight','scrollMid','scrollDark',v);
 const channel=v=>line('panelDark','panelMid','panelLight',v);
 const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDark':'panelRimLight')};
@@ -36,15 +38,15 @@ const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDar
     border-right-color: ${token(recessed?'panelRimLight':'panelRimDark')};`;
 const mixerStates=[
  'enabled:!checked:!pressed:!hover', 'enabled:!checked:hover:!pressed',
- 'enabled:pressed', 'enabled:checked:!hover', 'enabled:checked:hover',
+ 'enabled:pressed', 'enabled:checked:!hover', 'enabled:checked:hover', 'enabled:checked:hover:!pressed',
 ];
 const mixerSelectors=(classes,states=mixerStates)=>classes.flatMap(c=>states.map(s=>'QPushButton.'+c+':'+s)).join(',\n');
 const mixerRule=(classes,body,states)=>mixerSelectors(classes,states)+' {\n    '+body+'\n}';
 const mixerMaterial=[
  mixerRule(['btn-mute','btn-monitor'],'background: var(--bg_base); color: var(--on_base); border-color: transparent;'),
  mixerRule(['btn-mute','btn-monitor'],'border-color: var(--primary_lighter);',['enabled:hover:!checked:!pressed','enabled:focus:!checked:!pressed']),
- mixerRule(['btn-mute'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:pressed']),
- mixerRule(['btn-monitor'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:pressed']),
+ mixerRule(['btn-mute'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:hover:!pressed','enabled:checked:pressed']),
+ mixerRule(['btn-monitor'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);',['enabled:checked:!hover','enabled:checked:hover','enabled:checked:hover:!pressed','enabled:checked:pressed']),
  mixerRule(['btn-mute.checked'],'icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);'),
  mixerRule(['btn-monitor.checked'],'icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);'),
  mixerRule(['btn-mute.mute-warning','btn-mute.mute-unassigned'],'icon: var(--cw_mixer_warning); color: var(--on_mixer_warning); border-color: var(--on_mixer_warning);')
@@ -85,6 +87,13 @@ QPushButton:enabled:!flat:checked:!hover {
     color: ${token('activeInk')};
     ${rim(true)}
 }
+QPushButton:enabled:!flat:checked:hover:!pressed {
+    background: ${lip('activeHover')};
+    color: ${token('activeHoverInk')};
+    ${rim(true)}
+    border-left-color: ${token('activeHoverRim')};
+    border-right-color: ${token('activeHoverRim')};
+}
 /* OBS mixer glyphs are pre-colored for bg_base, not active button faces.
    Restore their neutral surface and state-colored outlines. */
 ${mixerMaterial}
@@ -101,12 +110,26 @@ QPushButton#appearanceDensity4:enabled:checked:!hover {
     border-color: var(--primary_light);
 }
 QToolButton:enabled:checked:!pressed:!hover:!focus {
-    background: ${line('raisedDark','raisedMid','raisedLight')};
+    background: ${lip('press')};
     color: ${token('ink')};
-    border-top-color: var(--primary);
-    border-left-color: var(--primary);
-    border-bottom-color: ${token('rimDark')};
-    border-right-color: ${token('rimDark')};
+    ${rim(true)}
+    border-left-color: ${token('toolCheckedRim')};
+    border-right-color: ${token('toolCheckedRim')};
+}
+QToolButton:enabled:checked:hover:!pressed,
+QToolButton:enabled:checked:focus:!pressed {
+    background: ${lip('hover')};
+    color: ${token('ink')};
+    ${rim(true)}
+    border-left-color: ${token('hoverRim')};
+    border-right-color: ${token('hoverRim')};
+}
+QToolButton:enabled:checked:pressed {
+    background: ${lip('press')};
+    color: ${token('ink')};
+    ${rim(true)}
+    border-left-color: ${token('toolCheckedRim')};
+    border-right-color: ${token('toolCheckedRim')};
 }
 QLineEdit:enabled:!read-only:!focus:!hover,
 QSpinBox:enabled:!focus:!hover,
@@ -168,11 +191,11 @@ QSlider::groove:vertical:enabled,
 QSlider::add-page:vertical:enabled { background: ${signal(true)}; }
 QSlider::sub-page:vertical:enabled { background: ${track(true)}; }
 QSlider::handle:horizontal:enabled:!hover:!pressed,
-QSlider::handle:vertical:enabled:!hover:!pressed { background: ${thumb}; }
+QSlider::handle:vertical:enabled:!hover:!pressed { background: ${thumb()}; }
 QSlider::handle:horizontal:enabled:hover:!pressed,
-QSlider::handle:vertical:enabled:hover:!pressed { background: ${token('thumbHover')}; }
+QSlider::handle:vertical:enabled:hover:!pressed { background: ${thumb('Hover')}; }
 QSlider::handle:horizontal:enabled:pressed,
-QSlider::handle:vertical:enabled:pressed { background: ${token('thumbPressed')}; }
+QSlider::handle:vertical:enabled:pressed { background: ${thumb('Pressed')}; }
 /* Content planes retain the quiet native structural border. Save relief
    for actual controls, selected objects, and inset tracks. */
 QListView::item:selected:enabled:!hover:!focus,
@@ -228,6 +251,7 @@ const safe={
  pressLight:'var(--button_bg)',pressMid:'var(--button_bg)',pressDark:'var(--button_bg)',
  inputHoverLight:'var(--input_bg_hover)',inputHoverMid:'var(--input_bg_hover)',inputHoverDark:'var(--input_bg_hover)',inputHoverInk:'var(--on_input_hover)',
  inputFocusLight:'var(--input_bg_focus)',inputFocusMid:'var(--input_bg_focus)',inputFocusDark:'var(--input_bg_focus)',inputFocusInk:'var(--on_input_focus)',
+ activeHoverInk:'var(--on_primary_hover)',activeHoverLight:'var(--primary_light)',activeHoverMid:'var(--primary_light)',activeHoverDark:'var(--primary_light)',activeHoverRim:'var(--on_primary_hover)',toolCheckedRim:'var(--primary)',
  activeInk:'var(--on_primary)',activeLight:'var(--primary)',activeMid:'var(--primary)',activeDark:'var(--primary)',
  tabInk:'var(--on_panel_accent)',tabLight:'var(--surface1)',tabMid:'var(--surface1)',tabDark:'var(--surface1)',
  idleTabInk:'var(--on_base_muted)',idleTabLight:'var(--bg_base)',idleTabMid:'var(--bg_base)',idleTabDark:'var(--bg_base)',
@@ -236,7 +260,7 @@ const safe={
  trackDark:'var(--bg_base)',trackMid:'var(--button_bg)',trackLight:'var(--input_border)',
  signalDark:'var(--primary)',signalMid:'var(--primary)',signalLight:'var(--primary)',
  thumbLight:'var(--text_bright)',thumbMid:'var(--text_bright)',thumbDark:'var(--text_bright)',
- thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',
+ thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',thumbRim:'var(--on_primary)',
  scrollHover:'var(--scrollbar_hover)',scrollPressed:'var(--scrollbar_down)',
  scrollLight:'var(--scrollbar_handle)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_handle)',
  panelLight:'var(--bg_base)',panelMid:'var(--bg_base)',panelDark:'var(--bg_base)',
@@ -362,15 +386,18 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      ['Light','Mid','Dark'].forEach((suffix,i)=>roles[prefix+suffix]=stops[i]);
      if(prefix.startsWith('input'))roles[prefix+'Ink']=ink;
    }
-   roles.hoverRim=legibleInk(color('--primary'),[button,hover],3);
+   roles.hoverRim=legibleInk(color('--primary'),sampledRamp(rampKeys('hover').map(k=>roles[k])),3);
+   roles.toolCheckedRim=legibleInk(color('--primary'),sampledRamp(rampKeys('press').map(k=>roles[k])),3);
    for(const [prefix,ink,seed,mid] of [
        ['active','activeInk','--on_primary','--primary'],
+       ['activeHover','activeHoverInk','--on_primary_hover','--primary_light'],
        ['tab','tabInk','--on_panel_accent','--surface1'],
        ['idleTab','idleTabInk','--on_base_muted','--bg_base']]){
       const surface=color(mid);
       fit(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
           [mix(surface,'#ffffff',dark?.13:.32),surface,mix(surface,'#000000',dark?.22:.12)]);
    }
+   roles.activeHoverRim=legibleInk(roles.activeHoverInk,sampledRamp(rampKeys('activeHover').map(k=>roles[k])),3);
    // Use the idle scrollbar's own hue, not the hover/pressed accent.
    // Shade across the short axis so the handle reads as a molded rail.
    const panel=color('--bg_base'), handle=color('--scrollbar_handle');
@@ -390,6 +417,10 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
      ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
    ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
+   // The central face is fitted to the unfilled track; the outer ring
+   // remains distinguishable from the filled signal even when the two
+   // backgrounds make a single shared contrasting pigment impossible.
+   roles.thumbRim=legibleInk(roles.thumbMid,sampledRamp(rampKeys('signal').map(k=>roles[k])),3.2);
    bundle.set(file.replace(/^Colorway-/,'Colorway-Neumorphic-'),insertRoles(remapMeta(t.source),roles));
  }
  return bundle;

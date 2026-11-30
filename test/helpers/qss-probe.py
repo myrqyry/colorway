@@ -1073,6 +1073,51 @@ if 'material-interactions' in checks:
         widget.clearFocus()
     host.close()
 
+if 'material-checked' in checks:
+    host=QWidget()
+    host.setFixedSize(320,180)
+    host.move(410,180)
+    layout=QVBoxLayout(host)
+    for widget in [QPushButton('',host),QToolButton(host)]:
+        widget.setText('MMMMM')
+        if isinstance(widget,QToolButton):
+            widget.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        widget.setCheckable(True)
+        widget.setChecked(True)
+        widget.setFixedSize(240,44)
+        layout.addWidget(widget)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    def sample(widget,role,ink):
+        app.processEvents()
+        im=widget.grab().toImage()
+        c=im.pixelColor(205,22)
+        expected=QColor(token('--cw_soft_'+role+'Mid'))
+        assert sum(abs(x-y) for x,y in zip(c.getRgb()[:3],expected.getRgb()[:3]))<=3, ('checked material bed',role,c.name(),expected.name())
+        assert im.pixelColor(140,4)!=im.pixelColor(140,39), ('checked material relief',role)
+        expected_ink=QColor(token('--cw_soft_'+ink))
+        def dist(a,b):
+            return sum(abs(x-y) for x,y in zip(a.getRgb()[:3],b.getRgb()[:3]))
+        pixels=[im.pixelColor(x,y) for x in range(50,190) for y in range(13,32)]
+        assert sum(dist(c,expected_ink)<=24 for c in pixels)>=3, ('checked painted ink',role,expected_ink.name(),min(dist(c,expected_ink) for c in pixels))
+    push,tool=host.findChildren(QPushButton)[0],host.findChildren(QToolButton)[0]
+    QTest.mouseMove(host,QPoint(315,175))
+    tool.clearFocus()
+    push.clearFocus()
+    QTest.mouseMove(push,QPoint(120,22))
+    sample(push,'activeHover','activeHoverInk')
+    QTest.mouseMove(tool,QPoint(120,22))
+    sample(tool,'hover','ink')
+    QTest.mouseMove(host,QPoint(315,175))
+    tool.setFocus()
+    sample(tool,'hover','ink')
+    QTest.mousePress(tool,Qt.MouseButton.LeftButton,pos=QPoint(120,22))
+    sample(tool,'press','ink')
+    QTest.mouseRelease(tool,Qt.MouseButton.LeftButton,pos=QPoint(120,22))
+    host.close()
+
 if 'material-rails' in checks:
     def luminance(color):
         def linear(v):
@@ -1120,6 +1165,17 @@ if 'material-rails' in checks:
     thumb=img.pixelColor(handle.center())
     assert ratio(signal,track)>=3, ('painted signal contrast',signal.name(),track.name(),ratio(signal,track))
     assert ratio(thumb,track)>=3, ('painted thumb contrast',thumb.name(),track.name(),ratio(thumb,track))
+    rim=img.pixelColor(handle.left()+1,handle.center().y())
+    assert ratio(rim,signal)>=3, ('filled-side thumb rim',rim.name(),signal.name(),ratio(rim,signal))
+    assert handle.width()==handle.height()==int(token('--slider_handle_size').removesuffix('px')), ('thumb geometry changed',handle)
+    for pressed in [False,True]:
+        QTest.mouseMove(slider,handle.center())
+        if pressed: QTest.mousePress(slider,Qt.MouseButton.LeftButton,pos=handle.center())
+        app.processEvents()
+        state=slider.grab().toImage()
+        assert ratio(state.pixelColor(handle.left()+1,handle.center().y()),signal)>=3, ('interactive filled-side rim',pressed)
+        assert ratio(state.pixelColor(handle.center()),track)>=3, ('interactive thumb face',pressed)
+        if pressed: QTest.mouseRelease(slider,Qt.MouseButton.LeftButton,pos=handle.center())
     slider.close()
 
     slider = QSlider(Qt.Orientation.Vertical)
@@ -1139,6 +1195,9 @@ if 'material-rails' in checks:
     lower=img.pixelColor(x,groove.top()+3*groove.height()//4)
     assert ratio(upper,lower)>=3, ('vertical slider filled/unfilled',upper.name(),lower.name(),ratio(upper,lower))
     assert ratio(lower,QColor(token('--cw_soft_signalMid')))<1.1, ('vertical slider lower segment must be filled',lower.name())
+    handle=slider.style().subControlRect(QStyle.ComplexControl.CC_Slider,option,QStyle.SubControl.SC_SliderHandle,slider)
+    assert ratio(img.pixelColor(handle.center().x(),handle.bottom()-1),lower)>=3, ('vertical filled-side rim',lower.name())
+    assert handle.width()==handle.height()==int(token('--slider_handle_size').removesuffix('px')), ('vertical thumb geometry',handle)
     slider.close()
 
 print(json.dumps({'qt': 'passed', 'icon_states': ['normal', 'pressed', 'checked', 'checked-hover', 'checked-tool'],

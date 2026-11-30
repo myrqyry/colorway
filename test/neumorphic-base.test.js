@@ -141,3 +141,26 @@ test('neutral button and input interaction relief fits each lip independently ac
    assert.notEqual(role('hoverMid'),role('raisedMid'),file+' unchanged hover face');
  }
 });
+
+test('material contact rings contrast with the filled rail, and checked hover gradients preserve text and fixed glyph ink',()=>{
+ const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+     ...Object.entries(parseOVT(bundle.get(file.replace(/^Colorway-/,'Colorway-Neumorphic-'))).vars)]);
+   const role=k=>resolveAlias(vars,'--cw_soft_'+k);
+   const ramp=prefix=>{
+     const stops=['Light','Mid','Dark'].map(k=>role(prefix+k));
+     return [0,1].flatMap(i=>Array.from({length:17},(_,j)=>mix(stops[i],stops[i+1],j/16)));
+   };
+   for(const surface of ramp('signal'))assert.ok(contrast(role('thumbRim'),surface)>=3,file+' contact ring');
+   const glyph=resolveAlias(vars,'--cw_icon_plus_primary_hover').includes('/normal/')?'#e0def4':'#191724';
+   for(const surface of ramp('activeHover')){
+     assert.ok(contrast(role('activeHoverInk'),surface)>=4.5,file+' checked text');
+     assert.ok(contrast(glyph,surface)>=3,file+' checked glyph');
+     assert.ok(contrast(role('activeHoverRim'),surface)>=3,file+' checked outline');
+   }
+   for(const surface of ramp('press'))assert.ok(contrast(role('toolCheckedRim'),surface)>=3,file+' checked tool outline');
+ }
+});
