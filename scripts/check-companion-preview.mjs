@@ -40,7 +40,7 @@ try{
  await send('Page.navigate',{url:pathToFileURL(resolve('obs-companion/colorway-preview.html')).href});
  for(let i=0;i<70;i++){if(await evaluate('document.querySelectorAll(".theme-row").length')===176)break;if(i===69)throw Error('Theme rows failed');await wait(100);}
  const initial=await evaluate('({rows:document.querySelectorAll(".theme-row").length,patterns:document.querySelectorAll(".pattern-card").length,selected:document.querySelector("#theme-name").textContent,background:getComputedStyle(document.documentElement).getPropertyValue("--canvas")})');
- if(initial.rows!==176||initial.patterns!==14||!initial.background.startsWith('#'))throw Error('Initial dock failed '+JSON.stringify(initial));
+ if(initial.rows!==176||initial.patterns!==24||!initial.background.startsWith('#'))throw Error('Initial dock failed '+JSON.stringify(initial));
  const sidebarButton=await evaluate(`(()=>{
    const b=document.querySelector('.theme-row .theme-label');
    return {background:getComputedStyle(b).backgroundColor,color:getComputedStyle(b).color};
@@ -86,7 +86,7 @@ try{
  const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
  if(process.env.COLORWAY_COMPANION_SCREENSHOT)
    writeFileSync(process.env.COLORWAY_COMPANION_SCREENSHOT,Buffer.from(shot.data,'base64'));
- console.log('PASS offline dock: 176 theme cards, 14 patterns, palette change, pattern change, light filter; no network server');
+ console.log('PASS offline dock: 176 theme cards, 24 patterns, palette change, pattern change, light filter; no network server');
  console.log('Selected palette',JSON.stringify(selected));
 } finally {
  ws?.close();

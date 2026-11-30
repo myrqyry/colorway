@@ -352,7 +352,7 @@ ZIP, separate from the OBS theme search directory:
   tested in disposable OBS/Xvfb and confirmed in native logs. Without that
   setting a restart is reported as required.
 - The single-file browser dock embeds **all 176 source palettes** with their
-  actual `.ovt` ancestry and 14 SVG patterns, rendered without a server.
+  actual `.ovt` ancestry and 24 SVG patterns, rendered without a server.
   It offers search, favorites, light/dark filters, and focused OBS widget
   previews. It is not a native Qt screenshot or theme-changing control.
 - Generated `obs-companion/colorway-preview.html` and `public/companion/`

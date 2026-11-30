@@ -78,7 +78,7 @@ test('native OBS Settings frame uses an opaque variant surface, not a transparen
   assert.equal(blocks.at(-1)?.[1].trim(), 'OBSBasicSettings',
     'native Settings background must be the final QSS selector, after generated icon rules');
   assert.match(rule, /background-color:\s*var\(--bg_window\)\s*;/);
-  assert.match(rule, /background-image:\s*var\(--pattern_eyes\)\s*;/);
+  assert.match(rule, /background-image:\s*var\(--cw_texture_settings\)\s*;/);
   assert.doesNotMatch(rule, /background-repeat\s*:/, 'Qt must retain implicit image tiling');
 });
 

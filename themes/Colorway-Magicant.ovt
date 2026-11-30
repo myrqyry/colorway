@@ -364,8 +364,12 @@
     --cw_icon_volume_mute_base: 'url(theme:icons/colorway/mingcute/selected/volume-mute.svg)';
     --cw_icon_window_base: 'url(theme:icons/colorway/mingcute/selected/window.svg)';
     --cw_icon_download_base: 'url(theme:icons/colorway/mingcute/selected/download.svg)';
-    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/up-small-fill-selected.svg)';
-    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/down-small-fill-selected.svg)';
+    --cw_spin_bg_idle: #ac70b0;
+    --cw_spin_bg_hover: #ae56db;
+    --cw_spin_bg_press: #ead6bc;
+    --cw_spin_bg_disabled: #f9f8b9;
+    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/chevron-up-selected.svg)';
+    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/chevron-down-selected.svg)';
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-87000d.svg)';
     --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-3f6b2a.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-876908.svg)';

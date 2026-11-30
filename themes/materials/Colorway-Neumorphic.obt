@@ -97,6 +97,7 @@
 QPushButton:enabled:!flat:!checked:!pressed:!hover,
 QToolButton:enabled:!checked:!pressed:!hover:!focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: var(--cw_soft_ink);
     border-top-color: var(--cw_soft_raisedRimLight);
     border-bottom-color: var(--cw_soft_raisedRimDark);
@@ -106,6 +107,7 @@ QToolButton:enabled:!checked:!pressed:!hover:!focus {
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: var(--cw_soft_ink);
     border-top-color: var(--cw_soft_hoverRimLight);
     border-bottom-color: var(--cw_soft_hoverRimDark);
@@ -116,12 +118,14 @@ QToolButton:enabled:!checked:hover:!pressed {
 QPushButton:enabled:!flat:!checked:focus:!pressed:!hover,
 QToolButton:enabled:!checked:focus:!pressed:!hover {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: var(--cw_soft_ink);
     border-color: var(--cw_soft_buttonFocusRim);
 }
 QPushButton:enabled:!flat:!checked:focus:hover:!pressed,
 QToolButton:enabled:!checked:focus:hover:!pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: var(--cw_soft_ink);
     border-color: var(--cw_soft_buttonFocusRim);
 }
@@ -306,6 +310,7 @@ QSpinBox:enabled:!focus:!hover,
 QDoubleSpinBox:enabled:!focus:!hover,
 QDateTimeEdit:enabled:!focus:!hover {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellDark),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputInk);
     border-top-color: var(--cw_soft_rimDark);
     border-left-color: var(--cw_soft_rimDark);
@@ -316,6 +321,7 @@ QDateTimeEdit:enabled:!focus:!hover {
    without a dark upper band or abrupt internal gradient stops. */
 QComboBox:enabled:!focus:!hover:!on {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellLight),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputInk);
     border-color: var(--input_border);
 }
@@ -324,11 +330,13 @@ QSpinBox:enabled:hover:!focus,
 QDoubleSpinBox:enabled:hover:!focus,
 QDateTimeEdit:enabled:hover:!focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverDark),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputHoverInk);
     border-color: var(--cw_input_hover_border);
 }
 QComboBox:enabled:hover:!focus:!on {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverLight),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputHoverInk);
     border-color: var(--cw_input_hover_border);
 }
@@ -337,12 +345,14 @@ QSpinBox:enabled:focus,
 QDoubleSpinBox:enabled:focus,
 QDateTimeEdit:enabled:focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusDark),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputFocusInk);
     border-color: var(--cw_input_focus_border);
 }
 QComboBox:enabled:focus,
 QComboBox:enabled:on {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusLight),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: var(--cw_soft_inputFocusInk);
     border-color: var(--cw_input_focus_border);
 }
@@ -379,6 +389,7 @@ QListWidget::item:selected:enabled:!hover:!focus,
 QTreeView::item:selected:enabled:!hover:!focus,
 SourceTreeItem:selected:enabled:!hover:!focus {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
     color: var(--cw_soft_activeInk);
 }
 QScrollBar:vertical:enabled {

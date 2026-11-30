@@ -178,6 +178,10 @@
     --chip_fg_success: #aba060;
     --on_primary: #000000;
     --on_primary_dark: var(--text);
+    --cw_spin_bg_idle: #21272f;
+    --cw_spin_bg_hover: #837c4e;
+    --cw_spin_bg_press: #2f3540;
+    --cw_spin_bg_disabled: #181b25;
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-bf736a.svg)';
     --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-8a7a22.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-e6d472.svg)';

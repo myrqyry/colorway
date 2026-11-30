@@ -290,13 +290,20 @@ export function stateTokens(vars) {
       tokens.set(iconToken(file, role), `url(theme:icons/colorway/mingcute/${polarity}/${file})`);
     }
   }
-  // Spinboxes use the real MingCute small-fill glyphs, with the palette's
-  // selected base-glyph polarity and a compact 9px view.
-  for (const direction of ['up', 'down']) {
-    const polarity = tokens.get(iconToken('chevron-' + direction + '.svg'))
-      .includes('/normal/') ? 'normal' : 'selected';
+  // Keep the stepper glyph polarity stable, even on palettes whose
+  // normal buttons have much brighter/darker faces than their inputs.
+  const spinPolarity = tokens.get(iconToken('chevron-up.svg')).includes('/normal/') ? 'normal' : 'selected';
+  const spinInk = spinPolarity === 'normal' ? '#e0def4' : '#191724';
+  const spinIdle = legibleInk(mixHex(base,flattenSurface(vars,'--button_bg'),.55),[spinInk],3.2);
+  for (const [state, surface] of [
+    ['idle',spinIdle],
+    ['hover',mixHex(spinIdle,flattenSurface(vars,'--button_bg_hover'),.55)],
+    ['press',mixHex(spinIdle,flattenSurface(vars,'--input_bg_focus'),.75)],
+    ['disabled',mixHex(base,flattenSurface(vars,'--button_bg_disabled'),.55)],
+  ]) tokens.set('--cw_spin_bg_'+state,legibleInk(surface,[spinInk],3.2));
+  for (const direction of ['up','down']) {
     tokens.set('--cw_spin_chevron_' + direction,
-      `url(theme:icons/colorway/mingcute/spin/${direction}-small-fill-${polarity}.svg)`);
+      `url(theme:icons/colorway/mingcute/spin/chevron-${direction}-${spinPolarity}.svg)`);
   }
   for (const [role, glyph] of [['muted', 'volume-mute'], ['monitor', 'headphone'], ['warning', 'warning']]) {
     const ink = tokens.get('--on_mixer_' + role).slice(1).toLowerCase();
@@ -388,9 +395,9 @@ export function renderButtonIconRules(base) {
   return '/* colorway:button-icons:start — generated render-time QPushButton icons */\n'
      + rules.join('\n')
      + '\n/* Native Filters window and its auto-filled property area need an opaque palette. */\n'
-     + 'OBSBasicFilters { background-color: var(--bg_window); background-image: var(--pattern_eyes); }\n'
+     + 'OBSBasicFilters { background-color: var(--bg_window); /* aftermarket-surface:filters */ background-image: var(--cw_texture_filters); }\n'
      + '\n/* Native Settings window backdrop — order matters in Qt */\n'
-    + 'OBSBasicSettings { background-color: var(--bg_window); background-image: var(--pattern_eyes); }\n'
+    + 'OBSBasicSettings { background-color: var(--bg_window); /* aftermarket-surface:settings */ background-image: var(--cw_texture_settings); }\n'
     + '/* colorway:button-icons:end */\n';
 }
 

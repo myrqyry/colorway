@@ -1,6 +1,23 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Surface textures and compact spinbox chevrons (2026-11-29)
+
+Ten independently authored MagicPattern-inspired transparent SVG tiles
+expand the catalog to 24; offline companion and Lua selection/recolor/strength
+stay synchronized. Compact spinbox arrows now share the dropdown chevron
+paths, wider split housing, and fitted stable 3.2:1 glyph contrast.
+Nine independent texture variables and explicit aftermarket-surface QSS
+markers expose workspace, settings, filters, dock headers/bodies, buttons,
+inputs, selected rows, status bar. Standalone defaults retain existing
+workspace/settings/filters texture; other roles default none. Neumorphic
+neutral controls and selected-row ramps retain their material colors.
+Full 176/176 native screenshot refresh, 883 tests pass, one pre-existing
+network skip, and real OBS Aftermarket integration passes seven checks at
+compact density with 24 discovered patterns. See docs/SURFACE_TEXTURES.md.
+No publication. Actual custom texture coverage is limited to marked rules.
+
+
 ## Pokémon palette collection (2026-11-29)
 
 Ten original fan palettes: Umbreon Eclipse, Espeon Bloom, Vaporeon

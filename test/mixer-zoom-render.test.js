@@ -100,3 +100,11 @@ for (const character of ['Umbreon','Espeon','Vaporeon','Flareon','Leafeon','Glac
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
   });
 }
+
+for (const file of ['90sAnime','Pokemon-Espeon']) {
+  test('Neumorphic steppers retain compact clickable housing and glyphs: '+file,{skip:!available},()=>{
+    const b=neumorphicBundle();
+    const result=probe(read('themes/Colorway.obt'),b.get('Colorway-Neumorphic-'+file+'.ovt'),['spinbox-housing','control-polish'],[b.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}

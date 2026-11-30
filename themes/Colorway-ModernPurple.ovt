@@ -172,6 +172,10 @@
     --chip_fg_danger: #ce838e;
     --chip_bg_success: #16302c;
     --on_primary_dark: #ffffff;
+    --cw_spin_bg_idle: #2a3b8f;
+    --cw_spin_bg_hover: #3c58c4;
+    --cw_spin_bg_press: #393a61;
+    --cw_spin_bg_disabled: #1b1133;
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-ce838e.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-f78c6c.svg)';
     /* colorway:state-tokens:end */

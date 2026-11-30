@@ -94,6 +94,8 @@
     --on_primary: var(--bg_base);
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: var(--bg_base);
+    --cw_spin_bg_press: #2d2a42;
+    --cw_spin_bg_disabled: #191724;
     /* colorway:state-tokens:end */
 
 }

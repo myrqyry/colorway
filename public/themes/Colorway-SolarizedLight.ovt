@@ -255,8 +255,12 @@
     --cw_icon_download_base: 'url(theme:icons/colorway/mingcute/selected/download.svg)';
     --cw_icon_cogs_button: 'url(theme:icons/colorway/mingcute/selected/cogs.svg)';
     --cw_icon_filter_button: 'url(theme:icons/colorway/mingcute/selected/filter.svg)';
-    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/up-small-fill-selected.svg)';
-    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/down-small-fill-selected.svg)';
+    --cw_spin_bg_idle: #f5eedb;
+    --cw_spin_bg_hover: #e9e2cf;
+    --cw_spin_bg_press: #e5decb;
+    --cw_spin_bg_disabled: #fdf6e3;
+    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/chevron-up-selected.svg)';
+    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/chevron-down-selected.svg)';
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-dc322f.svg)';
     --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-4b5f00.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-745800.svg)';

@@ -16,6 +16,16 @@ local patterns = {
   { file = "rain.svg", label = "Rain" },
   { file = "tiny-checkers.svg", label = "Tiny Checkers" },
   { file = "zig-zag.svg", label = "Zig Zag" },
+  { file = "micro-perforation.svg", label = "Micro Perforation" },
+  { file = "carbon-weave.svg", label = "Carbon Weave" },
+  { file = "fine-grid.svg", label = "Fine Graph Grid" },
+  { file = "circuit-traces.svg", label = "Circuit Traces" },
+  { file = "honeycomb.svg", label = "Honeycomb Mesh" },
+  { file = "pinstripe.svg", label = "Fine Pinstripe" },
+  { file = "scallop.svg", label = "Quiet Scallops" },
+  { file = "silk-wave.svg", label = "Silk Wave" },
+  { file = "scanline.svg", label = "Soft Scanlines" },
+  { file = "crosshatch.svg", label = "Linen Crosshatch" },
 }
 local selected, themes_dir, strength, ink_color, current_settings = "pattern.svg", "", 100, "#908caa", nil
 

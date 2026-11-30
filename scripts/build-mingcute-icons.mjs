@@ -56,19 +56,15 @@ export function buildMingcuteIcons() {
       writeFileSync(file, output(ink));
     }
   }
-  // The actual MingCute up-small-fill and down-small-fill icons.
-  // Pin upstream SVGs in icons/vendor/mingcute; change only color and viewport
-  // to make their intended compact geometry legible in Qt's 9px spin slot.
+  // Same rounded-line MingCute paths as the dropdown, cropped to a
+  // compact square viewport so both stacked steppers remain legible.
   for (const direction of ['up', 'down']) {
-    const upstream = readFileSync(path.join(vendor, direction + '-small-fill.svg'), 'utf8');
-    if (!upstream.includes('fill-rule="evenodd"') || !upstream.includes('fill="currentColor"')) {
-      throw new Error('Unexpected MingCute small-fill icon: ' + direction);
-    }
+    const upstream = readFileSync(path.join(vendor, meta.icons['chevron-' + direction] + '.svg'), 'utf8');
     for (const [polarity, ink] of [['normal', meta.normalInk], ['selected', meta.selectedInk]]) {
       const resized = upstream.replaceAll('currentColor', ink)
-        .replace('width="1em" height="1em"', 'width="9" height="9"')
-        .replace('viewBox="0 0 24 24"', 'viewBox="8 8 8 8"');
-      writeFileSync(path.join(base, 'spin', direction + '-small-fill-' + polarity + '.svg'), resized);
+        .replace('<svg ', '<svg width="10" height="10" ')
+        .replace('viewBox="0 0 24 24"', 'viewBox="4 4 16 16"');
+      writeFileSync(path.join(base, 'spin', 'chevron-' + direction + '-' + polarity + '.svg'), resized);
     }
   }
   // Pixel-aligned derivatives for OBSBasic.ui's explicit 8px zoom canvas.

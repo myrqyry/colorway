@@ -97,3 +97,16 @@ test('supported icon-state rules do not rely on item-subcontrol ancestry or pseu
   assert.match(qss, /QPushButton\.icon-plus:checked[^{}]*\{[^}]*icon: var\(--cw_icon_plus_primary\)/);
   assert.doesNotMatch(qss, /rgba\(196,\s*167,\s*231/);
 });
+
+test('spinbox housing preserves the same readable chevron ink on every state and palette',()=>{
+  for(const file of readdirSync(new URL('themes/',root)).filter(name=>/\.(obt|ovt)$/.test(name))){
+    const vars={...baseVars,...varsOf(read('themes/'+file))};
+    const icon=resolve(vars,'--cw_spin_chevron_up');
+    const path=icon.match(/^url\(theme:([^)]*)\)$/)[1];
+    const ink=read(path).match(/stroke="(#[\da-f]{6})"/i)[1];
+    for(const state of ['idle','hover','press','disabled']){
+      const bg=resolve(vars,'--cw_spin_bg_'+state);
+      assert.ok(ratio(ink,bg)>=3.2,file+' '+state+' stepper glyph');
+    }
+  }
+});

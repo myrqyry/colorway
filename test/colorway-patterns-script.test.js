@@ -138,6 +138,20 @@ config.pattern="../user.ini"
 script_update(config)
 assert(script_apply(nil,nil) == false)
 f=assert(io.open(arg[2].."/patterns/pattern.svg","rb"));assert(f:read("*a")==chosen);f:close()
+-- Multiple authored layers scale independently and share one recolorable ink.
+config.pattern="carbon-weave.svg"
+config.strength=50
+config.ink_color="#123456"
+script_update(config)
+assert(script_apply(nil,nil)==true)
+f=assert(io.open(arg[2].."/patterns/pattern.svg","rb"))
+local layered=f:read("*a");f:close()
+assert(layered:find('fill-opacity="0.05"',1,true),layered)
+assert(layered:find('fill-opacity="0.025"',1,true),layered)
+local _,count=layered:gsub('fill="#123456"','')
+assert(count==2,layered)
+config.strength=100
+config.ink_color="#908caa"
 config.pattern="pixel-dots.svg"
 script_update(config)
 assert(script_apply(nil,nil) == true)

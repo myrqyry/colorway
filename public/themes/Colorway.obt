@@ -166,7 +166,8 @@
     --dock_toolbar_height: max(32px, calc(calc(var(--compact_icon_min_height) + calc(2 * var(--padding_large))) + 8px));
 
     --spinbox_min_width: calc(var(--input_height) * 2.5);
-    --spinbox_arrow_size: 9px;
+    --spinbox_arrow_size: 10px;
+    --spinbox_step_width: max(20px, var(--input_height));
     --checkbox_corner_radius: 7px;
     --radio_indicator_radius: calc(var(--icon_base) / 2);
 
@@ -366,6 +367,16 @@
     --icon_check: var(--cw_icon_check_base);
     --checkbox_check_icon: var(--cw_icon_check_base);
     --pattern_eyes: 'url(theme:patterns/pattern.svg)';
+    /* Independent texture slots; the theme works without Aftermarket. */
+    --cw_texture_workspace: var(--pattern_eyes);
+    --cw_texture_settings: var(--pattern_eyes);
+    --cw_texture_filters: var(--pattern_eyes);
+    --cw_texture_dock_headers: none;
+    --cw_texture_dock_bodies: none;
+    --cw_texture_buttons: none;
+    --cw_texture_inputs: none;
+    --cw_texture_selected_rows: none;
+    --cw_texture_status_bar: none;
 
     /* Elevation & Depth Simulation */
     --elevation_1: 'rgba(0, 0, 0, 0.15)';
@@ -662,8 +673,12 @@
     --cw_icon_download_base: 'url(theme:icons/colorway/mingcute/normal/download.svg)';
     --cw_icon_cogs_button: 'url(theme:icons/colorway/mingcute/normal/cogs.svg)';
     --cw_icon_filter_button: 'url(theme:icons/colorway/mingcute/normal/filter.svg)';
-    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/up-small-fill-normal.svg)';
-    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/down-small-fill-normal.svg)';
+    --cw_spin_bg_idle: #1c1a2a;
+    --cw_spin_bg_hover: #221f33;
+    --cw_spin_bg_press: #29263c;
+    --cw_spin_bg_disabled: #1d1c2a;
+    --cw_spin_chevron_up: 'url(theme:icons/colorway/mingcute/spin/chevron-up-normal.svg)';
+    --cw_spin_chevron_down: 'url(theme:icons/colorway/mingcute/spin/chevron-down-normal.svg)';
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-eb6f92.svg)';
     --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-37d247.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-f6c177.svg)';
@@ -2328,6 +2343,7 @@ AlignmentSelector::indicator:checked:disabled {
      padding: var(--padding_small) var(--padding_large);
      margin: var(--spacing_small);
      font-weight: 500;
+     /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
  }
 
  QPushButton:flat {
@@ -2344,6 +2360,7 @@ AlignmentSelector::indicator:checked:disabled {
          stop:0.5  var(--button_bg),
          stop:1    var(--primary)
      );
+     /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
  }
 
  QPushButton:checked {
@@ -2380,6 +2397,7 @@ AlignmentSelector::indicator:checked:disabled {
     border-radius: var(--border_radius);
     icon-size: var(--icon_base);
     color: var(--on_button);
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
 }
 
 QToolButton:hover,
@@ -2448,6 +2466,7 @@ QComboBox, QDateTimeEdit, QSpinBox, QDoubleSpinBox, QLineEdit, QPlainTextEdit, Q
     color: var(--on_input);
     selection-background-color: var(--primary);
     selection-color: var(--on_primary);
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
 }
 
 /* Shared minimum for standard QComboBox widgets. Their sizeHint alone
@@ -2472,6 +2491,7 @@ QComboBox:focus, QDateTimeEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QLin
     border: 2px solid var(--cw_input_focus_border);
     background-color: var(--input_bg_focus);
     color: var(--on_input_focus);
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
 }
 
 QPlainTextEdit:focus, QTextEdit:focus,
@@ -2487,7 +2507,8 @@ QPlainTextEdit:focus, QTextEdit:focus {
      background: var(--input_bg_hover);
      border-color: var(--cw_input_hover_border);
      color: var(--on_input_hover);
- }
+     /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+}
 
  QPlainTextEdit:hover,
  QTextEdit:hover {
@@ -2533,35 +2554,37 @@ QComboBox::down-arrow {
 
 /* Spinbox Buttons */
 QSpinBox::up-button, QDoubleSpinBox::up-button {
-    subcontrol-origin: border;
+    subcontrol-origin: padding;
     subcontrol-position: top right;
-    width: var(--icon_small);
+    width: var(--spinbox_step_width);
     /* Leave height to Qt: half of the available control, even in Compact. */
     border: none;
-    background: transparent;
+    background: var(--cw_spin_bg_idle);
+    border-top-right-radius: 5px;
 }
 
 QSpinBox::down-button, QDoubleSpinBox::down-button {
-    subcontrol-origin: border;
+    subcontrol-origin: padding;
     subcontrol-position: bottom right;
-    width: var(--icon_small);
+    width: var(--spinbox_step_width);
     /* Leave height to Qt: half of the available control, even in Compact. */
     border: none;
-    background: transparent;
+    background: var(--cw_spin_bg_idle);
+    border-bottom-right-radius: 5px;
 }
 
 QSpinBox::up-button:hover,
 QSpinBox::down-button:hover,
 QDoubleSpinBox::up-button:hover,
 QDoubleSpinBox::down-button:hover {
-    background: var(--button_bg_hover);
+    background: var(--cw_spin_bg_hover);
 }
 
 QSpinBox::up-button:pressed,
 QSpinBox::down-button:pressed,
 QDoubleSpinBox::up-button:pressed,
 QDoubleSpinBox::down-button:pressed {
-    background: var(--button_bg_down);
+    background: var(--cw_spin_bg_press);
 }
 
 QSpinBox::up-button:disabled,
@@ -2572,7 +2595,7 @@ QDoubleSpinBox::up-button:disabled,
 QDoubleSpinBox::up-button:off,
 QDoubleSpinBox::down-button:disabled,
 QDoubleSpinBox::down-button:off {
-    background: var(--button_bg_disabled);
+    background: var(--cw_spin_bg_disabled);
 }
 
 QSpinBox::up-arrow,
@@ -2820,14 +2843,14 @@ QScrollArea, QScrollArea > QWidget, QScrollArea > QWidget > QWidget {
    actual page contents; leave unrelated OBS scroll areas untouched. */
 OBSBasicSettings QScrollArea > QWidget > QWidget {
     background-color: var(--bg_window);
-    background-image: var(--pattern_eyes);
+    /* aftermarket-surface:settings */ background-image: var(--cw_texture_settings);
 }
 
 /* The Filters page uses the same auto-filled contents surface. Paint it
    opaque instead of letting Qt paint black over the pattern. */
 OBSBasicFilters OBSPropertiesView > QWidget > QWidget {
     background-color: var(--bg_window);
-    background-image: var(--pattern_eyes);
+    /* aftermarket-surface:filters */ background-image: var(--cw_texture_filters);
 }
 
 /* The Filters page's own scroll surface must match the page surface; the
@@ -2835,7 +2858,7 @@ OBSBasicFilters OBSPropertiesView > QWidget > QWidget {
 OBSBasicFilters QScrollArea,
 OBSBasicFilters QScrollArea > QWidget {
     background-color: var(--bg_window);
-    background-image: var(--pattern_eyes);
+    /* aftermarket-surface:filters */ background-image: var(--cw_texture_filters);
 }
 
 QMenu,
@@ -2889,6 +2912,7 @@ QDockWidget::title {
     background: var(--surface1);
     color: var(--on_panel_accent);
     border-bottom: 2px solid var(--border_base);
+    /* aftermarket-surface:dock-headers */ background-image: var(--cw_texture_dock_headers);
 }
 
 QDockWidget::close-button, QDockWidget::float-button {
@@ -3202,6 +3226,7 @@ QStatusBar {
     border-top: 1px solid var(--border_base);
     color: var(--on_panel_muted);
     font-size: var(--font_small);
+    /* aftermarket-surface:status-bar */ background-image: var(--cw_texture_status_bar);
 }
 
 QStatusBar::item {
@@ -3477,13 +3502,13 @@ QMenuBar,
 OBSBasic,
 QDialog {
     background-color: var(--bg_window);
-    background-image: var(--pattern_eyes);
+    /* aftermarket-surface:workspace */ background-image: var(--cw_texture_workspace);
 }
 
 /* Central widget of the main window */
 OBSBasic > QWidget {
     background: transparent;
-    background-image: var(--pattern_eyes);
+    /* aftermarket-surface:workspace */ background-image: var(--cw_texture_workspace);
 }
 
 /* General Widgets */
@@ -3606,6 +3631,11 @@ SourceTreeItem:selected {
     color: var(--on_primary);
 }
 
+QListView::item:selected, QListWidget::item:selected,
+QTreeView::item:selected, SourceTreeItem:selected {
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
+}
+
 QMenu::item:hover,
 QListView::item:hover,
 QListWidget::item:hover,
@@ -3651,11 +3681,7 @@ SourceTreeItem QLabel.text-muted {
     background: var(--cw_source_selected);
     border: 1px solid var(--cw_source_outline);
     color: var(--on_source_row);
-}
-#sources::item:selected:hover {
-    background: var(--cw_source_selected_hover);
-    border-color: var(--cw_source_outline);
-    color: var(--on_source_row);
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
 }
 
 QListView::item:disabled,
@@ -3705,6 +3731,7 @@ OBSDock > QWidget {
     border-bottom-right-radius: var(--shape_lg);
     border: 1px solid var(--border_color);
     border-top: none;
+    /* aftermarket-surface:dock-bodies */ background-image: var(--cw_texture_dock_bodies);
 }
 
 OBSDock QToolBar {
@@ -4262,8 +4289,8 @@ QPushButton#sourceFiltersButton:checked, QPushButton#sourceFiltersButton:pressed
 QPushButton#sourceFiltersButton:checked:hover:!pressed { icon: var(--cw_icon_filter_primary_hover); color: var(--on_primary_hover); }
 QPushButton#sourceFiltersButton:disabled { color: var(--on_button_disabled); }
 /* Native Filters window and its auto-filled property area need an opaque palette. */
-OBSBasicFilters { background-color: var(--bg_window); background-image: var(--pattern_eyes); }
+OBSBasicFilters { background-color: var(--bg_window); /* aftermarket-surface:filters */ background-image: var(--cw_texture_filters); }
 
 /* Native Settings window backdrop — order matters in Qt */
-OBSBasicSettings { background-color: var(--bg_window); background-image: var(--pattern_eyes); }
+OBSBasicSettings { background-color: var(--bg_window); /* aftermarket-surface:settings */ background-image: var(--cw_texture_settings); }
 /* colorway:button-icons:end */

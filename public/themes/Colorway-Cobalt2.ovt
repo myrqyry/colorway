@@ -173,6 +173,10 @@
     --on_primary: #000000;
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: var(--bg_base);
+    --cw_spin_bg_idle: #183347;
+    --cw_spin_bg_hover: #2b4456;
+    --cw_spin_bg_press: #324a5c;
+    --cw_spin_bg_disabled: #193549;
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-ff0088.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-ffc600.svg)';
     /* colorway:state-tokens:end */

@@ -67,12 +67,14 @@ const material=`
 QPushButton:enabled:!flat:!checked:!pressed:!hover,
 QToolButton:enabled:!checked:!pressed:!hover:!focus {
     background: ${raised};
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: ${token('ink')};
     ${buttonRim('raised')}
 }
 QPushButton:enabled:!flat:!checked:hover:!pressed,
 QToolButton:enabled:!checked:hover:!pressed {
     background: ${raisedHover};
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: ${token('ink')};
     ${buttonRim('hover')}
 }
@@ -80,12 +82,14 @@ QToolButton:enabled:!checked:hover:!pressed {
 QPushButton:enabled:!flat:!checked:focus:!pressed:!hover,
 QToolButton:enabled:!checked:focus:!pressed:!hover {
     background: ${raised};
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: ${token('ink')};
     border-color: ${token('buttonFocusRim')};
 }
 QPushButton:enabled:!flat:!checked:focus:hover:!pressed,
 QToolButton:enabled:!checked:focus:hover:!pressed {
     background: ${raisedHover};
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
     color: ${token('ink')};
     border-color: ${token('buttonFocusRim')};
 }
@@ -160,6 +164,7 @@ QSpinBox:enabled:!focus:!hover,
 QDoubleSpinBox:enabled:!focus:!hover,
 QDateTimeEdit:enabled:!focus:!hover {
     background: ${well};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputInk')};
     ${rim(true)}
 }
@@ -167,6 +172,7 @@ QDateTimeEdit:enabled:!focus:!hover {
    without a dark upper band or abrupt internal gradient stops. */
 QComboBox:enabled:!focus:!hover:!on {
     background: ${lip('well',false)};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputInk')};
     border-color: var(--input_border);
 }
@@ -175,11 +181,13 @@ QSpinBox:enabled:hover:!focus,
 QDoubleSpinBox:enabled:hover:!focus,
 QDateTimeEdit:enabled:hover:!focus {
     background: ${lip('inputHover')};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputHoverInk')};
     border-color: var(--cw_input_hover_border);
 }
 QComboBox:enabled:hover:!focus:!on {
     background: ${lip('inputHover',false)};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputHoverInk')};
     border-color: var(--cw_input_hover_border);
 }
@@ -188,12 +196,14 @@ QSpinBox:enabled:focus,
 QDoubleSpinBox:enabled:focus,
 QDateTimeEdit:enabled:focus {
     background: ${lip('inputFocus')};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputFocusInk')};
     border-color: var(--cw_input_focus_border);
 }
 QComboBox:enabled:focus,
 QComboBox:enabled:on {
     background: ${lip('inputFocus',false)};
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
     color: ${token('inputFocusInk')};
     border-color: var(--cw_input_focus_border);
 }
@@ -227,6 +237,7 @@ QListWidget::item:selected:enabled:!hover:!focus,
 QTreeView::item:selected:enabled:!hover:!focus,
 SourceTreeItem:selected:enabled:!hover:!focus {
     background: ${active};
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
     color: ${token('activeInk')};
 }
 QScrollBar:vertical:enabled {

@@ -194,6 +194,16 @@ export const PATTERNS = [
   { file: 'rain.svg', name: 'Rain' },
   { file: 'tiny-checkers.svg', name: 'Tiny Checkers' },
   { file: 'zig-zag.svg', name: 'Zig Zag' },
+  { file: 'micro-perforation.svg', name: 'Micro Perforation' },
+  { file: 'carbon-weave.svg', name: 'Carbon Weave' },
+  { file: 'fine-grid.svg', name: 'Fine Graph Grid' },
+  { file: 'circuit-traces.svg', name: 'Circuit Traces' },
+  { file: 'honeycomb.svg', name: 'Honeycomb Mesh' },
+  { file: 'pinstripe.svg', name: 'Fine Pinstripe' },
+  { file: 'scallop.svg', name: 'Quiet Scallops' },
+  { file: 'silk-wave.svg', name: 'Silk Wave' },
+  { file: 'scanline.svg', name: 'Soft Scanlines' },
+  { file: 'crosshatch.svg', name: 'Linen Crosshatch' },
 ];
 
 export const DEFAULT_PATTERN = 'pattern.svg';

@@ -41,23 +41,20 @@ test('every Colorway icon shipped to OBS is a real MingCute SVG with both contra
   }
 });
 
-test('spinboxes use real MingCute up-small-fill/down-small-fill, not altered generic chevrons', () => {
+test('spinbox steppers use the dropdown chevron paths with a compact viewport', () => {
   const manifest = assets();
   const vars = new Map(Object.entries(parseOVT(base()).vars));
   const generated = stateTokens(vars);
   for (const direction of ['up', 'down']) {
     const polarity = generated.get('--cw_icon_chevron_' + direction + '_base').includes('/normal/') ? 'normal' : 'selected';
     assert.equal(generated.get('--cw_spin_chevron_' + direction),
-      `url(theme:icons/colorway/mingcute/spin/${direction}-small-fill-${polarity}.svg)`);
+      `url(theme:icons/colorway/mingcute/spin/chevron-${direction}-${polarity}.svg)`);
     for (const ink of ['normal', 'selected']) {
-      const path = `icons/colorway/mingcute/spin/${direction}-small-fill-${ink}.svg`;
+      const path = `icons/colorway/mingcute/spin/chevron-${direction}-${ink}.svg`;
       const svg = read(path);
-      const original = read(`icons/vendor/mingcute/${direction}-small-fill.svg`);
-      assert.match(original, /fill-rule="evenodd"/);
-      assert.match(original, /fill="currentColor"/);
-      assert.equal(svg, original.replaceAll('currentColor', mapping[ink + 'Ink'])
-        .replace('width="1em" height="1em"', 'width="9" height="9"')
-        .replace('viewBox="0 0 24 24"', 'viewBox="8 8 8 8"'));
+      const original = read(`icons/colorway/mingcute/${ink}/chevron-${direction}.svg`);
+      assert.equal(svg, original.replace('width="16" height="16"', 'width="10" height="10"')
+        .replace('viewBox="0 0 24 24"', 'viewBox="4 4 16 16"'));
       assert.equal(read('public/' + path), svg);
       assert.ok(manifest.includes(path));
     }

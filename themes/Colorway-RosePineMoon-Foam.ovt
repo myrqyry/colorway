@@ -141,6 +141,10 @@
     --on_primary: var(--bg_base);
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: #000000;
+    --cw_spin_bg_idle: #2f2c45;
+    --cw_spin_bg_hover: #3b3851;
+    --cw_spin_bg_press: #37344e;
+    --cw_spin_bg_disabled: #232136;
     /* colorway:state-tokens:end */
 
 }

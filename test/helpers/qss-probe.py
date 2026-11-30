@@ -772,6 +772,31 @@ if 'transition-dock-combo-height' in checks:
         'compact preview scaling selector was enlarged', preview_scale.minimumHeight())
     dock.close()
 
+if 'spinbox-housing' in checks:
+    for cls in (QSpinBox, QDoubleSpinBox):
+        for height in (20,24,32):
+            field=cls()
+            field.setRange(0,100)
+            field.setValue(50)
+            field.setFixedSize(240,height)
+            field.show()
+            app.processEvents()
+            opt=QStyleOptionSpinBox()
+            field.initStyleOption(opt)
+            rects=[field.style().subControlRect(QStyle.ComplexControl.CC_SpinBox,opt,control,field)
+                   for control in (QStyle.SubControl.SC_SpinBoxUp,QStyle.SubControl.SC_SpinBoxDown)]
+            up,down=rects
+            assert up.width()>=18 and up.width()==down.width(), ('spin housing too narrow',cls.__name__,height,up,down)
+            assert up.right()<=field.width()-2 and up.top()>=1 and down.bottom()<=field.height()-2, ('spin housing covers outer rim',cls.__name__,height,up,down)
+            assert not up.intersects(down), ('spin housing overlap',up,down)
+            assert abs(up.height()-down.height())<=1
+            assert field.lineEdit().geometry().right()<up.left(), ('editor overlaps stepper',field.lineEdit().geometry(),up)
+            for rect,delta in ((up,1),(down,-1)):
+                before=field.value()
+                QTest.mouseClick(field,Qt.MouseButton.LeftButton,pos=rect.center())
+                assert abs(field.value()-(before+delta*field.singleStep()))<.001, ('stepper click failed',cls.__name__,height,delta)
+            field.close()
+
 if 'control-polish' in checks:
     # At 16–20px, a 5px radius looks almost square. Require a clearly
     # transparent/parent-filled diagonal corner, not merely a radius declaration.
@@ -797,7 +822,7 @@ if 'control-polish' in checks:
     spin.show()
     app.processEvents()
     pixels = spin.grab().toImage()
-    polarity = 'selected' if '/selected/' in token('--cw_spin_chevron_up') else 'normal'
+    polarity = 'selected' if 'selected.svg' in token('--cw_spin_chevron_up') else 'normal'
     color = QColor('#191724' if polarity == 'selected' else '#e0def4')
     bounds = []
     opt = QStyleOptionSpinBox()

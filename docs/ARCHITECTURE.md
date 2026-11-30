@@ -195,7 +195,7 @@ Single-page app with four screen regions:
 
 Static catalog containing:
 - `THEMES` — Array of `{ file, name }` for all 176 built-in variants. This catalog is hand-maintained; `scripts/sync-theme-mirrors.mjs` reads it and does not generate it.
-- `PATTERNS` — 14 SVG background patterns for the preview backdrop
+- `PATTERNS` — 24 SVG background patterns for the preview backdrop
 - `DEFAULT_THEME` — `'Colorway-CatppuccinMocha.ovt'`
 - `DEFAULT_PATTERN` — `'pattern.svg'`
 
@@ -404,7 +404,7 @@ colorway/
 ├── themes/
 │   ├── Colorway.obt                       # Base theme (4,096 lines, 489 vars)
 │   └── Colorway-*.ovt                     # 176 variant themes (40 palette tokens + layout/state overrides)
-├── patterns/                              # 14 SVG background patterns (source of truth)
+├── patterns/                              # 24 SVG background patterns (source of truth)
 ├── fonts/                                 # Bundled font (BricolageGrotesqueVariable.ttf) + OFL.txt
 ├── public/
 │   ├── themes/                            # Mirrored variants (served by Vite)
