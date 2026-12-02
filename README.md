@@ -203,15 +203,10 @@ pnpm check:obs-native  # native OBS/Qt probe; requires obs, xvfb-run, Qt6Widgets
 pnpm check:obs-upstream # upstream OBS theme-format drift watch
 ```
 
-The [November 29 hosted CI run](https://github.com/myrqyry/colorway/actions/runs/46234746103)
-for `c3367aa` failed its test gate (694 passed, 1 failed, 91 skipped in
-the hosted environment). The latest local suite recorded 784 passes,
-one screenshot-source provenance failure and one network-gated skip.
-The failing contract checks catalog screenshot source identity. The authored
-base has changed since the checked-in full catalog captures;
-regeneration and qualification are still needed. Soft Touch's focused
-generator contracts and two native OBS captures passed. These results do
-not establish complete browser/native parity.
+The local interactive-preview and native reference qualification on December 1
+passed 900 tests with one network-gated skip. Hosted CI is a separate gate.
+The browser preview is calibrated against representative native captures,
+not claimed pixel-identical across the whole catalog.
 
 Read the current pass/skip summary from `pnpm test` rather than a number written in a document.
 The `fromLospecPalette` test is network-gated; optional Qt checks also skip when dependencies are unavailable. A skipped check is not a pass.
@@ -237,26 +232,32 @@ pnpm generate:qt-atlas --output /tmp/colorway-specimens --theme Colorway-Monokai
 
 Optional image format checks need Qt SVG support, the Qt WebP plugin and
 Pillow (independent lossless decoder for streams rejected by Qt).
-### Real OBS screenshots
+### Interactive preview and native references
 
-The primary catalog preview displays lossless WebP screenshots of OBS
-Studio itself, with each curated theme's authored QSS, icons and pattern.
-No OBS installation or theme installation is required to browse the site.
-The interactive workbench below the screenshots remains a browser approximation.
+The live OBS-style workbench is the primary experience for all 176 curated
+themes, imported palettes and generated themes. A collapsed gallery below it
+offers four actual OBS reference captures (Catppuccin Latte Blue, Monokai,
+Espeon and Suicune). Browsing references does not change the active palette;
+images load only when the gallery is opened.
 
-Regenerate the complete catalog on Linux using an existing OBS installation,
+Refresh just the reference set on Linux using an existing OBS installation,
 Xvfb, Qt6Widgets development headers, C++ compiler, Python and Pillow:
 
 ```bash
-pnpm generate:obs-screenshots --jobs 5
+pnpm generate:obs-screenshots --jobs 2
 pnpm check:obs-screenshots
+pnpm check:replica-reference
 ```
+
+The theme catalog is independent of the capture set. Use
+`--theme <file> --output /tmp/colorway-extra-reference` for additional
+diagnostic captures, not to expand the site's gallery.
 
 The generator stages the theme library in a temporary directory, uses a
 distinct disposable configuration and display for each OBS process, and
 records the screen from the actual OBS main window. It does not access
 personal scenes or install themes into the user's OBS configuration.
-CI checks coverage, source identity and the image hashes without OBS.
+CI checks the reference set, source identity and image hashes without OBS.
 The checked-in captures were produced with OBS 32.2.0 at 1280×960.
 To test only selected themes, specify `--theme FILE` repeatedly and
 `--output /tmp/colorway-native-proof`; use the complete catalog for deployment.

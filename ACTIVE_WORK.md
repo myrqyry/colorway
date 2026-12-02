@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Interactive-first preview (2026-12-01)
+
+User direction: improve the live OBS representation rather than make
+screenshots the main site experience. Four representative native captures
+(Latte Blue, Monokai, Espeon, Suicune) replace the full 176-image gallery.
+All 176 actual themes retained. Gallery is collapsed below the workbench,
+lazy-loaded and independent of selected/imported theme; prior generated
+images remain recoverable in Git history. Screenshot directory 7.3 MiB
+to 188 KiB (filesystem usage). Generator defaults to four references.
+Fresh OBS32.2 captures with source identity and lossless WebP hashes.
+RED browser regression reproduced lost font scale/density selection after
+settings navigation; GREEN restores applied state and pressed semantics.
+Chromium actual replica: 28 native dominant-color comparisons exact,
+four dock proportions per theme, mixer bounds/state icons, independent
+reference selection/hash, zero eager image requests, Appearance roundtrip
+and export/import smoke pass. Full suite 900 pass, one network skip,
+Vite build pass. Earlier screenshot provenance failure resolved by real
+representative captures rather than digest rewrite. Remaining fidelity
+work should improve live controls/materials, not grow screenshot count.
+No deployment or push.
+
+
 ## Generated perceptual palettes (2026-12-01)
 
 Extracted existing OKLab/OKLCH conversion into dependency-free

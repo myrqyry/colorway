@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
 import {parseOVT} from '../src/theme-loader.js';
+import {OBS_REFERENCE_FILES} from '../src/obs-reference-themes.js';
 import {resolveAlias} from './theme-state-tokens.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -38,9 +39,9 @@ function run(command,args,options={}){
 async function main(){
   const {values}=parseArgs({options:{theme:{type:'string',multiple:true},output:{type:'string'},jobs:{type:'string',default:'3'}}});
   const catalog=referenceCatalog();
-  if(values.theme && !values.output)throw Error('A partial catalog requires --output outside the deployed catalog');
-  const files=[...new Set(values.theme || [...catalog.keys()].filter(f=>f.endsWith('.ovt')))];
-  if(values.theme && resolve(values.output)===join(root,'public/obs-renders'))throw Error('Do not replace the complete deployed catalog with a partial capture');
+  if(values.theme && !values.output)throw Error('Custom captures require --output outside the deployed reference gallery');
+  const files=[...new Set(values.theme || OBS_REFERENCE_FILES)];
+  if(values.theme && resolve(values.output)===join(root,'public/obs-renders'))throw Error('Custom captures cannot replace the deployed reference gallery');
   const jobs=Number(values.jobs);
   if(!Number.isInteger(jobs)||jobs<1||jobs>6)throw Error('Choose 1–6 concurrent captures');
   for(const file of files)themeLayers(catalog,file);

@@ -519,9 +519,10 @@ regions, and themed WebP reference loading in Chromium. The independent
 `pnpm check:preview-qt` checks the CSS fallback roles.
 
 
-### Real OBS capture catalog
+### Representative native OBS captures
 
-The public preview now displays actual OBS screenshots. The Linux capture
+The interactive browser workbench is primary. The optional reference gallery
+contains four real OBS screenshots, independent of the active theme. The Linux capture
 tool stages the complete theme inheritance library and authored SVG assets
 in temporary directories and starts OBS 32.2.0 in disposable Xvfb sessions.
 The capture hook observes the effective OBS stylesheet and the real main
@@ -532,8 +533,10 @@ The source digest covers the theme ancestor chain, authored icons/patterns,
 and the capture hook. The browser receives static files, never runs OBS, and
 does not mistake imported/custom palettes for a captured catalog variant.
 
-Run `pnpm generate:obs-screenshots --jobs 5` to regenerate the entire
-catalog, followed by `pnpm check:obs-screenshots` and `pnpm test`.
+Run `pnpm generate:obs-screenshots --jobs 2` to regenerate the four reference
+captures, followed by `pnpm check:obs-screenshots` and `pnpm test`.
+All other themes remain interactive without requiring captures. The gallery
+is collapsed by default and does not request images until opened.
 The generated screenshots represent default density/pattern in a synthetic
 scene at 1280×960, not every possible OBS layout or version.
 
@@ -542,8 +545,7 @@ scene at 1280×960, not every possible OBS layout or version.
 Run `pnpm check:replica-reference` (Chromium and Python Pillow required)
 to compare the actual browser screenshot with the captured OBS images.
 Seven equivalent flat regions are compared by dominant RGB color and four
-horizontal dock widths by their proportional geometry. The initial
-calibration uses the Monokai and Catppuccin Latte Blue captures. The gate
+horizontal dock widths by their proportional geometry. The calibration uses Monokai, Catppuccin Latte Blue, Espeon and Suicune. The gate
 also verifies that visible mixer controls fit their layout and that
 mute/monitor states select the authored theme asset URLs. To retain the
 browser screenshots and geometry reports, create a local directory and

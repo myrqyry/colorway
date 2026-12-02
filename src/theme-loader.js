@@ -1,4 +1,3 @@
-import { presentObsScreenshot } from './obs-screenshot.js';
 import { THEMES } from './theme-catalog.js';
 import { decodeObsFunctionValue } from './theme-value-codec.js';
 
@@ -199,10 +198,9 @@ export function browserThemeAssetValue(value) {
 
 let _appliedVars = new Set();
 
-export function applyTheme(vars, { catalog = false, file = null } = {}) {
+export function applyTheme(vars, { catalog = false } = {}) {
   const root = document.documentElement;
   root.toggleAttribute('data-colorway-catalog', catalog);
-  void presentObsScreenshot(catalog ? file : null);
   _appliedVars.forEach(key => root.style.removeProperty(key));
   Object.entries(vars).forEach(([key, value]) => {
     if (key.startsWith('--')) {

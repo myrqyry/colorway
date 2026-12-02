@@ -5,11 +5,13 @@ import {createHash} from 'node:crypto';
 import {THEMES} from '../src/theme-catalog.js';
 import {referenceCatalog} from '../scripts/build-qt-reference-atlas.mjs';
 import {captureDigest} from '../scripts/build-obs-screenshots.mjs';
-test('every catalog theme has an actual OBS screenshot with current source identity',()=>{
+test('the four native reference captures have current source identity',()=>{
   const catalog=referenceCatalog();
   const index=JSON.parse(readFileSync(new URL('../public/obs-renders/index.json',import.meta.url)));
-  assert.equal(index.themes.length,THEMES.length);
-  assert.deepEqual(new Set(index.themes.map(t=>t.file)),new Set(THEMES.map(t=>t.file)));
+  const references=['Colorway-CatppuccinLatte-Blue.ovt','Colorway-Monokai.ovt','Colorway-Pokemon-Espeon.ovt','Colorway-Pokemon-Suicune.ovt'];
+  assert.equal(index.themes.length,4);
+  assert.deepEqual(new Set(index.themes.map(t=>t.file)),new Set(references));
+  assert.ok(references.every(file=>THEMES.some(t=>t.file===file)));
   for(const t of index.themes){
     assert.equal(t.sourceDigest,captureDigest(catalog,t.file));
     assert.equal(t.id,catalog.get(t.file).id);

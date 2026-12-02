@@ -223,24 +223,6 @@ function previewMarkup() {
         </div>
       </div>
 
-      <section class="obs-capture" data-obs-capture aria-label="Actual OBS theme screenshots">
-        <div class="obs-capture-bar">
-          <h2>Actual OBS preview</h2>
-          <input type="search" aria-label="Find a theme screenshot" placeholder="Find theme…">
-          <button type="button" data-obs-capture-step="-1" aria-label="Previous theme">‹</button>
-          <select aria-label="Preview theme"></select>
-          <button type="button" data-obs-capture-step="1" aria-label="Next theme">›</button>
-          <span data-obs-capture-count></span>
-        </div>
-        <div class="obs-capture-frame">
-          <img data-obs-capture-image alt="" width="1280" height="960" hidden decoding="async">
-        </div>
-        <div class="obs-capture-footer">
-          <span data-obs-capture-status aria-live="polite">Loading theme…</span>
-          <a data-obs-capture-full target="_blank" rel="noopener noreferrer" hidden>Open full size</a>
-        </div>
-      </section>
-      <p class="obs-interactive-label">Interactive theme workbench · browser approximation</p>
       <div class="obs-sim-window" data-obs-window>
         <div class="obs-sim-titlebar">
           <strong>OBS Studio — Colorway theme preview</strong>
@@ -364,6 +346,21 @@ function previewMarkup() {
 
         ${settingsMarkup()}
       </div>
+      <details class="obs-capture" data-obs-capture>
+        <summary>Actual OBS reference captures <span data-obs-capture-count></span></summary>
+        <p class="obs-capture-description">A few native captures for comparison. These do not change the interactive theme above.</p>
+        <div class="obs-capture-bar">
+          <label for="obs-reference-theme">Reference theme</label>
+          <select id="obs-reference-theme" aria-label="Reference theme"></select>
+          <a data-obs-capture-full target="_blank" rel="noopener noreferrer" hidden>Open full size</a>
+        </div>
+        <div class="obs-capture-frame">
+          <img data-obs-capture-image alt="" width="1280" height="960" hidden decoding="async" loading="lazy">
+        </div>
+        <div class="obs-capture-footer">
+          <span data-obs-capture-status aria-live="polite"></span>
+        </div>
+      </details>
     </section>
   `;
 }
@@ -397,6 +394,12 @@ function setAppearancePanel(root) {
       <div class="obs-sim-settings-row font-size"><label>Font Size</label><input class="obs-sim-number" value="10"><input class="obs-sim-font-slider" type="range" min="8" max="14" value="10"></div>
       <div class="obs-sim-settings-row density"><span>Density</span><div class="obs-sim-density"><button class="selected" type="button" data-density="classic">Classic</button><button type="button" data-density="compact">Compact</button><button type="button" data-density="normal">Normal</button><button type="button" data-density="comfortable">Comfortable</button></div></div>
     </fieldset>`;
+  // Recreate Appearance controls from the applied window state, not defaults.
+  const window = root.querySelector('[data-obs-window]');
+  const scale = Number(window?.style.getPropertyValue('--obs-sim-font-scale')) || 1;
+  const value = String(Math.max(8, Math.min(14, Math.round(scale * 10))));
+  panel.querySelector('.obs-sim-number').value = value;
+  panel.querySelector('.obs-sim-font-slider').value = value;
   wireDensity(root);
   syncStyleName(root);
 }
@@ -557,12 +560,18 @@ function wirePreview(root) {
 }
 
 function wireDensity(root) {
-  root.querySelectorAll('[data-density]').forEach((button) => {
+  const density = root.querySelector('[data-obs-window]')?.dataset.density || 'classic';
+  root.querySelectorAll('button[data-density]').forEach((button) => {
+    button.classList.toggle('selected', button.dataset.density === density);
+    button.setAttribute('aria-pressed', String(button.dataset.density === density));
     if (button.dataset.densityWired === 'true') return;
     button.dataset.densityWired = 'true';
     button.addEventListener('click', () => {
       const group = button.closest('.obs-sim-density');
-      group?.querySelectorAll('[data-density]').forEach((item) => item.classList.toggle('selected', item === button));
+      group?.querySelectorAll('[data-density]').forEach((item) => {
+        item.classList.toggle('selected', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
+      });
       const obsWindow = root.querySelector('[data-obs-window]');
       if (obsWindow) obsWindow.dataset.density = button.dataset.density;
     });

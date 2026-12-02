@@ -31,6 +31,11 @@ palette provenance mutually consistent and provably so.
   those are not upstream source values and must not be frozen or described as official.
 - Regeneration must be a no-op on a clean tree. `pnpm sync:themes` on pristine HEAD must leave
   `git status` empty; a first run that dirties the tree is a defect, not a formatting change.
+- The interactive OBS-style workbench is the primary website preview. Actual OBS screenshots
+  are a small optional reference set, not a per-theme deliverable. Keep captures independent
+  of live theme selection and lazy-loaded in a collapsed gallery. Calibrate browser geometry,
+  state and color against representative native evidence instead of requiring full-catalog
+  screenshot refreshes.
 - The test suite is the only quality gate. There is no lint script; do not claim a lint pass.
 
 ## Architecture and boundaries

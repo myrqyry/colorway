@@ -1,4 +1,5 @@
 import { cleanupBrowserProfile } from './browser-profile-cleanup.mjs';
+import { OBS_REFERENCE_FILES } from '../src/obs-reference-themes.js';
 // Runtime gate: compare browser paint with OBS QSS-derived roles and asset URLs.
 // Run via pnpm check:preview; requires local Chromium, no external network.
 import { spawn, spawnSync } from 'node:child_process';
@@ -243,34 +244,6 @@ try {
       console.log('Mixer bounds and authored mute/monitor icons PASS',file);
 
     }
-    if (process.argv.includes('--obs-screenshots')) {
-      const expected='/obs-renders/'+encodeURIComponent(file)+'.webp';
-      for(let i=0;i<100;i++){
-        const ready=await evaluate('document.querySelector("[data-obs-capture-image]")?.dataset.file === '+JSON.stringify(file));
-        if(ready)break;
-        if(i===99)fail('Native OBS screenshot did not load',file);
-        await delay(100);
-      }
-      const info=await evaluate(`(() => {
-        const im=document.querySelector('[data-obs-capture-image]');
-        const panel=document.querySelector('[data-obs-capture]');
-        const picker=panel.querySelector('select');
-        const r=im.getBoundingClientRect();
-        return {src:im.getAttribute('src'),width:im.naturalWidth,height:im.naturalHeight,
-          visible:!im.hidden && r.width>0 && r.height>0,
-          selected:picker.value, count:picker.options.length, href:panel.querySelector('[data-obs-capture-full]').getAttribute('href')};
-      })()`);
-      if(info.src!==expected||info.href!==expected||info.width!==1280||info.height!==960||
-         !info.visible||info.selected!==file||info.count!==176)fail('Wrong or invisible real OBS screenshot',{file,info});
-      const bytes=await evaluate(`(async()=>{
-        const response=await fetch(${JSON.stringify(expected)});
-        const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
-        return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');
-      })()`);
-      const manifest=JSON.parse(readFileSync('public/obs-renders/index.json','utf8')).themes.find(t=>t.file===file);
-      if(bytes!==manifest.sha256)fail('Browser fetched incorrect native screenshot',file);
-      console.log('Actual OBS WebP PASS',file,info.width+'x'+info.height);
-    }
     const data = await evaluate('(' + inspect.toString() + ')()');
     if (process.argv.includes('--qt-reference')) {
       const result = spawnSync(process.env.COLORWAY_QT_PYTHON || '/usr/bin/python3',
@@ -385,44 +358,76 @@ try {
     if (data.statusActive.some((value) => value !== 'active')) fail('Status states did not react', data);
     console.log('PASS', file, polarity, 'icon, ink, QSS active roles, pattern, statuses');
   }
+  const layout=await evaluate(`(()=>{
+    const live=document.querySelector('[data-obs-window]'),gallery=document.querySelector('[data-obs-capture]');
+    return {liveTop:live.getBoundingClientRect().top+scrollY,galleryTop:gallery.getBoundingClientRect().top+scrollY,
+      open:gallery.open,loaded:!!gallery.querySelector('img[src]'),
+      requests:performance.getEntriesByType('resource').filter(r=>r.name.includes('/obs-renders/')).length,
+      options:[...gallery.querySelector('select').options].map(o=>o.value)};
+  })()`);
+  if(layout.liveTop>=layout.galleryTop||layout.open||layout.loaded||layout.requests||
+     JSON.stringify(layout.options)!==JSON.stringify(OBS_REFERENCE_FILES))
+    fail('Live preview must precede the collapsed, lazy native reference gallery',layout);
+  console.log('Interactive-first layout and zero eager native image requests PASS');
+
+  // Appearance is a native-style settings controller; navigating to a
+  // different settings page and back must not reset its applied values.
+  const appearance=await evaluate(`(async()=>{
+    const root=document.querySelector('.obs-real-preview'),win=root.querySelector('[data-obs-window]');
+    const range=root.querySelector('.obs-sim-font-slider');
+    range.value='13';range.dispatchEvent(new Event('input',{bubbles:true}));
+    root.querySelector('button[data-density="comfortable"]').click();
+    root.querySelector('[data-settings-page="General"]').click();
+    root.querySelector('[data-settings-page="Appearance"]').click();
+    await new Promise(r=>setTimeout(r,350));
+    const result={font:root.querySelector('.obs-sim-number').value,slider:root.querySelector('.obs-sim-font-slider').value,
+      scale:win.style.getPropertyValue('--obs-sim-font-scale'),density:win.dataset.density,
+      selected:root.querySelector('.obs-sim-density .selected')?.dataset.density};
+    return result;
+  })()`);
+  if(appearance.font!=='13'||appearance.slider!=='13'||appearance.scale!=='1.3'||
+     appearance.density!=='comfortable'||appearance.selected!=='comfortable')
+    fail('Appearance controls lost applied state after navigation',appearance);
+  console.log('Appearance settings roundtrip PASS');
+
   if(process.argv.includes('--obs-screenshots')){
-    // Exercise the new visible browser, rather than only the hidden data rows.
+    const active=await evaluate('document.querySelector(".theme-row.active")?.dataset.file');
     const point=await evaluate(`(()=>{
-      const search=document.querySelector('[data-obs-capture] input');
-      search.scrollIntoView({block:'center',behavior:'instant'});
-      const r=search.getBoundingClientRect();
-      return {x:r.x+r.width/2,y:r.y+r.height/2};
+      const summary=document.querySelector('[data-obs-capture] summary');
+      summary.scrollIntoView({block:'center',behavior:'instant'});
+      const r=summary.getBoundingClientRect();return {x:r.x+Math.min(60,r.width/2),y:r.y+r.height/2};
     })()`);
-    if(!await evaluate('document.elementFromPoint('+point.x+','+point.y+') === document.querySelector("[data-obs-capture] input")'))fail('Native preview search is obscured',point);
     await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
     await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
-    await send('Input.insertText',{text:'Fairyfloss'});
-    const matches=await evaluate('Array.from(document.querySelector("[data-obs-capture] select").options).map(o=>o.value)');
-    if(matches.length!==1||matches[0]!=='Colorway-Fairyfloss.ovt')fail('Screenshot search did not filter catalog',matches);
-    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-    for(let i=0;i<80;i++){
-      if(await evaluate('document.querySelector("[data-obs-capture-image]").dataset.file')==='Colorway-Fairyfloss.ovt')break;
-      if(i===79)fail('Visible search did not select real screenshot',matches);
-      await delay(100);
+    const manifest=JSON.parse(readFileSync('public/obs-renders/index.json','utf8'));
+    for(const file of OBS_REFERENCE_FILES){
+      await evaluate(`(()=>{
+        const p=document.querySelector('[data-obs-capture] select');p.value=${JSON.stringify(file)};
+        p.dispatchEvent(new Event('change',{bubbles:true}));
+      })()`);
+      for(let i=0;i<100;i++){
+        if(await evaluate('document.querySelector("[data-obs-capture-image]").dataset.file')===file)break;
+        if(i===99)fail('Native reference did not decode',file);
+        await delay(100);
+      }
+      const url='/obs-renders/'+encodeURIComponent(file)+'.webp';
+      const info=await evaluate(`(async()=>{
+        const panel=document.querySelector('[data-obs-capture]'),im=panel.querySelector('img');
+        const bytes=await fetch(${JSON.stringify(url)}).then(r=>r.arrayBuffer());
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+        return {open:panel.open,visible:!im.hidden&&im.getBoundingClientRect().width>0,width:im.naturalWidth,height:im.naturalHeight,
+          href:panel.querySelector('[data-obs-capture-full]').getAttribute('href'),hash,
+          active:document.querySelector('.theme-row.active')?.dataset.file};
+      })()`);
+      if(!info.open||!info.visible||info.width!==1280||info.height!==960||info.href!==url||
+        info.hash!==manifest.themes.find(t=>t.file===file)?.sha256||info.active!==active)
+        fail('Native reference incorrect or changed the live theme',{file,info});
+      console.log('Independent native reference PASS',file);
     }
-    await evaluate('(()=>{const el=document.querySelector("[data-obs-capture] input");el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));el.blur()})()');
-    const next=await evaluate(`(()=>{
-      const panel=document.querySelector('[data-obs-capture]');
-      const picker=panel.querySelector('select'), btn=panel.querySelector('[data-obs-capture-step="1"]');
-      const expected=picker.options[(picker.selectedIndex+1)%picker.options.length].value;
-      btn.scrollIntoView({block:'center',behavior:'instant'});
-      const r=btn.getBoundingClientRect();
-      return {expected,x:r.x+r.width/2,y:r.y+r.height/2};
-    })()`);
-    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:next.x,y:next.y,button:'left',clickCount:1});
-    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:next.x,y:next.y,button:'left',clickCount:1});
-    for(let i=0;i<80;i++){
-      if(await evaluate('document.querySelector("[data-obs-capture-image]").dataset.file')===next.expected)break;
-      if(i===79)fail('Next theme button did not select real screenshot',next);
-      await delay(100);
-    }
-    console.log('Visible screenshot search and next-theme navigation PASS');
+    await evaluate('document.querySelector("[data-obs-capture]").open=false');
+    await delay(100);
+    if(await evaluate('!!document.querySelector("[data-obs-capture-image][src]")'))
+      fail('Collapsed gallery retained an active image');
   }
   const discardedPopup = await evaluate(`(() => ({
     lab: !!document.querySelector('[data-state-lab]'),
