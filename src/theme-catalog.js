@@ -204,6 +204,9 @@ export const PATTERNS = [
   { file: 'silk-wave.svg', name: 'Silk Wave' },
   { file: 'scanline.svg', name: 'Soft Scanlines' },
   { file: 'crosshatch.svg', name: 'Linen Crosshatch' },
+  { file: 'clouded-paper.svg', name: 'Clouded Paper' },
+  { file: 'mineral-veins.svg', name: 'Mineral Veins' },
+  { file: 'cellular-suede.svg', name: 'Cellular Suede' },
 ];
 
 export const DEFAULT_PATTERN = 'pattern.svg';

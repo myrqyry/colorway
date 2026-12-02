@@ -59,14 +59,14 @@ test('real Qt paints contrasting pixels from the authored Settings page pattern 
   assert.equal(JSON.parse(result.stdout).qt, 'passed');
 });
 
-const newTextures=['micro-perforation','carbon-weave','fine-grid','circuit-traces','honeycomb','pinstripe','scallop','silk-wave','scanline','crosshatch'];
+const newTextures=['micro-perforation','carbon-weave','fine-grid','circuit-traces','honeycomb','pinstripe','scallop','silk-wave','scanline','crosshatch','clouded-paper','mineral-veins','cellular-suede'];
 test('new surface textures are catalogued, mirrored and render as transparent native tiles', {skip: !qtAvailable},()=>{
   for(const id of newTextures){
     const file=id+'.svg';
     const source=readFileSync(new URL('patterns/'+file,root),'utf8');
     assert.equal(readFileSync(new URL('public/patterns/'+file,root),'utf8'),source);
     const result=spawnSync(python,[fileURLToPath(new URL('test/helpers/pattern-render-probe.py',root))],{
-      input:JSON.stringify({base,root:fileURLToPath(root),pattern:file}),encoding:'utf8',timeout:15000,
+      input:JSON.stringify({base,root:fileURLToPath(root),pattern:file,period:['clouded-paper','mineral-veins','cellular-suede'].includes(id)?64:0}),encoding:'utf8',timeout:15000,
       env:{...process.env,QT_QPA_PLATFORM:'offscreen'}
     });
     assert.equal(result.status,0,file+': '+result.stderr+result.stdout);

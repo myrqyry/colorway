@@ -150,6 +150,17 @@ assert(layered:find('fill-opacity="0.05"',1,true),layered)
 assert(layered:find('fill-opacity="0.025"',1,true),layered)
 local _,count=layered:gsub('fill="#123456"','')
 assert(count==2,layered)
+-- Actual generated field artwork is recolored and scaled like authored tiles.
+config.pattern="clouded-paper.svg"
+script_update(config)
+assert(script_apply(nil,nil)==true)
+f=assert(io.open(arg[2].."/patterns/pattern.svg","rb"))
+local procedural=f:read("*a");f:close()
+local _,inks=procedural:gsub('fill="#123456"','')
+assert(inks==4)
+for _,alpha in ipairs({"0.0125","0.025","0.0375","0.05"}) do
+  assert(procedural:find('fill-opacity="'..alpha..'"',1,true),alpha)
+end
 config.strength=100
 config.ink_color="#908caa"
 config.pattern="pixel-dots.svg"

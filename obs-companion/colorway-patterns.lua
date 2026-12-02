@@ -26,6 +26,9 @@ local patterns = {
   { file = "silk-wave.svg", label = "Silk Wave" },
   { file = "scanline.svg", label = "Soft Scanlines" },
   { file = "crosshatch.svg", label = "Linen Crosshatch" },
+  { file = "clouded-paper.svg", label = "Clouded Paper" },
+  { file = "mineral-veins.svg", label = "Mineral Veins" },
+  { file = "cellular-suede.svg", label = "Cellular Suede" },
 }
 local selected, themes_dir, strength, ink_color, current_settings = "pattern.svg", "", 100, "#908caa", nil
 

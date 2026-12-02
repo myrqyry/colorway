@@ -25,7 +25,8 @@ QDir.addSearchPath("theme", payload["root"])
 app = QApplication([])
 tile = QWidget()
 tile.setObjectName("probe")
-tile.resize(120, 120)
+period = payload.get("period", 0)
+tile.resize(192, 192) if period else tile.resize(120, 120)
 tile.setStyleSheet("#probe {" + declarations + "}")
 tile.show()
 app.processEvents()
@@ -33,4 +34,8 @@ raster = tile.grab().toImage()
 pixels = {raster.pixelColor(x, y).name() for x in range(8, 110) for y in range(8,110)}
 assert "#5a5475" in pixels, ("background color lost", pixels)
 assert len(pixels) >= 2, ("Qt flattened the authored SVG pattern", pixels, declarations)
-print(json.dumps({"qt": "passed", "colors": sorted(pixels)}))
+if period:
+    for y in range(8, 8 + period):
+        for x in range(8, 8 + period):
+            assert raster.pixel(x, y) == raster.pixel(x+period, y) == raster.pixel(x, y+period), ("tile period mismatch", x, y)
+print(json.dumps({"qt": "passed", "colors": sorted(pixels), "period": period}))
