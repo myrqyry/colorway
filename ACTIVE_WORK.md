@@ -1,6 +1,22 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Generated perceptual palettes (2026-12-01)
+
+Extracted existing OKLab/OKLCH conversion into dependency-free
+src/perceptual-color.js; constant-lightness/hue chroma reduction fits
+SDR sRGB, explicit encoded/linear/OKLab interpolation and guarded
+straight-alpha source-over. Photo diversity now uses cached OKLab
+distance; bounded alpha-weighted histogram retained. Existing curated
+OVTs and native state-token interpolation unchanged. 20/20 focused,
+Vite and real Chromium local PNG import/apply/download parity pass.
+Full suite 899 pass, 1 network skip, 1 screenshot digest failure
+inherited from preceding e513c70 pattern assets (all capture-digest
+inputs unchanged in this slice). See docs/PERCEPTUAL_COLOR.md.
+Native C++/shader parity and cross-plugin use remain future scope.
+No live OBS install or publication.
+
+
 ## Surface textures and compact spinbox chevrons (2026-11-29)
 
 Ten independently authored MagicPattern-inspired transparent SVG tiles

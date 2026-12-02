@@ -244,6 +244,38 @@ try {
   assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Sparse Contrast Fixture');
   console.log('PASS sparse native variant uses actual parent and exports the repaired roles; missing parent leaves active theme intact');
 
+  // Exercise the real photo file input with saturated local pixels, not a
+  // mocked theme object or a network-dependent Lospec response.
+  await evaluate(`(async () => {
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=32;
+    const ctx=canvas.getContext('2d');
+    for(const [color,x,w] of [['#000001',0,16],['#00ffff',16,8],['#ffffff',24,8]]){
+      ctx.fillStyle=color;ctx.fillRect(x,0,w,32);
+    }
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const data=new DataTransfer();
+    data.items.add(new File([blob],'gamut-fixture.png',{type:'image/png'}));
+    const input=document.querySelector('[data-colorway-settings-file]');
+    input.files=data.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  })()`);
+  await until(()=>evaluate('document.querySelector("[data-colorway-download-status]").textContent.startsWith("Photo colors:")'),'local photo import');
+  assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Photo palette');
+  const photoTokens=await evaluate(`(() => {
+    const style=getComputedStyle(document.documentElement);
+    return Object.fromEntries(['--bg_base','--bg_hover','--text','--primary','--text_inverse'].map(k=>[k,style.getPropertyValue(k).trim()]));
+  })()`);
+  const {contrast}=await import('./theme-state-tokens.mjs');
+  assert.ok(contrast(photoTokens['--text'],photoTokens['--bg_hover'])>=4.5);
+  assert.ok(contrast(photoTokens['--text_inverse'],photoTokens['--primary'])>=4.5);
+  await pointerClick('colorway');
+  const photoPath=join(profile,'com.myrqyry.Colorway.photo-palette.ovt');
+  await until(()=>existsSync(photoPath),'photo theme download');
+  const photoExport=readFileSync(photoPath,'utf8');
+  for(const [key,value] of Object.entries(photoTokens))assert.ok(photoExport.includes(key+': '+value+';'),key+' export/preview parity');
+  console.log('PASS local PNG photo import applies gamut-fitted accessible tokens and exports the same values');
+
   // The converter cannot build light GTK themes; do not offer an unsupported build.
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-CatppuccinLatte-Blue.ovt"]')+').click()');
   await until(() => evaluate('document.querySelector(".theme-row.active")?.dataset.file === "Colorway-CatppuccinLatte-Blue.ovt"'), 'light theme selection');

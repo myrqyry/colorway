@@ -27,3 +27,7 @@ test('fully transparent and invalid pixel buffers fail clearly',()=>{
  assert.throws(()=>extractPhotoPalette(new Uint8Array(3)),/pixel/i);
  assert.throws(()=>extractPhotoPalette(new Uint8Array(4),99),/size/i);
 });
+test('equal-weight diversity prefers the more perceptually distinct swatch',()=>{
+ const base=[112,112,112,255],red=[160,112,112,255],blue=[112,112,176,255];
+ assert.deepEqual(extractPhotoPalette(rgba(base,base,base,red,blue),2),['#707070','#7070b0']);
+});

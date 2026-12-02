@@ -1,9 +1,11 @@
 import {assignRoles,prepareColorwayTheme} from './theme-workbench.js';
+import {hexToOklab} from './perceptual-color.js';
 
 const hex=rgb=>'#'+rgb.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
-const distance=(a,b)=>.2126*(a[0]-b[0])**2+.7152*(a[1]-b[1])**2+.0722*(a[2]-b[2])**2;
+const distance=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
 
 /** Deterministic, bounded 5-bit histogram and weighted diversity selection.
+ * Diversity uses cached OKLab coordinates of the emitted swatches.
  * Alpha affects population, not RGB; completely transparent pixels never vote. */
 export function extractPhotoPalette(pixels,size=5){
  if(!Number.isInteger(size)||size<1||size>8)throw Error('Invalid palette size');
@@ -15,14 +17,17 @@ export function extractPhotoPalette(pixels,size=5){
   const bin=bins.get(key)??{key,weight:0,sum:[0,0,0]};
   bin.weight+=a;bin.sum[0]+=r*a;bin.sum[1]+=g*a;bin.sum[2]+=b*a;bins.set(key,bin);
  }
- const remaining=[...bins.values()].map(bin=>({...bin,rgb:bin.sum.map(v=>v/bin.weight)}));
+ const remaining=[...bins.values()].map(bin=>{
+  const rgb=bin.sum.map(v=>v/bin.weight);
+  return {...bin,rgb,lab:hexToOklab(hex(rgb))};
+ });
  if(!remaining.length)throw Error('Image has no visible pixels');
  remaining.sort((a,b)=>b.weight-a.weight||a.key-b.key);
  const chosen=[remaining.shift()];
  while(chosen.length<size&&remaining.length){
   let best=0,score=-1;
   for(let i=0;i<remaining.length;i++){
-   const item=remaining[i],s=Math.sqrt(item.weight)*Math.min(...chosen.map(c=>distance(c.rgb,item.rgb)));
+   const item=remaining[i],s=Math.sqrt(item.weight)*Math.min(...chosen.map(c=>distance(c.lab,item.lab)));
    if(s>score){score=s;best=i;}
   }
   chosen.push(remaining.splice(best,1)[0]);
