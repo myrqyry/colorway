@@ -476,7 +476,8 @@ export function dropInBase(catalog=referenceCatalog()){
  return insertRoles(catalog.get('Colorway.obt').source,safe)+material;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const {values}=parseArgs({options:{output:{type:'string'},'drop-in':{type:'boolean'},'write-base':{type:'boolean'}}});
+ const {values}=parseArgs({options:{output:{type:'string'},'drop-in':{type:'boolean'},'write-base':{type:'boolean'},'add-missing':{type:'boolean'}}});
+ if(values['add-missing']&&(values['drop-in']||values['write-base']))throw Error('--add-missing requires the separate Neumorphic family');
  if(values['write-base']){
    const path=join(repo,'themes/materials/Colorway-Neumorphic.obt');
    mkdirSync(dirname(path),{recursive:true});writeFileSync(path,materialBase());
@@ -486,8 +487,24 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    // A drop-in is generated to a staging location, never over an installed base.
    if(values['drop-in']&&existsSync(join(dir,'Colorway.obt')))throw Error('Refusing to overwrite an existing Colorway base; use an empty staging directory');
    const bundle=values['drop-in']?new Map([['Colorway.obt',dropInBase()]]):neumorphicBundle();
-   mkdirSync(dir,{recursive:true});
-   for(const [file,src] of bundle)writeFileSync(join(dir,file),src);
-   console.log('Generated '+bundle.size+' theme file(s) in '+dir);
+   if(values['add-missing']){
+     const parent=join(dir,'Colorway.obt');
+     if(!existsSync(parent)||readFileSync(parent,'utf8')!==referenceCatalog().get('Colorway.obt').source)
+       throw Error('Install the matching regular Colorway base and assets first');
+     const pending=[];
+     // Preflight the entire family before writing anything. Existing local
+     // edits or obsolete material releases require an explicit staged upgrade.
+     for(const [file,src] of bundle){
+       const path=join(dir,file);
+       if(!existsSync(path))pending.push([path,src]);
+       else if(readFileSync(path,'utf8')!==src)throw Error('Neumorphic installation conflict: '+path+'; generate a staged family and review differences first');
+     }
+     for(const [path,src] of pending)writeFileSync(path,src,{flag:'wx'});
+     console.log('Added '+pending.length+' missing theme file(s); '+(bundle.size-pending.length)+' already match in '+dir);
+   }else{
+     mkdirSync(dir,{recursive:true});
+     for(const [file,src] of bundle)writeFileSync(join(dir,file),src);
+     console.log('Generated '+bundle.size+' theme file(s) in '+dir);
+   }
  }
 }

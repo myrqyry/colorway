@@ -1,6 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {referenceCatalog,themeLayers} from '../scripts/build-qt-reference-atlas.mjs';
 import {parseOVT} from '../src/theme-loader.js';
 import {contrast,resolveAlias} from '../scripts/theme-state-tokens.mjs';
@@ -181,4 +184,26 @@ test('compact button material keeps focus and disabled ink legible across the ca
    assert.ok(contrast(role('disabledInk'),role('disabledFace'))>=3,file+' disabled ink');
    assert.notEqual(role('disabledRim'),role('disabledFace'),file+' disabled outline');
  }
+});
+
+
+test('add-missing installation fills the family without overwriting existing themes',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'cw-neumorphic-add-'));
+ try{
+   const catalog=referenceCatalog(),bundle=neumorphicBundle(catalog);
+   const base=catalog.get('Colorway.obt').source;
+   writeFileSync(join(dir,'Colorway.obt'),base);
+   const first=[...bundle.keys()].find(f=>f.endsWith('.ovt'));
+   writeFileSync(join(dir,first),bundle.get(first));
+   const run=()=>spawnSync(process.execPath,['scripts/neumorphic-base.mjs','--output',dir,'--add-missing'],{encoding:'utf8'});
+   const result=run();assert.equal(result.status,0,result.stderr);
+   for(const [file,source] of bundle)assert.equal(readFileSync(join(dir,file),'utf8'),source,file);
+   assert.equal(readFileSync(join(dir,'Colorway.obt'),'utf8'),base);
+   const second=run();assert.equal(second.status,0,second.stderr);assert.match(second.stdout,/Added 0/);
+   writeFileSync(join(dir,first),'custom material');
+   const missing=[...bundle.keys()].find(f=>f!==first&&f.endsWith('.ovt'));
+   rmSync(join(dir,missing));
+   const conflict=run();assert.notEqual(conflict.status,0);assert.match(conflict.stderr,/conflict/i);
+   assert.equal(readFileSync(join(dir,first),'utf8'),'custom material');assert.equal(existsSync(join(dir,missing)),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

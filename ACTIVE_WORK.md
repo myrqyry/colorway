@@ -1,6 +1,10 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Neumorphic palette installation (2026-12-06)
+
+The shared Soft Touch material base was already identical across the 176 existing installed variants; twenty newly added palettes had no Neumorphic counterpart. Generated and installed only missing files, then repeated the check: all 196 OVTs plus base match exactly, no overwrites. Added explicit `--add-missing` mode with whole-family conflict preflight and exclusive creation. RED CLI missing; GREEN 13/13 material tests including catalog-wide contrast, idempotence and conflict preservation. Isolated native OBS Venusaur resolved shared Soft Touch marker, 193 icon references, screenshot and clean exit. Full visual review of all palettes not performed. Ordinary active theme not changed.
+
 ## Interactive-first preview (2026-12-01)
 
 User direction: improve the live OBS representation rather than make

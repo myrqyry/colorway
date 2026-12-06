@@ -20,14 +20,20 @@ node scripts/neumorphic-base.mjs --output /tmp/colorway-neumorphic
 Copy the generated OBT and OVT files into the OBS themes directory
 (see [installation paths](INSTALL.md)). Restart OBS, choose **Colorway Neumorphic**
 as the Theme, then select the palette under Style. Regular Colorway remains
-selectable. All 176 curated palettes are available; the generated variants
+selectable. All current curated palettes are available; the generated variants
 preserve their original variables and parent hierarchy, use distinct
 Neumorphic IDs, and add only material-specific color roles.
 
 OBS associates an OVT with one base-theme ID. It does not allow unchanged
 OVTs to appear under two different bases, so the side-by-side installation
 requires the generated palette variants. Regenerate them after updating
-Colorway. The regular web catalog and ZIP packages are unchanged.
+Colorway. When the installed material generation is already current, add any newly introduced palettes without overwriting existing files:
+
+```sh
+node scripts/neumorphic-base.mjs --output ~/.config/obs-studio/themes --add-missing
+```
+
+This verifies the matching regular base and every existing generated material file before writing missing variants. If any existing material differs, it refuses the update; generate a staged bundle and review changes instead. Keep the corresponding regular assets installed. Restart OBS to discover new styles. The regular web catalog and ZIP packages are unchanged.
 
 ## Keep the original OVTs byte-identical
 

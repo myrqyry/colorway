@@ -53,7 +53,7 @@ official Pokémon palette data. Every theme supports the Neumorphic base.
 
 Colorway Neumorphic refines Soft Touch into a separate selectable OBT,
 with palette-derived raised faces, recessed inputs, molded fader tracks
-and softer scrollbar handles. Generate the complete family with all 176
+and softer scrollbar handles. Generate the complete family with all
 current palettes, without editing the ordinary Colorway theme files.
 
 | Dark | Light |
