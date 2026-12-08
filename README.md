@@ -1,6 +1,6 @@
 # Colorway
 
-Colorway brings 176 curated color styles to OBS Studio through one shared
+Colorway brings 196 curated color styles to OBS Studio through one shared
 base theme, with a browser workbench for previewing, customizing and
 exporting themes. Each palette has documented provenance; the native
 theme sources and their generated web mirrors are checked for consistency.
@@ -155,7 +155,7 @@ script and no server-side component.
 
 | Path | Contents |
 |---|---|
-| `themes/` | Source of truth: `Colorway.obt` plus 176 `Colorway-*.ovt` variants |
+| `themes/` | Source of truth: `Colorway.obt` plus 196 `Colorway-*.ovt` variants |
 | `public/` | Generated mirror of themes, patterns, icons, fonts, and package docs |
 | `src/` | Vite app: theme engine, workbench, and the OBS preview layer |
 | `scripts/` | Theme sync, generators, and browser/native verification checks |
@@ -235,7 +235,7 @@ Optional image format checks need Qt SVG support, the Qt WebP plugin and
 Pillow (independent lossless decoder for streams rejected by Qt).
 ### Interactive preview and native references
 
-The live OBS-style workbench is the primary experience for all 176 curated
+The live OBS-style workbench is the primary experience for all 196 curated
 themes, imported palettes and generated themes. A collapsed gallery below it
 offers four actual OBS reference captures (Catppuccin Latte Blue, Monokai,
 Espeon and Suicune). Browsing references does not change the active palette;
