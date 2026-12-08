@@ -6,12 +6,12 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e55d736438f286e6bea1744199799ee189fb7c567bb7443f252e3e8bcc6641d0",
+      "sourceDigest": "f1731249f91b8e4c60b90ba8d633f8108ee47819b177a120d41a5eb02a65a52d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "b78089975aa32b30a75a7018f1875f74e3333d16351591efc5ad930c17ac6829"
+      "sha256": "d0a0cf82631ffbea2343b611f7805c5243fb0f3c0cf461a648700f6568e29697"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "52b85390d2e0c1c8cf151ceec373b4aca4d87c52f6409cb57b65f0325123dc71",
+      "sourceDigest": "5eb31fffba315a09d2a6191a168b10c2ed1952ae28eb76f7b1351dae02578960",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "1b274a7c339c75390dd35cad45cb20aad7395562e5c74e92f320f9ab9b15a8b3"
+      "sha256": "04bb768385b1b1d83918369420623c4680ece0888d78c4e14329deaa17ed1324"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -32,7 +32,7 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a287e1cf2480cd731dbc2b92086ac7c652d4fa2a4c3cae647008a01844292429",
+      "sourceDigest": "3b90c7509c2eff57f73b2974d2d0a46523b9a21b95409e9b95cb1a389e4cfdc8",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
@@ -45,7 +45,7 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "9c5752e059b11f25a8c30a48c6dd658b0c403e8d257a70eaaaf21cc17d08682d",
+      "sourceDigest": "3645323b51c92959e8ef0c98b85b745b3163eb6b90d30b68a51ee8b8ff5ffa9e",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,

@@ -43,8 +43,9 @@ exports reproduce palette colors, not OBS-specific QSS shapes or materials.
 
 ## Pokémon collection
 
-Ten original character-inspired Colorway palettes, covering all eight Eeveelutions
-plus Gengar and Suicune. Six dark and four light appearances; select the Pokémon
+Twenty-one original character-inspired Colorway palettes, including all eight Eeveelutions,
+Gengar, Suicune, Shiny Dratini, Shiny Azurill, Butterfree, Shiny Teddiursa, Milotic,
+Mewtwo, Togepi, Venusaur, Sableye, Spiritomb and Shiny Lapras. Select the Pokémon
 category in the web catalog or a Pokémon style in OBS Appearance. The colors
 are authored for readable OBS surfaces, not extracted character artwork or
 official Pokémon palette data. Every theme supports the Neumorphic base.
@@ -72,7 +73,7 @@ See [Neumorphic installation, compatibility and verification](docs/NEUMORPHIC.md
 
 ## Soft Touch material
 
-An experimental, optional tactile treatment generated from any of the 176
+An experimental, optional tactile treatment generated from any of the 196
 curated palettes. Raised buttons, recessed fields and fader tracks,
 directional rim lighting and softly shaded slider thumbs follow the palette
 instead of replacing it. Text contrast is checked against the generated

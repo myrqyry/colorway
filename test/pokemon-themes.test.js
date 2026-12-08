@@ -8,10 +8,10 @@ import { referenceCatalog, themeLayers } from '../scripts/build-qt-reference-atl
 import { neumorphicBundle } from '../scripts/neumorphic-base.mjs';
 import { contrast, resolveAlias } from '../scripts/theme-state-tokens.mjs';
 
-const expected=['Umbreon','Espeon','Vaporeon','Flareon','Leafeon','Glaceon','Jolteon','Sylveon','Gengar','Suicune'];
+const expected=['Umbreon','Espeon','Vaporeon','Flareon','Leafeon','Glaceon','Jolteon','Sylveon','Gengar','Suicune','ShinyDratini','ShinyAzurill','Butterfree','ShinyTeddiursa','Milotic','Mewtwo','Togepi','Venusaur','Sableye','Spiritomb','ShinyLapras'];
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('Pokémon collection has ten named character-inspired palettes in its own category',()=>{
+test('Pokémon collection has twenty-one named character-inspired palettes in its own category',()=>{
   const entries=filterThemeCatalog(THEMES,{category:'pokemon'});
   assert.equal(entries.length,expected.length);
   const catalog=referenceCatalog(),bundle=neumorphicBundle(catalog);

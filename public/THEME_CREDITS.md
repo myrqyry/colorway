@@ -1,6 +1,6 @@
 # Colorway theme provenance and credits
 
-Reviewed: 2026-11-29; 176 shipped OBS color variants.
+Reviewed: 2026-11-29; 196 shipped OBS color variants.
 
 Colorway adapts external palettes and authors original fan palettes for OBS. A source identity
 does not certify every OBS color mapping. An inspired-by credit does not
@@ -11,8 +11,8 @@ external palettes for OBS; original fan palettes are not official character pale
 ## Coverage
 
 - brand inspiration only: 5
-- original Colorway fan palette: 10
-- original source not established: 23
+- original Colorway fan palette: 21
+- original source not established: 32
 - palette roles checked: 60
 - source identified: 62
 - source palette identified: 16
@@ -26,7 +26,9 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-AdaptaEvergreen.ovt | adapted | [Sagar Paul](https://marketplace.visualstudio.com/items?itemName=SagarPaul.adapta-evergreen-theme) | source identified | Original VS Code palette, not the underlying Adapta GTK theme |
 | Colorway-Aura.ovt | adapted | [Dalton Menezes / Aura Theme](https://github.com/daltonmenezes/aura-theme) | palette roles checked | Source dark background #15141b, primary #a277ff and foreground #edecee match Colorway |
 | Colorway-Ayu.ovt | adapted | [ayu theme contributors](https://github.com/ayu-theme/ayu-colors) | source identified | — |
+| Colorway-BathHouseLantern.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-BerryNebula.ovt | adapted | [LostInIndigo](https://lospec.com/palette-list/berry-nebula) | source palette identified | — |
+| Colorway-BrewerViridis.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Carbonfox.ovt | adapted | [EdenEast / Nightfox](https://github.com/edeneast/nightfox.nvim) | source identified | — |
 | Colorway-CatppuccinFrappe-Blue.ovt | adapted | [Catppuccin contributors](https://github.com/catppuccin/catppuccin) | palette roles checked | Four standard flavors; named accents, base and foreground checked against official palette 1.8.0 |
 | Colorway-CatppuccinFrappe-Green.ovt | adapted | [Catppuccin contributors](https://github.com/catppuccin/catppuccin) | palette roles checked | Four standard flavors; named accents, base and foreground checked against official palette 1.8.0 |
@@ -82,10 +84,12 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-ClaudeCodeWarm.ovt | inspired | [Anthropic / Claude](https://github.com/anthropics/claude-code) | brand inspiration only | No exact original palette identified |
 | Colorway-ClaudeDark.ovt | inspired | [Anthropic / Claude](https://github.com/anthropics/claude-code) | brand inspiration only | No exact original palette identified |
 | Colorway-Cobalt2.ovt | adapted | [Wes Bos](https://github.com/wesbos/cobalt2-vscode) | source identified | — |
+| Colorway-Curiosities.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Cursor.ovt | inspired | [Cursor](https://cursor.com/) | brand inspiration only | No exact original palette identified |
 | Colorway-Cyclope6.ovt | adapted | [Naym](https://lospec.com/palette-list/cyclope6) | source palette identified | — |
 | Colorway-DarkHorizon.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-DarkMagic.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
+| Colorway-Demichrome2Bit.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-DevilsMachine.ovt | adapted | [Ben Busby / EarthBound Themes](https://github.com/earthbound-themes/vscode/tree/main/themes) | source identified | — |
 | Colorway-Dracula.ovt | adapted | [Dracula Theme contributors](https://github.com/dracula/dracula-theme) | source identified | — |
 | Colorway-DraculaRefined.ovt | inspired | [Dracula Theme contributors](https://github.com/dracula/dracula-theme) | source identified | — |
@@ -93,6 +97,7 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-DustyDunes.ovt | adapted | [Ben Busby / EarthBound Themes](https://github.com/earthbound-themes/vscode/tree/main/themes) | source identified | — |
 | Colorway-EarthBound-Darker.ovt | adapted | [Ben Busby / EarthBound Themes](https://github.com/earthbound-themes/vscode/tree/main/themes) | source identified | — |
 | Colorway-EarthBound.ovt | adapted | [Ben Busby / EarthBound Themes](https://github.com/earthbound-themes/vscode/tree/main/themes) | source identified | — |
+| Colorway-EntomophobiaWatercolor.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-EtherealDefault.ovt | adapted | [Ethereal Lemons](https://marketplace.visualstudio.com/items?itemName=Ethereal-Lemons.ethereal-theme) | source identified | — |
 | Colorway-EtherealFallenAngel.ovt | adapted | [Ethereal Lemons](https://marketplace.visualstudio.com/items?itemName=Ethereal-Lemons.ethereal-theme) | source identified | — |
 | Colorway-EtherealFrutiger.ovt | adapted | [Ethereal Lemons](https://marketplace.visualstudio.com/items?itemName=Ethereal-Lemons.ethereal-theme) | source identified | — |
@@ -120,7 +125,9 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-Gruvbox.ovt | adapted | [Pavel Pertsev / morhetz](https://github.com/morhetz/gruvbox) | source identified | — |
 | Colorway-HatsuneMiku.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Hydrangea11.ovt | adapted | [Dinchenix](https://lospec.com/palette-list/hydrangea-11) | source palette identified | — |
+| Colorway-IcyWitch.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-InkCrimson.ovt | adapted | [Inkpendude](https://lospec.com/palette-list/ink-crimson) | source palette identified | — |
+| Colorway-IridescentCrystal.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Kanagawa.ovt | adapted | [rebelot](https://github.com/rebelot/kanagawa.nvim) | source identified | — |
 | Colorway-Kawaii.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-KickDark.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
@@ -147,16 +154,27 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-OsakaJade.ovt | adapted | [Omarchy contributors / Osaka Jade](https://omarchy.gallery/themes/osaka-jade) | source palette identified | Source background #111c18 and foreground #C1C497 match; Colorway accent #2DD5B7 differs from the documented upstream #509475. Needs intentional-adaptation decision; do not claim exact match. |
 | Colorway-Palenight.ovt | adapted | [Olaolu Olawuyi](https://github.com/whizkydee/vscode-palenight-theme) | source identified | Material-inspired original Palenight VS Code theme |
 | Colorway-PastelPixels.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
+| Colorway-Pokemon-Butterfree.ovt | inspired | [Pokémon / Butterfree (character inspiration)](https://www.pokemon.com/us/pokedex/butterfree) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Espeon.ovt | inspired | [Pokémon / Espeon (character inspiration)](https://www.pokemon.com/us/pokedex/espeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Flareon.ovt | inspired | [Pokémon / Flareon (character inspiration)](https://www.pokemon.com/us/pokedex/flareon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Gengar.ovt | inspired | [Pokémon / Gengar (character inspiration)](https://www.pokemon.com/us/pokedex/gengar) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Glaceon.ovt | inspired | [Pokémon / Glaceon (character inspiration)](https://www.pokemon.com/us/pokedex/glaceon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Jolteon.ovt | inspired | [Pokémon / Jolteon (character inspiration)](https://www.pokemon.com/us/pokedex/jolteon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Leafeon.ovt | inspired | [Pokémon / Leafeon (character inspiration)](https://www.pokemon.com/us/pokedex/leafeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Mewtwo.ovt | inspired | [Pokémon / Mewtwo (character inspiration)](https://www.pokemon.com/us/pokedex/mewtwo) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Milotic.ovt | inspired | [Pokémon / Milotic (character inspiration)](https://www.pokemon.com/us/pokedex/milotic) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Sableye.ovt | inspired | [Pokémon / Sableye (character inspiration)](https://www.pokemon.com/us/pokedex/sableye) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-ShinyAzurill.ovt | inspired | [Pokémon / Shiny Azurill (character inspiration)](https://www.pokemon.com/us/pokedex/azurill) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-ShinyDratini.ovt | inspired | [Pokémon / Shiny Dratini (character inspiration)](https://www.pokemon.com/us/pokedex/dratini) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-ShinyLapras.ovt | inspired | [Pokémon / Shiny Lapras (character inspiration)](https://www.pokemon.com/us/pokedex/lapras) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-ShinyTeddiursa.ovt | inspired | [Pokémon / Shiny Teddiursa (character inspiration)](https://www.pokemon.com/us/pokedex/teddiursa) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Spiritomb.ovt | inspired | [Pokémon / Spiritomb (character inspiration)](https://www.pokemon.com/us/pokedex/spiritomb) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Suicune.ovt | inspired | [Pokémon / Suicune (character inspiration)](https://www.pokemon.com/us/pokedex/suicune) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Sylveon.ovt | inspired | [Pokémon / Sylveon (character inspiration)](https://www.pokemon.com/us/pokedex/sylveon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Togepi.ovt | inspired | [Pokémon / Togepi (character inspiration)](https://www.pokemon.com/us/pokedex/togepi) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Umbreon.ovt | inspired | [Pokémon / Umbreon (character inspiration)](https://www.pokemon.com/us/pokedex/umbreon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-Pokemon-Vaporeon.ovt | inspired | [Pokémon / Vaporeon (character inspiration)](https://www.pokemon.com/us/pokedex/vaporeon) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
+| Colorway-Pokemon-Venusaur.ovt | inspired | [Pokémon / Venusaur (character inspiration)](https://www.pokemon.com/us/pokedex/venusaur) | original Colorway fan palette | Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only. |
 | Colorway-PumpkinBrew.ovt | adapted | [g0nebatty](https://lospec.com/palette-list/pumpkin-brew) | source palette identified | Semantic OBS adaptation from exact Lospec swatches; status colors marked as derived where source palette cannot provide distinct status hues. |
 | Colorway-RosePine-Foam.ovt | adapted | [Rosé Pine contributors](https://github.com/rose-pine/rose-pine-palette) | palette roles checked | Base, named accent and foreground compared against official palette |
 | Colorway-RosePine-Gold.ovt | adapted | [Rosé Pine contributors](https://github.com/rose-pine/rose-pine-palette) | palette roles checked | Base, named accent and foreground compared against official palette |
@@ -186,12 +204,14 @@ external palettes for OBS; original fan palettes are not official character pale
 | Colorway-SolarizedDark.ovt | adapted | [Ethan Schoonover](https://github.com/altercation/solarized) | source identified | — |
 | Colorway-SolarizedLight.ovt | adapted | [Ethan Schoonover](https://github.com/altercation/solarized) | source identified | — |
 | Colorway-SpiritedAway.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
+| Colorway-SweetHopeDusk.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Synthwave84.ovt | adapted | [Rob Owen](https://github.com/robb0wen/synthwave-vscode) | source identified | — |
 | Colorway-Tokyonight.ovt | adapted | [folke](https://github.com/folke/tokyonight.nvim) | source identified | — |
 | Colorway-TwitchDark.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Vanitas.ovt | adapted | [Vsigos](https://lospec.com/palette-list/vanitas) | source palette identified | Semantic OBS adaptation from exact Lospec swatches; status colors marked as derived where source palette cannot provide distinct status hues. |
 | Colorway-Vercel.ovt | inspired | [Vercel / Geist](https://vercel.com/geist/colors) | brand inspiration only | No exact original palette identified |
 | Colorway-Vesper.ovt | adapted | [Rauno Freiberg](https://github.com/raunofreiberg/vesper) | source identified | — |
+| Colorway-WistericSpring.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-YouTubeDark.ovt | unverified | Original source not established | original source not established | Do not claim an official palette, license, or upstream author without evidence |
 | Colorway-Zenburn.ovt | adapted | [Jani Nurminen / Zenburn](https://github.com/jnurmine/Zenburn) | source identified | — |
 | Colorway-ZombieThreed-Darker.ovt | adapted | [Ben Busby / EarthBound Themes](https://github.com/earthbound-themes/vscode/tree/main/themes) | source identified | — |

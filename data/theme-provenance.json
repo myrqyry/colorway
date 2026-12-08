@@ -36,12 +36,26 @@
       "verification": "source identified",
       "note": ""
     },
+    "Colorway-BathHouseLantern.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
     "Colorway-BerryNebula.ovt": {
       "creator": "LostInIndigo",
       "url": "https://lospec.com/palette-list/berry-nebula",
       "relation": "adapted",
       "verification": "source palette identified",
       "note": ""
+    },
+    "Colorway-BrewerViridis.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
     "Colorway-Carbonfox.ovt": {
       "creator": "EdenEast / Nightfox",
@@ -428,6 +442,13 @@
       "verification": "source identified",
       "note": ""
     },
+    "Colorway-Curiosities.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
     "Colorway-Cursor.ovt": {
       "creator": "Cursor",
       "url": "https://cursor.com/",
@@ -450,6 +471,13 @@
       "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
     "Colorway-DarkMagic.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
+    "Colorway-Demichrome2Bit.ovt": {
       "creator": null,
       "url": null,
       "relation": "unverified",
@@ -504,6 +532,13 @@
       "relation": "adapted",
       "verification": "source identified",
       "note": ""
+    },
+    "Colorway-EntomophobiaWatercolor.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
     "Colorway-EtherealDefault.ovt": {
       "creator": "Ethereal Lemons",
@@ -694,12 +729,26 @@
       "verification": "source palette identified",
       "note": ""
     },
+    "Colorway-IcyWitch.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
     "Colorway-InkCrimson.ovt": {
       "creator": "Inkpendude",
       "url": "https://lospec.com/palette-list/ink-crimson",
       "relation": "adapted",
       "verification": "source palette identified",
       "note": ""
+    },
+    "Colorway-IridescentCrystal.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
     "Colorway-Kanagawa.ovt": {
       "creator": "rebelot",
@@ -883,6 +932,13 @@
       "verification": "original source not established",
       "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
+    "Colorway-Pokemon-Butterfree.ovt": {
+      "creator": "Pokémon / Butterfree (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/butterfree",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
     "Colorway-Pokemon-Espeon.ovt": {
       "creator": "Pokémon / Espeon (character inspiration)",
       "url": "https://www.pokemon.com/us/pokedex/espeon",
@@ -925,6 +981,62 @@
       "verification": "original Colorway fan palette",
       "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
     },
+    "Colorway-Pokemon-Mewtwo.ovt": {
+      "creator": "Pokémon / Mewtwo (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/mewtwo",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Milotic.ovt": {
+      "creator": "Pokémon / Milotic (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/milotic",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Sableye.ovt": {
+      "creator": "Pokémon / Sableye (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/sableye",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-ShinyAzurill.ovt": {
+      "creator": "Pokémon / Shiny Azurill (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/azurill",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-ShinyDratini.ovt": {
+      "creator": "Pokémon / Shiny Dratini (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/dratini",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-ShinyLapras.ovt": {
+      "creator": "Pokémon / Shiny Lapras (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/lapras",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-ShinyTeddiursa.ovt": {
+      "creator": "Pokémon / Shiny Teddiursa (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/teddiursa",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Spiritomb.ovt": {
+      "creator": "Pokémon / Spiritomb (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/spiritomb",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
     "Colorway-Pokemon-Suicune.ovt": {
       "creator": "Pokémon / Suicune (character inspiration)",
       "url": "https://www.pokemon.com/us/pokedex/suicune",
@@ -939,6 +1051,13 @@
       "verification": "original Colorway fan palette",
       "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
     },
+    "Colorway-Pokemon-Togepi.ovt": {
+      "creator": "Pokémon / Togepi (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/togepi",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
     "Colorway-Pokemon-Umbreon.ovt": {
       "creator": "Pokémon / Umbreon (character inspiration)",
       "url": "https://www.pokemon.com/us/pokedex/umbreon",
@@ -949,6 +1068,13 @@
     "Colorway-Pokemon-Vaporeon.ovt": {
       "creator": "Pokémon / Vaporeon (character inspiration)",
       "url": "https://www.pokemon.com/us/pokedex/vaporeon",
+      "relation": "inspired",
+      "verification": "original Colorway fan palette",
+      "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
+    },
+    "Colorway-Pokemon-Venusaur.ovt": {
+      "creator": "Pokémon / Venusaur (character inspiration)",
+      "url": "https://www.pokemon.com/us/pokedex/venusaur",
       "relation": "inspired",
       "verification": "original Colorway fan palette",
       "note": "Original hand-authored Colorway interface palette; not an official Pokémon palette, extracted sprite palette, or endorsed product. Character link identifies inspiration only."
@@ -1156,6 +1282,13 @@
       "verification": "original source not established",
       "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
+    "Colorway-SweetHopeDusk.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
+    },
     "Colorway-Synthwave84.ovt": {
       "creator": "Rob Owen",
       "url": "https://github.com/robb0wen/synthwave-vscode",
@@ -1197,6 +1330,13 @@
       "relation": "adapted",
       "verification": "source identified",
       "note": ""
+    },
+    "Colorway-WistericSpring.ovt": {
+      "creator": null,
+      "url": null,
+      "relation": "unverified",
+      "verification": "original source not established",
+      "note": "Do not claim an official palette, license, or upstream author without evidence"
     },
     "Colorway-YouTubeDark.ovt": {
       "creator": null,
