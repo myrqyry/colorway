@@ -1,4 +1,5 @@
 import postcss from 'postcss';
+import { parseOVT } from '../src/theme-loader.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,7 @@ for (const [qt, css] of [['QCheckBox','.demo-check input'],['QRadioButton','.dem
     [':unchecked:disabled', ':not(:checked):disabled'], [':checked:disabled', ':checked:disabled'],
   ]) map(qt + '::indicator' + state, [css + suffix]);
 }
+map('QDockWidget::title', ['.obs-sim-dock-title']);
 map('QListWidget::item:selected', ['.demo-list-item.selected']);
 map('QListWidget::item:hover:!selected', ['.demo-list-item:not(.selected):hover']);
 map('QTabBar::tab', ['.demo-tab']);
@@ -55,6 +57,7 @@ function translate(prop, value, qt) {
       return ['background-image', value];
     throw Error('Unsupported indicator image: ' + value);
   }
+  if (qt === 'QDockWidget::title' && ['font-size', 'padding'].includes(prop)) return [prop, value];
   if (!supported.has(prop)) return null;
   if (prop === 'background' && qt.includes('::indicator')) return ['background-color', value];
   if (/qradialgradient\(/.test(value)) {
@@ -66,6 +69,30 @@ function translate(prop, value, qt) {
   }
   if (/q(?:linear|conical)gradient\(/.test(value)) throw Error('Unsupported gradient in ' + qt);
   return [prop, value];
+}
+
+// CSS custom-property aliases are resolved where they are declared, so
+// rebind the relevant native layout variables inside the live OBS window.
+// OBS permits adding unitless numbers to lengths; CSS needs explicit px.
+const geometryKeys = [
+  '--font_base_value','--padding_base_value','--spacing_base_value',
+  '--font_base','--font_small','--dock_title_font','--dock_title_padding',
+  '--padding_base','--padding_small','--padding_large','--padding_xlarge',
+  '--padding_container','--padding_menubar','--spacing_base','--spacing_small',
+  '--spacing_large','--icon_base','--icon_small','--density_height_extra',
+  '--control_height_floor','--control_min_height','--button_min_height',
+  '--compact_control_min_height','--compact_icon_min_height','--dock_toolbar_height',
+  '--input_padding','--input_text_padding',
+];
+function projectGeometry(source) {
+  const {vars}=parseOVT(source);
+  return geometryKeys.map(key=>{
+    let value=vars[key];
+    if(!value) throw Error('Missing native layout token: '+key);
+    if(key==='--icon_small') value=value.replace(' + var(--font_base_value)', ' + 1px * var(--font_base_value)');
+    if(key==='--spacing_base') value=value.replace('0.4 * var(--spacing_base_value)', '0.4px * var(--spacing_base_value)');
+    return key+': '+value+';';
+  }).join(' ');
 }
 
 export function compilePreviewCSS(source) {
@@ -90,7 +117,7 @@ export function compilePreviewCSS(source) {
   // core selectors rather than silently shipping an empty projection.
   for (const qt of ['QLineEdit','QComboBox','QPushButton','QCheckBox::indicator',
       'QRadioButton::indicator','QSlider::handle:horizontal','QListWidget::item:selected',
-      'QTabBar::tab','QProgressBar::chunk'])
+      'QTabBar::tab','QProgressBar::chunk','QDockWidget::title'])
     if (!seen.has(qt)) throw Error('Missing QSS anchor: ' + qt);
   const css = [
     '/* Generated from themes/Colorway.obt by scripts/generate-preview-css.mjs. Do not edit. */',
@@ -98,6 +125,7 @@ export function compilePreviewCSS(source) {
     // checkbox SVG and solid radio indicator.
     '.demo-check input, .demo-radio input { opacity: 1; background-repeat: no-repeat; background-position: center; background-size: contain; }',
     '.demo-check input::after, .demo-radio input::after { display: none; }',
+    '.obs-sim-window { '+projectGeometry(source)+' }',
     ...rules,
     // QSS background shorthand can reset background-image sizing/position.
     '.demo-check input, .demo-radio input { background-repeat: no-repeat; background-position: center; background-size: contain; }',

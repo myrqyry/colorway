@@ -156,16 +156,38 @@ try {
       });
     })()`);
     const setFont=value=>evaluate(`(() => {const el=[...document.querySelectorAll('.obs-sim-font-slider')].find(e=>e.offsetWidth>0);el.value=${value};el.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-    for(const font of [8,10,14]){
-      await setFont(font);
-      for(const h of await headers()){
-        assert.equal(h.ink,h.expectedInk,'dock heading contrast role');
-        assert.equal(h.line,h.expectedLine,'dock header separator');
-        assert.ok(h.weight>=650&&h.size>=font*1.2,'dock heading hierarchy: '+JSON.stringify(h));
-        assert.ok(h.iconHeight>=font+4,'dock action glyph room: '+JSON.stringify(h));
-        assert.ok(h.room,'header content overlaps: '+JSON.stringify(h));
+    // Reference Qt widget heights measured with the same native base at
+    // 96 DPI, font sizes 8/10/14 and the actual OBS density inputs.
+    const nativeTitleHeights={classic:[16,19,26],compact:[18,21,28],normal:[18,21,28],comfortable:[18,21,28]};
+    const nativeComboHeights={classic:[26,27,36],compact:[30,31,39],normal:[32,33,41],comfortable:[36,37,45]};
+    for(const [density,padding] of [['classic',.25],['compact',2],['normal',4],['comfortable',6]]){
+      await evaluate('document.querySelector(".obs-sim-density button[data-density='+density+']").click()');
+      for(const font of [8,10,14]){
+        await setFont(font);
+        const geometry=await evaluate(`(() => {
+          const w=document.querySelector('[data-obs-window]'),s=getComputedStyle(w),el=document.querySelector('.obs-sim-dock-title'),t=getComputedStyle(el);
+          return {padding:Number(s.getPropertyValue('--obsPadding')),font:Number(s.getPropertyValue('--obsFontScale')),titleSize:parseFloat(t.fontSize),titlePadding:parseFloat(t.paddingTop),titleInset:parseFloat(t.paddingLeft)};
+        })()`);
+        assert.equal(geometry.padding,padding,'native density mapping');
+        assert.equal(geometry.font,font,'native font input');
+        assert.ok(Math.abs(geometry.titleSize-font*1.6)<.02,'native dock title point size');
+        assert.ok(Math.abs(geometry.titlePadding-Math.min(1,padding*.5))<.02,'native dock title padding');
+        assert.ok(Math.abs(geometry.titleInset-Math.min(5,Math.max(1,padding)))<.02,'native dock title inset');
+        const i=[8,10,14].indexOf(font);
+        const combos=await evaluate(`[...document.querySelectorAll('.obs-sim-appearance-card select:not(.colorway-native-style-select),.obs-sim-appearance-card .colorway-theme-trigger')].filter(e=>e.offsetWidth>0).map(e=>e.getBoundingClientRect().height)`);
+        assert.ok(combos.length>=3);
+        for(const height of combos)assert.ok(Math.abs(height-nativeComboHeights[density][i])<=2,'Settings combo height differs from Qt: '+JSON.stringify({font,density,height,native:nativeComboHeights[density][i]}));
+        for(const h of await headers()){
+          assert.ok(Math.abs(h.height-nativeTitleHeights[density][i])<=1.5,'dock height differs from Qt: '+JSON.stringify({font,density,actual:h.height,native:nativeTitleHeights[density][i]}));
+          assert.equal(h.ink,h.expectedInk,'dock heading contrast role');
+          assert.equal(h.line,h.expectedLine,'dock header separator');
+          assert.ok(h.weight>=650&&h.size>=font*1.2,'dock heading hierarchy: '+JSON.stringify(h));
+          assert.ok(h.iconHeight>=font+4,'dock action glyph room: '+JSON.stringify(h));
+          assert.ok(h.room,'header content overlaps: '+JSON.stringify(h));
+        }
       }
     }
+    await evaluate('document.querySelector(".obs-sim-density button[data-density=normal]").click()');
     await setFont(10);
     const normal=await headers();
     for(const material of ['neumorphic','perceptual']){

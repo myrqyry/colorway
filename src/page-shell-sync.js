@@ -195,6 +195,7 @@ function wireFontSize(root) {
     slider.value = String(value);
     slider.style.setProperty('--slider-pct', `${sliderPercent(slider)}%`);
     window.style.setProperty('--obs-sim-font-scale', String(value / 10));
+    window.style.setProperty('--obsFontScale', String(value));
   };
 
   number.addEventListener('input', () => apply(number.value));

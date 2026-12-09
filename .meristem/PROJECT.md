@@ -36,6 +36,13 @@ palette provenance mutually consistent and provably so.
   of live theme selection and lazy-loaded in a collapsed gallery. Calibrate browser geometry,
   state and color against representative native evidence instead of requiring full-catalog
   screenshot refreshes.
+- **Native theme fidelity is the preview contract.** The composed native
+  OBT/OVT and material definitions are authoritative for equivalent web
+  controls. Project shared layout and paint from native source where
+  supported; calibrate Qt-only geometry from rendered widgets. Do not
+  independently redesign the equivalent preview controls. Browser-only
+  authoring UI and web/Qt rendering differences are explicit exceptions,
+  not evidence of pixel-identical native rendering.
 - The test suite is the only quality gate. There is no lint script; do not claim a lint pass.
 
 ## Architecture and boundaries

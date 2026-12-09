@@ -41,3 +41,18 @@ test('mapped browser controls derive their state declarations from actual QSS', 
 test('checked-in browser projection matches the current base theme', () => {
   assert.equal(readFileSync(new URL('../src/qt-preview.generated.css', import.meta.url), 'utf8'), compilePreviewCSS(base));
 });
+
+test('native dock header paint and layout tokens are projected from QSS, not copied estimates',()=>{
+  const css=compilePreviewCSS(base);
+  const title=declarations(css,'.obs-sim-dock-title');
+  assert.equal(title.color,'var(--on_panel_accent)');
+  assert.equal(title['font-size'],'var(--dock_title_font)');
+  assert.equal(title.padding,'var(--dock_title_padding) var(--padding_large)');
+  assert.equal(title['font-weight'],'bold');
+  const geometry=declarations(css,'.obs-sim-window');
+  assert.equal(geometry['--dock_title_font'],'calc(1.2pt * var(--font_base_value))');
+  assert.equal(geometry['--padding_base_value'],'var(--obsPadding)');
+  assert.equal(geometry['--icon_small'],'calc(4px + 1px * var(--font_base_value))');
+  const changed=compilePreviewCSS(base.replace('calc(1.2pt * var(--font_base_value))','calc(1.3pt * var(--font_base_value))'));
+  assert.equal(declarations(changed,'.obs-sim-window')['--dock_title_font'],'calc(1.3pt * var(--font_base_value))');
+});

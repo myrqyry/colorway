@@ -167,9 +167,9 @@ function settingsMarkup() {
               <div class="obs-sim-settings-row density">
                 <span>Density</span>
                 <div class="obs-sim-density" role="group" aria-label="Density">
-                  <button type="button" class="selected" data-density="classic">Classic</button>
+                  <button type="button" data-density="classic">Classic</button>
                   <button type="button" data-density="compact">Compact</button>
-                  <button type="button" data-density="normal">Normal</button>
+                  <button type="button" class="selected" data-density="normal">Normal</button>
                   <button type="button" data-density="comfortable">Comfortable</button>
                 </div>
               </div>
@@ -224,7 +224,7 @@ function previewMarkup() {
         </div>
       </div>
 
-      <div class="obs-sim-window" data-obs-window>
+      <div class="obs-sim-window" data-obs-window data-density="normal">
         <div class="obs-sim-titlebar">
           <strong>OBS Studio — Colorway theme preview</strong>
           <span aria-hidden="true">×</span>
@@ -393,7 +393,7 @@ function setAppearancePanel(root) {
       <div class="obs-sim-settings-row"><label>Theme</label><select class="obs-sim-select"><option>Colorway</option></select></div>
       <div class="obs-sim-settings-row"><label>Style</label><select class="obs-sim-select" data-style-select><option>${escapeHtml(document.querySelector('#active-theme-name')?.textContent?.trim() || 'Current Colorway variant')}</option></select></div>
       <div class="obs-sim-settings-row font-size"><label>Font Size</label><input class="obs-sim-number" value="10"><input class="obs-sim-font-slider" type="range" min="8" max="14" value="10"></div>
-      <div class="obs-sim-settings-row density"><span>Density</span><div class="obs-sim-density"><button class="selected" type="button" data-density="classic">Classic</button><button type="button" data-density="compact">Compact</button><button type="button" data-density="normal">Normal</button><button type="button" data-density="comfortable">Comfortable</button></div></div>
+      <div class="obs-sim-settings-row density"><span>Density</span><div class="obs-sim-density"><button type="button" data-density="classic">Classic</button><button type="button" data-density="compact">Compact</button><button type="button" class="selected" data-density="normal">Normal</button><button type="button" data-density="comfortable">Comfortable</button></div></div>
     </fieldset>`;
   // Recreate Appearance controls from the applied window state, not defaults.
   const window = root.querySelector('[data-obs-window]');
@@ -554,6 +554,7 @@ function wirePreview(root) {
     const fontInput = root.querySelector('.obs-sim-number');
     if (fontInput) fontInput.value = event.target.value;
     root.querySelector('[data-obs-window]')?.style.setProperty('--obs-sim-font-scale', String(Number(event.target.value) / 10));
+    root.querySelector('[data-obs-window]')?.style.setProperty('--obsFontScale', event.target.value);
   });
 
   wireDensity(root);
@@ -561,7 +562,7 @@ function wirePreview(root) {
 }
 
 function wireDensity(root) {
-  const density = root.querySelector('[data-obs-window]')?.dataset.density || 'classic';
+  const density = root.querySelector('[data-obs-window]')?.dataset.density || 'normal';
   root.querySelectorAll('button[data-density]').forEach((button) => {
     button.classList.toggle('selected', button.dataset.density === density);
     button.setAttribute('aria-pressed', String(button.dataset.density === density));

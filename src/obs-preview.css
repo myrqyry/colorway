@@ -57,6 +57,8 @@
 
 .obs-sim-window {
   --obs-sim-font-scale: 1;
+  --obsFontScale: 10;
+  --obsPadding: 4;
   --obs-sim-density: 1;
   position: relative;
   min-width: 1040px;
@@ -68,13 +70,16 @@
   color: var(--text);
   box-shadow: 0 12px 30px rgb(0 0 0 / 24%);
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: calc(11px * var(--obs-sim-font-scale));
+  font-size: var(--font_base, calc(13.3333px * var(--obs-sim-font-scale)));
   line-height: 1.15;
 }
 
-.obs-sim-window[data-density="compact"] { --obs-sim-density: .82; }
-.obs-sim-window[data-density="normal"] { --obs-sim-density: 1.12; }
-.obs-sim-window[data-density="comfortable"] { --obs-sim-density: 1.3; }
+/* OBSApp_Themes.cpp getPaddingForDensityId: Classic/Compact/Normal/Comfortable.
+   The remaining simulation-only layout multiplier preserves responsive framing. */
+.obs-sim-window[data-density="classic"] { --obsPadding: .25; --obs-sim-density: .82; }
+.obs-sim-window[data-density="compact"] { --obsPadding: 2; --obs-sim-density: .91; }
+.obs-sim-window[data-density="normal"] { --obsPadding: 4; --obs-sim-density: 1; }
+.obs-sim-window[data-density="comfortable"] { --obsPadding: 6; --obs-sim-density: 1.3; }
 
 .obs-sim-window button,
 .obs-sim-window input,
@@ -397,17 +402,22 @@
    even at the smallest density. */
 .obs-sim-dock-title {
   display: flex;
-  min-height: calc(19px * var(--obs-sim-density));
+  min-height: 0;
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  padding: 0 calc(5px * var(--obs-sim-density));
+  /* Calibrated to native Qt text extents at 96 DPI. */
+  line-height: 1.05;
+}
+/* Low-specificity fallback for incomplete non-catalog palettes.
+   The QSS-generated rule owns these properties for catalog themes. */
+:where(.obs-sim-dock-title) {
+  padding: var(--dock_title_padding, 1px) var(--padding_large, 4px);
   border-bottom: 2px solid var(--border_base);
   background: var(--surface1, var(--bg_dock));
   color: var(--on_panel_accent);
-  font-size: calc(13.2px * var(--obs-sim-font-scale));
-  line-height: 1.15;
+  font-size: var(--dock_title_font, calc(16px * var(--obs-sim-font-scale)));
   font-weight: 700;
 }
 .obs-sim-dock-title > span:first-child {
@@ -1119,7 +1129,7 @@
 }
 
 .obs-sim-dock-title-actions { display: grid; place-items: center; }
-.obs-sim-dock-title-actions .obs-sim-svg-icon { width: calc(4px + 10px * var(--obs-sim-font-scale)); height: calc(4px + 10px * var(--obs-sim-font-scale)); }
+.obs-sim-dock-title-actions .obs-sim-svg-icon { width: var(--icon_small, calc(4px + 10px * var(--obs-sim-font-scale))); height: var(--icon_small, calc(4px + 10px * var(--obs-sim-font-scale))); }
 .obs-sim-row-icon { display: grid; place-items: center; }
 .obs-sim-row-icon .obs-sim-svg-icon { width: 13px; height: 13px; }
 
@@ -1194,10 +1204,10 @@
 }
 .obs-sim-menubar {
   background-image: var(--pattern_eyes);
-  font-size: calc(13px * var(--obs-sim-font-scale));
+  font-size: var(--font_base, calc(13.3333px * var(--obs-sim-font-scale)));
 }
 .obs-sim-dock, .obs-sim-properties-row {
-  font-size: calc(13px * var(--obs-sim-font-scale));
+  font-size: var(--font_base, calc(13.3333px * var(--obs-sim-font-scale)));
 }
 .obs-sim-menubar .obs-sim-menu-button { padding-inline: 10px; }
 .obs-sim-dock.scenes .obs-sim-row-icon { display: none; }

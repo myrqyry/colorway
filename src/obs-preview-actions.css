@@ -135,6 +135,10 @@
 
 .obs-sim-preview-area .obs-sim-settings-panel {
   padding: var(--spacing_base, 2px) var(--padding_base, 2px) !important;
+  /* Native-sized controls can exceed the web-only workbench viewport.
+     Keep the entire form reachable without covering the footer. */
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .obs-sim-appearance-card {
@@ -181,8 +185,13 @@
   border-width: 2px;
 }
 
-.colorway-theme-trigger {
-  min-height: calc(1.85 * var(--font_base, 10pt));
+.obs-sim-appearance-card .obs-sim-select,
+.obs-sim-appearance-card .obs-sim-number,
+.obs-sim-appearance-card .colorway-theme-trigger {
+  /* Qt min-height is the content box. Include QSS border/padding and
+     style insets in the browser's border-box measurement. */
+  min-height: calc(var(--control_min_height, 25px) + 4px + 2 * var(--padding_small, 1px) + 2 * var(--spacing_small, 1px));
+  padding-block: var(--padding_small, 1px);
 }
 
 .colorway-theme-options {

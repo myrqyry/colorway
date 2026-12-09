@@ -1,6 +1,30 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Native-to-browser projection correction (2026-12-09)
+
+User clarified the preview should match the OBS theme. Native source,
+not independent browser design, is the fidelity authority. Generate dock
+header paint/font/padding from QSS and rebind native geometry tokens
+inside the live OBS window so font and density updates actually reach
+the inherited expressions. Use OBS's density-to-padding mapping
+(Classic .25, Compact 2, Normal 4, Comfortable 6), default Normal to
+match the reference captures. Translate the two OBS unitless-length
+expressions needed by the projection into valid CSS. Calibrate header
+line-height and Settings combo border-box height against actual Qt
+widgets: twelve font/density cases (8/10/14, four densities); Chromium
+checks across Monokai and Latte Blue pass within 1.5px header and 2px
+combo tolerances. Browser-only editor scrolls within the settings panel
+so native-sized fields do not cover the footer; export and editor smoke
+pass. Native QSS unchanged. Remaining simulation-specific layout
+multipliers, custom authoring controls and Qt-specific paint are not
+a claim of complete pixel parity; future refinements must be grounded
+in native equivalents rather than independently chosen styling.
+Full suite: 1044 passed, zero failures, one existing skip; all four
+native reference comparisons and both root and /colorway/ builds
+and browser export smoke passed. Local checkpoint only.
+
+
 ## Browser dock header hierarchy (2026-12-08)
 
 Match the existing native stock dock title hierarchy in the interactive
