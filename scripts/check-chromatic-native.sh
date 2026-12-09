@@ -24,11 +24,13 @@ import {join,dirname} from 'node:path';
 const [, ,variant,cfg]=process.argv;
 const file='Colorway-'+variant+'.ovt';
 const fetcher=async path=>new Response(readFileSync('public'+path));
-const entries=unzipSync(await buildThemePackage(file,true,fetcher,{chromatic:true}));
+const finish=process.env.COLORWAY_NATIVE_FINISH || 'standard';
+const entries=unzipSync(await buildThemePackage(file,true,fetcher,{chromatic:true,finish}));
 for(const [path,bytes] of Object.entries(entries)) if(path.startsWith('themes/')){
   const dest=join(cfg,path); mkdirSync(dirname(dest),{recursive:true}); writeFileSync(dest,bytes);
 }
-const child=parseOVT(strFromU8(entries['themes/'+file.replace('.ovt','-Chromatic.ovt')]));
+const childPath=Object.keys(entries).find(p=>p.endsWith('-Chromatic.ovt'));
+const child=parseOVT(strFromU8(entries[childPath]));
 writeFileSync(join(cfg,'user.ini'),'[Appearance]\nTheme='+child.meta._id+'\nFontScale=10\nDensity=1\n[General]\nFirstRun=true\nConfirmOnExit=false\n[Basic]\nConfigOnNewProfile=false\n');
 JS
   case "$variant" in Monokai) expected='#272822';; *) expected='#eff1f5';; esac
@@ -45,6 +47,9 @@ stage,cfg=map(Path,sys.argv[1:])
 qss=(stage/'native.qss').read_text()
 paths=set(re.findall(r'url\(theme:(icons/colorway/[^)]+/chromatic/[^)]+\.svg)\)',qss))
 assert paths, 'chromatic child did not reach native Qt'
+import os
+if os.getenv('COLORWAY_NATIVE_FINISH','standard')!='standard':
+    assert 'colorway-soft-touch-v1' in qss and 'qlineargradient' in qss, 'material base missing'
 for path in paths:
     file=cfg/'themes'/path
     assert file.is_file(), path

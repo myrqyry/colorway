@@ -1,8 +1,9 @@
+import {siteAsset} from './site-assets.js';
 import { materialPreviewTokens } from './material-roles.js';
 import { THEMES } from './theme-catalog.js';
 import { decodeObsFunctionValue } from './theme-value-codec.js';
 
-const LOCAL_THEMES = '/themes/';
+const LOCAL_THEMES = siteAsset('themes/');
 
 const cache = new Map();
 
@@ -194,7 +195,7 @@ export function browserThemeAssetValue(value) {
   if (typeof value !== 'string') return value;
   const unquoted = decodeObsFunctionValue(value);
   const match = unquoted.match(/^url\(theme:((?:icons\/colorway\/mingcute\/(?:normal|selected|status|spin|mixer|zoom)\/[\w-]+\.svg)|(?:icons\/colorway\/plugins\/(?:normal|selected)\/[\w-]+\.svg)|(?:patterns\/[\w-]+\.svg))\)$/);
-  return match ? `url("/${match[1]}")` : unquoted;
+  return match ? `url("${siteAsset(match[1])}")` : unquoted;
 }
 
 let _appliedVars = new Set();

@@ -12,7 +12,8 @@ const chromium = process.env.CHROMIUM_PATH || '/usr/bin/chromium';
 assert.ok(existsSync(chromium), 'Chromium required for export smoke');
 const profile = mkdtempSync(join(tmpdir(), 'colorway-exports-'));
 const port = 5194;
-const server = spawn('./node_modules/.bin/vite', ['preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { stdio: 'ignore' });
+const base = process.env.COLORWAY_TEST_BASE || '/';
+const server = spawn('./node_modules/.bin/vite', ['preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort', '--base', base], { stdio: 'ignore' });
 const browser = spawn(chromium, [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--window-size=1400,960',
@@ -22,7 +23,7 @@ const browser = spawn(chromium, [
 let ws;
 try {
   for (let i = 0; i < 100; i++) {
-    try { if ((await fetch('http://127.0.0.1:' + port)).ok) break; } catch {}
+    try { if ((await fetch('http://127.0.0.1:' + port + base)).ok) break; } catch {}
     if (i === 99) throw Error('Vite preview failed to start');
     await delay(100);
   }
@@ -75,7 +76,7 @@ try {
   // UI hit-testing must not target a view-transition snapshot or intro overlay.
   await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await send('Browser.setDownloadBehavior', {behavior: 'allow', downloadPath: profile});
-  await send('Page.navigate', {url: 'http://127.0.0.1:' + port + '/'});
+  await send('Page.navigate', {url: 'http://127.0.0.1:' + port + base});
   await until(() => evaluate('document.querySelectorAll(".theme-row").length >= 176'), 'theme catalog');
   await until(() => evaluate('!document.querySelector("#colorway-intro")'), 'opening animation and handoff completed');
   await until(() => evaluate('!!document.querySelector("#workbench-export-list [data-export-kind]")'), 'export panel mount');
@@ -213,10 +214,24 @@ try {
   for (const [,path] of chromaticSource.matchAll(/url\(theme:([^')]+)\)/g)) assert.ok(chromatic['themes/'+path],path);
   console.log('PASS visible chromatic package download and SVG references');
   await finish('perceptual');
+  await pointerClick('package');
+  const materialPath = join(profile,'Colorway-RosePineMoon-Love-Neumorphic-Perceptual.zip');
+  await until(()=>existsSync(materialPath),'selected finish ZIP');
+  const materialArchive=unzipSync(readFileSync(materialPath));
+  assert.ok(materialArchive['themes/Colorway-Neumorphic.obt']);
+  assert.ok(materialArchive['themes/Colorway-Neumorphic-RosePineMoon-Love-Perceptual.ovt']);
+  await pointerClick('chromatic-package');
+  const combinedPath=join(profile,'Colorway-RosePineMoon-Love-Neumorphic-Perceptual-Chromatic.zip');
+  await until(()=>existsSync(combinedPath),'combined finish ZIP');
+  const combined=unzipSync(readFileSync(combinedPath));
+  assert.ok(combined['themes/Colorway-Neumorphic-RosePineMoon-Love-Perceptual-Chromatic.ovt']);
+  console.log('PASS visible selected-finish and combined chromatic ZIP downloads');
+
+  await finish('perceptual');
   // Imported palettes replace the export source; don't silently export the
   // previously selected catalog item after Apply.
   await evaluate(`(async () => {
-    const source = await fetch('/themes/Colorway-RosePineMoon-Love.ovt').then(r => r.text());
+    const source = await fetch(new URL('themes/Colorway-RosePineMoon-Love.ovt',location.href)).then(r => r.text());
     const custom = source.replace('Rose Pine Moon — Love', 'Imported Sandbox');
     const data = new DataTransfer();
     data.items.add(new File([custom], 'custom.ovt', { type: 'text/plain' }));
@@ -272,7 +287,7 @@ try {
   assert.notEqual(actual.ink,actual.base);
   assert.notEqual(actual.button,'#222222');
   assert.equal(actual.shape,'999px');
-  assert.match(actual.glyph,/url\("\/icons\/colorway\/mingcute\//);
+  assert.ok(actual.glyph.startsWith('url("'+base+'icons/colorway/mingcute/'),actual.glyph);
   const glyphPath=actual.glyph.match(/url\("([^"]+)"\)/)[1];
   assert.ok((await fetch('http://127.0.0.1:'+port+glyphPath)).ok,'custom mixer glyph exists');
   await pointerClick('colorway');

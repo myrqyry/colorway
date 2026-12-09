@@ -97,3 +97,28 @@ test('all curated palettes produce deterministic chromatic assets with surface c
  assert.ok(changed>180,changed+' changed palettes');
  assert.throws(()=>recolorIcon('<svg onload="bad()">#e0def4</svg>','#e0def4','#123456'),/Invalid/);
 });
+
+test('material ZIP includes exact native material variants and a working inheritance chain',async()=>{
+ const file='Colorway-DraculaRefined.ovt';
+ const archive=unzipSync(await buildThemePackage(file,true,realAssets,{finish:'perceptual'}));
+ const {referenceCatalog}=await import('../scripts/build-qt-reference-atlas.mjs');
+ const {neumorphicBundle}=await import('../scripts/neumorphic-base.mjs');
+ const native=neumorphicBundle(referenceCatalog(),{perceptual:true});
+ for(const name of ['Colorway-Neumorphic.obt','Colorway-Neumorphic-Dracula-Perceptual.ovt','Colorway-Neumorphic-DraculaRefined-Perceptual.ovt'])
+   assert.equal(strFromU8(archive['themes/'+name]),native.get(name),name);
+ assert.ok(archive['themes/Colorway.obt']);
+ await assert.rejects(buildThemePackage(file,false,realAssets,{finish:'perceptual'}),/requires the base/);
+});
+
+test('combined native finish and chromatic package extends the actual material variant',async()=>{
+ const archive=unzipSync(await buildThemePackage('Colorway-Monokai.ovt',true,realAssets,{finish:'perceptual',chromatic:true}));
+ const child=parseOVT(strFromU8(archive['themes/Colorway-Neumorphic-Monokai-Perceptual-Chromatic.ovt']));
+ assert.equal(child.meta._extends,'com.myrqyry.Colorway.Neumorphic.Monokai.Perceptual');
+ assert.equal(child.meta._id,child.meta._extends+'.Chromatic');
+ assert.ok(archive['themes/Colorway-Neumorphic-Monokai-Perceptual.ovt']);
+ assert.ok(Object.keys(child.vars).length>0);
+ for(const value of Object.values(child.vars)){
+   const path=value.match(/^url\(theme:(.+)\)$/)?.[1];
+   assert.ok(path && archive['themes/'+path],value);
+ }
+});

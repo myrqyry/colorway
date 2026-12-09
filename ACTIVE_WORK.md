@@ -1,6 +1,25 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Finish ZIP and GitHub Pages support (2026-12-08)
+
+The real Appearance Download ZIP and Chromatic icons ZIP now honor the
+selected native material finish for curated palettes. Browser/native
+generators share variant construction; the archive includes the canonical
+material base, original palette and required ancestors plus exact material
+variants. Combined chromatic child extends the material variant and checks
+additional sampled material surfaces before recoloring eligible glyphs.
+Custom palettes still preview-only for material; raw OVT and non-OBS
+exports remain unchanged. Native archive smoke passed isolated OBS
+Monokai (25 recolored SVG paths) and Latte Teal (45); not pixel audit.
+Added Vite BASE_URL-aware runtime asset paths, subpath smoke and Actions
+workflow publishing only dist/ on main; Vercel root build unchanged.
+User requested GitHub Pages support; verify remote deployment separately
+before calling live. Local subpath build and browser exports pass.
+Perceptual contrast solver, multi-theme packs, palette role editor and
+broader QSS projection remain open.
+
+
 ## Live material preview (2026-12-08)
 
 Added Finish preview in real Appearance panel: Standard, Neumorphic,

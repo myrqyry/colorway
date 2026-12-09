@@ -6,7 +6,7 @@ const sourceGlyph = /^--cw_icon_(?:source_\w+|default|lock|unlock|eye|eye_off)_b
 const mixerGlyph = /^--cw_icon_(?:volume_high|headphone_off)_base$/;
 const asset = /^url\(theme:(icons\/colorway\/(mingcute|plugins)\/(normal|selected)\/([\w-]+)\.svg)\)$/;
 
-export function chromaticIconPlan(vars) {
+export function chromaticIconPlan(vars,materialRoles=null) {
   const color = key => flattenSurface(vars,key);
   const row = ['--bg_base','--cw_source_hover','--cw_source_selected','--cw_source_selected_hover',
     '--bg_dock','--bg_hover','--list_item_bg_hover'].map(color);
@@ -24,7 +24,21 @@ export function chromaticIconPlan(vars) {
     if (!match || !group) continue;
     const [,path,family,polarity,glyph] = match;
     const oldInk = polarity === 'normal' ? '#e0def4' : '#191724';
-    const [,seed,surfaces] = group;
+    const [,seed,originalSurfaces] = group;
+    const surfaces = [...originalSurfaces];
+    if (materialRoles) {
+      // Selected source rows may use the material accent on some OBS versions;
+      // retain the original glyph unless one ink works on both surfaces.
+      const prefix = key.endsWith('_primary_hover') ? ['activeHover'] :
+        key.endsWith('_primary') ? ['active'] : sourceGlyph.test(key) ? ['active'] : [];
+      for (const p of prefix) {
+        const stops=['Light','Mid','Dark'].map(s=>materialRoles[p+s]);
+        for(let i=0;i<2;i++) for(let j=0;j<=8;j++) {
+          const t=j/8,a=stops[i],b=stops[i+1];
+          surfaces.push('#'+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-t)+parseInt(b.slice(k,k+2),16)*t).toString(16).padStart(2,'0')).join(''));
+        }
+      }
+    }
     let ink;
     try { ink = legibleInk(resolveAlias(vars,seed),surfaces,3).toLowerCase(); }
     catch(error) {

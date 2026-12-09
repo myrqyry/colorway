@@ -3,6 +3,7 @@ import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
+import {materialVariant} from '../src/material-variant.js';
 import {neumorphicRoles} from '../src/material-roles.js';
 import {parseOVT} from '../src/theme-loader.js';
 
@@ -308,9 +309,6 @@ function insertRoles(source,roles){
  if(!block.test(source))throw Error('Missing theme vars');
  return source.replace(block,v=>v.slice(0,-1)+'\n'+declarations(roles)+'\n}');
 }
-function remapMeta(source){
- return source.replace(/@OBSThemeMeta\s*\{[\s\S]*?\}/,meta=>meta.replace(/((?:id|extends):\s*')com\.myrqyry\.Colorway/g,'$1'+materialId));
-}
 // The root OBT owns the shape scale. Repeat only these paint roles in the
 // separate material base so an older installed parent remains compatible.
 function sharedShapeBlock(kind){
@@ -344,15 +342,8 @@ export function neumorphicBundle(catalog=referenceCatalog(),{perceptual=false}={
    if(!file.endsWith('.ovt'))continue;
    const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
    const roles=neumorphicRoles(vars,parseOVT(t.source).meta._dark,{perceptual});
-   let source=remapMeta(t.source), output=file.replace(/^Colorway-/,'Colorway-Neumorphic-');
-   if(perceptual){
-     output=output.replace(/\.ovt$/,'-Perceptual.ovt');
-     source=source.replace(/@OBSThemeMeta\s*\{[\s\S]*?\}/,meta=>meta
-       .replace(/(name:\s*')([^']+)(')/, '$1$2 — Perceptual$3')
-       .replace(/(id:\s*')([^']+)(')/, '$1$2.Perceptual$3')
-       .replace(/(extends:\s*')([^']+)(')/, (all,start,parent,end)=>start+parent+(parent===materialId?'':'.Perceptual')+end));
-   }
-   bundle.set(output,insertRoles(source,roles));
+   const variant=materialVariant(file,t.source,roles,{perceptual});
+   bundle.set(variant.file,variant.source);
  }
  return bundle;
 }

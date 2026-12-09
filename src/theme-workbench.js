@@ -1,3 +1,4 @@
+import {siteAsset} from './site-assets.js';
 import { hexToOklch, oklchToHex } from './perceptual-color.js';
 import { parseOVT, loadColorwayParent } from './theme-loader.js';
 import { stateTokens, legibleInk, resolveAlias, flattenSurface } from '../scripts/theme-state-tokens.mjs';
@@ -197,7 +198,7 @@ export function adaptColorwayImport(theme, parent, assets = new Set()) {
 
 let assetManifest;
 async function portableAssets() {
-  if (!assetManifest) assetManifest = fetch('/theme-assets.json')
+  if (!assetManifest) assetManifest = fetch(siteAsset('theme-assets.json'))
     .then(r => r.ok ? r.json() : []).then(paths => new Set(Array.isArray(paths) ? paths : []))
     .catch(() => new Set());
   return assetManifest;

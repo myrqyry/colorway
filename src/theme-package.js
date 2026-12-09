@@ -1,17 +1,21 @@
+import {siteAsset} from './site-assets.js';
 import { zipSync, strToU8, strFromU8 } from 'fflate';
 import { parseOVT } from './theme-loader.js';
 import { serializeOVT } from './theme-workbench.js';
 import { THEMES } from './theme-catalog.js';
+import {neumorphicRoles} from './material-roles.js';
+import {materialVariant} from './material-variant.js';
 import { chromaticIconPlan, recolorIcon } from './chromatic-icons.js';
 
 const safePath = (path) => typeof path === 'string' && /^[\w./-]+$/.test(path)
   && !path.startsWith('/') && !path.split('/').some((part) => part === '..' || part === '.' || !part);
 
-export async function buildThemePackage(file, includeBase = true, fetcher = fetch, {chromatic=false} = {}) {
+export async function buildThemePackage(file, includeBase = true, fetcher = fetch, {chromatic=false,finish='standard'} = {}) {
   if (!/^Colorway-[\w-]+\.ovt$/.test(file)) throw new Error('Invalid Colorway variant filename');
-  if (chromatic && !includeBase) throw new Error('Chromatic package requires the base');
+  if (!['standard','neumorphic','perceptual'].includes(finish)) throw Error('Unknown material finish');
+  if ((chromatic || finish!=='standard') && !includeBase) throw new Error('Enhanced package requires the base');
   const get = async (path) => {
-    const response = await fetcher('/' + path);
+    const response = await fetcher(siteAsset(path));
     if (!response.ok) throw new Error(`Could not package ${path}: HTTP ${response.status}`);
     return response;
   };
@@ -35,43 +39,62 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
       entries[path.startsWith('fonts/') || path.startsWith('themes/') || path.startsWith('companion/') ? path : 'themes/' + path] = bytes;
     }));
   }
-  if (chromatic) {
-    const leaf = parseOVT(strFromU8(entries['themes/'+file]));
+  if (chromatic || finish!=='standard') {
+    let leaf = parseOVT(strFromU8(entries['themes/'+file]));
+    let outputFile = file;
     const root = 'com.myrqyry.Colorway';
-    const layers = [leaf];
+    const layers = [{...leaf,file,source:strFromU8(entries['themes/'+file])}];
     const seen = new Set([leaf.meta._id]);
     while (layers[0].meta._extends !== root) {
       const id = layers[0].meta._extends;
-      if (!id?.startsWith(root+'.') || seen.has(id)) throw Error('Invalid chromatic theme ancestry');
+      if (!id?.startsWith(root+'.') || seen.has(id)) throw Error('Invalid enhanced theme ancestry');
       seen.add(id);
       const key = id.slice(root.length+1).replace(/[^a-z0-9]/gi,'').toLowerCase();
       const candidate = THEMES.find(t=>t.file.slice(9,-4).replace(/[^a-z0-9]/gi,'').toLowerCase()===key);
-      if (!candidate) throw Error('Missing chromatic theme ancestor: '+id);
+      if (!candidate) throw Error('Missing enhanced theme ancestor: '+id);
       const path = 'themes/'+candidate.file;
       const bytes = new Uint8Array(await (await get(path)).arrayBuffer());
       const parent = parseOVT(strFromU8(bytes));
-      if (parent.meta._id !== id) throw Error('Incorrect chromatic theme ancestor: '+id);
+      if (parent.meta._id !== id) throw Error('Incorrect enhanced theme ancestor: '+id);
       entries[path]=bytes;
-      layers.unshift(parent);
+      layers.unshift({...parent,file:candidate.file,source:strFromU8(bytes)});
     }
     layers.unshift(parseOVT(strFromU8(entries['themes/Colorway.obt'])));
     const vars = new Map(layers.flatMap(layer=>Object.entries(layer.vars)));
-    const tokens = {};
-    for (const {key,path,target,oldInk,ink} of chromaticIconPlan(vars)) {
-      const bytes = entries['themes/'+path];
-      if (!bytes) throw Error('Missing chromatic source asset: '+path);
-      const colored = strToU8(recolorIcon(strFromU8(bytes),oldInk,ink));
-      const dest = 'themes/'+target;
-      if (entries[dest] && strFromU8(entries[dest]) !== strFromU8(colored))
-        throw Error('Conflicting chromatic icon: '+target);
-      entries[dest] = colored;
-      tokens[key] = 'url(theme:'+target+')';
+    let materialRoles = null;
+    if (finish !== 'standard') {
+      const source = await (await get('themes/materials/Colorway-Neumorphic.obt')).text();
+      if (parseOVT(source).meta._id !== root+'.Neumorphic') throw Error('Invalid native material base');
+      entries['themes/Colorway-Neumorphic.obt'] = strToU8(source);
+      const cumulative = new Map(Object.entries(layers[0].vars));
+      for (const layer of layers.slice(1)) {
+        for (const [key,value] of Object.entries(layer.vars)) cumulative.set(key,value);
+        const roles=neumorphicRoles(cumulative,layer.meta._dark,{perceptual:finish==='perceptual'});
+        const variant=materialVariant(layer.file,layer.source,roles,{perceptual:finish==='perceptual'});
+        entries['themes/'+variant.file]=strToU8(variant.source);
+        outputFile=variant.file;
+        leaf=parseOVT(variant.source);
+        materialRoles=roles;
+      }
     }
-    entries['themes/'+file.replace(/\.ovt$/,'-Chromatic.ovt')] = strToU8(serializeOVT({
-      id: leaf.meta._id+'.Chromatic', extendsId: leaf.meta._id,
-      name: leaf.meta._name+' — Chromatic icons', dark: leaf.meta._dark,
-      author: 'myrqyry', tokens,
-    }));
+    if (chromatic) {
+      const tokens = {};
+      for (const {key,path,target,oldInk,ink} of chromaticIconPlan(vars,materialRoles)) {
+        const bytes = entries['themes/'+path];
+        if (!bytes) throw Error('Missing chromatic source asset: '+path);
+        const colored = strToU8(recolorIcon(strFromU8(bytes),oldInk,ink));
+        const dest = 'themes/'+target;
+        if (entries[dest] && strFromU8(entries[dest]) !== strFromU8(colored))
+          throw Error('Conflicting chromatic icon: '+target);
+        entries[dest] = colored;
+        tokens[key] = 'url(theme:'+target+')';
+      }
+      entries['themes/'+outputFile.replace(/\.ovt$/,'-Chromatic.ovt')] = strToU8(serializeOVT({
+        id: leaf.meta._id+'.Chromatic', extendsId: leaf.meta._id,
+        name: leaf.meta._name+' — Chromatic icons', dark: leaf.meta._dark,
+        author: 'myrqyry', tokens,
+      }));
+    }
   }
   const instructions = await (await get('INSTALL.md')).text();
   entries['INSTALL.md'] = strToU8(instructions);
@@ -86,7 +109,7 @@ export async function downloadThemePackage(file, includeBase = true, options = {
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = file.replace(/\.ovt$/, '') + (options.chromatic ? '-Chromatic' : '') + '.zip';
+  link.download = file.replace(/\.ovt$/, '') + (options.finish==='perceptual' ? '-Neumorphic-Perceptual' : options.finish==='neumorphic' ? '-Neumorphic' : '') + (options.chromatic ? '-Chromatic' : '') + '.zip';
   document.body.appendChild(link);
   try {
     link.click();

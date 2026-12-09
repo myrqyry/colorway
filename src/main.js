@@ -1,3 +1,4 @@
+import {siteAsset} from './site-assets.js';
 import './styles.css';
 import './qt-preview.generated.css';
 import { gsap } from 'gsap';
@@ -329,33 +330,33 @@ function renderApp() {
           <div class="card-header">List Items</div>
           <div class="card-body lists-demo">
             <div class="demo-list-item" role="option" tabindex="0" aria-selected="false">
-              <img class="list-icon" src="/icons/colorway/mingcute/normal/display.svg" alt="" aria-hidden="true" />
+              <img class="list-icon" src="${siteAsset('/icons/colorway/mingcute/normal/display.svg')}" alt="" aria-hidden="true" />
               <span class="list-label">Normal item</span>
               <span class="list-actions">
-                <img class="list-action" src="/icons/colorway/mingcute/normal/eye.svg" alt="" aria-hidden="true" />
-                <img class="list-action" src="/icons/colorway/mingcute/normal/lock.svg" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/eye.svg')}" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/lock.svg')}" alt="" aria-hidden="true" />
               </span>
             </div>
             <div class="demo-list-item selected" role="option" tabindex="0" aria-selected="true">
-              <img class="list-icon" src="/icons/colorway/mingcute/normal/default.svg" alt="" aria-hidden="true" />
+              <img class="list-icon" src="${siteAsset('/icons/colorway/mingcute/normal/default.svg')}" alt="" aria-hidden="true" />
               <span class="list-label">Selected item</span>
               <span class="list-actions">
-                <img class="list-action" src="/icons/colorway/mingcute/normal/eye.svg" alt="" aria-hidden="true" />
-                <img class="list-action" src="/icons/colorway/mingcute/normal/lock.svg" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/eye.svg')}" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/lock.svg')}" alt="" aria-hidden="true" />
               </span>
             </div>
             <div class="demo-list-item inactive" role="option" tabindex="0" aria-selected="false">
-              <img class="list-icon" src="/icons/colorway/mingcute/normal/group.svg" alt="" aria-hidden="true" />
+              <img class="list-icon" src="${siteAsset('/icons/colorway/mingcute/normal/group.svg')}" alt="" aria-hidden="true" />
               <span class="list-label">Inactive item</span>
               <span class="list-actions">
-                <img class="list-action" src="/icons/colorway/mingcute/normal/eye.svg" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/eye.svg')}" alt="" aria-hidden="true" />
               </span>
             </div>
             <div class="demo-list-item" role="option" tabindex="0" aria-selected="false">
-              <img class="list-icon" src="/icons/colorway/mingcute/normal/globe.svg" alt="" aria-hidden="true" />
+              <img class="list-icon" src="${siteAsset('/icons/colorway/mingcute/normal/globe.svg')}" alt="" aria-hidden="true" />
               <span class="list-label">Hover me</span>
               <span class="list-actions">
-                <img class="list-action" src="/icons/colorway/mingcute/normal/eye.svg" alt="" aria-hidden="true" />
+                <img class="list-action" src="${siteAsset('/icons/colorway/mingcute/normal/eye.svg')}" alt="" aria-hidden="true" />
               </span>
             </div>
           </div>
@@ -518,7 +519,7 @@ function applyCurrentPattern() {
   const select = document.querySelector('#pattern-select');
   if (!select || !document.querySelector('.showcase-grid')) return;
   const patternFile = select.value;
-  const patternUrl = patternFile ? `url(/patterns/${patternFile})` : '';
+  const patternUrl = patternFile ? `url(${siteAsset("patterns/"+patternFile)})` : '';
   document.documentElement.style.setProperty('--pattern_eyes', patternUrl);
   document.querySelector('.showcase-grid').style.setProperty('--preview-pattern', patternUrl);
 }
@@ -886,7 +887,7 @@ function setShufflePaused(paused) {
 
   const icon = slideshowPause.querySelector('.pause-icon');
   if (icon) {
-    icon.style.setProperty('--cw-browser-icon', `url('/icons/colorway/mingcute/normal/${paused ? 'media-play' : 'pause'}.svg')`);
+    icon.style.setProperty('--cw-browser-icon', `url('${siteAsset(`icons/colorway/mingcute/normal/${paused ? 'media-play' : 'pause'}.svg`)}')`);
   }
 
   emitShuffleState();
@@ -1014,7 +1015,7 @@ function setActiveWorkbenchTheme(file, activeTokens = null, customTheme = null) 
         <strong>OBS Studio</strong>
         <div class="workbench-export-actions">
           ${file
-            ? `<a class="workbench-btn" href="/themes/${encodeURIComponent(file)}" download="${selected}">Colorway .ovt</a>
+            ? `<a class="workbench-btn" href="${siteAsset(`themes/${encodeURIComponent(file)}`)}" download="${selected}">Colorway .ovt</a>
                <button type="button" class="workbench-btn" data-yami-for="${selected}">Yami .ovt</button>`
             : `<button type="button" class="workbench-btn" data-export-kind="obs-custom" data-export-file="__custom__">Colorway .ovt</button>
                <button type="button" class="workbench-btn" data-export-kind="yami-custom" data-export-file="__custom__">Yami .ovt</button>`}
@@ -1165,7 +1166,7 @@ function initWorkbench() {
 
   document.querySelector('#workbench-download-yami')?.addEventListener('click', async () => {
     if (!activeWorkbenchTheme) return;
-    const text = await fetch(`/themes/${encodeURIComponent(activeWorkbenchTheme.file)}`)
+    const text = await fetch(siteAsset(`themes/${encodeURIComponent(activeWorkbenchTheme.file)}`))
       .then((r) => r.text())
       .then((text) => toYamiOVT(toNormalizedTheme(text)));
     downloadThemeText(text, `${activeWorkbenchTheme.file.replace(/\.ovt$/, '')}-yami.ovt`);
@@ -1175,7 +1176,7 @@ function initWorkbench() {
     const yamiBtn = e.target.closest('[data-yami-for]');
     if (!yamiBtn) return;
     const file = yamiBtn.dataset.yamiFor;
-    fetch(`/themes/${encodeURIComponent(file)}`)
+    fetch(siteAsset(`themes/${encodeURIComponent(file)}`))
       .then((r) => r.text())
       .then((text) => toYamiOVT(toNormalizedTheme(text)))
       .then((text) => downloadThemeText(text, file.replace(/\.ovt$/, '') + '-yami.ovt'));
@@ -1216,7 +1217,7 @@ function initWorkbench() {
         let original;
         if (customTheme) original = serializeOVT(customTheme);
         else {
-          const response = await fetch(`/themes/${encodeURIComponent(file)}`);
+          const response = await fetch(siteAsset(`themes/${encodeURIComponent(file)}`));
           if (!response.ok) throw new Error(`Could not fetch original palette: HTTP ${response.status}`);
           original = await response.text();
         }

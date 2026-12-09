@@ -1,3 +1,4 @@
+import {siteAsset} from './site-assets.js';
 import { OBS_REFERENCE_THEMES } from './obs-reference-themes.js';
 
 export function mountObsScreenshot(root) {
@@ -27,7 +28,7 @@ export function mountObsScreenshot(root) {
     const theme = OBS_REFERENCE_THEMES.find(t => t.file === picker.value);
     if (!theme) return;
     status.textContent = 'Loading ' + theme.name + '…';
-    const url = '/obs-renders/' + encodeURIComponent(theme.file) + '.webp';
+    const url = siteAsset('obs-renders/' + encodeURIComponent(theme.file) + '.webp');
     try {
       const decoded = new Image();
       decoded.src = url;

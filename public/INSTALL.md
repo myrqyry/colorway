@@ -11,7 +11,10 @@ The Browse download produces one ZIP. Extract it before installing.
    folder does not load it. The theme uses Qt-compatible system fallbacks otherwise.
    The font's license is included as `fonts/OFL.txt`.
 3. Restart OBS, then choose **Colorway** under Theme and the downloaded palette under
-   Style/Variant in Settings → Appearance.
+   Style/Variant in Settings → Appearance. If you chose a Neumorphic finish,
+   select **Colorway Neumorphic** under Theme instead, then select your
+   palette (with Perceptual or Chromatic icons in the name when selected).
+   The standard base and variant remain available alongside it.
 
 Default desktop theme directories:
 

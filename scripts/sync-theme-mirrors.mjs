@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } f
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {materialBase} from './neumorphic-base.mjs';
 import { buildMingcuteIcons, ICON_ASSET_PARTS } from './build-mingcute-icons.mjs';
 import { buildPluginIcons } from './build-plugin-icons.mjs';
 import { decodeObsFunctionValue, quoteObsThemeFunctions } from '../src/theme-value-codec.js';
@@ -141,6 +142,13 @@ writeFileSync(path.join(publicThemesDir, 'Colorway.obt'), baseText);
 for (const file of graph.themeFiles) {
   syncFile(file, graph);
 }
+// The material base is generated from the canonical base and shared shape roles.
+const materialSource = materialBase();
+for (const dir of [themesDir, publicThemesDir]) {
+  mkdirSync(path.join(dir, 'materials'), {recursive:true});
+  writeFileSync(path.join(dir,'materials','Colorway-Neumorphic.obt'), materialSource);
+}
+
 
 const patternsDir = path.join(repoRoot, 'patterns');
 const publicPatternsDir = path.join(repoRoot, 'public', 'patterns');

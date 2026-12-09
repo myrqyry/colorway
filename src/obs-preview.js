@@ -1,3 +1,4 @@
+import {siteAsset} from './site-assets.js';
 import './obs-preview.css';
 import './obs-screenshot.css';
 import { mountObsScreenshot } from './obs-screenshot.js';
@@ -12,12 +13,12 @@ function escapeHtml(value) {
 }
 
 const ICON_ROOTS = {
-  colorway: '/icons/colorway/mingcute/normal',
-  status: '/icons/colorway/mingcute/status',
+  colorway: siteAsset('icons/colorway/mingcute/normal'),
+  status: siteAsset('icons/colorway/mingcute/status'),
 };
 
 function iconPath(name, source = 'colorway') {
-  const root = name.startsWith('source-') ? '/icons/colorway/plugins/normal' : source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
+  const root = name.startsWith('source-') ? siteAsset('icons/colorway/plugins/normal') : source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
   return `${root}/${name}.svg`;
 }
 

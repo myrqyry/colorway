@@ -1,0 +1,464 @@
+@OBSThemeMeta {
+    name: 'Colorway Neumorphic';
+    id: 'com.myrqyry.Colorway.Neumorphic';
+    extends: 'com.myrqyry.Colorway';
+    author: 'myrqyry';
+    dark: 'true';
+}
+@OBSThemeVars {
+--shape_xs: 4px;
+    --shape_sm: 8px;
+    --shape_md: 9px;
+    --shape_panel: 12px;
+    --shape_lg: 16px;
+    --shape_xl: 24px;
+    --shape_full: 999px;
+    /* Qt discards corner radii larger than half the painted box. Fit
+       the caps to the ordinary button's minimum painted height; do not
+       change field/panel radii or the button's geometry. */
+    --button_cap_radius: calc(calc(var(--button_min_height) / 2) + 1px);
+    --tool_button_cap_radius: calc(var(--tool_control_min_height) / 2);
+    --border_radius: var(--shape_md);
+    --border_radius_small: var(--shape_sm);
+    --border_radius_large: var(--shape_panel);
+    --cw_soft_raisedLight: var(--button_bg);
+    --cw_soft_raisedMid: var(--button_bg);
+    --cw_soft_raisedDark: var(--button_bg);
+    --cw_soft_raisedRimLight: var(--button_border);
+    --cw_soft_raisedRimDark: var(--button_border);
+    --cw_soft_raisedRimSide: var(--button_border);
+    --cw_soft_hoverRimLight: var(--button_border_hover);
+    --cw_soft_hoverRimDark: var(--button_border);
+    --cw_soft_hoverRimSide: var(--button_border_hover);
+    --cw_soft_buttonFocusRim: var(--cw_input_focus_border);
+    --cw_soft_disabledFace: var(--button_bg_disabled);
+    --cw_soft_disabledInk: var(--on_button_disabled);
+    --cw_soft_disabledRim: var(--border_color);
+    --cw_soft_ink: var(--on_button);
+    --cw_soft_inputInk: var(--on_input);
+    --cw_soft_hoverLight: var(--button_bg);
+    --cw_soft_hoverMid: var(--button_bg);
+    --cw_soft_hoverDark: var(--button_bg);
+    --cw_soft_hoverRim: var(--primary);
+    --cw_soft_pressLight: var(--button_bg);
+    --cw_soft_pressMid: var(--button_bg);
+    --cw_soft_pressDark: var(--button_bg);
+    --cw_soft_inputHoverLight: var(--input_bg_hover);
+    --cw_soft_inputHoverMid: var(--input_bg_hover);
+    --cw_soft_inputHoverDark: var(--input_bg_hover);
+    --cw_soft_inputHoverInk: var(--on_input_hover);
+    --cw_soft_inputFocusLight: var(--input_bg_focus);
+    --cw_soft_inputFocusMid: var(--input_bg_focus);
+    --cw_soft_inputFocusDark: var(--input_bg_focus);
+    --cw_soft_inputFocusInk: var(--on_input_focus);
+    --cw_soft_activeHoverInk: var(--on_primary_hover);
+    --cw_soft_activeHoverLight: var(--primary_light);
+    --cw_soft_activeHoverMid: var(--primary_light);
+    --cw_soft_activeHoverDark: var(--primary_light);
+    --cw_soft_activeHoverRim: var(--on_primary_hover);
+    --cw_soft_toolCheckedRim: var(--primary);
+    --cw_soft_activeInk: var(--on_primary);
+    --cw_soft_activeLight: var(--primary);
+    --cw_soft_activeMid: var(--primary);
+    --cw_soft_activeDark: var(--primary);
+    --cw_soft_tabInk: var(--on_panel_accent);
+    --cw_soft_tabLight: var(--surface1);
+    --cw_soft_tabMid: var(--surface1);
+    --cw_soft_tabDark: var(--surface1);
+    --cw_soft_idleTabInk: var(--on_base_muted);
+    --cw_soft_idleTabLight: var(--bg_base);
+    --cw_soft_idleTabMid: var(--bg_base);
+    --cw_soft_idleTabDark: var(--bg_base);
+    --cw_soft_wellDark: var(--input_bg);
+    --cw_soft_wellMid: var(--input_bg);
+    --cw_soft_wellLight: var(--input_bg);
+    --cw_soft_rimLight: 'rgba(255, 255, 255, 0.26)';
+    --cw_soft_rimDark: 'rgba(0, 0, 0, 0.42)';
+    --cw_soft_trackDark: var(--bg_base);
+    --cw_soft_trackMid: var(--button_bg);
+    --cw_soft_trackLight: var(--input_border);
+    --cw_soft_signalDark: var(--primary);
+    --cw_soft_signalMid: var(--primary);
+    --cw_soft_signalLight: var(--primary);
+    --cw_soft_thumbLight: var(--text_bright);
+    --cw_soft_thumbMid: var(--text_bright);
+    --cw_soft_thumbDark: var(--text_bright);
+    --cw_soft_thumbHover: var(--primary_hover);
+    --cw_soft_thumbPressed: var(--primary);
+    --cw_soft_scrollHover: var(--scrollbar_hover);
+    --cw_soft_scrollPressed: var(--scrollbar_down);
+    --cw_soft_scrollLight: var(--scrollbar_handle);
+    --cw_soft_scrollMid: var(--scrollbar_handle);
+    --cw_soft_scrollDark: var(--scrollbar_handle);
+    --cw_soft_panelLight: var(--bg_base);
+    --cw_soft_panelMid: var(--bg_base);
+    --cw_soft_panelDark: var(--bg_base);
+    --cw_soft_panelRimLight: 'rgba(255, 255, 255, 0.26)';
+    --cw_soft_panelRimDark: 'rgba(0, 0, 0, 0.42)';
+}
+
+/* colorway-soft-touch-v1: shared Neumorphic material for Colorway. */
+QPushButton:enabled:!flat:!checked:!pressed:!hover,
+QToolButton:enabled:!checked:!pressed:!hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_raisedRimLight);
+    border-bottom-color: var(--cw_soft_raisedRimDark);
+    border-left-color: var(--cw_soft_raisedRimSide);
+    border-right-color: var(--cw_soft_raisedRimSide);
+}
+QPushButton:enabled:!flat:!checked:hover:!pressed,
+QToolButton:enabled:!checked:hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_hoverRimLight);
+    border-bottom-color: var(--cw_soft_hoverRimDark);
+    border-left-color: var(--cw_soft_hoverRimSide);
+    border-right-color: var(--cw_soft_hoverRimSide);
+}
+/* Keyboard focus is a distinct outline, not a competing face color. */
+QPushButton:enabled:!flat:!checked:focus:!pressed:!hover,
+QToolButton:enabled:!checked:focus:!pressed:!hover {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
+    color: var(--cw_soft_ink);
+    border-color: var(--cw_soft_buttonFocusRim);
+}
+QPushButton:enabled:!flat:!checked:focus:hover:!pressed,
+QToolButton:enabled:!checked:focus:hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
+    color: var(--cw_soft_ink);
+    border-color: var(--cw_soft_buttonFocusRim);
+}
+QPushButton:disabled:!flat, QToolButton:disabled {
+    background: var(--cw_soft_disabledFace);
+    color: var(--cw_soft_disabledInk);
+    border-color: var(--cw_soft_disabledRim);
+}
+QPushButton:enabled:pressed, QToolButton:enabled:pressed {
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+/* Momentary controls compress into their own material, not the
+   selected accent fill. Checked controls retain their semantic accent. */
+QPushButton:enabled:!flat:!checked:pressed,
+QToolButton:enabled:!checked:pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_pressDark),stop:0.24 var(--cw_soft_pressMid),stop:0.76 var(--cw_soft_pressMid),stop:1 var(--cw_soft_pressLight));
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+QPushButton:enabled:!flat:checked:pressed,
+QPushButton:enabled:!flat:checked:!hover {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
+    color: var(--cw_soft_activeInk);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+QPushButton:enabled:!flat:checked:hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeHoverDark),stop:0.24 var(--cw_soft_activeHoverMid),stop:0.76 var(--cw_soft_activeHoverMid),stop:1 var(--cw_soft_activeHoverLight));
+    color: var(--cw_soft_activeHoverInk);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+    border-left-color: var(--cw_soft_activeHoverRim);
+    border-right-color: var(--cw_soft_activeHoverRim);
+}
+/* OBS mixer glyphs are pre-colored for bg_base, not active button faces.
+   Restore their neutral surface and state-colored outlines. */
+QPushButton.btn-mute:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-mute:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-mute:enabled:pressed,
+QPushButton.btn-mute:enabled:!checked:pressed,
+QPushButton.btn-mute:enabled:checked:pressed,
+QPushButton.btn-mute:enabled:checked:!hover,
+QPushButton.btn-mute:enabled:checked:hover,
+QPushButton.btn-mute:enabled:checked:hover:!pressed,
+QPushButton.btn-monitor:enabled:!checked:!pressed:!hover,
+QPushButton.btn-monitor:enabled:!checked:hover:!pressed,
+QPushButton.btn-monitor:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-monitor:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-monitor:enabled:pressed,
+QPushButton.btn-monitor:enabled:!checked:pressed,
+QPushButton.btn-monitor:enabled:checked:pressed,
+QPushButton.btn-monitor:enabled:checked:!hover,
+QPushButton.btn-monitor:enabled:checked:hover,
+QPushButton.btn-monitor:enabled:checked:hover:!pressed {
+    background: var(--bg_base); color: var(--on_base); border-color: transparent;
+}
+QPushButton.btn-mute:enabled:hover:!checked:!pressed,
+QPushButton.btn-mute:enabled:focus:!checked:!pressed,
+QPushButton.btn-mute:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-mute:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-monitor:enabled:hover:!checked:!pressed,
+QPushButton.btn-monitor:enabled:focus:!checked:!pressed,
+QPushButton.btn-monitor:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-monitor:enabled:!checked:focus:hover:!pressed {
+    border-color: var(--primary_lighter);
+}
+QPushButton.btn-mute:enabled:checked:!hover,
+QPushButton.btn-mute:enabled:checked:hover,
+QPushButton.btn-mute:enabled:checked:hover:!pressed,
+QPushButton.btn-mute:enabled:checked:pressed {
+    icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);
+}
+QPushButton.btn-monitor:enabled:checked:!hover,
+QPushButton.btn-monitor:enabled:checked:hover,
+QPushButton.btn-monitor:enabled:checked:hover:!pressed,
+QPushButton.btn-monitor:enabled:checked:pressed {
+    icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);
+}
+QPushButton.btn-mute.checked:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.checked:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.checked:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-mute.checked:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-mute.checked:enabled:pressed,
+QPushButton.btn-mute.checked:enabled:!checked:pressed,
+QPushButton.btn-mute.checked:enabled:checked:pressed,
+QPushButton.btn-mute.checked:enabled:checked:!hover,
+QPushButton.btn-mute.checked:enabled:checked:hover,
+QPushButton.btn-mute.checked:enabled:checked:hover:!pressed {
+    icon: var(--cw_mixer_muted); color: var(--on_mixer_muted); border-color: var(--on_mixer_muted);
+}
+QPushButton.btn-monitor.checked:enabled:!checked:!pressed:!hover,
+QPushButton.btn-monitor.checked:enabled:!checked:hover:!pressed,
+QPushButton.btn-monitor.checked:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-monitor.checked:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-monitor.checked:enabled:pressed,
+QPushButton.btn-monitor.checked:enabled:!checked:pressed,
+QPushButton.btn-monitor.checked:enabled:checked:pressed,
+QPushButton.btn-monitor.checked:enabled:checked:!hover,
+QPushButton.btn-monitor.checked:enabled:checked:hover,
+QPushButton.btn-monitor.checked:enabled:checked:hover:!pressed {
+    icon: var(--cw_mixer_monitor); color: var(--on_mixer_monitor); border-color: var(--on_mixer_monitor);
+}
+QPushButton.btn-mute.mute-warning:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.mute-warning:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.mute-warning:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-mute.mute-warning:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-mute.mute-warning:enabled:pressed,
+QPushButton.btn-mute.mute-warning:enabled:!checked:pressed,
+QPushButton.btn-mute.mute-warning:enabled:checked:pressed,
+QPushButton.btn-mute.mute-warning:enabled:checked:!hover,
+QPushButton.btn-mute.mute-warning:enabled:checked:hover,
+QPushButton.btn-mute.mute-warning:enabled:checked:hover:!pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:!pressed:!hover,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:hover:!pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:focus:!pressed:!hover,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:focus:hover:!pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:!checked:pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:pressed,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:!hover,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:hover,
+QPushButton.btn-mute.mute-unassigned:enabled:checked:hover:!pressed {
+    icon: var(--cw_mixer_warning); color: var(--on_mixer_warning); border-color: var(--on_mixer_warning);
+}
+QPushButton#appearanceDensity1:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity2:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity3:enabled:!checked:!pressed:!hover,
+QPushButton#appearanceDensity4:enabled:!checked:!pressed:!hover {
+    border-color: var(--input_border);
+}
+QPushButton#appearanceDensity1:enabled:checked:!hover,
+QPushButton#appearanceDensity2:enabled:checked:!hover,
+QPushButton#appearanceDensity3:enabled:checked:!hover,
+QPushButton#appearanceDensity4:enabled:checked:!hover {
+    border-color: var(--primary_light);
+}
+QToolButton:enabled:checked:!pressed:!hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_pressDark),stop:0.24 var(--cw_soft_pressMid),stop:0.76 var(--cw_soft_pressMid),stop:1 var(--cw_soft_pressLight));
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+    border-left-color: var(--cw_soft_toolCheckedRim);
+    border-right-color: var(--cw_soft_toolCheckedRim);
+}
+QToolButton:enabled:checked:hover:!pressed,
+QToolButton:enabled:checked:focus:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverDark),stop:0.24 var(--cw_soft_hoverMid),stop:0.76 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverLight));
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+    border-left-color: var(--cw_soft_hoverRim);
+    border-right-color: var(--cw_soft_hoverRim);
+}
+QToolButton:enabled:checked:pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_pressDark),stop:0.24 var(--cw_soft_pressMid),stop:0.76 var(--cw_soft_pressMid),stop:1 var(--cw_soft_pressLight));
+    color: var(--cw_soft_ink);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+    border-left-color: var(--cw_soft_toolCheckedRim);
+    border-right-color: var(--cw_soft_toolCheckedRim);
+}
+QLineEdit:enabled:!read-only:!focus:!hover,
+QSpinBox:enabled:!focus:!hover,
+QDoubleSpinBox:enabled:!focus:!hover,
+QDateTimeEdit:enabled:!focus:!hover {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellDark),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputInk);
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+/* A shallow, continuous highlight gives the selector a molded face
+   without a dark upper band or abrupt internal gradient stops. */
+QComboBox:enabled:!focus:!hover:!on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_wellLight),stop:0.24 var(--cw_soft_wellMid),stop:0.76 var(--cw_soft_wellMid),stop:1 var(--cw_soft_wellDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputInk);
+    border-color: var(--input_border);
+}
+QLineEdit:enabled:!read-only:hover:!focus,
+QSpinBox:enabled:hover:!focus,
+QDoubleSpinBox:enabled:hover:!focus,
+QDateTimeEdit:enabled:hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverDark),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputHoverInk);
+    border-color: var(--cw_input_hover_border);
+}
+QComboBox:enabled:hover:!focus:!on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputHoverLight),stop:0.24 var(--cw_soft_inputHoverMid),stop:0.76 var(--cw_soft_inputHoverMid),stop:1 var(--cw_soft_inputHoverDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputHoverInk);
+    border-color: var(--cw_input_hover_border);
+}
+QLineEdit:enabled:!read-only:focus,
+QSpinBox:enabled:focus,
+QDoubleSpinBox:enabled:focus,
+QDateTimeEdit:enabled:focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusDark),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusLight));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputFocusInk);
+    border-color: var(--cw_input_focus_border);
+}
+QComboBox:enabled:focus,
+QComboBox:enabled:on {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_inputFocusLight),stop:0.24 var(--cw_soft_inputFocusMid),stop:0.76 var(--cw_soft_inputFocusMid),stop:1 var(--cw_soft_inputFocusDark));
+    /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
+    color: var(--cw_soft_inputFocusInk);
+    border-color: var(--cw_input_focus_border);
+}
+QCheckBox::indicator:enabled:unchecked:!hover,
+QRadioButton::indicator:enabled:unchecked:!hover,
+QGroupBox::indicator:enabled:unchecked:!hover {
+    border-top-color: var(--cw_soft_rimDark);
+    border-left-color: var(--cw_soft_rimDark);
+    border-bottom-color: var(--cw_soft_rimLight);
+    border-right-color: var(--cw_soft_rimLight);
+}
+QSlider::groove:horizontal:enabled,
+QSlider::add-page:horizontal:enabled,
+#hVolumeWidgets VolumeControl QSlider::groove:horizontal:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight));
+}
+QSlider::sub-page:horizontal:enabled { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
+QSlider::groove:vertical:enabled,
+#vVolumeWidgets VolumeControl QSlider::groove:vertical:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight));
+}
+QSlider::add-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_signalDark),stop:0.32 var(--cw_soft_signalMid),stop:0.76 var(--cw_soft_signalMid),stop:1 var(--cw_soft_signalLight)); }
+QSlider::sub-page:vertical:enabled { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_trackDark),stop:0.32 var(--cw_soft_trackMid),stop:0.76 var(--cw_soft_trackMid),stop:1 var(--cw_soft_trackLight)); }
+QSlider::handle:horizontal:enabled:!hover:!pressed,
+QSlider::handle:vertical:enabled:!hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_thumbLight),stop:0.32 var(--cw_soft_thumbMid),stop:0.76 var(--cw_soft_thumbMid),stop:1 var(--cw_soft_thumbDark)); }
+QSlider::handle:horizontal:enabled:hover:!pressed,
+QSlider::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_thumbHover); }
+QSlider::handle:horizontal:enabled:pressed,
+QSlider::handle:vertical:enabled:pressed { background: var(--cw_soft_thumbPressed); }
+/* Content planes retain the quiet native structural border. Save relief
+   for actual controls, selected objects, and inset tracks. */
+QListView::item:selected:enabled:!hover:!focus,
+QListWidget::item:selected:enabled:!hover:!focus,
+QTreeView::item:selected:enabled:!hover:!focus,
+SourceTreeItem:selected:enabled:!hover:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
+    color: var(--cw_soft_activeInk);
+}
+QScrollBar:vertical:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_panelDark),stop:0.32 var(--cw_soft_panelMid),stop:0.76 var(--cw_soft_panelMid),stop:1 var(--cw_soft_panelLight));
+}
+QScrollBar:horizontal:enabled {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_panelDark),stop:0.32 var(--cw_soft_panelMid),stop:0.76 var(--cw_soft_panelMid),stop:1 var(--cw_soft_panelLight));
+}
+QScrollBar::handle:vertical:enabled:!hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_scrollLight),stop:0.32 var(--cw_soft_scrollMid),stop:0.76 var(--cw_soft_scrollMid),stop:1 var(--cw_soft_scrollDark));
+}
+QScrollBar::handle:horizontal:enabled:!hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_scrollLight),stop:0.32 var(--cw_soft_scrollMid),stop:0.76 var(--cw_soft_scrollMid),stop:1 var(--cw_soft_scrollDark));
+}
+/* Numeric gain is primary information, not disabled or decorative text. */
+VolumeControl #volLabel {
+    color: var(--on_status_text);
+}
+/* Preserve the native underline, focus, icon mapping and tab sizing. */
+QTabBar::tab:selected:enabled:!pressed:!focus {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_tabLight),stop:0.32 var(--cw_soft_tabMid),stop:0.76 var(--cw_soft_tabMid),stop:1 var(--cw_soft_tabDark));
+    color: var(--cw_soft_tabInk);
+}
+QTabBar::tab:enabled:!selected:!hover:!pressed:!focus {
+    background: var(--cw_soft_idleTabMid);
+    color: var(--cw_soft_idleTabInk);
+}
+QTabBar::tab:enabled:pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
+    color: var(--cw_soft_activeInk);
+}
+QScrollBar::handle:horizontal:enabled:hover:!pressed,
+QScrollBar::handle:vertical:enabled:hover:!pressed { background: var(--cw_soft_scrollHover); }
+QScrollBar::handle:horizontal:enabled:pressed,
+QScrollBar::handle:vertical:enabled:pressed { background: var(--cw_soft_scrollPressed); }
+QDockWidget::title {
+    border-bottom-color: var(--cw_soft_rimDark);
+}
+
+/* The density choices are independent buttons, not a joined segmented bar.
+   Use the larger radius even in Classic; Qt clamps it to the box height. */
+QPushButton#appearanceDensity1, QPushButton#appearanceDensity2,
+QPushButton#appearanceDensity3, QPushButton#appearanceDensity4 {
+    border-radius: var(--shape_panel);
+}
+
+QMenu, QMenu > QMenu {
+    border-radius: var(--shape_panel);
+}
+QDockWidget::title {
+    border-top-left-radius: var(--shape_sm);
+    border-top-right-radius: var(--shape_sm);
+}
+/* Keep joined dropdowns and slider segments joined; do not round seams. */
+QTabBar::tab:top {
+    border-top-left-radius: var(--shape_sm);
+    border-top-right-radius: var(--shape_sm);
+}
+QTabBar::tab:bottom {
+    border-bottom-left-radius: var(--shape_sm);
+    border-bottom-right-radius: var(--shape_sm);
+}
+QListWidget, QTreeView, QTableView {
+    border-radius: var(--shape_md);
+}
+QListWidget::item, QTreeView::item {
+    border-radius: var(--shape_sm);
+}

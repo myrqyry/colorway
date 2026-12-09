@@ -17,10 +17,13 @@ OBS Appearance workflow, downloads single themes or complete ZIP packages, conve
 
 ## Get a theme
 
-Browse the catalog, then export an individual theme or a complete package.
+Browse the catalog at [GitHub Pages](https://myrqyry.github.io/colorway/) or the
+[Vercel site](https://colorway-obs.vercel.app), then export an individual theme
+or a complete package.
 Extract the package into the OBS themes directory using the
 [installation guide](docs/INSTALL.md). Restart OBS if necessary and select
-**Colorway → Style** in **Settings → Appearance**. Keep the base, chosen
+**Colorway → Style** (or **Colorway Neumorphic → Style** for a material package)
+in **Settings → Appearance**. Keep the base, chosen
 variant and assets together. The browser does not need to remain open.
 
 ## Chatterino / Chatterino7
@@ -83,8 +86,11 @@ derived colors as the native generators, including imported Colorway and
 photo palettes with a complete resolved parent. Unsupported palettes show
 a reason rather than silently inheriting another palette. The finish is a
 browser preview of the mapped controls; native screenshots remain separate,
-and ordinary theme downloads keep their original palette and material.
-Generate native material variants using the commands below.
+and ordinary raw .ovt downloads keep their original palette and material.
+For curated palettes the Download ZIP button includes the selected finish;
+choose Chromatic icons ZIP to add palette-matched icons as well. Custom
+palettes currently support material preview only. Native command-line
+generation remains available below.
 
 
 Colorway Neumorphic refines Soft Touch into a separate selectable OBT,
@@ -339,3 +345,15 @@ Colorway is GPL-3.0; see [`LICENSE`](LICENSE). Bundled assets keep their own lic
 Bricolage Grotesque under the SIL Open Font License (`fonts/OFL.txt`) and MingCute icons under
 the Apache License 2.0 (`icons/colorway/mingcute/LICENSE`). Adapted palettes retain their
 original creators' attribution in `docs/THEME_CREDITS.md`.
+
+### GitHub Pages
+
+The same static site can run at https://myrqyry.github.io/colorway/ . GitHub
+Actions builds the Vite site using the repository base path and publishes
+only the generated `dist/` directory. The root-path Vercel build remains
+unchanged. Locally verify the Pages build with:
+
+```sh
+pnpm build --base /colorway/
+COLORWAY_TEST_BASE=/colorway/ node scripts/check-export-downloads.mjs
+```

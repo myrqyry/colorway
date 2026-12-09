@@ -1,3 +1,4 @@
+import {siteAsset} from './site-assets.js';
 import './obs-preview-refine.css';
 import './material-preview.css';
 import {materialPreviewState,setPreviewMaterial} from './theme-loader.js';
@@ -59,7 +60,7 @@ function applyPattern(file) {
 
   // Browser previews cannot resolve OBS's theme: URL scheme, so always restore
   // the equivalent public asset after a theme application changes root vars.
-  const url = file ? `url("/patterns/${encodeURIComponent(file)}")` : 'none';
+  const url = file ? `url("${siteAsset("patterns/"+encodeURIComponent(file))}")` : 'none';
   document.documentElement.style.setProperty('--pattern_eyes', url);
 }
 
@@ -291,7 +292,7 @@ function syncMaterialSelect(root) {
   const {finish,error} = materialPreviewState();
   select.value = finish;
   const note = root.querySelector('[data-material-note]');
-  const message = error || (finish==='standard'?'':'Live browser preview · native material export is separate.');
+  const message = error || (finish==='standard'?'':(isExternalThemeState()?'Live preview only for custom palettes.':'Download ZIP includes this finish.'));
   if (note.textContent !== message) note.textContent = message;
   note.hidden = !message;
 }
