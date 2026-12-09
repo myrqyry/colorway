@@ -41,6 +41,19 @@ The native OBS Chatterino7 dock also offers **Follow OBS theme**, which uses the
 active OBS Qt palette, including Colorway and non-Colorway themes. Native JSON
 exports reproduce palette colors, not OBS-specific QSS shapes or materials.
 
+## Chromatic native icons
+
+Choose **Export → Chromatic icons ZIP** for a curated palette. The package
+adds a separately selectable Chromatic icons style with palette-matched
+source and mixer glyphs and accent-button states where the actual surface
+colors support at least 3:1 contrast. Shared glyphs with ambiguous surfaces
+(e.g. checkbox, Settings navigation and zoom) retain their original assets.
+The original theme and required ancestors are included unchanged. Generated
+SVGs are deduplicated by glyph and ink within the package; no extra icon
+files are checked into the catalog. Install using the normal ZIP instructions
+and select the new style in OBS Appearance. This is a native export, not a
+change to the browser preview or Aftermarket's live icon tinting.
+
 ## Broadcast overlay colors
 
 Choose **Export → Browser Source palette .css** to download the active

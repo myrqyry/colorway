@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
 import { buildThemePackage } from '../src/theme-package.js';
+import { chromaticIconPlan, recolorIcon } from '../src/chromatic-icons.js';
+import { referenceCatalog, themeLayers } from '../scripts/build-qt-reference-atlas.mjs';
+import { parseOVT } from '../src/theme-loader.js';
+import { contrast, flattenSurface } from '../scripts/theme-state-tokens.mjs';
 
 const root = new URL('../', import.meta.url);
 const variant = 'Colorway-CatppuccinLatte-Teal.ovt';
@@ -45,4 +49,51 @@ test('unsafe filenames and manifest entries never become archive paths', async (
   await assert.rejects(buildThemePackage('../Colorway-test.ovt', true, realAssets), /Invalid Colorway variant/);
   await assert.rejects(buildThemePackage(variant, true, async (url) => url === '/theme-assets.json'
     ? Response.json(['icons/colorway/mingcute/../../outside.svg']) : realAssets(url)), /Invalid theme asset manifest/);
+});
+
+test('chromatic export includes a separate native variant, unchanged originals and matching SVG ink', async () => {
+  const file = 'Colorway-Monokai.ovt';
+  const zip = unzipSync(await buildThemePackage(file, true, realAssets, {chromatic:true}));
+  const original = strFromU8(zip['themes/'+file]);
+  const child = strFromU8(zip['themes/Colorway-Monokai-Chromatic.ovt']);
+  assert.equal(original, readFileSync(new URL('themes/'+file, root), 'utf8'));
+  assert.match(child, /id: 'com\.myrqyry\.Colorway\.Monokai\.Chromatic';/);
+  assert.match(child, /extends: 'com\.myrqyry\.Colorway\.Monokai';/);
+  const path = child.match(/--cw_icon_source_image_base: 'url\(theme:([^']+)\)'/)[1];
+  assert.match(path, /\/chromatic\/source-image-f8f8f2\.svg$/);
+  assert.match(strFromU8(zip['themes/'+path]), /#f8f8f2/);
+  assert.doesNotMatch(strFromU8(zip['themes/'+path]), /#e0def4|currentColor/);
+  for (const [,asset] of child.matchAll(/url\(theme:([^')]+)\)/g)) assert.ok(zip['themes/'+asset],asset);
+});
+
+test('chromatic package includes inherited palette ancestors and requires its base', async () => {
+  const zip = unzipSync(await buildThemePackage('Colorway-DraculaRefined.ovt', true, realAssets, {chromatic:true}));
+  assert.ok(zip['themes/Colorway-Dracula.ovt']);
+  assert.ok(zip['themes/Colorway-DraculaRefined-Chromatic.ovt']);
+  await assert.rejects(buildThemePackage(variant,false,realAssets,{chromatic:true}),/requires the base/);
+});
+
+
+test('all curated palettes produce deterministic chromatic assets with surface contrast and unchanged geometry',()=>{
+ const catalog=referenceCatalog();
+ let changed=0;
+ for(const [file] of catalog){
+  if(!file.endsWith('.ovt'))continue;
+  const vars=new Map(themeLayers(catalog,file).flatMap(layer=>Object.entries(parseOVT(layer.source).vars)));
+  const plan=chromaticIconPlan(vars);
+  assert.deepEqual(plan,chromaticIconPlan(vars),file);
+  if(plan.length)changed++;
+  for(const {key,path,oldInk,ink,target} of plan){
+   const source=readFileSync(new URL(path,root),'utf8');
+   const result=recolorIcon(source,oldInk,ink);
+   assert.equal(result.replaceAll(ink,oldInk),source,file+' '+key);
+   assert.ok(target.endsWith(ink.slice(1)+'.svg'),target);
+   const surfaces=key.endsWith('_primary_hover')?['--primary_light']:key.endsWith('_primary')?['--primary']:
+     /(?:volume_high|headphone_off)_base$/.test(key)?['--bg_base','--button_bg_hover']:
+       ['--bg_base','--cw_source_hover','--cw_source_selected','--cw_source_selected_hover','--bg_dock','--bg_hover','--list_item_bg_hover'];
+   for(const bg of surfaces)assert.ok(contrast(ink,flattenSurface(vars,bg))>=3,file+' '+key+' '+bg);
+  }
+ }
+ assert.ok(changed>180,changed+' changed palettes');
+ assert.throws(()=>recolorIcon('<svg onload="bad()">#e0def4</svg>','#e0def4','#123456'),/Invalid/);
 });

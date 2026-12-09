@@ -1,6 +1,26 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Chromatic native icon exports (2026-12-08)
+
+Added opt-in Chromatic icons ZIP in the visible Appearance Export menu.
+Generate ink-addressed SVGs on demand from existing trusted MingCute and
+plugin geometry; separate child OVT, original theme and ancestors
+unchanged. Recolor eligible source/mixer glyphs and accent-button state
+icons using actual surface contrast (3:1); preserve shared/ambiguous
+glyphs and existing normal ZIP behavior. 191/196 palettes yield changed
+eligible icons; five Rosé Pine variants already match. No catalog asset
+explosion, native theme install, or browser preview change.
+RED missing child/ancestry; GREEN package contracts, all-catalog contrast
+and geometry checks. Full suite 968 pass / 1 existing network skip,
+production build and actual Chromium export smoke pass. Isolated OBS
+Monokai and Latte Teal archive loads/captures pass with 45 unique
+chromatic SVG references each; not a per-pixel visual audit.
+Remaining: extend known icon surface coverage, perceptual contrast repair,
+live material preview, custom palette support, combine materials/icons
+and selective multi-theme packaging. No push/deploy.
+
+
 ## Perceptual material variants (2026-12-08)
 
 Added opt-in `--perceptual` OKLab shading for both Soft Touch and

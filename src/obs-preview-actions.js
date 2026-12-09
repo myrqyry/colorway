@@ -149,9 +149,10 @@ async function downloadConvertedTheme(kind) {
 }
 
 function downloadCurrent(kind = 'colorway') {
-  if (kind === 'package') {
+  if (kind === 'package' || kind === 'chromatic-package') {
     const file = activeThemeFile();
     if (!file || externalThemeIsActive()) throw new Error('Select a catalog theme to download its package.');
+    if (kind === 'chromatic-package') return downloadThemePackage(file, true, {chromatic:true});
     return downloadThemePackage(file);
   }
   if (externalThemeIsActive()) return downloadAppliedExternal(kind);
@@ -172,6 +173,8 @@ function syncBrand(root) {
   const busy = root.dataset.colorwayDownloadBusy === 'true';
   const packageOption = root.querySelector('[data-colorway-download-kind="package"]');
   if (packageOption) packageOption.disabled = externalThemeIsActive() || busy;
+  const chromaticOption = root.querySelector('[data-colorway-download-kind="chromatic-package"]');
+  if (chromaticOption) chromaticOption.disabled = externalThemeIsActive() || busy;
   const orchisOption = root.querySelector('[data-colorway-download-kind="orchis"]');
   if (orchisOption) {
     const isLight = externalThemeIsActive()
@@ -223,7 +226,7 @@ async function triggerDownload(root, kind) {
   if (root.dataset.colorwayDownloadBusy === 'true') return;
   root.dataset.colorwayDownloadBusy = 'true';
   buttons.forEach((button) => { button.disabled = true; });
-  status.textContent = kind === 'package' ? 'Preparing ZIP…' : '';
+  status.textContent = ['package','chromatic-package'].includes(kind) ? 'Preparing ZIP…' : '';
   try {
     if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'orchis', 'bibata'].includes(kind)) {
       await downloadConvertedTheme(kind);
@@ -441,6 +444,10 @@ function ensureActions(root) {
         <div class="colorway-download-menu" data-colorway-download-menu role="menu" hidden>
           <button type="button" role="menuitem" data-colorway-download-kind="package">
             <span><strong>Colorway ZIP package</strong><small>Base, variant, icons, patterns, font</small></span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <button type="button" role="menuitem" data-colorway-download-kind="chromatic-package">
+            <span><strong>Chromatic icons ZIP</strong><small>Palette-matched native icon variant</small></span>
             <span aria-hidden="true">↓</span>
           </button>
           <button type="button" role="menuitem" data-colorway-download-kind="colorway">

@@ -111,7 +111,7 @@ try {
     return !!menu && !menu.hidden && getComputedStyle(menu).display !== 'none';
   })()`);
   assert.ok(realMenu, 'visible product Download menu did not open');
-  for (const kind of ['opencode-tui','opencode-desktop','chatterino','browser-source','orchis','bibata']) {
+  for (const kind of ['chromatic-package','opencode-tui','opencode-desktop','chatterino','browser-source','orchis','bibata']) {
     assert.ok(await evaluate('!!document.querySelector('+JSON.stringify('[data-colorway-download-kind="'+kind+'"]')+')'), 'missing visible Download option: '+kind);
   }
   await clickExportToggle();
@@ -180,6 +180,15 @@ try {
     }
     console.log('PASS pointer-clicked visible product download', filename);
   }
+  await pointerClick('chromatic-package');
+  const chromaticPath = join(profile,'Colorway-RosePineMoon-Love-Chromatic.zip');
+  await until(() => existsSync(chromaticPath), 'chromatic ZIP download');
+  const chromatic = unzipSync(readFileSync(chromaticPath));
+  const chromaticSource = strFromU8(chromatic['themes/Colorway-RosePineMoon-Love-Chromatic.ovt']);
+  assert.match(chromaticSource,/id: '[^']+\.Chromatic';/);
+  assert.match(chromaticSource,/\/chromatic\/[^']+\.svg/);
+  for (const [,path] of chromaticSource.matchAll(/url\(theme:([^')]+)\)/g)) assert.ok(chromatic['themes/'+path],path);
+  console.log('PASS visible chromatic package download and SVG references');
   // Imported palettes replace the export source; don't silently export the
   // previously selected catalog item after Apply.
   await evaluate(`(async () => {
