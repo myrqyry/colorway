@@ -170,7 +170,22 @@ export function neumorphicRoles(vars,dark,{perceptual=false}={}){
    for(const [role,seed,background] of [
      ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
      ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
-   ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
+   ]){
+     const surfaces=sampledRamp(rampKeys(background).map(k=>roles[k]));
+     const mid=legibleInk(color(seed),surfaces,3);
+     roles[role]=mid;
+     roles[role+'Mid']=mid;
+     // Preserve the already-fitted interaction color at the center.
+     // Attenuate each edge independently against the whole rail.
+     for(const [suffix,pole,amount] of [['Light','#ffffff',dark?.16:.28],['Dark','#000000',dark?.22:.16]]){
+       let edge=mix(mid,pole,amount);
+       for(let i=0;i<=20;i++){
+         if(sampledRamp([edge,mid,mid]).every(c=>surfaces.every(b=>contrast(c,b)>=3)))break;
+         edge=i===20?mid:mix(edge,mid,.4);
+       }
+       roles[role+suffix]=edge;
+     }
+   }
  return roles;
 }
 

@@ -72,19 +72,19 @@
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider:hover:not(:active)::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider:active::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider::-moz-range-thumb {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider:hover:not(:active)::-moz-range-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider:active::-moz-range-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-font-slider::-moz-range-track {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
@@ -99,19 +99,19 @@
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader:hover:not(:active)::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader:active::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader::-moz-range-thumb {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader:hover:not(:active)::-moz-range-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader:active::-moz-range-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .obs-sim-vfader::-moz-range-track {
   background: linear-gradient(to right in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
@@ -126,19 +126,19 @@
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider:hover:not(:active)::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider:active::-webkit-slider-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider::-moz-range-thumb {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider:hover:not(:active)::-moz-range-thumb {
-  background: var(--cw_soft_thumbHover) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbHoverLight) 0%, var(--cw_soft_thumbHoverMid) 50%, var(--cw_soft_thumbHoverDark) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider:active::-moz-range-thumb {
-  background: var(--cw_soft_thumbPressed) !important;
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbPressedDark) 0%, var(--cw_soft_thumbPressedMid) 50%, var(--cw_soft_thumbPressedLight) 100%) !important;
 }
 :root[data-colorway-material] .demo-slider::-moz-range-track {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;

@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Continuous material handle lighting (2026-12-08)
+
+Existing Neumorphic slider and scrollbar handles had flat hover/pressed
+faces. Both finishes now retain their existing contrast-fitted interaction
+color at the center of a continuous short-axis ramp, with opposite
+lighting direction for press. Independently attenuate each edge against
+the existing shaded rail; no added outlines, geometry or palette changes.
+Older generated material OVTs inherit the new stops from their previous
+fitted interaction roles, preserving their original flat treatment until
+regenerated. Drop-in remains conservative. Browser slider paint uses the
+same stops. Both material families (196 palettes each) pass sampled 3:1
+rail contrast and non-flat ramp contracts. Native Qt state raster probes
+pass for NOPAL12, Devil's Machine and Catppuccin Latte Blue, with explicit
+active subcontrols to avoid offscreen pointer ambiguity. The initial
+narrow bevel was insufficient at tiny handle sizes and was replaced with
+a continuous ramp. Isolated native perceptual dark/light and drop-in
+captures passed before the compatibility alias correction; alias
+regression passes after it. Final suite: 1013 passed, zero failures,
+one existing skip; production build and Chromium export smoke passed.
+No active OBS installation modified.
+
+
 ## Multiline editor surface consistency (2026-12-08)
 
 Native Qt reproduced multiline editable fields losing the focus fill

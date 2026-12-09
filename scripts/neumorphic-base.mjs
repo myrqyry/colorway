@@ -35,7 +35,9 @@ const idleTab=token('idleTabMid');
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
 // A continuous circular face with gentle shading, no separate outline.
-const thumb=(state='')=>state?token('thumb'+state):line('thumbLight','thumbMid','thumbDark');
+// Tiny handles need a broad, continuous highlight instead of a flat central plateau.
+const handleLight=(p,reverse=false,v=false)=>`qlineargradient(x1:0,y1:0,x2:${v?1:0},y2:${v?0:1},stop:0 ${token(p+(reverse?'Dark':'Light'))},stop:0.5 ${token(p+'Mid')},stop:1 ${token(p+(reverse?'Light':'Dark'))})`;
+const thumb=(state='')=>state?handleLight('thumb'+state,state==='Pressed'):line('thumbLight','thumbMid','thumbDark');
 const scroll=v=>line('scrollLight','scrollMid','scrollDark',v);
 const channel=v=>line('panelDark','panelMid','panelLight',v);
 const panelRim=(recessed=true)=>`border-top-color: ${token(recessed?'panelRimDark':'panelRimLight')};
@@ -268,10 +270,10 @@ QTabBar::tab:enabled:pressed {
     background: ${active};
     color: ${token('activeInk')};
 }
-QScrollBar::handle:horizontal:enabled:hover:!pressed,
-QScrollBar::handle:vertical:enabled:hover:!pressed { background: ${token('scrollHover')}; }
-QScrollBar::handle:horizontal:enabled:pressed,
-QScrollBar::handle:vertical:enabled:pressed { background: ${token('scrollPressed')}; }
+QScrollBar::handle:horizontal:enabled:hover:!pressed { background: ${handleLight('scrollHover')}; }
+QScrollBar::handle:vertical:enabled:hover:!pressed { background: ${handleLight('scrollHover',false,true)}; }
+QScrollBar::handle:horizontal:enabled:pressed { background: ${handleLight('scrollPressed',true)}; }
+QScrollBar::handle:vertical:enabled:pressed { background: ${handleLight('scrollPressed',true,true)}; }
 QDockWidget::title {
     border-bottom-color: ${token('rimDark')};
 }
@@ -299,6 +301,7 @@ const safe={
  thumbLight:'var(--text_bright)',thumbMid:'var(--text_bright)',thumbDark:'var(--text_bright)',
  thumbHover:'var(--primary_hover)',thumbPressed:'var(--primary)',
  scrollHover:'var(--scrollbar_hover)',scrollPressed:'var(--scrollbar_down)',
+ ...Object.fromEntries(['thumbHover','thumbPressed','scrollHover','scrollPressed'].flatMap(role=>['Light','Mid','Dark'].map(suffix=>[role+suffix,token(role)]))),
  scrollLight:'var(--scrollbar_handle)',scrollMid:'var(--scrollbar_handle)',scrollDark:'var(--scrollbar_handle)',
  panelLight:'var(--bg_base)',panelMid:'var(--bg_base)',panelDark:'var(--bg_base)',
  panelRimLight:"'rgba(255, 255, 255, 0.26)'",panelRimDark:"'rgba(0, 0, 0, 0.42)'"

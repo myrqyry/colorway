@@ -1466,6 +1466,23 @@ if 'material-rails' in checks:
         img = rail.grab().toImage()
         h, p = img.pixelColor(handle.center()), img.pixelColor(page.center())
         assert ratio(h,p) >= 3, ('painted scrollbar contrast', orientation, h.name(),p.name(),ratio(h,p))
+        for pressed in [False,True]:
+            state=QStyleOptionSlider()
+            rail.initStyleOption(state)
+            state.state |= QStyle.StateFlag.State_MouseOver
+            if pressed: state.state |= QStyle.StateFlag.State_Sunken
+            state.subControls=QStyle.SubControl.SC_All
+            state.activeSubControls=QStyle.SubControl.SC_ScrollBarSlider
+            image=QImage(rail.size(),QImage.Format.Format_ARGB32)
+            image.fill(QColor(token('--bg_base')))
+            painter=QPainter(image)
+            rail.style().drawComplexControl(QStyle.ComplexControl.CC_ScrollBar,state,painter,rail)
+            painter.end()
+            center=handle.center()
+            offset=QPoint(0,3) if orientation==Qt.Orientation.Horizontal else QPoint(3,0)
+            a,b=image.pixelColor(center-offset),image.pixelColor(center+offset)
+            assert a.name()!=b.name(), ('interactive scroll handle lost relief',orientation,pressed,a.name(),b.name())
+            assert ratio(image.pixelColor(center),p)>=3, ('interactive scrollbar contrast',pressed,image.pixelColor(center).name(),p.name(),a.name(),b.name())
         rail.close()
     slider = QSlider(Qt.Orientation.Horizontal)
     slider.setRange(0,100)
@@ -1498,6 +1515,21 @@ if 'material-rails' in checks:
         state=slider.grab().toImage()
         assert ratio(state.pixelColor(handle.left()+2,handle.center().y()),state.pixelColor(handle.center()))<1.15, ('interactive thumb ring',pressed)
         assert ratio(state.pixelColor(handle.center()),track)>=3, ('interactive thumb face',pressed)
+        opt=QStyleOptionSlider()
+        slider.initStyleOption(opt)
+        opt.state |= QStyle.StateFlag.State_MouseOver
+        if pressed: opt.state |= QStyle.StateFlag.State_Sunken
+        opt.subControls=QStyle.SubControl.SC_All
+        opt.activeSubControls=QStyle.SubControl.SC_SliderHandle
+        image=QImage(slider.size(),QImage.Format.Format_ARGB32)
+        image.fill(QColor(token('--bg_base')))
+        painter=QPainter(image)
+        slider.style().drawComplexControl(QStyle.ComplexControl.CC_Slider,opt,painter,slider)
+        painter.end()
+        center=handle.center()
+        offset=QPoint(0,max(2,handle.height()//2-2))
+        a,b=image.pixelColor(center-offset),image.pixelColor(center+offset)
+        assert a.name()!=b.name(), ('interactive slider lost relief',pressed,a.name(),b.name())
         if pressed: QTest.mouseRelease(slider,Qt.MouseButton.LeftButton,pos=handle.center())
     slider.close()
 

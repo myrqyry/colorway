@@ -124,6 +124,35 @@ test('Neumorphic hovered and pressed controls retain contrast against their shad
  }
 });
 
+test('older material palettes inherit new handle stops from their fitted interaction color',()=>{
+ const base=parseOVT(neumorphicBundle().get('Colorway-Neumorphic.obt')).vars;
+ for(const role of ['thumbHover','thumbPressed','scrollHover','scrollPressed']){
+   const vars=new Map(Object.entries({...base,['--cw_soft_'+role]:'#123456'}));
+   for(const suffix of ['Light','Mid','Dark'])assert.equal(resolveAlias(vars,'--cw_soft_'+role+suffix),'#123456',role+suffix);
+ }
+});
+
+test('interactive material rail handles retain tonal relief with safe contrast in both finishes',()=>{
+ const cat=referenceCatalog();
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ for(const perceptual of [false,true]){
+  const bundle=neumorphicBundle(cat,{perceptual});
+  for(const [file] of cat){
+   if(!file.endsWith('.ovt'))continue;
+   const name=file.replace(/^Colorway-/,'Colorway-Neumorphic-').replace(/\.ovt$/,perceptual?'-Perceptual.ovt':'.ovt');
+   const vars=new Map([...themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)),
+     ...Object.entries(parseOVT(bundle.get(name)).vars)]);
+   const role=k=>resolveAlias(vars,'--cw_soft_'+k);
+   const ramp=prefix=>{const stops=['Light','Mid','Dark'].map(k=>role(prefix+k));return [0,1].flatMap(i=>Array.from({length:17},(_,j)=>mix(stops[i],stops[i+1],j/16)));};
+   for(const [prefix,background] of [['scrollHover','panel'],['scrollPressed','panel'],['thumbHover','track'],['thumbPressed','track']]){
+    assert.equal(role(prefix+'Mid'),role(prefix),file+' '+prefix+' center');
+    assert.notEqual(role(prefix+'Light'),role(prefix+'Dark'),file+' '+prefix+' relief');
+    for(const c of ramp(prefix))for(const b of ramp(background))assert.ok(contrast(c,b)>=3,file+' '+prefix+' ramp contrast');
+   }
+  }
+ }
+});
+
 test('neutral button and input interaction relief fits each lip independently across all palettes',()=>{
  const cat=referenceCatalog(),bundle=neumorphicBundle(cat);
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
