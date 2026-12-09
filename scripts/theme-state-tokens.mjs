@@ -131,10 +131,10 @@ export function flattenSurface(vars, key) {
   return mixHex(under, color.slice(0, 7), parseInt(color.slice(7), 16) / 255);
 }
 
-export function stateTokens(vars) {
+export function stateTokens(vars, inkSolver = legibleInk) {
   const tokens = new Map();
   for (const [name, foreground, backgrounds, minimum] of LEGIBILITY_ROLES) {
-    tokens.set(name, legibleInk(resolveAlias(vars, foreground),
+    tokens.set(name, inkSolver(resolveAlias(vars, foreground),
       backgrounds.map((key) => flattenSurface(vars, key)), minimum));
   }
   // Active controls retain their semantic hue, but must have readable ink
@@ -173,7 +173,7 @@ export function stateTokens(vars) {
     for(let i=0;i<=12;i++){
       const ramp = Array.from({length:17},(_,j)=>mixHex(start,end,j/16));
       try {
-        const candidate = legibleInk(seed,ramp,4.5);
+        const candidate = inkSolver(seed,ramp,4.5);
         if (ramp.every(c=>contrast(glyph,c)>=Math.min(3,contrast(glyph,base)))) {
           ink=candidate;break;
         }
@@ -187,14 +187,14 @@ export function stateTokens(vars) {
     tokens.set('--cw_'+role+'_start',start);
     tokens.set('--cw_'+role+'_end',end);
     tokens.set('--cw_'+role+'_ink',ink);
-    tokens.set('--cw_'+role+'_hover_border',legibleInk(seed,[hover],3));
+    tokens.set('--cw_'+role+'_hover_border',inkSolver(seed,[hover],3));
   }
   // SourceTree uses transparent index widgets with persistent base-polarity
   // artwork and labels over a delegate-painted selection. Keep one readable
   // ink across states and carry the accent into a quiet container instead.
   const sourceAccent=flattenSurface(vars,'--primary');
   const sourceSeed=resolveAlias(vars,'--text');
-  const sourceInk=legibleInk(sourceSeed,[base],4.5);
+  const sourceInk=inkSolver(sourceSeed,[base],4.5);
   const pole=contrast('#ffffff',base)>contrast('#000000',base)?'#ffffff':'#000000';
   const baseInk=contrast(sourceSeed,base)>=4.5?sourceSeed:pole;
   const glyphs=['#e0def4','#191724'];
@@ -220,9 +220,9 @@ export function stateTokens(vars) {
   tokens.set('--cw_source_hover',sourceHover);
   tokens.set('--cw_source_selected',selected);
   tokens.set('--cw_source_selected_hover',selectedHover);
-  tokens.set('--on_source_row',legibleInk(sourceInk,sourceSurfaces,4.5));
-  tokens.set('--on_source_muted',legibleInk(resolveAlias(vars,'--text_muted'),sourceSurfaces,4.5));
-  tokens.set('--cw_source_outline',legibleInk(sourceAccent,sourceSurfaces,3));
+  tokens.set('--on_source_row',inkSolver(sourceInk,sourceSurfaces,4.5));
+  tokens.set('--on_source_muted',inkSolver(resolveAlias(vars,'--text_muted'),sourceSurfaces,4.5));
+  tokens.set('--cw_source_outline',inkSolver(sourceAccent,sourceSurfaces,3));
   // Meter track seeds often equal their fill seeds. Keep authored pairs
   // when usable; otherwise recess the track into the channel surface and
   // correct only the rendered fill. Never rewrite the palette seeds.
@@ -233,7 +233,7 @@ export function stateTokens(vars) {
       track = mixHex(flattenSurface(vars, '--bg_base'), track, 0.15);
     }
     tokens.set(`--cw_meter_track_${role}`, track);
-    tokens.set(`--cw_meter_fill_${role}`, legibleInk(seed, [track], 3));
+    tokens.set(`--cw_meter_fill_${role}`, inkSolver(seed, [track], 3));
   }
   // OBS 33 InfoChip status classes need palette-specific tinted containers and
   // readable labels. Derive both together; widget QSS cannot do color mixing.
@@ -246,7 +246,7 @@ export function stateTokens(vars) {
     const accent = flattenSurface(vars, seed);
     const background = mixHex(chipSurface, accent, 0.22);
     tokens.set(`--chip_bg_${role}`, background);
-    tokens.set(`--chip_fg_${role}`, legibleInk(accent, [background], 4.5));
+    tokens.set(`--chip_fg_${role}`, inkSolver(accent, [background], 4.5));
   }
   for (const [role, background] of [
     ['primary', '--primary'], ['primary_hover', '--primary_light'],

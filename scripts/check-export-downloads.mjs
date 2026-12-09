@@ -349,12 +349,59 @@ try {
   for(const [key,value] of Object.entries(photoTokens))assert.ok(photoExport.includes(key+': '+value+';'),key+' export/preview parity');
   console.log('PASS local PNG photo import applies gamut-fitted accessible tokens and exports the same values');
 
+  // Exercise the visible palette editor, including undo and a real download.
+  const editorClick = async selector => {
+    const hit=await evaluate(`(() => {
+      const el=document.querySelector(${JSON.stringify(selector)});
+      el.scrollIntoView({block:'center',behavior:'instant'});
+      const rect=el.getBoundingClientRect(),x=Math.round(rect.x+rect.width/2),y=Math.round(rect.y+rect.height/2);
+      return {x,y,hit:el.contains(document.elementFromPoint(x,y))};
+    })()`);
+    assert.ok(hit.hit,'visible palette editor control: '+selector);
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:hit.x,y:hit.y,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:hit.x,y:hit.y,button:'left',clickCount:1});
+  };
+  await editorClick('[data-palette-editor] summary');
+  await until(()=>evaluate('document.querySelector("[data-edit-hex]").value.startsWith("#")'),'palette editor populated');
+  const changeRole=async (role,value)=>evaluate(`(() => {
+    const select=document.querySelector('[data-edit-role]');select.value=${JSON.stringify(role)};
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    const field=document.querySelector('[data-edit-hex]');field.value=${JSON.stringify(value)};
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  })()`);
+  const setHex=async value=>evaluate(`(() => {
+    const field=document.querySelector('[data-edit-hex]');field.value=${JSON.stringify(value)};
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  })()`);
+  await changeRole('--primary',photoTokens['--primary']);
+  await until(()=>evaluate('document.querySelector("[data-edit-hex]").value==='+JSON.stringify(photoTokens['--primary'])),'selected accent role');
+  await setHex('#dd88cc');
+  await editorClick('[data-edit-apply]');
+  await until(()=>evaluate('document.documentElement.style.getPropertyValue("--primary")==="#dd88cc" && !document.querySelector("[data-edit-undo]").disabled'),'applied edited photo palette');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
+  await pointerClick('colorway');
+  const editedName=await until(()=>readdirSync(profile).find(n=>/^com\.myrqyry\.Colorway\.Edited\.[a-f0-9]+\.ovt$/.test(n)),'edited native OVT download');
+  assert.match(readFileSync(join(profile,editedName),'utf8'),/--primary: #dd88cc;/);
+  await editorClick('[data-edit-undo]');
+  await until(()=>evaluate('document.documentElement.style.getPropertyValue("--primary")==='+JSON.stringify(photoTokens['--primary'])),'undo exact photo palette');
+  assert.equal(await evaluate('document.querySelector("[data-edit-undo]").disabled'),true);
+  await editorClick('[data-palette-editor] summary');
+  console.log('PASS visible palette editor photo edit, export and undo');
+
   // The converter cannot build light GTK themes; do not offer an unsupported build.
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-CatppuccinLatte-Blue.ovt"]')+').click()');
   await until(() => evaluate('document.querySelector(".theme-row.active")?.dataset.file === "Colorway-CatppuccinLatte-Blue.ovt"'), 'light theme selection');
   assert.equal(await evaluate('document.querySelector("[data-colorway-download-kind=orchis]").disabled'), true);
   assert.equal(await evaluate('document.querySelector("[data-colorway-download-kind=bibata]").disabled'), false);
   console.log('PASS light palette disables unsupported Orchis export');
+  await editorClick('[data-palette-editor] summary');
+  await until(()=>evaluate('document.querySelector("[data-edit-hex]").value.startsWith("#")'),'catalog role editor populated');
+  await editorClick('[data-edit-repair]');
+  await until(()=>evaluate('document.querySelector("#active-theme-name").textContent.endsWith(" — Custom")'),'repair creates editable copy');
+  await editorClick('[data-edit-reset]');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file==="Colorway-CatppuccinLatte-Blue.ovt"'),'reset restores curated palette');
+  console.log('PASS catalog contrast repair and reset');
+
   console.log('Browser export smoke PASS');
 } finally {
   ws?.close();

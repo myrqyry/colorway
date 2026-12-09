@@ -18,6 +18,7 @@ for variant in Monokai CatppuccinLatte-Teal; do
   node --input-type=module - "$variant" "$cfg" <<'JS'
 import {buildThemePackage,buildCustomThemePackage} from './src/theme-package.js';
 import {adaptColorwayImport} from './src/theme-workbench.js';
+import {editPalette} from './src/palette-editor.js';
 import {referenceCatalog,themeLayers} from './scripts/build-qt-reference-atlas.mjs';
 import {parseOVT} from './src/theme-loader.js';
 import {unzipSync,strFromU8} from 'fflate';
@@ -35,7 +36,8 @@ if(process.env.COLORWAY_NATIVE_CUSTOM==='1'){
   const assets=new Set(JSON.parse(readFileSync('public/theme-assets.json','utf8')));
   const custom=adaptColorwayImport({id:meta._id,name:'Custom native '+variant,
     dark:meta._dark,extendsId:meta._id,tokens:{'--primary':'#9c72c5'}},parent,assets);
-  ({bytes}=await buildCustomThemePackage(custom,fetcher,{chromatic:true,finish}));
+  const edited=process.env.COLORWAY_NATIVE_EDITOR==='1'?editPalette(custom,parent,{'--primary':'#a879d0'},assets):custom;
+  ({bytes}=await buildCustomThemePackage(edited,fetcher,{chromatic:true,finish}));
 }else bytes=await buildThemePackage(file,true,fetcher,{chromatic:true,finish});
 const entries=unzipSync(bytes);
 for(const [path,bytes] of Object.entries(entries)) if(path.startsWith('themes/')){

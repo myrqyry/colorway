@@ -1,6 +1,26 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Palette editor and perceptual contrast (2026-12-08)
+
+Added opt-in Customize palette in visible Appearance panel: six role
+pickers, hex input, Apply color, Repair contrast, Undo, Reset. Related
+background and accent ramps update; native state inks regenerated with
+OKLCH hue-preserving, gamut-fitted lightness search and exact rounded
+contrast checks. Existing legacy solver is default for untouched catalog
+and import paths, avoiding regenerated catalog changes. Editor preserves
+snapshot history; catalog reset restores real original selection. Edited
+copies have distinct IDs and use actual inherited parent; exports consume
+the applied edited snapshot. All 196 curated palettes pass repair core
+and per-surface ink checks plus perceptual material generation; real
+Chromium photo edit/export/undo and curated repair/reset pass at Pages
+subpath and root; isolated native edited combined archives load on dark
+and light parent. Core contrast number is not complete accessibility audit;
+bounded solver can reject unsatisfiable combinations. No per-pixel audit.
+Remaining upgrades: multi-theme packages, broader QSS projection,
+broadcast simulations, shareable palettes and ecosystem integrations.
+
+
 ## Custom material packages and Pages verification (2026-12-08)
 
 GitHub Pages workflow 48215170029 succeeded for 7204e0e. Public URL

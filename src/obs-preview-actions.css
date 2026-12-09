@@ -381,3 +381,37 @@
     min-width: 66px;
   }
 }
+
+/* A compact, opt-in editor in the actual Appearance pane. */
+.colorway-palette-editor {
+  margin-top: 6px;
+  border: 1px solid var(--border_color);
+  border-radius: var(--border_radius_small, 5px);
+  padding: 5px 7px;
+  color: var(--on_panel, var(--text));
+}
+.colorway-palette-editor summary { cursor: pointer; font-weight: 650; }
+.colorway-palette-edit-grid {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 68px minmax(0,1fr);
+  align-items: center;
+  gap: 5px;
+}
+.colorway-palette-edit-color { display: flex; gap: 5px; align-items: center; }
+.colorway-palette-edit-color input[type="color"] {
+  width: 36px; height: 25px; padding: 1px; flex-shrink: 0;
+}
+.colorway-palette-edit-color input, .colorway-palette-edit-buttons button {
+  background: var(--input_bg);
+  color: var(--on_input, var(--text));
+  border: 1px solid var(--input_border);
+  border-radius: var(--border_radius_small, 5px);
+}
+.colorway-palette-edit-color input[type="text"] { min-width: 0; width: 100%; padding: 4px 6px; }
+.colorway-palette-edit-buttons {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px;
+}
+.colorway-palette-edit-buttons button { padding: 4px 6px; cursor: pointer; }
+.colorway-palette-edit-buttons button:disabled { opacity: .55; cursor: default; }
+.colorway-palette-edit-grid small { grid-column: 1 / -1; overflow-wrap: anywhere; }

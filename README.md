@@ -78,6 +78,25 @@ category in the web catalog or a Pokémon style in OBS Appearance. The colors
 are authored for readable OBS surfaces, not extracted character artwork or
 official Pokémon palette data. Every theme supports the Neumorphic base.
 
+## Customize a palette
+
+Open **Customize palette** in the live Appearance panel. Select Background,
+Text, Accent, Warning, Danger or Success, then use the color picker or enter a
+hex color and choose **Apply color**. Background edits shift related surface
+tones together, and accent edits regenerate the accent ramp and state colors.
+**Repair contrast** creates an editable copy with contrast-corrected foregrounds,
+using hue-preserving OKLCH lightness adjustment and sRGB gamut fitting. The
+displayed minimum is for the measured core text/surface pairs, not an audit of
+every widget. **Undo** steps back through applied changes; **Reset** returns to
+the palette that started the edit session. Selecting a different palette starts
+a new session.
+
+Edited palettes are separate native variants, including when you begin with
+a curated theme. The active material finish, chromatic ZIP, raw OVT and other
+palette exports use the edited snapshot. No palette file on disk is changed
+by editing. If a color combination cannot be repaired, the previous valid
+preview remains active and the editor reports the reason.
+
 ## Neumorphic base theme
 
 The live Appearance panel now has a **Finish preview** selector for Standard,

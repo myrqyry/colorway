@@ -177,7 +177,7 @@ export function previewThemeTokens(theme) {
   return { ...(theme.previewTokens || theme.tokens), _name: theme.name, _dark: theme.dark };
 }
 
-export function adaptColorwayImport(theme, parent, assets = new Set()) {
+export function adaptColorwayImport(theme, parent, assets = new Set(), inkSolver = legibleInk) {
   const tokens = {...theme.tokens};
   const composed = new Map(Object.entries({...parent, ...tokens}));
   const put = (key,value) => { tokens[key] = value; composed.set(key,value); };
@@ -187,12 +187,12 @@ export function adaptColorwayImport(theme, parent, assets = new Set()) {
   const base = flattenSurface(composed, '--bg_base');
   const window = flattenSurface(composed, '--bg_window');
   let corrected;
-  try { corrected = legibleInk(ink, [base,window], 4.5); }
-  catch { corrected = legibleInk(ink, [base], 4.5); }
+  try { corrected = inkSolver(ink, [base,window], 4.5); }
+  catch { corrected = inkSolver(ink, [base], 4.5); }
   if (corrected !== ink) put('--text', corrected);
-  put('--palette_windowText', legibleInk(corrected,[window],4.5));
-  put('--button_hover_text', legibleInk(corrected,[flattenSurface(composed,'--button_bg_hover')],4.5));
-  Object.assign(tokens, derivePortableStates(Object.fromEntries(composed), assets));
+  put('--palette_windowText', inkSolver(corrected,[window],4.5));
+  put('--button_hover_text', inkSolver(corrected,[flattenSurface(composed,'--button_bg_hover')],4.5));
+  Object.assign(tokens, derivePortableStates(Object.fromEntries(composed), assets, inkSolver));
   return {...theme, tokens, previewTokens: {...parent, ...tokens}};
 }
 
@@ -222,9 +222,9 @@ function derive(L, C, h, dL, dC) {
 // Runtime variants cannot mint SVG files on the user's disk. Reuse an exact
 // packaged semantic glyph where available; otherwise use the already-packaged
 // contrasting glyph of the same meaning (the border still carries state ink).
-export function derivePortableStates(tokens, assets = new Set()) {
+export function derivePortableStates(tokens, assets = new Set(), inkSolver = legibleInk) {
   const vars = new Map(Object.entries(tokens));
-  const derived = stateTokens(vars);
+  const derived = stateTokens(vars,inkSolver);
   for (const [role, glyph] of [['muted','volume_mute'], ['monitor','headphone'], ['warning','warning']]) {
     const key = '--cw_mixer_' + role;
     const path = derived.get(key).slice('url(theme:'.length, -1);

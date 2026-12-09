@@ -1,8 +1,9 @@
 import {siteAsset} from './site-assets.js';
 import './obs-preview-actions.css';
-import { applyTheme, loadTheme, loadColorwayParent, materialPreviewState } from './theme-loader.js';
+import { applyTheme, loadTheme, loadColorwayParent, materialPreviewState, parseOVT } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import {EDITABLE_ROLES,readPaletteRoles,editPalette,paletteContrast,createPaletteHistory} from './palette-editor.js';
 import { fromPhotoFile } from './photo-palette.js';
 import { downloadThemePackage, downloadCustomThemePackage, supportsCustomPackage } from './theme-package.js';
 import {
@@ -535,6 +536,131 @@ function ensureActions(root) {
   syncBrand(root);
 }
 
+// Editing is deliberately a separate, reversible authoring session. A
+// catalog selection or another import invalidates it instead of leaking edits.
+let paletteSession=null;
+let paletteEditBusy=false;
+const paletteSource=()=>externalThemeIsActive()?appliedExternalTheme?.theme:activeThemeFile();
+function ensurePaletteEditor(root){
+  const card=root.querySelector('.obs-sim-appearance-card');
+  if(!card||card.querySelector('[data-palette-editor]'))return;
+  const editor=document.createElement('details');
+  editor.className='colorway-palette-editor';
+  editor.dataset.paletteEditor='true';
+  editor.innerHTML=`
+    <summary>Customize palette</summary>
+    <div class="colorway-palette-edit-grid">
+      <label for="cw-edit-role">Color role</label>
+      <select id="cw-edit-role" class="obs-sim-select" data-edit-role></select>
+      <label for="cw-edit-hex">Color</label>
+      <div class="colorway-palette-edit-color">
+        <input type="color" data-edit-color aria-label="Choose role color">
+        <input id="cw-edit-hex" type="text" data-edit-hex maxlength="7" spellcheck="false" aria-label="Hex color">
+      </div>
+      <div class="colorway-palette-edit-buttons">
+        <button type="button" data-edit-apply>Apply color</button>
+        <button type="button" data-edit-repair>Repair contrast</button>
+        <button type="button" data-edit-undo>Undo</button>
+        <button type="button" data-edit-reset>Reset</button>
+      </div>
+      <small data-edit-note role="status" aria-live="polite"></small>
+    </div>`;
+  editor.querySelector('[data-edit-role]').replaceChildren(...EDITABLE_ROLES.map(([key,label])=>new Option(label,key)));
+  card.append(editor);
+  editor.addEventListener('toggle',()=>{if(editor.open)refreshPaletteEditor(root);});
+  editor.querySelector('[data-edit-role]').addEventListener('change',()=>refreshPaletteEditor(root));
+  editor.querySelector('[data-edit-color]').addEventListener('input',event=>{
+    editor.querySelector('[data-edit-hex]').value=event.target.value;
+  });
+  editor.querySelector('[data-edit-hex]').addEventListener('input',event=>{
+    if(/^#[0-9a-f]{6}$/i.test(event.target.value))editor.querySelector('[data-edit-color]').value=event.target.value;
+  });
+  for(const action of ['apply','repair','undo','reset'])
+    editor.querySelector('[data-edit-'+action+']').addEventListener('click',()=>performPaletteEdit(root,action));
+}
+async function refreshPaletteEditor(root){
+  const editor=root.querySelector('[data-palette-editor]');
+  if(!editor?.open)return;
+  const source=paletteSource();
+  if(paletteSession&&paletteSession.source!==source)paletteSession=null;
+  const note=editor.querySelector('[data-edit-note]');
+  const supported=typeof source==='string'||supportsCustomPackage(source);
+  editor.querySelectorAll('input, select, button').forEach(el=>el.disabled=!supported||paletteEditBusy);
+  for(const action of ['undo','reset'])
+    editor.querySelector('[data-edit-'+action+']').disabled=paletteEditBusy||!paletteSession?.history.canUndo;
+  if(!supported){note.textContent='Select a Colorway palette to customize.';return;}
+  try{
+    const tokens=typeof source==='string'?await loadTheme(source):source.previewTokens;
+    if(paletteSource()!==source||!editor.open)return;
+    const roles=readPaletteRoles(tokens);
+    const color=roles[editor.querySelector('[data-edit-role]').value];
+    editor.querySelector('[data-edit-color]').value=color;
+    editor.querySelector('[data-edit-hex]').value=color;
+    note.textContent='Minimum core text contrast: '+paletteContrast(tokens).toFixed(2)+':1 · edits affect downloads.';
+  }catch(error){note.textContent=error.message;}
+}
+async function performPaletteEdit(root,action){
+  const editor=root.querySelector('[data-palette-editor]');
+  if(!editor||paletteEditBusy)return;
+  const note=editor.querySelector('[data-edit-note]');
+  const source=paletteSource();
+  const patch=action==='apply'?{[editor.querySelector('[data-edit-role]').value]:editor.querySelector('[data-edit-hex]').value.trim()}: {};
+  if(paletteSession?.source!==source)paletteSession=null;
+  paletteEditBusy=true;
+  editor.querySelectorAll('input,select,button').forEach(el=>el.disabled=true);
+  let errorMessage='';
+  try{
+    if(!paletteSession){
+      if(action==='undo'||action==='reset')return;
+      let baseline,parent,catalogFile=null,kind;
+      if(typeof source==='string'){
+        const response=await fetch(siteAsset('themes/'+encodeURIComponent(source)));
+        if(!response.ok)throw Error('Could not load selected palette');
+        const meta=parseOVT(await response.text()).meta;
+        parent=await loadTheme(source);
+        catalogFile=source;
+        kind='generated';
+        baseline={id:meta._id,name:meta._name,dark:meta._dark,extendsId:meta._id,tokens:{},previewTokens:parent};
+      }else{
+        if(!supportsCustomPackage(source))throw Error('Select a resolved Colorway palette');
+        baseline=source;kind=appliedExternalTheme.kind;
+        parent=await loadColorwayParent(source.extendsId);
+      }
+      const response=await fetch(siteAsset('theme-assets.json'));
+      if(!response.ok)throw Error('Could not load palette assets');
+      const assets=new Set(await response.json());
+      if(paletteSource()!==source)return;
+      paletteSession={source,catalogFile,kind,parent,assets,history:createPaletteHistory(baseline),
+        id:'com.myrqyry.Colorway.Edited.'+crypto.randomUUID().replaceAll('-','')};
+    }
+    const session=paletteSession;
+    let next;
+    if(action==='undo'||action==='reset'){
+      next=action==='undo'?session.history.undo():session.history.reset();
+      if(!session.history.canUndo&&session.catalogFile){
+        const file=session.catalogFile;
+        paletteSession=null;
+        Array.from(document.querySelectorAll('#theme-list .theme-row')).find(row=>row.dataset.file===file)?.click();
+        return;
+      }
+    }else{
+      const current=session.history.current;
+      const edited=editPalette(current,session.parent,patch,session.assets);
+      next={...edited,id:session.id,name:session.catalogFile?session.history.current.name.replace(/ — Custom$/,'')+' — Custom':current.name};
+      session.history.push(next);
+    }
+    if(paletteSource()!==source)return;
+    session.source=next;
+    applyExternalTheme(next,session.kind);
+    syncBrand(root);
+  }catch(error){errorMessage=error.message;}
+  finally{
+    paletteEditBusy=false;
+    await refreshPaletteEditor(root);
+    if(errorMessage&&paletteSource()===source)note.textContent='Edit not applied: '+errorMessage;
+  }
+}
+
 function wireRoot(root) {
   if (root.dataset.colorwayProductWired === 'true') return;
   root.dataset.colorwayProductWired = 'true';
@@ -542,6 +668,9 @@ function wireRoot(root) {
   ensureBrand(root);
   ensureActions(root);
   wireWorkbenchSnapshots();
+  ensurePaletteEditor(root);
+  const panel=root.querySelector('[data-settings-panel]');
+  if(panel)new MutationObserver(()=>ensurePaletteEditor(root)).observe(panel,{childList:true});
 
   const dialog = root.querySelector('.obs-sim-dialog');
   if (dialog) {
@@ -555,7 +684,7 @@ function wireRoot(root) {
 
   const themeName = document.querySelector('#active-theme-name');
   if (themeName) {
-    new MutationObserver(() => syncBrand(root))
+    new MutationObserver(() => {syncBrand(root);refreshPaletteEditor(root);})
       .observe(themeName, { childList: true, subtree: true, characterData: true });
   }
 
