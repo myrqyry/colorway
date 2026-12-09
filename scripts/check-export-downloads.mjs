@@ -111,7 +111,7 @@ try {
     return !!menu && !menu.hidden && getComputedStyle(menu).display !== 'none';
   })()`);
   assert.ok(realMenu, 'visible product Download menu did not open');
-  for (const kind of ['opencode-tui','opencode-desktop','chatterino','orchis','bibata']) {
+  for (const kind of ['opencode-tui','opencode-desktop','chatterino','browser-source','orchis','bibata']) {
     assert.ok(await evaluate('!!document.querySelector('+JSON.stringify('[data-colorway-download-kind="'+kind+'"]')+')'), 'missing visible Download option: '+kind);
   }
   await clickExportToggle();
@@ -141,13 +141,18 @@ try {
     ['opencode-tui', 'colorway-rose-pine-moon-love-opencode-tui.json'],
     ['opencode-desktop','colorway-rose-pine-moon-love-opencode-desktop.json'],
     ['chatterino','colorway-rose-pine-moon-love.json'],
+    ['browser-source','colorway-rose-pine-moon-love-browser-source.css'],
     ['orchis','colorway-rose-pine-moon-love-orchis-build-kit.zip'],
     ['bibata','colorway-rose-pine-moon-love-bibata-build-kit.zip'],
   ]) {
     await pointerClick(kind);
     const path = join(profile, filename);
     await until(() => existsSync(path) && readFileSync(path).length > 64, filename + ' download');
-    if (filename.endsWith('.json')) {
+    if (filename.endsWith('.css')) {
+      const css = readFileSync(path, 'utf8');
+      assert.match(css, /--cw-overlay-accent: #eb6f92;/);
+      assert.match(css, /--cw-overlay-bg: #232136;/);
+    } else if (filename.endsWith('.json')) {
       const json = JSON.parse(readFileSync(path, 'utf8'));
       if (kind === 'chatterino') {
         assert.equal(json.metadata.iconTheme, 'light');
@@ -194,6 +199,10 @@ try {
   const importedFile = join(profile, 'colorway-imported-sandbox-opencode-tui.json');
   await until(() => existsSync(importedFile), 'imported Colorway TUI export');
   assert.equal(JSON.parse(readFileSync(importedFile, 'utf8')).defs.primary, '#eb6f92');
+  await pointerClick('browser-source');
+  const importedCss = join(profile, 'colorway-imported-sandbox-browser-source.css');
+  await until(() => existsSync(importedCss), 'imported Browser Source CSS export');
+  assert.match(readFileSync(importedCss, 'utf8'), /--cw-overlay-accent: #eb6f92;/);
   console.log('PASS visible Settings import exports its applied palette');
 
   // Sparse, edited OVTs must be composed against the actual parent and

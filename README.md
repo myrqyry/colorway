@@ -41,6 +41,18 @@ The native OBS Chatterino7 dock also offers **Follow OBS theme**, which uses the
 active OBS Qt palette, including Colorway and non-Colorway themes. Native JSON
 exports reproduce palette colors, not OBS-specific QSS shapes or materials.
 
+## Broadcast overlay colors
+
+Choose **Export → Browser Source palette .css** to download the active
+catalog or applied custom palette as standalone CSS variables, such as
+`--cw-overlay-bg`, `--cw-overlay-surface`, `--cw-overlay-accent`,
+`--cw-overlay-text` and `--cw-overlay-on-accent`. Import the stylesheet into
+your own HTML overlays or paste its contents into an OBS Browser Source's
+Custom CSS field. Use the variables in the overlay's own styles (for example,
+`color: var(--cw-overlay-text)`). The export does not set a page background,
+preserving overlay transparency, and does not automatically restyle arbitrary
+third-party widgets.
+
 ## Pokémon collection
 
 Twenty-one original character-inspired Colorway palettes, including all eight Eeveelutions,

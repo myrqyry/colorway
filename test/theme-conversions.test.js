@@ -6,7 +6,7 @@ import { THEMES } from '../src/theme-catalog.js';
 import { parseOVT } from '../src/theme-loader.js';
 import {
   resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme,
-  createNativeBuildKit, exportSlug,
+  createNativeBuildKit, exportSlug, toBrowserSourceCSS,
 } from '../src/theme-conversions.js';
 const tokens = {
   _name: 'Rose Pine Moon — Love', _dark: true,
@@ -147,4 +147,23 @@ test('every catalog palette exports valid Qt color strings for Chatterino', () =
     checkColors(result.colors);
     assert.equal(result.metadata.iconTheme, variant.meta._dark ? 'light' : 'dark', file);
   }
+});
+
+test('browser source CSS carries only resolved semantic colors and leaves overlays transparent', () => {
+  const css = toBrowserSourceCSS(resolveExportPalette(tokens));
+  assert.match(css, /:root\s*\{/);
+  assert.match(css, /--cw-overlay-bg: #232136;/);
+  assert.match(css, /--cw-overlay-surface: #2a273f;/);
+  assert.match(css, /--cw-overlay-accent: #eb6f92;/);
+  assert.match(css, /--cw-overlay-text: #e0def4;/);
+  assert.match(css, /--cw-overlay-warning: #f6c177;/);
+  assert.match(css, /--cw-overlay-danger: #eb6f92;/);
+  assert.doesNotMatch(css, /(?:body|html)\s*\{|url\(|var\(/);
+});
+
+test('browser source CSS supports light palettes and rejects unsafe direct snapshots', () => {
+  const light = resolveExportPalette({...tokens, _dark: false, '--bg_window': '#ffffff', '--text': '#171717'});
+  assert.match(toBrowserSourceCSS(light), /--cw-overlay-bg: #ffffff;/);
+  assert.match(toBrowserSourceCSS(light), /--cw-overlay-text: #171717;/);
+  assert.throws(() => toBrowserSourceCSS({...light, palette: {...light.palette, primary: '#fff; } body { color:red'}}), /Invalid overlay color/);
 });

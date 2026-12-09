@@ -1,7 +1,7 @@
 import './obs-preview-actions.css';
 import { applyTheme, loadTheme, loadColorwayParent } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
-import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import { fromPhotoFile } from './photo-palette.js';
 import { downloadThemePackage } from './theme-package.js';
 import {
@@ -112,6 +112,10 @@ async function downloadConvertedTheme(kind) {
   const { source, sourceOVT, file } = await resolvedAppliedPalette();
   const palette = resolveExportPalette(source);
   const slug = exportSlug(palette.name);
+  if (kind === 'browser-source') {
+    downloadThemeText(toBrowserSourceCSS(palette), `colorway-${slug}-browser-source.css`);
+    return;
+  }
   if (kind === 'chatterino') {
     downloadThemeText(JSON.stringify(toChatterinoTheme(palette), null, 2) + '\n', `colorway-${slug}.json`);
     return;
@@ -221,7 +225,7 @@ async function triggerDownload(root, kind) {
   buttons.forEach((button) => { button.disabled = true; });
   status.textContent = kind === 'package' ? 'Preparing ZIP…' : '';
   try {
-    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'orchis', 'bibata'].includes(kind)) {
+    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'orchis', 'bibata'].includes(kind)) {
       await downloadConvertedTheme(kind);
     } else {
       await downloadCurrent(kind);
@@ -459,6 +463,11 @@ function ensureActions(root) {
           <div class="colorway-download-menu-label" role="presentation">Chatterino</div>
           <button type="button" role="menuitem" data-colorway-download-kind="chatterino">
             <span><strong>Chatterino / Chatterino7 .json</strong><small>Native chat theme</small></span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <div class="colorway-download-menu-label" role="presentation">Broadcast overlays</div>
+          <button type="button" role="menuitem" data-colorway-download-kind="browser-source">
+            <span><strong>Browser Source palette .css</strong><small>Shared colors for chat, alerts and overlays</small></span>
             <span aria-hidden="true">↓</span>
           </button>
           <div class="colorway-download-menu-label" role="presentation">Linux · local build required</div>

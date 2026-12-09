@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Broadcast overlay palette export (2026-12-08)
+
+Competitive teardown supplied against older Colorway scripts; interpreted as
+improvement input for existing Colorway, not a replacement or rebrand.
+Added standalone Browser Source CSS export with resolved semantic colors
+for catalog and applied custom palettes in the real Appearance Export menu.
+No forced body styles, assets, remote dependencies, or automatic integration
+with third-party overlays. RED missing conversion export; GREEN 11/11
+conversion tests, full suite 963 pass / 1 existing network skip, Vite build
+and real Chromium visible pointer downloads for catalog and imported CSS
+pass (along with existing exports). No changes to native themes or installs.
+
+Candidate follow-up from the teardown: palette-matched standalone OBS
+icons (Aftermarket live tint already exists), perceptual native material
+and contrast fitting using existing color module, scoped QSS preview
+projection for imported/material themes, selected multi-theme packaging,
+editable photo roles and shared overlay consumers. Preserve curated OVT
+provenance, standalone Colorway base, opt-in companion behavior, and
+native verification. These are proposed work, not completed or approved
+scope; no exact Qt/browser parity or APCA conformance claim.
+
+
 ## Neumorphic palette installation (2026-12-06)
 
 The shared Soft Touch material base was already identical across the 176 existing installed variants; twenty newly added palettes had no Neumorphic counterpart. Generated and installed only missing files, then repeated the check: all 196 OVTs plus base match exactly, no overwrites. Added explicit `--add-missing` mode with whole-family conflict preflight and exclusive creation. RED CLI missing; GREEN 13/13 material tests including catalog-wide contrast, idempotence and conflict preservation. Isolated native OBS Venusaur resolved shared Soft Touch marker, 193 icon references, screenshot and clean exit. Full visual review of all palettes not performed. Ordinary active theme not changed.

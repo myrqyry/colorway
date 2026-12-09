@@ -87,6 +87,26 @@ export function resolveExportPalette(tokens) {
   return { format: 'colorway-palette/v1', name, dark: tokens._dark !== false && tokens.dark !== false, palette };
 }
 
+// Standalone CSS tokens for browser sources. No body styles, imports or
+// remote assets: an overlay stays transparent unless its author styles it.
+export function toBrowserSourceCSS(snapshot) {
+  const roles = {
+    bg: 'bg_window', surface: 'bg_dock', base: 'bg_base', preview: 'bg_preview',
+    hover: 'bg_hover', accent: 'primary', text: 'text', muted: 'text_muted',
+    border: 'border_color', warning: 'warning', danger: 'danger', success: 'success',
+  };
+  const colors = Object.entries(roles).map(([name, role]) => {
+    const color = snapshot?.palette?.[role];
+    if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color))
+      throw new Error('Invalid overlay color: ' + role);
+    return '  --cw-overlay-' + name + ': ' + color.toLowerCase() + ';';
+  });
+  const accent = snapshot.palette.primary;
+  const ink = contrast('#000000', accent) >= contrast('#ffffff', accent) ? '#000000' : '#ffffff';
+  colors.push('  --cw-overlay-on-accent: ' + ink + ';');
+  return ['/* Colorway browser source palette */', ':root {', ...colors, '}', ''].join('\n');
+}
+
 export function toOpenCodeTui(snapshot) {
   const p = snapshot.palette;
   const defs = {
