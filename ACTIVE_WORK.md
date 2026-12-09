@@ -1,6 +1,27 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Focus precedence in the existing shared controls (2026-12-08)
+
+Real Qt reproduction: a focused Berry Nebula QLineEdit under the pointer
+painted hover #40103c instead of focus #4f1446. The shared base now
+excludes focused controls from the single-line input hover rules, and
+the later combo/date hover rules also exclude focus. Focus color and
+border remain stable while the mouse is over the field. Browser input
+hover selectors and the bounded QSS projection use the matching
+:hover:not(:focus) condition; compiler regression asserts both retained
+hover declarations and focus ink. All 15 existing Qt palette input
+probes now check simultaneous focus and hover fill/border. Real Chromium
+transition dropdown test verifies hover and focus on Berry Nebula;
+the existing export smoke also passes. Four native OBS calibration
+captures refreshed because the shared base changed. Full suite:
+998 passed, zero failures, one existing network skip. Production build
+passed. No active OBS installation modified. Scope: standard single-line
+inputs and browser preview; native material input hover/focus already
+uses mutually exclusive selectors; multiline/read-only treatments
+unchanged.
+
+
 ## Input and hover surface polish (2026-12-08)
 
 Audit of all 196 variants plus base found 15 palettes with identical

@@ -157,7 +157,7 @@ test('native properties dropdown and focus outlines consume corrected roles', ()
   assert.match(qss,/idian--Row QComboBox QAbstractItemView::item:selected\s*\{[^}]*color: var\(--on_list_selected\)/);
   assert.match(qss,/QDoubleSpinBox:focus, QLineEdit:focus\s*\{[^}]*border: 2px solid var\(--cw_input_focus_border\)/);
   assert.match(qss,/QTableView:focus\s*\{[^}]*border: 2px solid var\(--cw_view_focus_border\)/);
-  assert.match(qss,/QDoubleSpinBox:hover, QLineEdit:hover\s*\{[^}]*border-color: var\(--cw_input_hover_border\)/);
+  assert.match(qss,/QDoubleSpinBox:hover:!focus, QLineEdit:hover:!focus\s*\{[^}]*border-color: var\(--cw_input_hover_border\)/);
 });
 
 test('active control labels and state borders are readable over sampled semantic gradients and hover surfaces', () => {

@@ -16,11 +16,11 @@
 :where(:root[data-colorway-catalog]) .demo-input:focus { border: 2px solid var(--cw_input_focus_border); background-color: var(--input_bg_focus); color: var(--on_input_focus); }
 :where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-number:focus { border: 2px solid var(--cw_input_focus_border); background-color: var(--input_bg_focus); color: var(--on_input_focus); }
 :where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-input:focus { border: 2px solid var(--cw_input_focus_border); background-color: var(--input_bg_focus); color: var(--on_input_focus); }
-:where(:root[data-colorway-catalog]) .demo-select:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
-:where(:root[data-colorway-catalog]) .obs-sim-select:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
-:where(:root[data-colorway-catalog]) .demo-input:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
-:where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-number:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
-:where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-input:hover { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
+:where(:root[data-colorway-catalog]) .demo-select:hover:not(:focus) { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
+:where(:root[data-colorway-catalog]) .obs-sim-select:hover:not(:focus) { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
+:where(:root[data-colorway-catalog]) .demo-input:hover:not(:focus) { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
+:where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-number:hover:not(:focus) { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
+:where(:root[data-colorway-catalog]) .obs-sim-window input.obs-sim-input:hover:not(:focus) { background: var(--input_bg_hover); border-color: var(--cw_input_hover_border); color: var(--on_input_hover); }
 :where(:root[data-colorway-catalog]) .demo-slider::-webkit-slider-thumb { background: var(--text_bright); border-radius: var(--slider_handle_radius); }
 :where(:root[data-colorway-catalog]) .demo-slider::-moz-range-thumb { background: var(--text_bright); border-radius: var(--slider_handle_radius); }
 :where(:root[data-colorway-catalog]) .demo-slider:hover::-webkit-slider-thumb { background: var(--primary_hover); }
@@ -57,8 +57,8 @@
 :where(:root[data-colorway-catalog]) .demo-progress { border: 1px solid var(--border_base); border-radius: var(--shape_full); background: var(--bg_base); color: var(--text_base); }
 :where(:root[data-colorway-catalog]) .demo-progress-fill { background: var(--primary); border-radius: var(--shape_full); }
 :where(:root[data-colorway-catalog]) .demo-list-item.selected { background-color: var(--primary); border-color: var(--primary_light); color: var(--on_primary); }
-:where(:root[data-colorway-catalog]) .demo-select:hover { background-color: var(--input_bg_hover); border-color: var(--cw_input_hover_border); }
-:where(:root[data-colorway-catalog]) .obs-sim-select:hover { background-color: var(--input_bg_hover); border-color: var(--cw_input_hover_border); }
+:where(:root[data-colorway-catalog]) .demo-select:hover:not(:focus) { background-color: var(--input_bg_hover); border-color: var(--cw_input_hover_border); }
+:where(:root[data-colorway-catalog]) .obs-sim-select:hover:not(:focus) { background-color: var(--input_bg_hover); border-color: var(--cw_input_hover_border); }
 :where(:root[data-colorway-catalog]) .demo-select:focus { background-color: var(--input_bg_focus); border-color: var(--cw_input_focus_border); }
 :where(:root[data-colorway-catalog]) .obs-sim-select:focus { background-color: var(--input_bg_focus); border-color: var(--cw_input_focus_border); }
 :where(:root[data-colorway-catalog]) .demo-check input, :where(:root[data-colorway-catalog]) .demo-radio input { background-repeat: no-repeat; background-position: center; background-size: contain; }

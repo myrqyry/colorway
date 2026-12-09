@@ -107,6 +107,29 @@ try {
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
+
+  // A focused select must keep its focus appearance even under the pointer.
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-BerryNebula.ovt"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file==="Colorway-BerryNebula.ovt"'),'focus test palette');
+  const transitionExpr='document.querySelector('+JSON.stringify('[aria-label="Transition"]')+')';
+  await evaluate(transitionExpr+'.scrollIntoView({block:"center",behavior:"instant"})');
+  const targetField=await evaluate('(() => {const el='+transitionExpr+'; const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; return {x,y,visible:document.elementFromPoint(x,y)===el};})()');
+  assert.equal(targetField.visible,true,'transition field pointer target');
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:targetField.x,y:targetField.y});
+  const fieldState=()=>evaluate('(() => {const el='+transitionExpr+'; const s=getComputedStyle(el); return {hover:el.matches(":hover"),focus:el===document.activeElement,bg:s.backgroundColor,ink:s.color};})()');
+  await until(async()=>(await fieldState()).bg==='rgb(64, 16, 60)','hover fill');
+  assert.equal((await fieldState()).hover,true);
+  await evaluate(transitionExpr+'.focus()');
+  await until(async()=>(await fieldState()).bg==='rgb(79, 20, 70)','focused hover fill');
+  const focused=await fieldState();
+  assert.equal(focused.hover,true);
+  assert.equal(focused.focus,true);
+  await evaluate(transitionExpr+'.blur()');
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore palette after focus');
+  console.log('PASS focused browser input keeps focus surface under pointer');
+
   // The real Colorway product surface hides workbench tabs. Require a
   // pointer-reachable route through the visible Download ZIP split menu.
   const visibleToggle = await evaluate(`(() => {

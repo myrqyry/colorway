@@ -10,9 +10,9 @@ const map = (qt, web) => mapping.set(qt, web);
 const field = ['.demo-input', '.obs-sim-window input.obs-sim-number', '.obs-sim-window input.obs-sim-input'];
 const combo = ['.demo-select', '.obs-sim-select'];
 const button = '.demo-button:not(.primary):not(.recording)';
-for (const state of ['', ':focus', ':hover']) {
-  map('QLineEdit' + state, field.map(s => s + state));
-  map('QComboBox' + state, combo.map(s => s + state));
+for (const [qt, css] of [['',''], [':focus',':focus'], [':hover:!focus',':hover:not(:focus)']]) {
+  map('QLineEdit' + qt, field.map(s => s + css));
+  map('QComboBox' + qt, combo.map(s => s + css));
 }
 for (const [qt, css] of [['',''],[':focus',':focus-visible'],[':hover',':hover'],[':pressed',':active'],[':disabled',':disabled']])
   map('QPushButton' + qt, [button + css]);

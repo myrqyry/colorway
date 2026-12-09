@@ -647,9 +647,9 @@
   outline: 0;
 }
 
-.obs-sim-select:hover,
-.obs-sim-input:hover,
-.obs-sim-number:hover {
+.obs-sim-select:hover:not(:focus),
+.obs-sim-input:hover:not(:focus),
+.obs-sim-number:hover:not(:focus) {
   border-color: var(--cw_input_hover_border, var(--input_border_hover, var(--primary)));
   background: var(--input_bg_hover, var(--input_bg));
 }
@@ -673,7 +673,7 @@
   background: var(--input_bg_focus, var(--input_bg));
   color: var(--on_input_focus, var(--on_input));
 }
-.obs-sim-select:hover {
+.obs-sim-select:hover:not(:focus) {
   border-color: var(--cw_input_hover_border, var(--input_border_hover, var(--primary)));
   background: var(--input_bg_hover, var(--input_bg));
   color: var(--on_input_hover, var(--on_input));

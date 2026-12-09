@@ -2504,7 +2504,7 @@ QPlainTextEdit:focus, QTextEdit:focus {
     color: var(--on_input_focus);
 }
 
- QComboBox:hover, QDateTimeEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover, QLineEdit:hover {
+ QComboBox:hover:!focus, QDateTimeEdit:hover:!focus, QSpinBox:hover:!focus, QDoubleSpinBox:hover:!focus, QLineEdit:hover:!focus {
      background: var(--input_bg_hover);
      border-color: var(--cw_input_hover_border);
      color: var(--on_input_hover);
@@ -3892,9 +3892,9 @@ QComboBox QAbstractItemView::item:hover {
     color: var(--on_primary_hover);
 }
 
-QComboBox:hover,
-QDateTimeEdit:hover,
-QDateTimeEdit:selected {
+QComboBox:hover:!focus,
+QDateTimeEdit:hover:!focus,
+QDateTimeEdit:selected:!focus {
     background-color: var(--input_bg_hover);
     border-color: var(--cw_input_hover_border);
 }

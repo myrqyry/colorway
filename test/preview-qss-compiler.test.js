@@ -19,6 +19,11 @@ test('mapped browser controls derive their state declarations from actual QSS', 
   assert.equal(declarations(css, '.demo-check input:checked')['background-image'], 'var(--checkbox_check_icon)');
   assert.equal(declarations(css, '.demo-radio input:checked').border, '3px solid var(--bg_base)');
   assert.equal(declarations(css, '.demo-input:focus').color, 'var(--on_input_focus)');
+  for(const selector of ['.demo-input','.demo-select','.obs-sim-select','.obs-sim-window input.obs-sim-input']){
+    assert.equal(declarations(css,selector+':hover:not(:focus)').color,'var(--on_input_hover)');
+    assert.equal(declarations(css,selector+':focus').color,'var(--on_input_focus)');
+    assert.deepEqual(declarations(css,selector+':hover'),{});
+  }
   assert.equal(declarations(css, '.demo-list-item.selected').background, 'var(--primary)');
   assert.equal(declarations(css, '.demo-tab.active').background, 'var(--surface1)');
   assert.equal(declarations(css, '.demo-progress-fill').background, 'var(--primary)');
