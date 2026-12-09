@@ -28,8 +28,9 @@ map('QListWidget::item:selected', ['.demo-list-item.selected']);
 map('QListWidget::item:hover:!selected', ['.demo-list-item:not(.selected):hover']);
 map('QTabBar::tab', ['.demo-tab']);
 map('QTabBar::tab:selected', ['.demo-tab.active']);
-map('QTabBar::tab:hover:!selected', ['.demo-tab:not(.active):hover']);
+map('QTabBar::tab:hover:!selected:!pressed', ['.demo-tab:not(.active):hover:not(:active)']);
 map('QTabBar::tab:pressed', ['.demo-tab:active']);
+map('QTabBar::tab:selected:pressed', ['.demo-tab.active:active']);
 map('QProgressBar', ['.demo-progress']);
 map('QProgressBar::chunk', ['.demo-progress-fill']);
 for (const state of ['', ':hover', ':pressed', ':disabled']) {

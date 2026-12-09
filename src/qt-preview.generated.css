@@ -52,8 +52,9 @@
 :where(:root[data-colorway-catalog]) .demo-list-item:not(.selected):hover { background: var(--list_item_bg_hover); color: var(--on_list_hover); }
 :where(:root[data-colorway-catalog]) .demo-tab { background: var(--bg_base); color: var(--on_base_muted); }
 :where(:root[data-colorway-catalog]) .demo-tab.active { background: var(--surface1); color: var(--on_panel_accent); border-bottom: 2px solid var(--primary); }
-:where(:root[data-colorway-catalog]) .demo-tab:not(.active):hover { background: var(--surface2); color: var(--on_nav_hover); border-bottom: 2px solid var(--border_base); }
-:where(:root[data-colorway-catalog]) .demo-tab:active { background: var(--tab_bg_down); }
+:where(:root[data-colorway-catalog]) .demo-tab:not(.active):hover:not(:active) { background: var(--surface2); color: var(--on_nav_hover); border-bottom: 2px solid var(--border_base); }
+:where(:root[data-colorway-catalog]) .demo-tab:active { background: var(--tab_bg_down); color: var(--on_primary); }
+:where(:root[data-colorway-catalog]) .demo-tab.active:active { background: var(--tab_bg_down); color: var(--on_primary); }
 :where(:root[data-colorway-catalog]) .demo-progress { border: 1px solid var(--border_base); border-radius: var(--shape_full); background: var(--bg_base); color: var(--text_base); }
 :where(:root[data-colorway-catalog]) .demo-progress-fill { background: var(--primary); border-radius: var(--shape_full); }
 :where(:root[data-colorway-catalog]) .demo-list-item.selected { background-color: var(--primary); border-color: var(--primary_light); color: var(--on_primary); }

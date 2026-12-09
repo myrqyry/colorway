@@ -106,6 +106,22 @@ for (const file of ['Colorway-RosePineMoon-Gold.ovt', 'Colorway-AdaptaEvergreen.
   });
 }
 
+for (const name of ['Nord','Monokai','CatppuccinLatte-Blue']) {
+  test(`Qt pressed tab labels remain readable: ${name}`, {skip:!available},()=>{
+    const variant=readFileSync(new URL('themes/Colorway-'+name+'.ovt',root),'utf8');
+    const result=probe(base,variant,['pressed-tab-ink']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+
+for (const name of ['Nord','Monokai','CatppuccinLatte-Blue']) {
+  test(`Qt checked buttons retain their pressed treatment: ${name}`, {skip:!available},()=>{
+    const variant=readFileSync(new URL('themes/Colorway-'+name+'.ovt',root),'utf8');
+    const result=probe(base,variant,['pressed-button-feedback']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+
 for (const name of ['BerryNebula','Cyclope6','Hydrangea11','KickDark','InkCrimson','NOPAL12',
   'PumpkinBrew','PastelPixels','SailorMoonBackground','Seafoam','SLSO8Pixels','Soapy10',
   'TwitchDark','YouTubeDark','matchalk']) {

@@ -2376,7 +2376,8 @@ AlignmentSelector::indicator:checked:disabled {
      color: var(--on_primary_hover);
  }
 
- QPushButton:pressed {
+ QPushButton:pressed,
+ QPushButton:checked:pressed {
      background: var(--primary);
      border-color: var(--primary);
      color: var(--on_primary);
@@ -3092,19 +3093,21 @@ QTabBar::tab:bottom:selected {
     border-top: 2px solid var(--primary);
 }
 
-QTabBar::tab:hover:!selected {
+QTabBar::tab:hover:!selected:!pressed {
     background: var(--surface2);
     color: var(--on_nav_hover);
     border-bottom: 2px solid var(--border_base);
 }
 
-QTabBar::tab:bottom:hover:!selected {
+QTabBar::tab:bottom:hover:!selected:!pressed {
     border-bottom: 1px solid var(--tab_bg);
     border-top: 2px solid var(--border_base);
 }
 
-QTabBar::tab:pressed {
+QTabBar::tab:pressed,
+QTabBar::tab:selected:pressed {
     background: var(--tab_bg_down);
+    color: var(--on_primary);
 }
 
 QTabBar::tab:focus {

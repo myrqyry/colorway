@@ -26,6 +26,10 @@ test('mapped browser controls derive their state declarations from actual QSS', 
   }
   assert.equal(declarations(css, '.demo-list-item.selected').background, 'var(--primary)');
   assert.equal(declarations(css, '.demo-tab.active').background, 'var(--surface1)');
+  assert.equal(declarations(css, '.demo-tab.active:active').color,'var(--on_primary)');
+  assert.equal(declarations(css, '.demo-tab:active').background,'var(--tab_bg_down)');
+  assert.equal(declarations(css, '.demo-tab:not(.active):hover:not(:active)').background,'var(--surface2)');
+
   assert.equal(declarations(css, '.demo-progress-fill').background, 'var(--primary)');
   assert.equal(declarations(css, '.demo-slider::-webkit-slider-thumb').background, 'var(--text_bright)');
   assert.doesNotMatch(css, /qproperty-|qradialgradient|@OBSTheme|::indicator/);

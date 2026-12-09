@@ -1,6 +1,26 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Pressed control and tab readability (2026-12-08)
+
+Real Qt reproduced checked QPushButton hover masking the pressed fill
+in Nord, Monokai and Catppuccin Latte Blue. Added an explicit checked/pressed
+selector retaining the existing pressed color without overriding mixer hover.
+The first exclusion-based correction regressed mixer specificity and was
+replaced; all 41 mixer/material checks pass with the narrower rule.
+Native QTabBar pressed fill used the primary accent while its selected
+label also used the accent, making the label entirely invisible in Nord
+and Monokai; light Latte Blue was similarly low contrast. Pressed tabs
+now use existing on-primary ink, including selected pressed tabs; hover
+cannot override pressed. Preserved shape, spacing, and existing palette
+anchors. Bounded browser QSS compiler maps selected pressed and excludes
+active from unselected hover. All six focused real Qt cases pass; old
+styles fail the same probes, including contrast-based raster glyph
+checks that tolerate subpixel antialiasing. Four native reference
+captures regenerated for shared base provenance. Full suite 1004 passed,
+zero failures, one existing skip; production build passed. No live install.
+
+
 ## Focus precedence in the existing shared controls (2026-12-08)
 
 Real Qt reproduction: a focused Berry Nebula QLineEdit under the pointer

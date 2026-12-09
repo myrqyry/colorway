@@ -902,6 +902,71 @@ if 'hover-feedback' in checks:
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
 
+if 'pressed-tab-ink' in checks:
+    from collections import Counter
+    host = QWidget()
+    host.setFixedSize(400,100)
+    host.move(410,180)
+    layout = QVBoxLayout(host)
+    tabs = QTabBar()
+    tabs.addTab('General')
+    tabs.addTab('Appearance')
+    layout.addWidget(tabs)
+    host.show()
+    host.raise_()
+    app.processEvents()
+    for index in (0,1):
+        rect = tabs.tabRect(index)
+        point = QPoint(rect.left()+8,rect.center().y())
+        QTest.mouseMove(tabs,point)
+        QTest.mousePress(tabs,Qt.MouseButton.LeftButton,pos=point)
+        app.processEvents()
+        image=tabs.grab().toImage()
+        assert image.pixelColor(point).name()==QColor(token('--tab_bg_down')).name(), ('pressed tab fill',index)
+        pixels=Counter(image.pixelColor(x,y).name() for y in range(rect.top()+4,rect.bottom()-3) for x in range(rect.left()+4,rect.right()-3))
+        ink=QColor(token('--on_primary')).name()
+        # Font subpixel antialiasing need not produce exact RGB ink pixels.
+        def luma(hex_color):
+            c=QColor(hex_color)
+            def linear(x): return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
+            return sum(w*linear(x) for w,x in zip((.2126,.7152,.0722),(c.redF(),c.greenF(),c.blueF())))
+        bg=luma(token('--tab_bg_down'))
+        def ratio(color):
+            fg=luma(color)
+            return (max(fg,bg)+.05)/(min(fg,bg)+.05)
+        assert ratio(ink)>=4.5
+        visible=sum(n for color,n in pixels.items() if ratio(color)>=3)
+        assert visible>=5, ('pressed tab label disappears',index,ink,visible,pixels.most_common(3))
+        QTest.mouseRelease(tabs,Qt.MouseButton.LeftButton,pos=point)
+    host.close()
+
+if 'pressed-button-feedback' in checks:
+    host = QWidget()
+    host.setFixedSize(280, 100)
+    host.move(410,180)
+    layout = QVBoxLayout(host)
+    regular = QPushButton('Toggle')
+    regular.setCheckable(True)
+    regular.setChecked(True)
+    regular.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+    regular.setFixedSize(220,36)
+    layout.addWidget(regular)
+    host.show()
+    host.raise_()
+    app.processEvents()
+    QTest.mouseMove(regular,QPoint(25,18))
+    app.processEvents()
+    assert regular.underMouse()
+    assert regular.grab().toImage().pixelColor(25,18).name()==QColor(token('--primary_light')).name()
+    QTest.mousePress(regular,Qt.MouseButton.LeftButton,pos=QPoint(25,18))
+    app.processEvents()
+    assert regular.isDown() and regular.isChecked()
+    pressed=regular.grab().toImage().pixelColor(25,18).name()
+    assert pressed==QColor(token('--primary')).name(), ('checked hover masks pressed fill',pressed,token('--primary'))
+    QTest.mouseRelease(regular,Qt.MouseButton.LeftButton,pos=QPoint(25,18))
+    assert not regular.isChecked()
+    host.close()
+
 if 'input-surface-hover' in checks:
     host = QWidget()
     host.setFixedSize(260, 160)
