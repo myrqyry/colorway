@@ -13,6 +13,12 @@ const probe = (source, variant = '', checks, obsPadding = 4, obsFontScale = 10) 
     input: JSON.stringify({ base: source, variant, checks, obsPadding, obsFontScale, root: fileURLToPath(root) }),
     encoding: 'utf8', timeout: 15000, env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
   });
+for(const file of ['Monokai','CatppuccinLatte-Blue']){
+  test('Focused lists, trees and tables preserve their viewport geometry: '+file,{skip:!available},()=>{
+    const result=probe(base,readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8'),['view-focus-geometry']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
 for (const padding of [1, 4, 8]) {
   test(`source visibility/lock outlines fit compact rows at OBS padding ${padding}`, { skip: !available }, () => {
     const result = probe(base, '', ['source-outline'], padding);

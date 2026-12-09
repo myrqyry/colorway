@@ -1,6 +1,19 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Quieter focused item-view frames (2026-12-08)
+
+Reduced the standard focused list/tree/table outline from two pixels to
+one, retaining the existing contrast-tested focus color. The viewport
+geometry remains stable across focus changes. Multiline inputs retain
+their separate two-pixel focus treatment. Two actual Qt probes cover
+lists, trees and tables in Monokai and Latte Blue; old styles fail the
+frame-width assertion, corrected styles pass. Inspected real paired Qt
+list captures: less dominant perimeter, unchanged selected-row layout.
+Four native OBS reference captures refreshed. Full suite 1029 passed,
+zero failures, one existing skip; production build passed. No live install.
+
+
 ## Selected row material continuity (2026-12-08)
 
 Neumorphic selected list/tree rows lost their recessed gradient on focus

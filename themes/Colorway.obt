@@ -2498,9 +2498,14 @@ QComboBox:focus, QDateTimeEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QLin
     /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
 }
 
-QPlainTextEdit:focus, QTextEdit:focus,
-QTreeView:focus, QListWidget:focus, QTableView:focus {
+QPlainTextEdit:focus, QTextEdit:focus {
     border: 2px solid var(--cw_view_focus_border);
+}
+
+/* Keep a visible keyboard focus cue without a heavy double-width
+   accent outline around the entire dock contents. */
+QTreeView:focus, QListWidget:focus, QTableView:focus {
+    border: 1px solid var(--cw_view_focus_border);
 }
 
 /* Large editable content areas stay planar in both material finishes,

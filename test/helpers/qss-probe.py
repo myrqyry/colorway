@@ -931,6 +931,42 @@ if 'hover-feedback' in checks:
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
 
+if 'view-focus-geometry' in checks:
+    from PyQt6.QtWidgets import QTreeWidget,QTreeWidgetItem,QTableWidget,QTableWidgetItem
+    host=QWidget()
+    host.resize(360,350)
+    layout=QVBoxLayout(host)
+    sink=QPushButton('Other control')
+    layout.addWidget(sink)
+    listing=QListWidget()
+    listing.addItems(['Scene A','Scene B'])
+    tree=QTreeWidget()
+    tree.setHeaderHidden(True)
+    tree.addTopLevelItem(QTreeWidgetItem(['Filter A']))
+    table=QTableWidget(2,1)
+    table.setItem(0,0,QTableWidgetItem('Value'))
+    for view in [listing,tree,table]:
+        layout.addWidget(view)
+    host.show()
+    host.activateWindow()
+    app.processEvents()
+    for view in [listing,tree,table]:
+        sink.setFocus()
+        app.processEvents()
+        before=view.viewport().geometry()
+        idle=view.grab().toImage().pixelColor(0,view.height()//2).name()
+        view.setFocus()
+        app.processEvents()
+        assert view.hasFocus()
+        after=view.viewport().geometry()
+        assert before==after, ('view focus shifts content',type(view).__name__,before.getRect(),after.getRect())
+        focused=view.grab().toImage().pixelColor(0,view.height()//2).name()
+        assert focused==QColor(token('--cw_view_focus_border')).name(), ('view focus cue missing',focused)
+        assert focused!=idle, ('view focus cue indistinguishable',focused)
+        inner=view.grab().toImage().pixelColor(1,view.height()//2).name()
+        assert inner!=focused, ('view focus frame unnecessarily thick',type(view).__name__,inner)
+    host.close()
+
 if 'material-row-focus' in checks:
     from PyQt6.QtWidgets import QTreeWidget,QTreeWidgetItem
     host=QWidget()

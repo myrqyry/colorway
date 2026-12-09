@@ -156,7 +156,7 @@ test('native properties dropdown and focus outlines consume corrected roles', ()
   const qss=read('themes/Colorway.obt');
   assert.match(qss,/idian--Row QComboBox QAbstractItemView::item:selected\s*\{[^}]*color: var\(--on_list_selected\)/);
   assert.match(qss,/QDoubleSpinBox:focus, QLineEdit:focus\s*\{[^}]*border: 2px solid var\(--cw_input_focus_border\)/);
-  assert.match(qss,/QTableView:focus\s*\{[^}]*border: 2px solid var\(--cw_view_focus_border\)/);
+  assert.match(qss,/QTableView:focus\s*\{[^}]*border: 1px solid var\(--cw_view_focus_border\)/);
   assert.match(qss,/QDoubleSpinBox:hover:!focus, QLineEdit:hover:!focus\s*\{[^}]*border-color: var\(--cw_input_hover_border\)/);
 });
 
