@@ -5,6 +5,7 @@ import { THEMES } from './theme-catalog.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import {EDITABLE_ROLES,readPaletteRoles,editPalette,paletteContrast,createPaletteHistory} from './palette-editor.js';
 import { fromPhotoFile } from './photo-palette.js';
+import {openThemeCollection} from './theme-collection-dialog.js';
 import { downloadThemePackage, downloadCustomThemePackage, supportsCustomPackage } from './theme-package.js';
 import {
   downloadThemeText,
@@ -466,6 +467,10 @@ function ensureActions(root) {
             <span><strong>Chromatic icons ZIP</strong><small>Palette-matched native icon variant</small></span>
             <span aria-hidden="true">↓</span>
           </button>
+          <button type="button" role="menuitem" data-colorway-download-kind="collection">
+            <span><strong>Build collection ZIP</strong><small>Choose several palettes and shared finish</small></span>
+            <span aria-hidden="true">↗</span>
+          </button>
           <button type="button" role="menuitem" data-colorway-download-kind="colorway">
             <span><strong>Colorway .ovt</strong><small>Native variant</small></span>
             <span aria-hidden="true">↓</span>
@@ -528,7 +533,11 @@ function ensureActions(root) {
 
     actions.querySelectorAll('[data-colorway-download-kind]').forEach((button) => {
       button.addEventListener('click', () => {
-        triggerDownload(root, button.dataset.colorwayDownloadKind);
+        if(button.dataset.colorwayDownloadKind==='collection'){
+          closeDownloadMenu(root);
+          openThemeCollection({file:externalThemeIsActive()?null:activeThemeFile(),
+            theme:externalThemeIsActive()?appliedExternalTheme?.theme:null,finish:materialPreviewState().finish});
+        }else triggerDownload(root, button.dataset.colorwayDownloadKind);
       });
     });
   }

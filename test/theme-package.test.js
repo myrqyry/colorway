@@ -152,3 +152,27 @@ test('custom material package uses applied snapshot and actual catalog parent wi
  await assert.rejects(buildCustomThemePackage({...input,tokens:{...input.tokens,'--unknown_asset':'url(theme:icons/not-packaged.svg)'}},realAssets),/not packaged/);
  await assert.rejects(buildCustomThemePackage({...input,extendsId:'com.obsproject.Yami'},realAssets,{finish:'perceptual'}),/Colorway parent/);
 });
+
+test('collection fetches shared assets once and includes exactly selected variants and required ancestors',async()=>{
+ const {buildThemeCollection}=await import('../src/theme-package.js');
+ const counts=new Map();
+ const fetcher=async url=>{counts.set(url,(counts.get(url)||0)+1);return realAssets(url);};
+ const files=['Colorway-DraculaRefined.ovt','Colorway-Dracula.ovt','Colorway-CatppuccinLatte-Teal.ovt','Colorway-DraculaRefined.ovt'];
+ const archive=unzipSync(await buildThemeCollection(files,fetcher,{finish:'perceptual',chromatic:true}));
+ assert.ok([...counts.values()].every(n=>n===1),JSON.stringify([...counts].filter(([,n])=>n!==1)));
+ assert.deepEqual(Object.keys(archive).filter(p=>p.endsWith('.ovt')&&!p.includes('Neumorphic')).sort(),[...new Set(files)].map(f=>'themes/'+f).sort());
+ assert.ok(archive['themes/Colorway-Neumorphic.obt']);
+ assert.ok(archive['themes/Colorway-Neumorphic-DraculaRefined-Perceptual-Chromatic.ovt']);
+ assert.ok(archive['themes/Colorway-Neumorphic-CatppuccinLatte-Teal-Perceptual-Chromatic.ovt']);
+ const ids=new Set(Object.entries(archive).filter(([p])=>/\.(?:ovt|obt)$/.test(p)).map(([,b])=>parseOVT(strFromU8(b)).meta._id));
+ for(const [path,bytes] of Object.entries(archive).filter(([p])=>p.endsWith('.ovt'))){
+   const parsed=parseOVT(strFromU8(bytes));
+   assert.ok(ids.has(parsed.meta._extends),path);
+   for(const value of Object.values(parsed.vars))for(const [,asset] of value.matchAll(/url\(theme:([^)]*)\)/g))assert.ok(archive['themes/'+asset],path+' '+asset);
+ }
+ const standard=unzipSync(await buildThemeCollection(['Colorway-DraculaRefined.ovt'],realAssets));
+ assert.ok(standard['themes/Colorway-Dracula.ovt']);
+ assert.ok(!standard['themes/Colorway-Neumorphic.obt']);
+ await assert.rejects(buildThemeCollection([],realAssets),/Select at least one/);
+ await assert.rejects(buildThemeCollection(['Colorway-NotACatalogTheme.ovt'],realAssets),/Unknown catalog/);
+});

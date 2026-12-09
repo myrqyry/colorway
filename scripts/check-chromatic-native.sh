@@ -10,6 +10,16 @@ export OBS_DATA_PATH="$root/obs-data/"
 c++ -shared -fPIC scripts/obs-screenshot-capture.cpp -o "$root/capture.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 c++ -shared -fPIC test/helpers/obs-qt-style-trace.cpp -o "$root/trace.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 python3 -c 'import wave,sys; w=wave.open(sys.argv[1],"wb"); w.setparams((1,2,48000,0,"NONE","not compressed")); w.writeframes(bytes(96000)); w.close()' "$root/silence.wav"
+if [ "${COLORWAY_NATIVE_COLLECTION:-0}" = 1 ]; then
+  node --input-type=module - "$root/collection.zip" <<'JS'
+import {buildThemeCollection} from './src/theme-package.js';
+import {readFileSync,writeFileSync} from 'node:fs';
+const files=['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Teal.ovt','Colorway-DraculaRefined.ovt'];
+const fetcher=async path=>new Response(readFileSync('public'+path));
+writeFileSync(process.argv[2],await buildThemeCollection(files,fetcher,{chromatic:true,finish:process.env.COLORWAY_NATIVE_FINISH||'standard'}));
+JS
+  export COLORWAY_COLLECTION_ZIP="$root/collection.zip"
+fi
 for variant in Monokai CatppuccinLatte-Teal; do
   stage="$root/$variant"
   cfg="$stage/config/obs-studio"
@@ -29,7 +39,8 @@ const file='Colorway-'+variant+'.ovt';
 const fetcher=async path=>new Response(readFileSync('public'+path));
 const finish=process.env.COLORWAY_NATIVE_FINISH || 'standard';
 let bytes;
-if(process.env.COLORWAY_NATIVE_CUSTOM==='1'){
+if(process.env.COLORWAY_COLLECTION_ZIP)bytes=readFileSync(process.env.COLORWAY_COLLECTION_ZIP);
+else if(process.env.COLORWAY_NATIVE_CUSTOM==='1'){
   const layers=themeLayers(referenceCatalog(),file).map(t=>parseOVT(t.source));
   const parent=Object.assign({},...layers.map(t=>t.vars));
   const meta=layers.at(-1).meta;
@@ -43,7 +54,7 @@ const entries=unzipSync(bytes);
 for(const [path,bytes] of Object.entries(entries)) if(path.startsWith('themes/')){
   const dest=join(cfg,path); mkdirSync(dirname(dest),{recursive:true}); writeFileSync(dest,bytes);
 }
-const childPath=Object.keys(entries).find(p=>p.endsWith('-Chromatic.ovt'));
+const childPath=Object.keys(entries).find(p=>p.endsWith('-Chromatic.ovt') && (!process.env.COLORWAY_COLLECTION_ZIP || p.includes('-'+variant+'-Chromatic.ovt') || p.includes('-'+variant+'-Perceptual-Chromatic.ovt')));
 const child=parseOVT(strFromU8(entries[childPath]));
 writeFileSync(join(cfg,'user.ini'),'[Appearance]\nTheme='+child.meta._id+'\nFontScale=10\nDensity=1\n[General]\nFirstRun=true\nConfirmOnExit=false\n[Basic]\nConfigOnNewProfile=false\n');
 JS

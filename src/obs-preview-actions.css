@@ -415,3 +415,50 @@
 .colorway-palette-edit-buttons button { padding: 4px 6px; cursor: pointer; }
 .colorway-palette-edit-buttons button:disabled { opacity: .55; cursor: default; }
 .colorway-palette-edit-grid small { grid-column: 1 / -1; overflow-wrap: anywhere; }
+
+/* Native modal keeps keyboard focus in the collection selector. */
+.cw-collection-dialog {
+  width: min(94vw, 560px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 16px;
+  overflow: auto;
+  background: var(--bg_dock);
+  color: var(--on_panel, var(--text));
+  border: 1px solid var(--border_color);
+  border-radius: var(--border_radius_large, 12px);
+  font: 13px/1.45 system-ui,sans-serif;
+}
+.cw-collection-dialog::backdrop { background: #0009; }
+.cw-collection-dialog header, .cw-collection-dialog footer, .cw-collection-toolbar, .cw-collection-options {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.cw-collection-dialog h2 { font-size: 17px; font-weight: 650; flex: 1; }
+.cw-collection-dialog p { margin: 8px 0 12px; }
+.cw-collection-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+.cw-collection-dialog button, .cw-collection-dialog select, .cw-collection-dialog input[type="search"] {
+  background: var(--button_bg);
+  color: var(--on_button, var(--text));
+  border: 1px solid var(--input_border);
+  border-radius: var(--border_radius_small, 5px);
+  padding: 5px 8px;
+}
+.cw-collection-dialog button:disabled { opacity: .5; }
+.cw-collection-dialog button:focus-visible, .cw-collection-dialog input:focus-visible, .cw-collection-dialog select:focus-visible {
+  outline: 2px solid var(--cw_input_focus_border, var(--primary)); outline-offset: 2px;
+}
+.cw-collection-toolbar { margin: 8px 0; }
+.cw-collection-toolbar span { margin-left: auto; }
+.cw-collection-list {
+  max-height: min(38dvh, 280px); min-height: 80px; overflow-y: auto;
+  border: 1px solid var(--border_color); padding: 6px; border-radius: var(--border_radius_small,5px);
+}
+.cw-collection-list label, .cw-collection-dialog label[data-collection-custom-row]:not([hidden]) {
+  display: flex; align-items: center; gap: 8px; padding: 4px 6px;
+}
+.cw-collection-list label:hover { background: var(--cw_source_hover,var(--bg_hover)); color:var(--on_source_row,var(--text)); }
+.cw-collection-dialog input[type="checkbox"] { accent-color: var(--primary); appearance: auto; }
+.cw-collection-options { margin: 12px 0; justify-content: space-between; }
+.cw-collection-options label { display: flex; align-items: center; gap: 6px; }
+.cw-collection-dialog footer small { flex: 1; overflow-wrap: anywhere; min-width: 80px; }
+.cw-collection-dialog [data-collection-download] { background: var(--primary); color: var(--on_primary); font-weight: 650; }

@@ -78,6 +78,23 @@ category in the web catalog or a Pokémon style in OBS Appearance. The colors
 are authored for readable OBS surfaces, not extracted character artwork or
 official Pokémon palette data. Every theme supports the Neumorphic base.
 
+## Build a theme collection
+
+Open **Export → Build collection ZIP** to select several palettes at once.
+Filter by family or search by name; selections stay checked across filters.
+The current curated palette is initially selected, or the current resolved
+custom palette is offered as an included snapshot. Use **Select matching**
+to add the visible results, or **Clear** to start over. Choose a common
+Standard, Neumorphic or Neumorphic · Perceptual finish and optionally add
+palette-matched icons.
+
+The archive contains only the selected palette variants, their required
+ancestors, the original variants and any requested finish/icon variants.
+The common base, icons, patterns, font, installation guide and optional
+companion are included once. The shared asset library remains complete for
+runtime pattern selection and plugin compatibility. Install the archive's
+themes as described in the [installation guide](docs/INSTALL.md).
+
 ## Customize a palette
 
 Open **Customize palette** in the live Appearance panel. Select Background,

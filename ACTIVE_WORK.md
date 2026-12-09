@@ -1,6 +1,25 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Selective multi-theme collections (2026-12-08)
+
+Added Export → Build collection ZIP with native modal, family/search
+filtering, persistent selection across filters, select matching/clear,
+current custom snapshot inclusion, shared finish and chromatic option.
+Refactored the existing package builder to collect common assets once,
+resolve each selected palette's actual ancestry, and encode one ZIP.
+Original variants remain alongside enhanced variants; complete common
+asset library is retained for runtime patterns and plugin compatibility.
+Single-theme export behavior preserved. Mixed custom/catalog browser
+download passed. Native OBS loaded Monokai and Latte Teal from the same
+three-palette perceptual+chromatic archive. Full-catalog probe: 196
+selected, 588 variants, 8007 ZIP entries, 4,719,309 bytes, 894 distinct
+requests (one each), all variant IDs unique and parents present.
+Collection options currently apply to the whole selection, not per-theme;
+custom UI includes current snapshot only. Next: shareable palettes,
+broader QSS projection and broadcast state simulation. No live install.
+
+
 ## Palette editor and perceptual contrast (2026-12-08)
 
 Added opt-in Customize palette in visible Appearance panel: six role

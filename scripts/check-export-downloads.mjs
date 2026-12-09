@@ -387,6 +387,36 @@ try {
   assert.equal(await evaluate('document.querySelector("[data-edit-undo]").disabled'),true);
   await editorClick('[data-palette-editor] summary');
   console.log('PASS visible palette editor photo edit, export and undo');
+  // A custom palette remains selected while browsing catalog families.
+  await pointerClick('collection');
+  await until(()=>evaluate('document.querySelector("[data-theme-collection]")?.open'),'collection modal');
+  assert.equal(await evaluate('document.querySelector("[data-collection-custom]").checked'),true);
+  await evaluate(`(() => {
+    const search=document.querySelector('[data-collection-search]');
+    search.value='Dracula';search.dispatchEvent(new Event('input',{bubbles:true}));
+  })()`);
+  await until(()=>evaluate('!!document.querySelector('+JSON.stringify('[data-collection-list] input[value="Colorway-DraculaRefined.ovt"]')+')'),'collection filtered Dracula');
+  await editorClick('[data-collection-list] input[value="Colorway-DraculaRefined.ovt"]');
+  await evaluate(`(() => {
+    const search=document.querySelector('[data-collection-search]');
+    search.value='Monokai';search.dispatchEvent(new Event('input',{bubbles:true}));
+  })()`);
+  await editorClick('[data-collection-list] input[value="Colorway-Monokai.ovt"]');
+  assert.equal(await evaluate('document.querySelector("[data-collection-count]").textContent'),'3 selected');
+  await editorClick('[data-collection-chromatic]');
+  assert.equal(await evaluate('document.querySelector("[data-collection-finish]").value'),'perceptual');
+  await editorClick('[data-collection-download]');
+  const collectionFile=join(profile,'Colorway-Collection-Neumorphic-Perceptual-Chromatic.zip');
+  await until(()=>existsSync(collectionFile),'collection ZIP download');
+  const collection=unzipSync(readFileSync(collectionFile));
+  assert.ok(collection['themes/Colorway-Dracula.ovt']);
+  assert.ok(collection['themes/Colorway-Neumorphic-DraculaRefined-Perceptual-Chromatic.ovt']);
+  assert.ok(collection['themes/Colorway-Neumorphic-Monokai-Perceptual-Chromatic.ovt']);
+  assert.equal(Object.keys(collection).filter(p=>p.includes('Neumorphic-Custom-')&&p.endsWith('-Chromatic.ovt')).length,1);
+  assert.ok(!collection['themes/Colorway-CatppuccinLatte-Teal.ovt']);
+  await until(()=>evaluate('!document.querySelector("[data-theme-collection]")'),'collection closed');
+  console.log('PASS visible mixed custom/catalog collection ZIP and filtered selections');
+
 
   // The converter cannot build light GTK themes; do not offer an unsupported build.
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-CatppuccinLatte-Blue.ovt"]')+').click()');
