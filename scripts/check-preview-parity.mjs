@@ -205,6 +205,7 @@ try {
           sceneBody:'.scenes .obs-sim-dock-body',sourceBody:'.sources .obs-sim-dock-body',
           sceneTitle:'.scenes .obs-sim-dock-title',sceneFooter:'.scenes .obs-sim-dock-footer',
           mixerBody:'.mixer .obs-sim-dock-body',controlsBody:'.controls .obs-sim-dock-body',
+          controlsFirst:'.controls [data-control="stream"]',controlsLast:'.controls [data-open-settings]',
           left:'.obs-sim-left-column',right:'.obs-sim-main-column',
           mixer:'.obs-sim-mixer-slot',transitions:'.obs-sim-transition-slot',controls:'.obs-sim-controls-slot',
           sceneRow:'.scenes .obs-sim-list-row.selected',sourceRow:'.sources .obs-sim-list-row.selected',

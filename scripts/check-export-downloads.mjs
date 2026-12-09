@@ -160,6 +160,18 @@ try {
     // 96 DPI, font sizes 8/10/14 and the actual OBS density inputs.
     const nativeTitleHeights={classic:[16,19,26],compact:[18,21,28],normal:[18,21,28],comfortable:[18,21,28]};
     const nativeComboHeights={classic:[26,27,36],compact:[30,31,39],normal:[32,33,41],comfortable:[36,37,45]};
+    // Qt size hints include QSS margins. Match the complete row footprint.
+    const nativeControlLarge={classic:[28,29,38],compact:[32,33,41],normal:[40,41,49],comfortable:[44,45,53]};
+    const nativeControlSmall={classic:[26,27,36],compact:[30,31,39],normal:[34,35,43],comfortable:[38,39,47]};
+    const nativeControlGearWidth={classic:[28,28,35],compact:[28,30,39],normal:[32,36,45],comfortable:[36,40,49]};
+    const controlsGeometry=()=>evaluate(`(() => {
+      const stack=document.querySelector('.obs-sim-controls-stack'),body=stack.closest('.obs-sim-dock-body'),gear=stack.querySelector('.obs-sim-camera-gear');
+      const box=e=>e.getBoundingClientRect();
+      const footprint=e=>{const r=box(e),s=getComputedStyle(e);return {height:r.height+parseFloat(s.marginTop)+parseFloat(s.marginBottom),width:r.width+parseFloat(s.marginLeft)+parseFloat(s.marginRight)};};
+      const buttons=[...stack.querySelectorAll('.obs-sim-control')],r=box(body);
+      return {heights:buttons.map(b=>footprint(b).height),gear:gear&&{...footprint(gear),asset:getComputedStyle(gear.querySelector('.obs-sim-svg-icon')).backgroundImage},cameraRoom:!!gear&&box(buttons[2]).right<=box(gear).left,fit:buttons.every(b=>box(b).top>=r.top-1&&box(b).bottom<=r.bottom+1),gap:Math.min(...buttons.slice(1).map((b,i)=>box(b).top-box(buttons[i]).bottom)),overflow:body.scrollHeight>body.clientHeight+1};
+    })()`);
+
     for(const [density,padding] of [['classic',.25],['compact',2],['normal',4],['comfortable',6]]){
       await evaluate('document.querySelector(".obs-sim-density button[data-density='+density+']").click()');
       for(const font of [8,10,14]){
@@ -174,6 +186,14 @@ try {
         assert.ok(Math.abs(geometry.titlePadding-Math.min(1,padding*.5))<.02,'native dock title padding');
         assert.ok(Math.abs(geometry.titleInset-Math.min(5,Math.max(1,padding)))<.02,'native dock title inset');
         const i=[8,10,14].indexOf(font);
+        const c=await controlsGeometry();
+        const large=nativeControlLarge[density][i],small=nativeControlSmall[density][i];
+        assert.equal(c.heights.length,5);
+        for(const [j,h] of c.heights.entries())assert.ok(Math.abs(h-(j<2?large:small))<=1.5,'native Controls height: '+JSON.stringify({font,density,j,h,large,small}));
+        assert.ok(c.gear&&Math.abs(c.gear.height-large)<=1.5&&Math.abs(c.gear.width-nativeControlGearWidth[density][i])<=2,'native camera gear geometry: '+JSON.stringify(c));
+        assert.match(c.gear.asset,/settings\.svg/);
+        assert.ok(c.cameraRoom&&c.fit&&c.gap>=2&&!c.overflow,'Controls dock clipped: '+JSON.stringify({font,density,c}));
+
         const combos=await evaluate(`[...document.querySelectorAll('.obs-sim-appearance-card select:not(.colorway-native-style-select),.obs-sim-appearance-card .colorway-theme-trigger')].filter(e=>e.offsetWidth>0).map(e=>e.getBoundingClientRect().height)`);
         assert.ok(combos.length>=3);
         for(const height of combos)assert.ok(Math.abs(height-nativeComboHeights[density][i])<=2,'Settings combo height differs from Qt: '+JSON.stringify({font,density,height,native:nativeComboHeights[density][i]}));

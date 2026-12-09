@@ -60,6 +60,12 @@
   --obsFontScale: 10;
   --obsPadding: 4;
   --obs-sim-density: 1;
+  /* Qt sizeHint includes the content floor, two borders, padding and
+     QSS margins. Stream/record and camera configuration use padding_large;
+     the other controls use padding_small. Round lengths like Qt. */
+  --obs-control-large: calc(round(nearest, var(--button_min_height, 25px), 1px) + 4px + 2 * round(nearest, var(--padding_large, 4px), 1px) + 2 * round(nearest, var(--spacing_base, 2px), 1px));
+  --obs-control-small: calc(round(nearest, var(--button_min_height, 25px), 1px) + 4px + 2 * round(nearest, var(--padding_small, 1px), 1px) + 2 * round(nearest, var(--spacing_base, 2px), 1px));
+  --obs-control-stack-min: calc(3 * var(--obs-control-large) + 2 * var(--obs-control-small) + 2 * var(--padding_container, 4px) + max(var(--icon_small, 14px), 1.05 * var(--dock_title_font, 16px)) + 2 * var(--dock_title_padding, 1px) + 10px);
   position: relative;
   min-width: 1040px;
   height: 720px;
@@ -222,7 +228,7 @@
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: minmax(290px, 1fr) 36px minmax(210px, 32.5%);
+  grid-template-rows: minmax(290px, 1fr) 36px minmax(max(210px, var(--obs-control-stack-min)), 32.5%);
 }
 
 .obs-sim-preview-area {
@@ -762,8 +768,44 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+  gap: 0;
+  padding: var(--padding_container, 4px);
+}
+
+.obs-sim-camera-row {
+  display: flex;
+  align-items: center;
   gap: 2px;
-  padding: 5px 3px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.obs-sim-camera-row > .obs-sim-control {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.obs-sim-camera-row [data-control-label] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.obs-sim-camera-gear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  height: calc(var(--obs-control-large) - 2 * round(nearest, var(--spacing_base, 2px), 1px));
+  margin-block: round(nearest, var(--spacing_base, 2px), 1px);
+  margin-inline: round(down, var(--spacing_small, 1px), 1px);
+  background: var(--bg_base);
+  border: 2px solid var(--button_bg);
+  border-radius: calc(var(--button_min_height, 25px) / 2 + 1px);
+  /* #virtualCamConfigButton width = input_height + padding/border/margins. */
+  width: calc(max(24px, 2.2px * var(--font_base_value, 10) + 2px * var(--padding_base_value, 4)) - 2 * var(--input_padding, 4px) + 2 * var(--padding_large, 4px) + 4px);
+  color: var(--text);
+}
+.obs-sim-camera-gear .obs-sim-svg-icon {
+  width: var(--icon_small, 14px);
+  height: var(--icon_small, 14px);
 }
 
 /* The OBS controls are QPushButtons: Colorway.obt's #controlsFrame and
@@ -773,15 +815,24 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing_small, 1px);
-  min-height: 27px;
+  min-height: calc(var(--obs-control-small) - 2 * round(nearest, var(--spacing_base, 2px), 1px));
+  margin-block: round(nearest, var(--spacing_base, 2px), 1px);
+  margin-inline: round(down, var(--spacing_small, 1px), 1px);
+  flex-shrink: 0;
   border: 2px solid var(--button_bg);
-  border-radius: var(--border_radius, 9px);
-  padding: 4px 6px;
+  border-radius: calc(var(--button_min_height, 25px) / 2 + 1px);
+  padding: var(--padding_small, 1px) var(--padding_large, 4px);
   background: var(--button_bg);
-  color: var(--text);
+  color: var(--on_button, var(--text));
   font-weight: 500;
 }
 
+/* Match the native stream/record selector's larger padding. */
+.obs-sim-control[data-control="stream"],
+.obs-sim-control[data-control="record"] {
+  min-height: calc(var(--obs-control-large) - 2 * round(nearest, var(--spacing_base, 2px), 1px));
+  padding: var(--padding_large, 4px);
+}
 .obs-sim-control > .obs-sim-svg-icon {
   background-image: var(--obs-icon, var(--obs-icon-fallback));
   width: var(--icon_small, 14px);

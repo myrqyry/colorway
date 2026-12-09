@@ -1,6 +1,33 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Controls dock native dimensions (2026-12-09)
+
+Measured native Qt controlsFrame QPushButton size hints for the actual
+native selector IDs at all four OBS density settings and font 8/10/14.
+Stream/record and virtual-camera config use padding_large; remaining
+controls use padding_small. Account for the native content floor, two
+borders, padding and rounded Qt margins. The browser now reserves the
+resulting row footprints, derives the bottom dock minimum from the
+control stack, and preserves the native button cap shape/idle ink.
+Restore the camera configuration glyph using the theme's authored
+settings icon alongside the existing camera button. This is a visual
+replica only, not a working camera configuration dialog. The 24
+Chromium palette/density/font cases reproduce missing gear and fixed
+27px control heights before the change and pass afterward, including
+the camera footprint, body overflow and all five button bounds.
+Keep the QSS margins as unpainted gaps rather than filling the entire
+widget footprint. The old relative screenshot sample hit button faces;
+measure the empty dock surface and streaming button face independently.
+All four reference palettes match both sampled colors exactly, and the
+actual Espeon screenshot crop confirms separated buttons and the camera
+gear. Native theme files unchanged. Remaining full-window differences
+include the browser viewport and permanent authoring panel. Full suite:
+1047 passed, zero failures, one existing skip. Both builds and Chromium
+export smoke passed; all four native screenshot comparisons passed.
+Local checkpoint only.
+
+
 ## Native-render authority: dock ink, scene height, control icons (2026-12-09)
 
 Compared the production Chromium screenshot and actual OBS 32.2 Monokai

@@ -121,7 +121,10 @@ function controlsDock() {
     <div class="obs-sim-controls-stack">
       <button type="button" class="obs-sim-control" data-control="stream">${controlIcon('ui-stream')}<span data-control-label>Start Streaming</span></button>
       <button type="button" class="obs-sim-control" data-control="record">${controlIcon('ui-record')}<span data-control-label>Start Recording</span></button>
-      <button type="button" class="obs-sim-control" data-control="virtualcam">${controlIcon('ui-virtual-cam')}<span data-control-label>Start Virtual Camera</span></button>
+      <div class="obs-sim-camera-row">
+        <button type="button" class="obs-sim-control" data-control="virtualcam">${controlIcon('ui-virtual-cam')}<span data-control-label>Start Virtual Camera</span></button>
+        <span class="obs-sim-camera-gear" aria-hidden="true" title="Native virtual camera configuration (visual preview only)">${iconMarkup('settings')}</span>
+      </div>
       <button type="button" class="obs-sim-control" data-control="studio">${controlIcon('ui-studio-mode')}<span data-control-label>Studio Mode</span></button>
       <button type="button" class="obs-sim-control" data-open-settings>Settings</button>
     </div>
