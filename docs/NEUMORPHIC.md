@@ -35,6 +35,25 @@ node scripts/neumorphic-base.mjs --output ~/.config/obs-studio/themes --add-miss
 
 This verifies the matching regular base and every existing generated material file before writing missing variants. If any existing material differs, it refuses the update; generate a staged bundle and review changes instead. Keep the corresponding regular assets installed. Restart OBS to discover new styles. The regular web catalog and ZIP packages are unchanged.
 
+## Optional perceptual shading
+
+For OKLab-generated highlights, shadows and tinted relief, generate a
+separate family of styles sharing the existing material base:
+
+```sh
+node scripts/neumorphic-base.mjs --perceptual --output /tmp/colorway-perceptual
+```
+
+The variants have distinct names, IDs and filenames ending in `Perceptual`.
+They can coexist with existing Neumorphic styles; install only the desired
+variants and required ancestors. The default generator remains unchanged.
+The generator keeps native sRGB gradient sampling for contrast checks even
+when authoring the stops in OKLab. This is not an APCA conformance claim
+or a replacement for native visual inspection.
+
+For individual Soft Touch variants, the same `--perceptual` switch is
+available in `scripts/soft-touch-material.mjs`.
+
 ## Keep the original OVTs byte-identical
 
 ```sh
@@ -76,7 +95,8 @@ generated parent IDs, original ink polarity, and 4.5:1 button/input/active/tab f
 Run `bash scripts/check-neumorphic-native.sh` on Linux with OBS, Xvfb and Qt6
 development headers. The isolated OBS32 probe checks resolved stylesheet
 variables, the material marker, real fixture screenshots and icon references
-in dark, light and unchanged-OVT configurations. It excludes system themes
+in dark, light and unchanged-OVT configurations. Set
+`NEUMORPHIC_PERCEPTUAL=1` to exercise the perceptual variants. It excludes system themes
 from the isolated lookup so a duplicate ID cannot hide a failed drop-in.
 Only the two Rosé Pine styles and the Rosé Pine drop-in were visually checked;
 other platforms and all other palettes still need visual qualification.

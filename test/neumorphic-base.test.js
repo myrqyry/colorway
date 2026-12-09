@@ -207,3 +207,38 @@ test('add-missing installation fills the family without overwriting existing the
    assert.equal(readFileSync(join(dir,first),'utf8'),'custom material');assert.equal(existsSync(join(dir,missing)),false);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('perceptual family uses distinct variant identities and preserves the existing base',()=>{
+ const cat=referenceCatalog(),legacy=neumorphicBundle(cat),bundle=neumorphicBundle(cat,{perceptual:true});
+ assert.equal(bundle.size,legacy.size);
+ assert.equal(bundle.get('Colorway-Neumorphic.obt'),legacy.get('Colorway-Neumorphic.obt'));
+ for(const [file,entry] of cat){
+  if(!file.endsWith('.ovt'))continue;
+  const normal=file.replace(/^Colorway-/,'Colorway-Neumorphic-');
+  const name=normal.replace(/\.ovt$/,'-Perceptual.ovt');
+  const src=bundle.get(name);
+  assert.ok(src,name);
+  const old=parseOVT(entry.source), p=parseOVT(src);
+  assert.equal(p.meta._dark,old.meta._dark,file);
+  for(const [key,value] of Object.entries(old.vars))assert.equal(p.vars[key],value,file+' '+key);
+  assert.equal(p.meta._extends,entry.extendsId.replace('com.myrqyry.Colorway','com.myrqyry.Colorway.Neumorphic')+(entry.extendsId==='com.myrqyry.Colorway'?'':'.Perceptual'),file);
+  assert.equal(src.match(/\bid:\s*'([^']+)'/)[1],entry.id.replace('com.myrqyry.Colorway','com.myrqyry.Colorway.Neumorphic')+'.Perceptual',file);
+  const roles=new Map(Object.entries(p.vars));
+  for(const [ink,prefix] of [['ink','raised'],['inputInk','well'],['activeInk','active'],['activeHoverInk','activeHover'],['tabInk','tab'],['idleTabInk','idleTab'],['ink','hover'],['ink','press'],['inputHoverInk','inputHover'],['inputFocusInk','inputFocus']]){
+   const color=resolveAlias(roles,'--cw_soft_'+ink);
+   const stops=['Light','Mid','Dark'].map(k=>resolveAlias(roles,'--cw_soft_'+prefix+k));
+   const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+   for(let i=0;i<2;i++)for(let j=0;j<=16;j++)assert.ok(contrast(color,mix(stops[i],stops[i+1],j/16))>=4.5,file+' '+prefix);
+  }
+  const ramp=prefix=>{
+   const stops=['Light','Mid','Dark'].map(k=>resolveAlias(roles,'--cw_soft_'+prefix+k));
+   return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>'#'+[1,3,5].map(k=>Math.round(parseInt(stops[i].slice(k,k+2),16)*(1-j/8)+parseInt(stops[i+1].slice(k,k+2),16)*j/8).toString(16).padStart(2,'0')).join('')));
+  };
+  for(const [fg,bg] of [['scroll','panel'],['signal','track'],['thumb','track']])
+   assert.ok(ramp(fg).every(a=>ramp(bg).every(b=>contrast(a,b)>=3)),file+' '+fg+'/'+bg);
+  for(const prefix of ['raised','hover'])
+   assert.ok(ramp(prefix).every(bg=>contrast(resolveAlias(roles,'--cw_soft_buttonFocusRim'),bg)>=3),file+' focus '+prefix);
+ }
+ const warm='Colorway-Neumorphic-RosePine-Love';
+ assert.notEqual(parseOVT(bundle.get(warm+'-Perceptual.ovt')).vars['--cw_soft_raisedRimLight'],parseOVT(legacy.get(warm+'.ovt')).vars['--cw_soft_raisedRimLight']);
+});

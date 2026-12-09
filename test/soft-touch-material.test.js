@@ -42,3 +42,14 @@ test('all curated palettes can generate legible opt-in materials',()=>{
       assert.ok(contrast(roles.inputInk,surface)>=4.5,file+' field ink');
   }
 });
+
+test('perceptual material shading is an opt-in variant, preserving legacy output',()=>{
+  const file='Colorway-RosePine-Love.ovt', catalog=referenceCatalog();
+  const legacy=softTouchVariant(file,catalog);
+  const perceptual=softTouchVariant(file,catalog,{perceptual:true});
+  assert.notEqual(perceptual.file,legacy.file);
+  assert.notEqual(perceptual.id,legacy.id);
+  assert.notEqual(perceptual.roles.rimLight,legacy.roles.rimLight);
+  assert.equal(perceptual.roles.raisedMid,legacy.roles.raisedMid);
+  assert.equal(softTouchVariant(file,catalog).source,legacy.source);
+});

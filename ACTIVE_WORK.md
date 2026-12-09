@@ -1,6 +1,23 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Perceptual material variants (2026-12-08)
+
+Added opt-in `--perceptual` OKLab shading for both Soft Touch and
+Neumorphic generators. Distinct variant IDs, labels and filenames coexist
+with existing material styles and use the identical shared base. Keep
+native sRGB ramp sampling for contrast validation; original fixed icon
+polarity and curated palette values unchanged. No new live install.
+RED two missing opt-in behaviors, GREEN both; catalog-wide text, focus and
+rail separation contracts pass. Full suite 965 pass / 1 existing network
+skip; Vite build pass. Isolated native dark/light perceptual and legacy
+drop-in capture pass after correcting stale radial-gradient assertion
+(current material base has used linear gradients). Native captures prove
+loading and resolved QSS, not subjective visual review of all 196 styles.
+Standalone palette-matched icons and perceptual contrast solver still
+open. No push/deployment.
+
+
 ## Broadcast overlay palette export (2026-12-08)
 
 Competitive teardown supplied against older Colorway scripts; interpreted as

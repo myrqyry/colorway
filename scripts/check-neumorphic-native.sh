@@ -9,7 +9,15 @@ echo "Evidence: $root"
 # another Colorway installation is present on the machine.
 mkdir -p "$root/obs-data/themes"
 export OBS_DATA_PATH="$root/obs-data/"
-node scripts/neumorphic-base.mjs --output "$root/generated"
+suffix=""
+id_suffix=""
+material_flags=()
+if [[ "${NEUMORPHIC_PERCEPTUAL:-0}" == 1 ]]; then
+  suffix="-Perceptual"
+  id_suffix=".Perceptual"
+  material_flags+=(--perceptual)
+fi
+node scripts/neumorphic-base.mjs --output "$root/generated" "${material_flags[@]}"
 node scripts/neumorphic-base.mjs --drop-in --output "$root/drop-in"
 c++ -shared -fPIC scripts/obs-screenshot-capture.cpp -o "$root/capture.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
 c++ -shared -fPIC test/helpers/obs-qt-style-trace.cpp -o "$root/trace.so" $(pkg-config --cflags --libs Qt6Widgets) -ldl
@@ -32,14 +40,15 @@ for mode in "${modes[@]}"; do
  esac
  if [[ "$mode" == macchiato || "$mode" == latte ]]; then
    if [[ "$mode" == macchiato ]]; then variant=CatppuccinMacchiato-Rosewater; else variant=CatppuccinLatte-Blue; fi
-   cp "$root/generated/Colorway-Neumorphic-$variant.ovt" "$cfg/themes/"
+   cp "$root/generated/Colorway-Neumorphic-$variant$suffix.ovt" "$cfg/themes/"
  fi
+ if [[ "$mode" != dropin ]]; then theme+="$id_suffix"; fi
  if [ "$mode" = legacy ]; then cp "$NEUMORPHIC_LEGACY_BASE" "$cfg/themes/Colorway.obt"; fi
  if [ "$mode" = dropin ]; then
    cp "$root/drop-in/Colorway.obt" "$cfg/themes/Colorway.obt"
    cmp themes/Colorway-RosePine-Love.ovt "$cfg/themes/Colorway-RosePine-Love.ovt"
  else
-   cp "$root/generated/"*.obt "$root/generated/"*RosePine-Love.ovt "$root/generated/"*RosePineDawn-Pine.ovt "$cfg/themes/"
+   cp "$root/generated/"*.obt "$root/generated/"*RosePine-Love"$suffix".ovt "$root/generated/"*RosePineDawn-Pine"$suffix".ovt "$cfg/themes/"
  fi
  printf '[Appearance]\nTheme=%s\nFontScale=10\nDensity=1\n[General]\nFirstRun=true\nConfirmOnExit=false\n[Basic]\nConfigOnNewProfile=false\n' "$theme" > "$cfg/user.ini"
  (
@@ -68,7 +77,7 @@ from pathlib import Path
 import re,sys
 qss=Path(sys.argv[1]).read_text()
 layer=qss.split('colorway-soft-touch-v1: shared Neumorphic material for Colorway.',1)[1]
-assert 'qradialgradient' in layer and 'QSlider::groove' in layer
+assert 'qlineargradient' in layer and 'QSlider::groove' in layer
 assert not re.search(r'var\(--[\w-]+\)',layer)
 assert re.search(r'QMenu,\s*QMenu > QMenu\s*\{[^}]*border-radius:\s*12px',qss)
 assert re.search(r'QDockWidget::title\s*\{[^}]*border-top-left-radius:\s*8px',qss)

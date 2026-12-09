@@ -5,12 +5,15 @@ import {parseArgs} from 'node:util';
 import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
 import {parseOVT} from '../src/theme-loader.js';
 import {resolveAlias,legibleInk} from './theme-state-tokens.mjs';
+import {mixColor} from '../src/perceptual-color.js';
 
-function mix(a,b,t){
+function legacyMix(a,b,t){
   if(!/^#[\da-f]{6}$/i.test(a)||!/^#[\da-f]{6}$/i.test(b)) throw Error('Soft Touch requires opaque surface colors');
   return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 }
-export function softTouchVariant(file,catalog=referenceCatalog()){
+export function softTouchVariant(file,catalog=referenceCatalog(),{perceptual=false}={}){
+  const mix=perceptual ? (a,b,t)=>mixColor(a,b,t,'oklab') : legacyMix;
+  const suffix=perceptual?'SoftTouch.Perceptual':'SoftTouch';
   if(!file.endsWith(".ovt"))throw Error("Choose a curated palette variant");
   const layers=themeLayers(catalog,file);
   const parent=layers.at(-1), parsed=parseOVT(parent.source);
@@ -62,8 +65,8 @@ export function softTouchVariant(file,catalog=referenceCatalog()){
   const rim='border-top-color: '+token('rimLight')+'; border-left-color: '+token('rimLight')+'; border-bottom-color: '+token('rimDark')+'; border-right-color: '+token('rimDark')+';';
   const reversed='border-top-color: '+token('rimDark')+'; border-left-color: '+token('rimDark')+'; border-bottom-color: '+token('rimLight')+'; border-right-color: '+token('rimLight')+';';
   const source=`@OBSThemeMeta {
-    name: '${parent.name} — Soft Touch';
-    id: '${parent.id}.SoftTouch';
+    name: '${parent.name} — Soft Touch${perceptual?' Perceptual':''}';
+    id: '${parent.id}.${suffix}';
     extends: '${parent.id}';
     author: 'myrqyry';
     dark: '${dark}';
@@ -119,13 +122,13 @@ QSlider::handle:vertical:enabled:!hover:!pressed {
     background: ${gradient('thumbLight','thumbLight','thumbDark')};
 }
 `;
-  return {source,roles,file:parent.file.replace(/\.ovt$/,'-SoftTouch.ovt'),id:parent.id+'.SoftTouch'};
+  return {source,roles,file:parent.file.replace(/\.ovt$/,perceptual?'-SoftTouch-Perceptual.ovt':'-SoftTouch.ovt'),id:parent.id+'.'+suffix};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const {values}=parseArgs({options:{theme:{type:'string',multiple:true},output:{type:'string'}}});
+  const {values}=parseArgs({options:{theme:{type:'string',multiple:true},output:{type:'string'},perceptual:{type:'boolean'}}});
   if(!values.output||!values.theme?.length)throw Error('Supply --output DIRECTORY and one or more --theme Colorway-….ovt');
   const catalog=referenceCatalog();
-  const variants=values.theme.map(file=>softTouchVariant(file,catalog));
+  const variants=values.theme.map(file=>softTouchVariant(file,catalog,{perceptual:values.perceptual}));
   mkdirSync(values.output,{recursive:true});
   for(const v of variants){writeFileSync(join(values.output,v.file),v.source);console.log(v.id);}
 }

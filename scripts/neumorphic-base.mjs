@@ -6,6 +6,7 @@ import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
 import {softTouchVariant} from './soft-touch-material.mjs';
 import {parseOVT} from '../src/theme-loader.js';
 import {resolveAlias,contrast,legibleInk} from './theme-state-tokens.mjs';
+import {mixColor} from '../src/perceptual-color.js';
 
 const id='com.myrqyry.Colorway';
 const materialId=id+'.Neumorphic';
@@ -340,10 +341,10 @@ ${material}
 ${sharedShapeBlock("rules")}`;
 }
 // Never change the original ink polarity: fixed SVG icon assets share it.
-function mix(a,b,t){
+function legacyMix(a,b,t){
  return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 }
-function preserveInk(seed,surface,stops){
+function preserveInk(seed,surface,stops,mix=legacyMix){
  // Fit each lip independently. When ink is near the contrast floor, the
  // opposing lip can still retain relief instead of collapsing both edges.
  return stops.map(stop=>{
@@ -358,9 +359,9 @@ function preserveInk(seed,surface,stops){
 // edge on a dark rail (or a shadow on a light rail) can erase the handle.
 const rampKeys=prefix=>['Light','Mid','Dark'].map(s=>prefix+s);
 function sampledRamp(stops){
- return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>mix(stops[i],stops[i+1],j/8)));
+ return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>legacyMix(stops[i],stops[i+1],j/8)));
 }
-function fitRamp(roles,foreground,background){
+function fitRamp(roles,foreground,background,mix=legacyMix){
  const fg=rampKeys(foreground),bg=rampKeys(background);
  const backgrounds=()=>sampledRamp(bg.map(k=>roles[k]));
  // Retain the recessed rail unless its own tonal range makes contrast impossible.
@@ -388,17 +389,18 @@ function fitRamp(roles,foreground,background){
  }
  throw Error('Cannot fitMaterialContrast '+foreground+' ramp');
 }
-export function neumorphicBundle(catalog=referenceCatalog()){
+export function neumorphicBundle(catalog=referenceCatalog(),{perceptual=false}={}){
+ const mix=perceptual ? (a,b,t)=>mixColor(a,b,t,'oklab') : legacyMix;
  const bundle=new Map([['Colorway-Neumorphic.obt',materialBase()]]);
  for(const [file,t] of catalog){
    if(!file.endsWith('.ovt'))continue;
-   const {roles}=softTouchVariant(file,catalog);
+   const {roles}=softTouchVariant(file,catalog,{perceptual});
    const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
    const color=k=>resolveAlias(vars,k);
    const dark=parseOVT(t.source).meta._dark;
    const fitMaterialContrast=(ink,seed,mid,keys,stops)=>{
       roles[ink]=color(seed);
-      const result=preserveInk(roles[ink],color(mid),stops);
+      const result=preserveInk(roles[ink],color(mid),stops,mix);
       keys.forEach((key,i)=>roles[key]=result[i]);
    };
    fitMaterialContrast('ink','--on_button','--button_bg',['raisedLight','raisedMid','raisedDark'],
@@ -422,7 +424,7 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      ['inputHover',color('--input_bg_hover'),color('--on_input_hover')],
      ['inputFocus',color('--input_bg_focus'),color('--on_input_focus')]
    ]){
-     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',prefix==='hover'?(dark?.18:.42):(dark?.13:.29)),surface,mix(surface,'#000000',prefix==='hover'?(dark?.20:.10):(dark?.32:.18))]);
+     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',prefix==='hover'?(dark?.18:.42):(dark?.13:.29)),surface,mix(surface,'#000000',prefix==='hover'?(dark?.20:.10):(dark?.32:.18))],mix);
      ['Light','Mid','Dark'].forEach((suffix,i)=>roles[prefix+suffix]=stops[i]);
      if(prefix.startsWith('input'))roles[prefix+'Ink']=ink;
    }
@@ -461,14 +463,22 @@ export function neumorphicBundle(catalog=referenceCatalog()){
      panelRimLight:mix(panel,'#ffffff',dark?.18:.50),
      panelRimDark:mix(panel,'#000000',dark?.42:.23)
    });
-   fitRamp(roles,'scroll','panel');
-   fitRamp(roles,'signal','track');
-   fitRamp(roles,'thumb','track');
+   fitRamp(roles,'scroll','panel',mix);
+   fitRamp(roles,'signal','track',mix);
+   fitRamp(roles,'thumb','track',mix);
    for(const [role,seed,background] of [
      ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
      ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
    ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
-   bundle.set(file.replace(/^Colorway-/,'Colorway-Neumorphic-'),insertRoles(remapMeta(t.source),roles));
+   let source=remapMeta(t.source), output=file.replace(/^Colorway-/,'Colorway-Neumorphic-');
+   if(perceptual){
+     output=output.replace(/\.ovt$/,'-Perceptual.ovt');
+     source=source.replace(/@OBSThemeMeta\s*\{[\s\S]*?\}/,meta=>meta
+       .replace(/(name:\s*')([^']+)(')/, '$1$2 — Perceptual$3')
+       .replace(/(id:\s*')([^']+)(')/, '$1$2.Perceptual$3')
+       .replace(/(extends:\s*')([^']+)(')/, (all,start,parent,end)=>start+parent+(parent===materialId?'':'.Perceptual')+end));
+   }
+   bundle.set(output,insertRoles(source,roles));
  }
  return bundle;
 }
@@ -476,7 +486,8 @@ export function dropInBase(catalog=referenceCatalog()){
  return insertRoles(catalog.get('Colorway.obt').source,safe)+material;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const {values}=parseArgs({options:{output:{type:'string'},'drop-in':{type:'boolean'},'write-base':{type:'boolean'},'add-missing':{type:'boolean'}}});
+ const {values}=parseArgs({options:{output:{type:'string'},'drop-in':{type:'boolean'},'write-base':{type:'boolean'},'add-missing':{type:'boolean'},perceptual:{type:'boolean'}}});
+ if(values.perceptual&&(values['drop-in']||values['write-base']))throw Error('--perceptual requires separate variant generation');
  if(values['add-missing']&&(values['drop-in']||values['write-base']))throw Error('--add-missing requires the separate Neumorphic family');
  if(values['write-base']){
    const path=join(repo,'themes/materials/Colorway-Neumorphic.obt');
@@ -486,7 +497,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    const dir=resolve(values.output);
    // A drop-in is generated to a staging location, never over an installed base.
    if(values['drop-in']&&existsSync(join(dir,'Colorway.obt')))throw Error('Refusing to overwrite an existing Colorway base; use an empty staging directory');
-   const bundle=values['drop-in']?new Map([['Colorway.obt',dropInBase()]]):neumorphicBundle();
+   const bundle=values['drop-in']?new Map([['Colorway.obt',dropInBase()]]):neumorphicBundle(undefined,{perceptual:values.perceptual});
    if(values['add-missing']){
      const parent=join(dir,'Colorway.obt');
      if(!existsSync(parent)||readFileSync(parent,'utf8')!==referenceCatalog().get('Colorway.obt').source)
