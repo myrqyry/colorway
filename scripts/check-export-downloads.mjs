@@ -144,6 +144,63 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // The Style picker is a combobox analogue, including its open/focus paint.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'picker palette');
+    const pickerState=()=>evaluate(`(() => {
+      const trigger=document.querySelector('[data-colorway-theme-trigger]'),option=document.querySelector('.colorway-theme-option:not(.selected)'),selected=document.querySelector('.colorway-theme-option.selected');
+      const color=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
+      const t=getComputedStyle(trigger),o=getComputedStyle(option),s=getComputedStyle(selected);
+      return {fill:t.backgroundColor,gradient:t.backgroundImage,ink:t.color,chevron:getComputedStyle(trigger.querySelector('.colorway-theme-chevron')).color,border:t.borderTopColor,focusFill:color('--input_bg_focus'),focusInk:color('--on_input_focus'),focusBorder:color('--cw_input_focus_border'),materialFocus:color('--cw_soft_inputFocusInk'),idleInk:color('--on_input'),idleFill:color('--input_bg'),rowInk:o.color,rowFill:o.backgroundColor,normalRowInk:color('--on_status_text'),hoverInk:color('--on_primary_hover'),hoverFill:color('--primary_light'),selectedInk:s.color,primaryInk:color('--on_primary'),hover:option.matches(':hover'),opened:trigger.getAttribute('aria-expanded')==='true'};
+    })()`);
+    const trigger='document.querySelector("[data-colorway-theme-trigger]")';
+    const option='document.querySelector(".colorway-theme-option:not(.selected)")';
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+    await evaluate(trigger+'.blur()');
+    const idle=await pickerState();
+    assert.equal(idle.ink,idle.idleInk,'picker idle ink');
+    assert.equal(idle.chevron,idle.ink,'picker chevron ink');
+    await evaluate(trigger+'.focus()');
+    let state=await pickerState();
+    assert.equal(state.fill,state.focusFill,'picker focused fill');
+    assert.equal(state.ink,state.focusInk,'picker focused ink');
+    assert.equal(state.border,state.focusBorder,'picker focused border');
+    await evaluate(trigger+'.click()');
+    await evaluate(option+'.scrollIntoView({block:"nearest",behavior:"instant"})');
+    await evaluate(option+'.focus()');
+    state=await pickerState();
+    assert.equal(state.opened,true);
+    assert.equal(state.fill,state.focusFill,'open picker retains focus face after focus moves');
+    assert.equal(state.ink,state.focusInk);
+    assert.equal(state.chevron,state.ink);
+    assert.equal(state.selectedInk,state.primaryInk);
+    for(const material of ['neumorphic','perceptual']){
+      await finish(material);
+      state=await pickerState();
+      assert.match(state.gradient,/linear-gradient/,'open material picker relief');
+      assert.equal(state.ink,state.materialFocus,'open material focus ink');
+      assert.equal(state.chevron,state.ink);
+    }
+    await finish('standard');
+    await evaluate(option+'.blur()');
+    state=await pickerState();
+    assert.equal(state.rowInk,state.normalRowInk,'popup idle row ink');
+    const point=await evaluate('(() => {const el='+option+';const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:el.contains(document.elementFromPoint(x,y))};})()');
+    assert.equal(point.hit,true,'visible picker option');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y});
+    state=await until(async()=>{const s=await pickerState();return s.hover?s:false;},'picker option hover');
+    assert.equal(state.rowFill,state.hoverFill,'native popup hover surface');
+    assert.equal(state.rowInk,state.hoverInk,'native popup hover ink');
+    await evaluate(trigger+'.click()');
+    await evaluate(trigger+'.blur()');
+  }
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after style picker');
+  console.log('PASS style picker open/focus relief and option hover in dark/light palettes');
+
+
   // The Settings sidebar has a subdued native divider, and role-correct ink.
   for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
     await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');

@@ -157,14 +157,21 @@
   border-radius: var(--border_radius_small, 5px);
   padding: 3px 7px;
   background: var(--input_bg, var(--bg_base));
-  color: var(--text);
+  color: var(--on_input);
   text-align: left;
 }
 
-.colorway-theme-trigger:hover,
-.colorway-theme-trigger[aria-expanded="true"] {
-  border-color: var(--input_border_hover, var(--primary));
+.colorway-theme-trigger:hover:not(:focus):not([aria-expanded="true"]) {
+  border-color: var(--cw_input_hover_border);
   background: var(--input_bg_hover, var(--input_bg));
+  color: var(--on_input_hover);
+}
+
+.colorway-theme-trigger:focus,
+.colorway-theme-trigger[aria-expanded="true"] {
+  border-color: var(--cw_input_focus_border);
+  background: var(--input_bg_focus);
+  color: var(--on_input_focus);
 }
 
 .colorway-theme-trigger-main {
@@ -208,7 +215,7 @@
 
 .colorway-theme-chevron {
   flex: 0 0 auto;
-  color: var(--text_muted);
+  color: inherit;
 }
 
 .colorway-theme-options {
@@ -241,20 +248,19 @@
   border-radius: var(--shape_xs, 3px);
   padding: 4px 6px;
   background: transparent;
-  color: var(--text);
+  color: var(--on_status_text);
   text-align: left;
 }
 
-.colorway-theme-option:hover {
-  background: var(--list_item_bg_hover, var(--bg_hover));
-}
+
 
 .colorway-theme-option.selected {
   background: var(--primary);
   color: var(--on_primary);
 }
 
-.colorway-theme-option.selected:hover {
+.colorway-theme-option:hover,
+.colorway-theme-option:focus-visible {
   background: var(--primary_light);
   color: var(--on_primary_hover);
 }

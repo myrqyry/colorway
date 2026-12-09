@@ -194,7 +194,7 @@
 
 .colorway-theme-option {
   min-height: 26px;
-  border-radius: var(--shape_xs, 3px);
+  border-radius: var(--shape_sm, 8px);
   padding: var(--padding_small, 1px) var(--input_text_padding, 8px);
 }
 

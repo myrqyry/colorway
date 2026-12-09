@@ -31,7 +31,7 @@
   background: linear-gradient(to bottom in srgb, var(--cw_soft_wellDark) 0%, var(--cw_soft_wellMid) 24%, var(--cw_soft_wellMid) 76%, var(--cw_soft_wellLight) 100%); color: var(--cw_soft_inputInk);
 }
 :root[data-colorway-material] .obs-sim-select:enabled:not(:hover):not(:focus),
-:root[data-colorway-material] .colorway-theme-trigger:enabled:not(:hover):not(:focus),
+:root[data-colorway-material] .colorway-theme-trigger:enabled:not(:hover):not(:focus):not([aria-expanded="true"]),
 :root[data-colorway-material] .demo-select:enabled:not(:hover):not(:focus) {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_wellLight) 0%, var(--cw_soft_wellMid) 24%, var(--cw_soft_wellMid) 76%, var(--cw_soft_wellDark) 100%); color: var(--cw_soft_inputInk);
 }
@@ -41,7 +41,7 @@
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputHoverDark) 0%, var(--cw_soft_inputHoverMid) 24%, var(--cw_soft_inputHoverMid) 76%, var(--cw_soft_inputHoverLight) 100%); color: var(--cw_soft_inputHoverInk);
 }
 :root[data-colorway-material] .obs-sim-select:enabled:hover:not(:focus),
-:root[data-colorway-material] .colorway-theme-trigger:enabled:hover:not(:focus),
+:root[data-colorway-material] .colorway-theme-trigger:enabled:hover:not(:focus):not([aria-expanded="true"]),
 :root[data-colorway-material] .demo-select:enabled:hover:not(:focus) {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputHoverLight) 0%, var(--cw_soft_inputHoverMid) 24%, var(--cw_soft_inputHoverMid) 76%, var(--cw_soft_inputHoverDark) 100%); color: var(--cw_soft_inputHoverInk);
 }
@@ -52,6 +52,7 @@
 }
 :root[data-colorway-material] .obs-sim-select:enabled:focus,
 :root[data-colorway-material] .colorway-theme-trigger:enabled:focus,
+:root[data-colorway-material] .colorway-theme-trigger:enabled[aria-expanded="true"],
 :root[data-colorway-material] .demo-select:enabled:focus {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusLight) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusDark) 100%); color: var(--cw_soft_inputFocusInk);
 }

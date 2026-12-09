@@ -1,6 +1,22 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser Style picker polish (2026-12-08)
+
+Match the native combo-box focus/hover paint and selected option roles
+in the existing custom Style picker. Use contrast-fitted input text,
+let the chevron inherit that ink, and preserve the focus face while
+the popup is open even after focus moves to an option. Both material
+finishes use their existing inputFocus ramp while open. Popup option
+hover/focus uses the native primary-light role; row radius matches
+the native shared small shape. Actual Chromium regression reproduces
+the original muted chevron and passes after the change in Monokai
+and Latte Blue, including both material finishes. Full suite: 1043
+passed, zero failures, one existing skip. Four native comparisons,
+root and /colorway/ builds and export smoke passed. Native QSS and
+picker behavior unchanged; local checkpoint only.
+
+
 ## Browser Settings navigation polish (2026-12-08)
 
 Match the existing native Settings sidebar's quiet separator rather
