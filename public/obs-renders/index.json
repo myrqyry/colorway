@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "519ef0769f63bcb64426df80109530608a3746e922d88afbb83e9b274e9871b4",
+      "sourceDigest": "e6cca67397cc1f4fc6117a3589d130daea96ceeac202350c9cbcb901b34c4454",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "04bb768385b1b1d83918369420623c4680ece0888d78c4e14329deaa17ed1324"
+      "sha256": "9e20386b652b498b21395b37f4435e9b4c779f4d527369accfc668558dbc10ad"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",

@@ -1,6 +1,26 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Accent interaction refinements (2026-12-08)
+
+Polished seven existing dark palettes: Nord, Night Owl, One Dark,
+One Dark Pro, Dracula, Dracula Refined and Monokai. Primary anchors
+unchanged. Replaced reversed, identical or unrelated hover/focus/action
+hues with gamut-fitted OKLCH variations of each existing accent:
+hover L + 30% remaining headroom, chroma 86%; focus L + 58% remaining
+headroom, chroma 65%; subdued primary L - .075 at seed chroma.
+These are Colorway-authored tonal variations, not claimed upstream
+theme colors. Warning/danger/success, deepest accent, neutral surfaces,
+geometry and identity preserved; secondary chips and link/status roles
+intentionally follow the corrected existing accent aliases. No blanket
+conversion of expressive multicolor palettes. RED Nord reversed
+lightness, GREEN hue/order/distance and independent contrast checks.
+Actual offscreen Qt before/after checked-button paint confirmed Nord,
+Night Owl, One Dark, Monokai and Dracula; comparison inspected
+(in ignored local captures). Native OBS captures for Nord, Night Owl,
+One Dark and four public calibration themes succeeded. No live install.
+
+
 ## Source-palette refinement and inherited states (2026-12-08)
 
 User redirected work to polishing existing palettes, using local
