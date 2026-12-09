@@ -6,12 +6,12 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "50ad647921a93fceeeeba060bcaa6991c4f381b0580a368b293a24a40a1d7c74",
+      "sourceDigest": "34de1c133d9bb0c8a4105780f22621ed66597df0eac6b57c0b2b4a74d2ac2433",
       "height": 960,
-      "iconRefs": 188,
+      "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "507e9d3a16b370ac5a6fe96bfc6fd8b483dae44082028efe6c1e5bbbd33e47be"
+      "sha256": "25bd9a29b23439bac419192c896b9af1516fc1a0761814016b5cda2df8c7dfc8"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "8246417ee79a3f7e45e1c7fcb48fb205c735ecccff91e5a5e0b266460de4f5d6",
+      "sourceDigest": "9c5ba8694ac4c33753241210355f2e0d8043b059362215eb393b93485a220134",
       "height": 960,
-      "iconRefs": 188,
+      "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4ccbe9c267b92082bde9aa5567b5a658a19039b1dfabc9fe21826ddc9f5b2283"
+      "sha256": "d6e35e173b41fd06948603287c4509440810178e7cf1a2ac5f0f7ef94d0e2e77"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -32,12 +32,12 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "257b046078d34705744860fc2d320ac34653c46da00a7b617f7fcecee4eaeb8d",
+      "sourceDigest": "a1c1667024c1c8f4bbd7185544d16e48c6364f94bf3d23c5dfff230087b7c623",
       "height": 960,
-      "iconRefs": 188,
+      "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "95da34b745d798cd164a1cf664bd11dc931046ca66fffefeecb8f9720cf6bbde"
+      "sha256": "781cecce0508b8bf0428fd7cfbabd7d819892ead21e82b9f8750ee4826b21609"
     },
     {
       "file": "Colorway-Pokemon-Suicune.ovt",
@@ -45,12 +45,12 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "51324d24e8fa78d5ca09895ba97f0b3a8883927e9dfbaca2e5950ed9edafd0eb",
+      "sourceDigest": "1db9a59bf1cfc23a4dee1e8e5ea0857f4ab691c265e7a66c5347dcc68281db02",
       "height": 960,
-      "iconRefs": 188,
+      "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "ceca0030a352c44fdd8300077db8d2b20ea1a9f9f2d854292d4510299281c73c"
+      "sha256": "43a458aac8316f1a821d0b5e2b7451d26f7956ba2d1159ff9943a171b8a49218"
     }
   ]
 }

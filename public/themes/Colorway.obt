@@ -3315,6 +3315,8 @@ OBSPropertiesView QSlider:horizontal {
 
 OBSBasicSettings QListWidget {
     background-color: var(--bg_dock);
+    color: var(--on_panel_muted);
+    selection-color: var(--on_primary);
     border: none;
     border-right: 1px solid var(--border_base);
     outline: none;
@@ -3332,19 +3334,19 @@ OBSBasicSettings QListWidget:focus {
     outline: none;
 }
 
-/* Settings QListWidgetItem icons have one QIcon for idle and selected states,
-   so fixed single-color assets can disappear when the row turns accent-colored.
-   These nine dual-ink MingCute assets remain readable on both backgrounds. */
+/* Qt supports multiple mode-specific pixmaps in a qproperty QIcon.
+   Use theme-derived contrast polarity for ordinary and selected rows.
+   The scoped palette also exposes matching semantic ink to plugin icons. */
 OBSBasicSettings {
-    qproperty-generalIcon: url(theme:icons/colorway/mingcute/nav/settings.svg);
-    qproperty-appearanceIcon: url(theme:icons/colorway/mingcute/nav/brush.svg);
-    qproperty-streamIcon: url(theme:icons/colorway/mingcute/nav/output.svg);
-    qproperty-outputIcon: url(theme:icons/colorway/mingcute/nav/media-play.svg);
-    qproperty-audioIcon: url(theme:icons/colorway/mingcute/nav/audio.svg);
-    qproperty-videoIcon: url(theme:icons/colorway/mingcute/nav/display.svg);
-    qproperty-hotkeysIcon: url(theme:icons/colorway/mingcute/nav/gamepad.svg);
-    qproperty-accessibilityIcon: url(theme:icons/colorway/mingcute/nav/eye.svg);
-    qproperty-advancedIcon: url(theme:icons/colorway/mingcute/nav/cogs.svg);
+    qproperty-generalIcon: var(--cw_icon_settings_base) normal off, var(--cw_icon_settings_primary) selected off;
+    qproperty-appearanceIcon: var(--cw_icon_brush_base) normal off, var(--cw_icon_brush_primary) selected off;
+    qproperty-streamIcon: var(--cw_icon_output_base) normal off, var(--cw_icon_output_primary) selected off;
+    qproperty-outputIcon: var(--cw_icon_media_play_base) normal off, var(--cw_icon_media_play_primary) selected off;
+    qproperty-audioIcon: var(--cw_icon_audio_base) normal off, var(--cw_icon_audio_primary) selected off;
+    qproperty-videoIcon: var(--cw_icon_display_base) normal off, var(--cw_icon_display_primary) selected off;
+    qproperty-hotkeysIcon: var(--cw_icon_gamepad_base) normal off, var(--cw_icon_gamepad_primary) selected off;
+    qproperty-accessibilityIcon: var(--cw_icon_eye_base) normal off, var(--cw_icon_eye_primary) selected off;
+    qproperty-advancedIcon: var(--cw_icon_cogs_base) normal off, var(--cw_icon_cogs_primary) selected off;
 }
 
 OBSBasicSettings QListWidget::item {

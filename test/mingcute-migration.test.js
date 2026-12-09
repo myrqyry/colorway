@@ -84,7 +84,7 @@ test('mixer semantic assets preserve pinned geometry, correct ink, and complete 
   assert.match(read('icons/colorway/mingcute/normal/headphone-off.svg'), /d="M3 3l18 18"/);
 });
 
-test('Settings navigation glyphs have a calm two-tone keyline for neutral and accent selected rows', () => {
+test('Settings navigation has distinct Qt normal and selected icon states', () => {
   const manifest = assets();
   for (const name of SETTINGS_NAV_ICONS) {
     const path = 'icons/colorway/mingcute/nav/' + name + '.svg';
@@ -97,9 +97,11 @@ test('Settings navigation glyphs have a calm two-tone keyline for neutral and ac
       name + ': preserve pinned MingCute geometry in two layers');
     assert.doesNotMatch(svg, /currentColor/);
     assert.equal(read('public/' + path), svg, name + ': mirror drift');
-    assert.match(base(), new RegExp('theme:icons/colorway/mingcute/nav/' + name + '\\.svg'));
+    const key=name.replaceAll('-','_');
+    assert.ok(base().includes('var(--cw_icon_'+key+'_base) normal off, var(--cw_icon_'+key+'_primary) selected off'));
   }
-  // Light and dark parts offer a legible silhouette on both the Settings
+  assert.match(base(), /OBSBasicSettings QListWidget \{[^}]*color: var\(--on_panel_muted\);[^}]*selection-color: var\(--on_primary\);/);
+  // Legacy dual-ink assets offer a legible silhouette on both the Settings
   // navigation surface and the per-variant selected accent background.
   for (const name of readdirSync(new URL('themes/', root)).filter(x => x.endsWith('.ovt'))) {
     const vars = composed(name);
