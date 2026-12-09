@@ -1,4 +1,6 @@
 import './obs-preview-refine.css';
+import './material-preview.css';
+import {materialPreviewState,setPreviewMaterial} from './theme-loader.js';
 import { THEMES, PATTERNS, DEFAULT_PATTERN } from './theme-catalog.js';
 
 const PALETTE_PREVIEW_VARS = [
@@ -260,6 +262,40 @@ function populatePatternSelect(root) {
   select.addEventListener('change', () => applyPattern(select.value));
 }
 
+function populateMaterialSelect(root) {
+  const appearance = root.querySelector('.obs-sim-appearance-card');
+  if (!appearance || appearance.querySelector('[data-material-preview]')) return;
+  const row = document.createElement('div');
+  row.className = 'obs-sim-pattern-row';
+  row.innerHTML = `
+    <label for="obs-material-preview">Finish preview</label>
+    <select id="obs-material-preview" class="obs-sim-select" data-material-preview aria-describedby="obs-material-preview-note">
+      <option value="standard">Standard</option>
+      <option value="neumorphic">Neumorphic</option>
+      <option value="perceptual">Neumorphic · Perceptual</option>
+    </select>
+    <small id="obs-material-preview-note" data-material-note role="status"></small>
+  `;
+  const patternRow = appearance.querySelector('[data-obs-pattern-select]')?.closest('.obs-sim-pattern-row');
+  if (patternRow) patternRow.insertAdjacentElement('afterend',row);
+  else appearance.append(row);
+  row.querySelector('select').addEventListener('change',event=>{
+    setPreviewMaterial(event.target.value);
+    syncMaterialSelect(root);
+  });
+  syncMaterialSelect(root);
+}
+function syncMaterialSelect(root) {
+  const select = root.querySelector('[data-material-preview]');
+  if (!select) return;
+  const {finish,error} = materialPreviewState();
+  select.value = finish;
+  const note = root.querySelector('[data-material-note]');
+  const message = error || (finish==='standard'?'':'Live browser preview · native material export is separate.');
+  if (note.textContent !== message) note.textContent = message;
+  note.hidden = !message;
+}
+
 function sliderPercent(input) {
   const min = Number(input.min || 0);
   const max = Number(input.max || 100);
@@ -298,12 +334,14 @@ function syncVisibleControls(root) {
   // and refresh range paint after every style swap.
   applyPattern(currentPattern());
   wireSliders(root);
+  syncMaterialSelect(root);
 }
 
 function ensureAppearanceControls(root) {
   populateNativeStyleSelect(root);
   buildThemePicker(root);
   populatePatternSelect(root);
+  populateMaterialSelect(root);
   syncVisibleControls(root);
 }
 

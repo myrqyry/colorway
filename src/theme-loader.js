@@ -1,3 +1,4 @@
+import { materialPreviewTokens } from './material-roles.js';
 import { THEMES } from './theme-catalog.js';
 import { decodeObsFunctionValue } from './theme-value-codec.js';
 
@@ -197,15 +198,58 @@ export function browserThemeAssetValue(value) {
 }
 
 let _appliedVars = new Set();
+let appliedPalette = null;
+let previewFinish = 'standard';
+let materialError = '';
+let previewKeys = new Set();
+
+function refreshMaterialPreview() {
+  const root = document.documentElement;
+  for (const key of previewKeys) {
+    root.style.removeProperty(key);
+    // Restore original authored values on disable, if present.
+    if (appliedPalette && Object.hasOwn(appliedPalette,key))
+      root.style.setProperty(key,browserThemeAssetValue(appliedPalette[key]));
+  }
+  previewKeys.clear();
+  root.removeAttribute('data-colorway-material');
+  materialError = '';
+  if (previewFinish === 'standard' || !appliedPalette) return;
+  try {
+    const tokens = materialPreviewTokens(appliedPalette,previewFinish);
+    for (const [key,value] of Object.entries(tokens)) {
+      root.style.setProperty(key,value);
+      previewKeys.add(key);
+    }
+    root.setAttribute('data-colorway-material',previewFinish);
+  } catch(error) {
+    materialError = 'Material preview unavailable: '+error.message;
+  }
+}
+
+export function materialPreviewState() {
+  return {finish:previewFinish,error:materialError};
+}
+export function setPreviewMaterial(finish) {
+  if (!['standard','neumorphic','perceptual'].includes(finish)) throw Error('Unknown material finish');
+  previewFinish = finish;
+  refreshMaterialPreview();
+  return materialPreviewState();
+}
 
 export function applyTheme(vars, { catalog = false } = {}) {
   const root = document.documentElement;
   root.toggleAttribute('data-colorway-catalog', catalog);
+  previewKeys.forEach(key => root.style.removeProperty(key));
+  previewKeys.clear();
   _appliedVars.forEach(key => root.style.removeProperty(key));
+  _appliedVars.clear();
+  appliedPalette = {...vars};
   Object.entries(vars).forEach(([key, value]) => {
     if (key.startsWith('--')) {
       root.style.setProperty(key, browserThemeAssetValue(value));
       _appliedVars.add(key);
     }
   });
+  refreshMaterialPreview();
 }

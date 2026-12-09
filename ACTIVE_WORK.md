@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Live material preview (2026-12-08)
+
+Added Finish preview in real Appearance panel: Standard, Neumorphic,
+Neumorphic · Perceptual. Extracted dependency-free shared material-role
+calculation from native generators into src/material-roles.js; byte
+comparison against HEAD confirms every original/Perceptual Soft Touch
+and Neumorphic native variant unchanged. Browser uses same stops with
+scoped CSS for button, input, tab, and slider paint; live/record and
+source row semantics stay intact. Selected finish survives palette
+changes; missing inputs surface a reason; applied palette and exports
+remain independent. Native screenshots remain original references.
+Tests: all 196 palettes x both modes match native material roles,
+prepared photo palette and incomplete-input handling; full suite
+970 pass / 1 existing network skip; real Chromium finish switching,
+dark/light palette swap, imported and photo palette material preview
+and export isolation pass. Preview uses a bounded CSS approximation,
+not full QSS translation or native material ZIP integration. Next:
+material ZIP from the live selector (combine with chromatic), perceptual
+contrast repair and broader native-to-browser projection. No install,
+push or deploy.
+
+
 ## Chromatic native icon exports (2026-12-08)
 
 Added opt-in Chromatic icons ZIP in the visible Appearance Export menu.

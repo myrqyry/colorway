@@ -83,6 +83,29 @@ try {
   const chosen = 'Colorway-RosePineMoon-Love.ovt';
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
   await until(() => evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)), 'theme selection');
+  await until(()=>evaluate('!!document.querySelector("[data-material-preview]")'),'finish preview control');
+  const finish = async value => {
+    await evaluate(`(() => { const select=document.querySelector('[data-material-preview]'); select.value=${JSON.stringify(value)}; select.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+  };
+  const paint = () => evaluate(`getComputedStyle(document.querySelector('.obs-sim-control:not(.active)')).backgroundImage`);
+  const standardPaint = await paint();
+  await finish('neumorphic');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'neumorphic');
+  const tactilePaint = await paint();
+  assert.match(tactilePaint,/linear-gradient/);
+  assert.notEqual(tactilePaint,standardPaint);
+  await finish('perceptual');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
+  assert.notEqual(await paint(),tactilePaint);
+  await evaluate(`document.querySelector('.theme-row[data-file="Colorway-CatppuccinLatte-Teal.ovt"]').click()`);
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file==="Colorway-CatppuccinLatte-Teal.ovt"'),'material palette swap');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
+  await finish('standard');
+  assert.equal(await evaluate('document.documentElement.hasAttribute("data-colorway-material")'),false);
+  assert.equal(await evaluate('document.documentElement.style.getPropertyValue("--cw_soft_raisedLight")'),'');
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
+  console.log('PASS live material finish switching and palette swap');
   // The real Colorway product surface hides workbench tabs. Require a
   // pointer-reachable route through the visible Download ZIP split menu.
   const visibleToggle = await evaluate(`(() => {
@@ -189,6 +212,7 @@ try {
   assert.match(chromaticSource,/\/chromatic\/[^']+\.svg/);
   for (const [,path] of chromaticSource.matchAll(/url\(theme:([^')]+)\)/g)) assert.ok(chromatic['themes/'+path],path);
   console.log('PASS visible chromatic package download and SVG references');
+  await finish('perceptual');
   // Imported palettes replace the export source; don't silently export the
   // previously selected catalog item after Apply.
   await evaluate(`(async () => {
@@ -204,6 +228,7 @@ try {
   assert.equal(await evaluate('document.documentElement.hasAttribute("data-colorway-catalog")'), false, 'custom imports retain the non-catalog styling path');
   assert.equal(await evaluate('!!document.querySelector("[data-obs-capture-image][data-file]")'), false, 'external palettes must not retain an unrelated OBS screenshot');
   assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'), 'Imported Sandbox');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
   await pointerClick('opencode-tui');
   const importedFile = join(profile, 'colorway-imported-sandbox-opencode-tui.json');
   await until(() => existsSync(importedFile), 'imported Colorway TUI export');
@@ -256,7 +281,7 @@ try {
   const sparseExport=readFileSync(sparseFile,'utf8');
   assert.ok(sparseExport.includes('--on_button: '+actual.button+';'));
   assert.ok(sparseExport.includes('--cw_meter_fill_war: '+actual.meter+';'));
-  assert.doesNotMatch(sparseExport,/--shape_full:/);
+  assert.doesNotMatch(sparseExport,/--shape_full:|--cw_soft_raisedLight:/);
   await importFixture(sparse.replace("com.myrqyry.Colorway';","com.myrqyry.Colorway.MissingParent';"));
   await until(()=>evaluate('document.querySelector("[data-colorway-download-status]").textContent.includes("Unavailable Colorway parent")'),'unavailable parent error');
   assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Sparse Contrast Fixture');
@@ -280,6 +305,7 @@ try {
   })()`);
   await until(()=>evaluate('document.querySelector("[data-colorway-download-status]").textContent.startsWith("Photo colors:")'),'local photo import');
   assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Photo palette');
+  assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
   const photoTokens=await evaluate(`(() => {
     const style=getComputedStyle(document.documentElement);
     return Object.fromEntries(['--bg_base','--bg_hover','--text','--primary','--text_inverse'].map(k=>[k,style.getPropertyValue(k).trim()]));

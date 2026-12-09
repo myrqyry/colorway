@@ -1,0 +1,144 @@
+/* Scoped approximation of native Neumorphic paint using identical generated stops.
+   No geometry changes or semantic live/record overrides. */
+[data-material-note] { grid-column: 2; color: var(--on_panel, var(--text)); font-size: .85em; }
+:root[data-colorway-material] .obs-sim-control:not(.active):enabled:not(:hover):not(:active),
+:root[data-colorway-material] .obs-sim-density button:not(.selected):enabled:not(:hover):not(:active),
+:root[data-colorway-material] .demo-button:not(.primary):not(.recording):enabled:not(:hover):not(:active) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_raisedLight) 0%, var(--cw_soft_raisedMid) 15%, var(--cw_soft_raisedMid) 85%, var(--cw_soft_raisedDark) 100%); color: var(--cw_soft_ink); border-color: var(--cw_soft_raisedRimLight) var(--cw_soft_raisedRimSide) var(--cw_soft_raisedRimDark);
+}
+:root[data-colorway-material] .obs-sim-control:not(.active):enabled:hover:not(:active),
+:root[data-colorway-material] .obs-sim-density button:not(.selected):enabled:hover:not(:active),
+:root[data-colorway-material] .demo-button:not(.primary):not(.recording):enabled:hover:not(:active) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_hoverLight) 0%, var(--cw_soft_hoverMid) 15%, var(--cw_soft_hoverMid) 85%, var(--cw_soft_hoverDark) 100%); color: var(--cw_soft_ink); border-color: var(--cw_soft_hoverRimLight) var(--cw_soft_hoverRimSide) var(--cw_soft_hoverRimDark);
+}
+:root[data-colorway-material] .obs-sim-control:not(.active):enabled:active,
+:root[data-colorway-material] .obs-sim-density button:not(.selected):enabled:active,
+:root[data-colorway-material] .demo-button:not(.primary):not(.recording):enabled:active {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_pressDark) 0%, var(--cw_soft_pressMid) 24%, var(--cw_soft_pressMid) 76%, var(--cw_soft_pressLight) 100%); color: var(--cw_soft_ink); border-color: var(--cw_soft_rimDark) var(--cw_soft_rimLight) var(--cw_soft_rimLight) var(--cw_soft_rimDark);
+}
+:root[data-colorway-material] .obs-sim-control:not(.active):enabled:focus-visible:not(:active),
+:root[data-colorway-material] .obs-sim-density button:not(.selected):enabled:focus-visible:not(:active),
+:root[data-colorway-material] .demo-button:not(.primary):not(.recording):enabled:focus-visible:not(:active) {
+  border-color: var(--cw_soft_buttonFocusRim);
+}
+:root[data-colorway-material] .obs-sim-control:disabled,
+:root[data-colorway-material] .demo-button:disabled {
+  background: var(--cw_soft_disabledFace); color: var(--cw_soft_disabledInk); border-color: var(--cw_soft_disabledRim);
+}
+:root[data-colorway-material] .obs-sim-input:enabled:not(:hover):not(:focus),
+:root[data-colorway-material] .obs-sim-number:enabled:not(:hover):not(:focus),
+:root[data-colorway-material] .demo-input:enabled:not(:hover):not(:focus) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_wellDark) 0%, var(--cw_soft_wellMid) 24%, var(--cw_soft_wellMid) 76%, var(--cw_soft_wellLight) 100%); color: var(--cw_soft_inputInk);
+}
+:root[data-colorway-material] .obs-sim-select:enabled:not(:hover):not(:focus),
+:root[data-colorway-material] .colorway-theme-trigger:enabled:not(:hover):not(:focus),
+:root[data-colorway-material] .demo-select:enabled:not(:hover):not(:focus) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_wellLight) 0%, var(--cw_soft_wellMid) 24%, var(--cw_soft_wellMid) 76%, var(--cw_soft_wellDark) 100%); color: var(--cw_soft_inputInk);
+}
+:root[data-colorway-material] .obs-sim-input:enabled:hover:not(:focus),
+:root[data-colorway-material] .obs-sim-number:enabled:hover:not(:focus),
+:root[data-colorway-material] .demo-input:enabled:hover:not(:focus) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_inputHoverDark) 0%, var(--cw_soft_inputHoverMid) 24%, var(--cw_soft_inputHoverMid) 76%, var(--cw_soft_inputHoverLight) 100%); color: var(--cw_soft_inputHoverInk);
+}
+:root[data-colorway-material] .obs-sim-select:enabled:hover:not(:focus),
+:root[data-colorway-material] .colorway-theme-trigger:enabled:hover:not(:focus),
+:root[data-colorway-material] .demo-select:enabled:hover:not(:focus) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_inputHoverLight) 0%, var(--cw_soft_inputHoverMid) 24%, var(--cw_soft_inputHoverMid) 76%, var(--cw_soft_inputHoverDark) 100%); color: var(--cw_soft_inputHoverInk);
+}
+:root[data-colorway-material] .obs-sim-input:enabled:focus,
+:root[data-colorway-material] .obs-sim-number:enabled:focus,
+:root[data-colorway-material] .demo-input:enabled:focus {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusDark) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusLight) 100%); color: var(--cw_soft_inputFocusInk);
+}
+:root[data-colorway-material] .obs-sim-select:enabled:focus,
+:root[data-colorway-material] .colorway-theme-trigger:enabled:focus,
+:root[data-colorway-material] .demo-select:enabled:focus {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusLight) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusDark) 100%); color: var(--cw_soft_inputFocusInk);
+}
+:root[data-colorway-material] .demo-tab.active {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_tabLight) 0%, var(--cw_soft_tabMid) 32%, var(--cw_soft_tabMid) 76%, var(--cw_soft_tabDark) 100%); color: var(--cw_soft_tabInk);
+}
+:root[data-colorway-material] .demo-tab:not(.active):not(:hover) {
+  background: var(--cw_soft_idleTabMid); color: var(--cw_soft_idleTabInk);
+}
+:root[data-colorway-material] .obs-sim-font-slider {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) left top / var(--slider-pct, 50%) 100% no-repeat, linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider::-webkit-slider-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider:hover:not(:active)::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider:active::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider::-moz-range-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider:hover:not(:active)::-moz-range-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider:active::-moz-range-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider::-moz-range-track {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-font-slider::-moz-range-progress {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader {
+  background: linear-gradient(to right in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) left bottom / 100% var(--slider-pct, 50%) no-repeat, linear-gradient(to right in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader::-webkit-slider-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader:hover:not(:active)::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader:active::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader::-moz-range-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader:hover:not(:active)::-moz-range-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader:active::-moz-range-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader::-moz-range-track {
+  background: linear-gradient(to right in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .obs-sim-vfader::-moz-range-progress {
+  background: linear-gradient(to right in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) !important;
+}
+:root[data-colorway-material] .demo-slider {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) left top / var(--slider-pct, 50%) 100% no-repeat, linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .demo-slider::-webkit-slider-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .demo-slider:hover:not(:active)::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .demo-slider:active::-webkit-slider-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .demo-slider::-moz-range-thumb {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_thumbLight) 0%, var(--cw_soft_thumbMid) 32%, var(--cw_soft_thumbMid) 76%, var(--cw_soft_thumbDark) 100%) !important;
+}
+:root[data-colorway-material] .demo-slider:hover:not(:active)::-moz-range-thumb {
+  background: var(--cw_soft_thumbHover) !important;
+}
+:root[data-colorway-material] .demo-slider:active::-moz-range-thumb {
+  background: var(--cw_soft_thumbPressed) !important;
+}
+:root[data-colorway-material] .demo-slider::-moz-range-track {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;
+}
+:root[data-colorway-material] .demo-slider::-moz-range-progress {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) !important;
+}

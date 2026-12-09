@@ -77,6 +77,16 @@ official Pokémon palette data. Every theme supports the Neumorphic base.
 
 ## Neumorphic base theme
 
+The live Appearance panel now has a **Finish preview** selector for Standard,
+Neumorphic and Neumorphic · Perceptual. Both material finishes use the same
+derived colors as the native generators, including imported Colorway and
+photo palettes with a complete resolved parent. Unsupported palettes show
+a reason rather than silently inheriting another palette. The finish is a
+browser preview of the mapped controls; native screenshots remain separate,
+and ordinary theme downloads keep their original palette and material.
+Generate native material variants using the commands below.
+
+
 Colorway Neumorphic refines Soft Touch into a separate selectable OBT,
 with palette-derived raised faces, recessed inputs, molded fader tracks
 and softer scrollbar handles. Generate the complete family with all

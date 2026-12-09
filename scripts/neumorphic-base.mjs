@@ -3,10 +3,8 @@ import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {referenceCatalog,themeLayers} from './build-qt-reference-atlas.mjs';
-import {softTouchVariant} from './soft-touch-material.mjs';
+import {neumorphicRoles} from '../src/material-roles.js';
 import {parseOVT} from '../src/theme-loader.js';
-import {resolveAlias,contrast,legibleInk} from './theme-state-tokens.mjs';
-import {mixColor} from '../src/perceptual-color.js';
 
 const id='com.myrqyry.Colorway';
 const materialId=id+'.Neumorphic';
@@ -340,136 +338,12 @@ ${declarations(safe)}
 ${material}
 ${sharedShapeBlock("rules")}`;
 }
-// Never change the original ink polarity: fixed SVG icon assets share it.
-function legacyMix(a,b,t){
- return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-}
-function preserveInk(seed,surface,stops,mix=legacyMix){
- // Fit each lip independently. When ink is near the contrast floor, the
- // opposing lip can still retain relief instead of collapsing both edges.
- return stops.map(stop=>{
-   for(let i=0;i<20;i++){
-     if(sampledRamp([stop,surface,surface]).every(c=>contrast(seed,c)>=4.5))return stop;
-     stop=mix(stop,surface,.4);
-   }
-   return surface;
- });
-}
-// Check the interpolated sRGB ramp, not just the authored stops. A light
-// edge on a dark rail (or a shadow on a light rail) can erase the handle.
-const rampKeys=prefix=>['Light','Mid','Dark'].map(s=>prefix+s);
-function sampledRamp(stops){
- return [0,1].flatMap(i=>Array.from({length:9},(_,j)=>legacyMix(stops[i],stops[i+1],j/8)));
-}
-function fitRamp(roles,foreground,background,mix=legacyMix){
- const fg=rampKeys(foreground),bg=rampKeys(background);
- const backgrounds=()=>sampledRamp(bg.map(k=>roles[k]));
- // Retain the recessed rail unless its own tonal range makes contrast impossible.
- let surfaces=backgrounds(),mid;
- for(let i=0;i<12;i++){
-   try{mid=legibleInk(roles[fg[1]],surfaces,3);break;}
-   catch(error){
-     if(!error.message.startsWith('no shared accessible ink'))throw error;
-     bg.forEach(k=>roles[k]=mix(roles[k],roles[bg[1]],i===10?1:.4));
-     surfaces=backgrounds();
-   }
- }
- if(!mid)throw Error('No accessible '+foreground+' ramp');
- const original=fg.map(k=>roles[k]);
- const adjusted=original.map(c=>legibleInk(c,surfaces,3));
- adjusted[1]=mid;
- // Independent ink corrections can select opposite poles on a middle-gray
- // surface. Pull relief back toward the fitted midpoint until the full
- // interpolation stays on a readable side.
- for(let i=0;i<=20;i++){
-   const stops=adjusted.map((c,j)=>j===1?mid:mix(c,mid,i===20?1:i/20));
-   if(sampledRamp(stops).every(c=>surfaces.every(b=>contrast(c,b)>=3))){
-     fg.forEach((k,j)=>roles[k]=stops[j]);return;
-   }
- }
- throw Error('Cannot fitMaterialContrast '+foreground+' ramp');
-}
 export function neumorphicBundle(catalog=referenceCatalog(),{perceptual=false}={}){
- const mix=perceptual ? (a,b,t)=>mixColor(a,b,t,'oklab') : legacyMix;
  const bundle=new Map([['Colorway-Neumorphic.obt',materialBase()]]);
  for(const [file,t] of catalog){
    if(!file.endsWith('.ovt'))continue;
-   const {roles}=softTouchVariant(file,catalog,{perceptual});
    const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
-   const color=k=>resolveAlias(vars,k);
-   const dark=parseOVT(t.source).meta._dark;
-   const fitMaterialContrast=(ink,seed,mid,keys,stops)=>{
-      roles[ink]=color(seed);
-      const result=preserveInk(roles[ink],color(mid),stops,mix);
-      keys.forEach((key,i)=>roles[key]=result[i]);
-   };
-   fitMaterialContrast('ink','--on_button','--button_bg',['raisedLight','raisedMid','raisedDark'],
-       [roles.raisedLight,roles.raisedMid,roles.raisedDark]);
-   fitMaterialContrast('inputInk','--on_input','--input_bg',['wellLight','wellMid','wellDark'],
-       [roles.wellLight,roles.wellMid,roles.wellDark]);
-   // Neutral press keeps the same glyph polarity and places shading at the
-   // edges. Hover adds a small material tint without flattening the rim.
-   const button=color('--button_bg'), buttonInk=roles.ink;
-   const pole=contrast(buttonInk,'#ffffff')>contrast(buttonInk,'#000000')?'#ffffff':'#000000';
-   // Choose a visible safe hover tint, falling back to the ink-opposed pole
-   // when a palette's primary would consume its remaining contrast budget.
-   let hover=mix(mix(button,color('--button_bg_hover'),.36),color('--primary'),.045);
-   // Use the actual palette hover tone rather than a bright primary wash.
-   // Keep a visible change even if the authored hover face is identical.
-   const difference=(a,b)=>[1,3,5].reduce((sum,i)=>sum+Math.abs(parseInt(a.slice(i,i+2),16)-parseInt(b.slice(i,i+2),16)),0);
-   if(contrast(buttonInk,hover)<4.5||difference(button,hover)<12)hover=mix(button,pole,.12);
-   if(contrast(buttonInk,hover)<4.5)hover=button;
-   for(const [prefix,surface,ink] of [
-     ['hover',hover,buttonInk],['press',button,buttonInk],
-     ['inputHover',color('--input_bg_hover'),color('--on_input_hover')],
-     ['inputFocus',color('--input_bg_focus'),color('--on_input_focus')]
-   ]){
-     const stops=preserveInk(ink,surface,[mix(surface,'#ffffff',prefix==='hover'?(dark?.18:.42):(dark?.13:.29)),surface,mix(surface,'#000000',prefix==='hover'?(dark?.20:.10):(dark?.32:.18))],mix);
-     ['Light','Mid','Dark'].forEach((suffix,i)=>roles[prefix+suffix]=stops[i]);
-     if(prefix.startsWith('input'))roles[prefix+'Ink']=ink;
-   }
-   // A thinner-looking rim: tone-on-tone sides, stronger top light,
-   // shallow lower contact edge. Focus has its own accessible outline.
-   for(const [prefix,surface] of [['raised',button],['hover',hover]]){
-     roles[prefix+'RimLight']=mix(surface,'#ffffff',prefix==='hover'?(dark?.19:.46):(dark?.12:.34));
-     roles[prefix+'RimDark']=mix(surface,'#000000',prefix==='hover'?(dark?.25:.15):(dark?.32:.17));
-     roles[prefix+'RimSide']=mix(surface,color('--primary'),prefix==='hover'?.15:.035);
-   }
-   roles.buttonFocusRim=legibleInk(color('--primary'),[...sampledRamp(rampKeys('raised').map(k=>roles[k])),...sampledRamp(rampKeys('hover').map(k=>roles[k]))],3);
-   roles.disabledFace=mix(color('--button_bg_disabled'),button,.18);
-   roles.disabledInk=legibleInk(color('--on_button_disabled'),[roles.disabledFace],3);
-   roles.disabledRim=mix(roles.disabledFace,roles.disabledInk,.16);
-   roles.hoverRim=legibleInk(color('--primary'),sampledRamp(rampKeys('hover').map(k=>roles[k])),3);
-   roles.toolCheckedRim=legibleInk(color('--primary'),sampledRamp(rampKeys('press').map(k=>roles[k])),3);
-   for(const [prefix,ink,seed,mid] of [
-       ['active','activeInk','--on_primary','--primary'],
-       ['activeHover','activeHoverInk','--on_primary_hover','--primary_light'],
-       ['tab','tabInk','--on_panel_accent','--surface1'],
-       ['idleTab','idleTabInk','--on_base_muted','--bg_base']]){
-      const surface=color(mid);
-      fitMaterialContrast(ink,seed,mid,[prefix+'Light',prefix+'Mid',prefix+'Dark'],
-          [mix(surface,'#ffffff',dark?.13:.32),surface,mix(surface,'#000000',dark?.22:.12)]);
-   }
-   roles.activeHoverRim=legibleInk(roles.activeHoverInk,sampledRamp(rampKeys('activeHover').map(k=>roles[k])),3);
-   // Use the idle scrollbar's own hue, not the hover/pressed accent.
-   // Shade across the short axis so the handle reads as a molded rail.
-   const panel=color('--bg_base'), handle=color('--scrollbar_handle');
-   Object.assign(roles,{
-     thumbMid:color('--text_bright'),
-     scrollMid:handle,scrollLight:mix(handle,'#ffffff',dark?.14:.28),
-     scrollDark:mix(handle,'#000000',dark?.22:.16),
-     panelMid:panel,panelLight:mix(panel,'#ffffff',dark?.07:.20),
-     panelDark:mix(panel,'#000000',dark?.30:.13),
-     panelRimLight:mix(panel,'#ffffff',dark?.18:.50),
-     panelRimDark:mix(panel,'#000000',dark?.42:.23)
-   });
-   fitRamp(roles,'scroll','panel',mix);
-   fitRamp(roles,'signal','track',mix);
-   fitRamp(roles,'thumb','track',mix);
-   for(const [role,seed,background] of [
-     ['scrollHover','--scrollbar_hover','panel'],['scrollPressed','--scrollbar_down','panel'],
-     ['thumbHover','--primary_hover','track'],['thumbPressed','--primary','track']
-   ])roles[role]=legibleInk(color(seed),sampledRamp(rampKeys(background).map(k=>roles[k])),3);
+   const roles=neumorphicRoles(vars,parseOVT(t.source).meta._dark,{perceptual});
    let source=remapMeta(t.source), output=file.replace(/^Colorway-/,'Colorway-Neumorphic-');
    if(perceptual){
      output=output.replace(/\.ovt$/,'-Perceptual.ovt');
