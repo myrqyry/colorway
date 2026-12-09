@@ -931,6 +931,69 @@ if 'hover-feedback' in checks:
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
 
+if 'material-row-focus' in checks:
+    from PyQt6.QtWidgets import QTreeWidget,QTreeWidgetItem
+    host=QWidget()
+    host.setFixedSize(360,280)
+    host.move(410,180)
+    layout=QVBoxLayout(host)
+    sink=QPushButton('Other control')
+    layout.addWidget(sink)
+    listing=QListWidget()
+    listing.addItems(['Scene A','Scene B'])
+    tree=QTreeWidget()
+    tree.setHeaderHidden(True)
+    tree.addTopLevelItems([QTreeWidgetItem(['Filter A']),QTreeWidgetItem(['Filter B'])])
+    for view in [listing,tree]:
+        view.setMouseTracking(True)
+        layout.addWidget(view)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    for view in [listing,tree]:
+        if view is listing:
+            view.setCurrentRow(0)
+            rect=view.visualItemRect(view.item(0))
+        else:
+            view.setCurrentItem(view.topLevelItem(0))
+            rect=view.visualItemRect(view.topLevelItem(0))
+        x=rect.right()-24
+        def sample():
+            app.processEvents()
+            im=view.viewport().grab().toImage()
+            return [im.pixelColor(x,y).name() for y in range(rect.top()+2,rect.bottom()-1)]
+        sink.setFocus()
+        QTest.mouseMove(host,QPoint(358,278))
+        idle=sample()
+        assert len(set(idle))>1, ('selected row missing relief',type(view).__name__,idle)
+        view.setFocus()
+        focused=sample()
+        assert focused==idle, ('focused row loses material shading',type(view).__name__,idle,focused)
+        QTest.mouseMove(view.viewport(),QPoint(x,rect.center().y()))
+        hovered=sample()
+        assert len(set(hovered))>1, ('hovered selected row loses material shading',type(view).__name__,hovered)
+        assert hovered!=focused, 'selected hover lacks feedback'
+    # Native source index widgets use neutral text and icons on a distinct
+    # tinted selection. The generic material rule must not replace that.
+    listing.setObjectName('sources')
+    listing.style().unpolish(listing)
+    listing.style().polish(listing)
+    listing.setCurrentRow(0)
+    rect=listing.visualItemRect(listing.item(0))
+    x=rect.right()-24
+    for focused in [False,True]:
+        (listing if focused else sink).setFocus()
+        for hovered in [False,True]:
+            if hovered:
+                QTest.mouseMove(listing.viewport(),QPoint(x,rect.center().y()))
+            else:
+                QTest.mouseMove(host,QPoint(358,278))
+            app.processEvents()
+            paint=listing.viewport().grab().toImage().pixelColor(x,rect.center().y()).name()
+            assert paint==QColor(token('--cw_source_selected')).name(), ('source selection tint changed',focused,hovered,paint)
+    host.close()
+
 if 'material-tab-focus' in checks:
     host=QWidget()
     host.setFixedSize(400,120)

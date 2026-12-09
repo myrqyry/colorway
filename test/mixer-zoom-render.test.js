@@ -56,6 +56,15 @@ for (const file of ['BerryNebula','CatppuccinLatte-Blue']) {
 }
 
 for (const file of ['Nord','CatppuccinLatte-Blue']) {
+  test('Neumorphic selected row retains shading during focus and hover: '+file,{skip:!available},()=>{
+    const bundle=neumorphicBundle();
+    const result=probe(read('themes/Colorway.obt'),bundle.get('Colorway-Neumorphic-'+file+'.ovt'),
+      ['material-row-focus'],[bundle.get('Colorway-Neumorphic.obt')]);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+
+for (const file of ['Nord','CatppuccinLatte-Blue']) {
   test('Neumorphic selected tab retains relief under keyboard focus: '+file,{skip:!available},()=>{
     const bundle=neumorphicBundle();
     const result=probe(read('themes/Colorway.obt'),bundle.get('Colorway-Neumorphic-'+file+'.ovt'),

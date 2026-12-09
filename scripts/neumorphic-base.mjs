@@ -233,13 +233,27 @@ QSlider::handle:horizontal:enabled:pressed,
 QSlider::handle:vertical:enabled:pressed { background: ${thumb('Pressed')}; }
 /* Content planes retain the quiet native structural border. Save relief
    for actual controls, selected objects, and inset tracks. */
-QListView::item:selected:enabled:!hover:!focus,
-QListWidget::item:selected:enabled:!hover:!focus,
-QTreeView::item:selected:enabled:!hover:!focus,
+QListView::item:selected:enabled:!hover,
+QListWidget::item:selected:enabled:!hover,
+QTreeView::item:selected:enabled:!hover,
 SourceTreeItem:selected:enabled:!hover:!focus {
     background: ${active};
     /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
     color: ${token('activeInk')};
+}
+QListView::item:selected:enabled:hover,
+QListWidget::item:selected:enabled:hover,
+QTreeView::item:selected:enabled:hover {
+    background: ${lip('activeHover')};
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
+    color: ${token('activeHoverInk')};
+}
+/* SourceTree index widgets carry independent neutral ink and glyphs.
+   Keep their existing specific tinted-row treatment. */
+#sources::item:selected {
+    background: var(--cw_source_selected);
+    color: var(--on_source_row);
+    /* aftermarket-surface:selected-rows */ background-image: var(--cw_texture_selected_rows);
 }
 QScrollBar:vertical:enabled {
     background: ${channel(true)};

@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Selected row material continuity (2026-12-08)
+
+Neumorphic selected list/tree rows lost their recessed gradient on focus
+and hover. Preserve the existing active ramp during focus and use the
+existing contrast-fitted active-hover ramp during hover; no new palette
+roles or geometry. Keep the source index widget's specialized neutral
+ink/tinted selection instead of applying generic accent material.
+Actual Qt list/tree probes for Nord and Latte Blue fail before and pass
+after; source selection tint verified under all focus/hover combinations
+in both. Inspected real before/after Qt fixture screenshots. Standard
+theme and browser unchanged. Full suite 1027 passed, zero failures,
+one existing skip; production build and isolated native perceptual
+dark/light/drop-in captures passed. No live installation modified.
+
+
 ## Settings section proportions (2026-12-08)
 
 Refined the existing above-panel Settings group legends rather than

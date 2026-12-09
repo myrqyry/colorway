@@ -76,7 +76,7 @@ test('quiet structural panels and scrollbar relief preserve control geometry',()
  assert.match(base,/QScrollBar:vertical:enabled\s*\{/);
  assert.match(base,/QScrollBar::handle:horizontal:enabled:!hover:!pressed\s*\{[^}]*x2:0,y2:1/);
  assert.match(base,/QScrollBar::handle:vertical:enabled:!hover:!pressed\s*\{[^}]*x2:1,y2:0/);
- assert.match(base,/QListView::item:selected:enabled:!hover:!focus/);
+ assert.match(base,/QListView::item:selected:enabled:!hover,/);
  for(const [file] of cat){
    if(!file.endsWith('.ovt'))continue;
    const original=new Map(themeLayers(cat,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
