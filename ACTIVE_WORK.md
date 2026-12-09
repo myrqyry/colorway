@@ -1,6 +1,19 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Quieter dock and splitter separators (2026-12-08)
+
+Replaced the solid idle resize bars with a quiet center stroke, retaining
+the full existing hit area and accent hover feedback. Both orientations
+verified in actual Qt, including three-pixel dock separators and
+five-pixel splitter handles. Monokai and Latte Blue fixture captures
+inspected; synthetic mouse events confirmed a 25px dock resize before
+and after in both palettes. The initial offscreen drag fixture did not
+deliver held-button movement, so explicit Qt mouse events were used.
+Four native OBS reference captures refreshed. Full suite 1031 passed,
+zero failures, one existing skip; production build passed. No live install.
+
+
 ## Quieter focused item-view frames (2026-12-08)
 
 Reduced the standard focused list/tree/table outline from two pixels to

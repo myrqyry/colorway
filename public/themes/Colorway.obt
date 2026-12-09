@@ -3230,21 +3230,27 @@ QStatusBar::item {
     border: none;
 }
 
+/* A quiet center stroke separates panels without shrinking the
+   actual resize hit area. The entire handle lights up on hover. */
 QMainWindow::separator {
     background: var(--border_base);
     width: 3px;
     height: 3px;
 }
 
-QMainWindow::separator:hover {
-    background: var(--primary);
+QMainWindow::separator:vertical,
+QSplitter::handle:horizontal {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--bg_base),stop:0.32 var(--bg_base),stop:0.33 var(--border_base),stop:0.67 var(--border_base),stop:0.68 var(--bg_base),stop:1 var(--bg_base));
 }
 
-QSplitter::handle {
-    background: var(--border_base);
+QMainWindow::separator:horizontal,
+QSplitter::handle:vertical {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--bg_base),stop:0.32 var(--bg_base),stop:0.33 var(--border_base),stop:0.67 var(--border_base),stop:0.68 var(--bg_base),stop:1 var(--bg_base));
 }
 
-QSplitter::handle:hover {
+QMainWindow::separator:hover,
+QSplitter::handle:hover,
+QSplitter::handle:pressed {
     background: var(--primary);
 }
 

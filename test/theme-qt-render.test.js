@@ -14,6 +14,12 @@ const probe = (source, variant = '', checks, obsPadding = 4, obsFontScale = 10) 
     encoding: 'utf8', timeout: 15000, env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
   });
 for(const file of ['Monokai','CatppuccinLatte-Blue']){
+  test('Dock and splitter separators keep a quiet center line and full hover target: '+file,{skip:!available},()=>{
+    const result=probe(base,readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8'),['quiet-separators']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+for(const file of ['Monokai','CatppuccinLatte-Blue']){
   test('Focused lists, trees and tables preserve their viewport geometry: '+file,{skip:!available},()=>{
     const result=probe(base,readFileSync(new URL('themes/Colorway-'+file+'.ovt',root),'utf8'),['view-focus-geometry']);
     assert.equal(result.status,0,result.stderr+'\n'+result.stdout);

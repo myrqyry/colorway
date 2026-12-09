@@ -141,6 +141,61 @@ frame = group.style().subControlRect(QStyle.ComplexControl.CC_GroupBox, opt_grou
 if 'group' in checks:
     assert frame.top() >= 10, ('group title reservation', frame.top())
 
+if 'quiet-separators' in checks:
+    from PyQt6.QtWidgets import QMainWindow,QDockWidget,QSplitter
+    neutral=QColor(token('--bg_base')).name()
+    line=QColor(token('--border_base')).name()
+    accent=QColor(token('--primary')).name()
+    for orientation in [Qt.Orientation.Horizontal,Qt.Orientation.Vertical]:
+        horizontal=orientation==Qt.Orientation.Horizontal
+        main=QMainWindow()
+        main.setMouseTracking(True)
+        main.resize(600,400)
+        main.move(410,180)
+        main.setCentralWidget(QLabel('Preview'))
+        dock=QDockWidget('Scenes')
+        dock.setWidget(QLabel('Main camera'))
+        main.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea if horizontal else Qt.DockWidgetArea.TopDockWidgetArea,dock)
+        main.show()
+        main.raise_()
+        main.activateWindow()
+        app.processEvents()
+        a,b=dock.geometry(),main.centralWidget().geometry()
+        points=[QPoint(x,b.center().y()) for x in range(a.right()+1,b.left())] if horizontal else [QPoint(b.center().x(),y) for y in range(a.bottom()+1,b.top())]
+        assert len(points)==3, ('dock separator resize width changed',len(points))
+        QTest.mouseMove(main,b.center())
+        QTest.qWait(40)
+        im=main.grab().toImage()
+        colors=[im.pixelColor(p).name() for p in points]
+        assert colors==[neutral,line,neutral], ('dock separator idle weight',orientation,colors)
+        QTest.mouseMove(main,points[1])
+        QTest.qWait(40)
+        im=main.grab().toImage()
+        assert all(im.pixelColor(p).name()==accent for p in points), ('dock separator hover lost',orientation,[im.pixelColor(p).name() for p in points],main.cursor().shape())
+        main.close()
+        splitter=QSplitter(orientation)
+        splitter.setHandleWidth(5)
+        splitter.addWidget(QLabel('Left'))
+        splitter.addWidget(QLabel('Right'))
+        splitter.resize(320,140)
+        splitter.move(410,180)
+        splitter.show()
+        splitter.raise_()
+        splitter.activateWindow()
+        app.processEvents()
+        handle=splitter.handle(1)
+        def sample():
+            im=handle.grab().toImage()
+            return [im.pixelColor(x,im.height()//2).name() for x in range(im.width())] if horizontal else [im.pixelColor(im.width()//2,y).name() for y in range(im.height())]
+        QTest.mouseMove(splitter,QPoint(1,1))
+        app.processEvents()
+        colors=sample()
+        assert len(colors)==5 and colors[0]==colors[-1]==neutral and colors[2]==line, ('splitter idle weight',orientation,colors)
+        QTest.mouseMove(handle,handle.rect().center())
+        QTest.qWait(40)
+        assert all(c==accent for c in sample()), ('splitter hover lost',orientation,sample())
+        splitter.close()
+
 if 'dock-title-proportion' in checks:
     from PyQt6.QtWidgets import QMainWindow, QDockWidget, QStyleOptionDockWidget
     from PyQt6.QtGui import QFontMetrics
