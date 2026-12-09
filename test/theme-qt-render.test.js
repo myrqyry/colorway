@@ -241,6 +241,13 @@ for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
   }
 }
 
+for (const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']) {
+  test(`native dock title paint follows the widget palette and font: ${file}`, {skip: !available}, () => {
+    const result = probe(base, readFileSync(new URL('themes/' + file, root), 'utf8'), ['dock-title-render-authority'], 4, 10);
+    assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+  });
+}
+
 for (const file of ['Colorway-DarkHorizon.ovt','Colorway-CatppuccinLatte-Blue.ovt']) {
   for (const padding of [1, 4, 8]) {
     test(`compact dock title proportion: ${file}, padding ${padding}`, { skip: !available }, () => {

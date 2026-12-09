@@ -18,7 +18,7 @@ const ICON_ROOTS = {
 };
 
 function iconPath(name, source = 'colorway') {
-  const root = name.startsWith('source-') ? siteAsset('icons/colorway/plugins/normal') : source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
+  const root = (name.startsWith('source-') || name.startsWith('ui-')) ? siteAsset('icons/colorway/plugins/normal') : source === 'mingcute-status' ? ICON_ROOTS.status : ICON_ROOTS.colorway;
   return `${root}/${name}.svg`;
 }
 
@@ -112,13 +112,17 @@ function mixerChannel(name, level = 72) {
   `;
 }
 
+function controlIcon(name) {
+  return `<span class="obs-sim-svg-icon" style="--obs-icon-fallback: ${escapeHtml(iconValue(name))}" aria-hidden="true"></span>`;
+}
+
 function controlsDock() {
   return dock('Controls', `
     <div class="obs-sim-controls-stack">
-      <button type="button" class="obs-sim-control" data-control="stream">Start Streaming</button>
-      <button type="button" class="obs-sim-control" data-control="record">Start Recording</button>
-      <button type="button" class="obs-sim-control" data-control="virtualcam">Start Virtual Camera</button>
-      <button type="button" class="obs-sim-control" data-control="studio">Studio Mode</button>
+      <button type="button" class="obs-sim-control" data-control="stream">${controlIcon('ui-stream')}<span data-control-label>Start Streaming</span></button>
+      <button type="button" class="obs-sim-control" data-control="record">${controlIcon('ui-record')}<span data-control-label>Start Recording</span></button>
+      <button type="button" class="obs-sim-control" data-control="virtualcam">${controlIcon('ui-virtual-cam')}<span data-control-label>Start Virtual Camera</span></button>
+      <button type="button" class="obs-sim-control" data-control="studio">${controlIcon('ui-studio-mode')}<span data-control-label>Studio Mode</span></button>
       <button type="button" class="obs-sim-control" data-open-settings>Settings</button>
     </div>
   `, '', 'controls');
@@ -369,7 +373,7 @@ function previewMarkup() {
 function toggleControl(button, active, activeText, idleText) {
   button.classList.toggle('active', active);
   button.setAttribute('aria-pressed', active ? 'true' : 'false');
-  button.textContent = active ? activeText : idleText;
+  (button.querySelector('[data-control-label]') || button).textContent = active ? activeText : idleText;
 }
 
 function syncStyleName(root) {

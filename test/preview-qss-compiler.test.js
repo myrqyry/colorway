@@ -45,14 +45,21 @@ test('checked-in browser projection matches the current base theme', () => {
 test('native dock header paint and layout tokens are projected from QSS, not copied estimates',()=>{
   const css=compilePreviewCSS(base);
   const title=declarations(css,'.obs-sim-dock-title');
-  assert.equal(title.color,'var(--on_panel_accent)');
+  assert.equal(title.color,'var(--text)');
   assert.equal(title['font-size'],'var(--dock_title_font)');
   assert.equal(title.padding,'var(--dock_title_padding) var(--padding_large)');
-  assert.equal(title['font-weight'],'bold');
+  assert.equal(title['font-weight'],'normal');
   const geometry=declarations(css,'.obs-sim-window');
   assert.equal(geometry['--dock_title_font'],'calc(1.2pt * var(--font_base_value))');
   assert.equal(geometry['--padding_base_value'],'var(--obsPadding)');
   assert.equal(geometry['--icon_small'],'calc(4px + 1px * var(--font_base_value))');
   const changed=compilePreviewCSS(base.replace('calc(1.2pt * var(--font_base_value))','calc(1.3pt * var(--font_base_value))'));
   assert.equal(declarations(changed,'.obs-sim-window')['--dock_title_font'],'calc(1.3pt * var(--font_base_value))');
+});
+
+test('OBS control icons are projected from their native widget declarations',()=>{
+  const css=compilePreviewCSS(base);
+  for(const [control,icon] of [['stream','stream'],['record','record'],['virtualcam','virtual_cam'],['studio','studio_mode']]){
+    assert.equal(declarations(css,'.obs-sim-control[data-control="'+control+'"] .obs-sim-svg-icon')['--obs-icon'],'var(--cw_icon_ui_'+icon+'_base)');
+  }
 });

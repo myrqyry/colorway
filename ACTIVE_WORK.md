@@ -1,6 +1,30 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Native-render authority: dock ink, scene height, control icons (2026-12-09)
+
+Compared the production Chromium screenshot and actual OBS 32.2 Monokai
+reference at 1:1 scale. Prior QSS-projection tests missed that QStyle
+ignores QDockWidget::title color/weight. Actual Qt title pixels remain
+identical when only those declarations change, but change when the dock
+widget's font/palette changes. Project QWidget's effective neutral text
+and normal weight while preserving the native title font size/padding.
+Two native Qt regressions demonstrate the difference in dark/light
+palettes. Map the four native control qproperty-icon selectors to the
+actual browser icons; keep the icon nodes intact during label changes.
+The scene row now uses the native content floor, padding and border,
+matching the measured 32px at Normal font 10. Chromium verifies both
+palettes, all four icons through inactive/active/inactive transitions,
+title paint and row height. No native theme changes. Remaining
+differences include control vertical geometry, virtual-camera gear,
+the permanent web authoring panel and differing window dimensions;
+do not claim pixel-identical parity. Evidence in ignored
+.meristem/local/native-parity-pass. Full suite 1047 passed, zero failures,
+one existing skip. Four native reference comparisons, root and /colorway/
+builds and browser smoke passed; inspected the before/after 1:1 crops.
+Local checkpoint only.
+
+
 ## Native-to-browser projection correction (2026-12-09)
 
 User clarified the preview should match the OBS theme. Native source,

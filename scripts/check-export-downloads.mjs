@@ -152,7 +152,7 @@ try {
       const color=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
       return [...document.querySelectorAll('.obs-sim-dock-title')].map(el=>{
         const s=getComputedStyle(el),label=el.firstElementChild,icon=el.querySelector('.obs-sim-svg-icon'),r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),i=icon.getBoundingClientRect();
-        return {ink:s.color,expectedInk:color('--on_panel_accent'),line:s.borderBottomColor,expectedLine:color('--border_base'),materialLine:color('--cw_soft_rimDark'),weight:Number(s.fontWeight),size:parseFloat(s.fontSize),height:r.height,iconHeight:i.height,room:l.right<=i.left+1&&l.top>=r.top&&l.bottom<=r.bottom&&i.top>=r.top&&i.bottom<=r.bottom};
+        return {ink:s.color,expectedInk:color('--text'),line:s.borderBottomColor,expectedLine:color('--border_base'),materialLine:color('--cw_soft_rimDark'),weight:Number(s.fontWeight),size:parseFloat(s.fontSize),height:r.height,iconHeight:i.height,room:l.right<=i.left+1&&l.top>=r.top&&l.bottom<=r.bottom&&i.top>=r.top&&i.bottom<=r.bottom};
       });
     })()`);
     const setFont=value=>evaluate(`(() => {const el=[...document.querySelectorAll('.obs-sim-font-slider')].find(e=>e.offsetWidth>0);el.value=${value};el.dispatchEvent(new Event('input',{bubbles:true}));})()`);
@@ -181,7 +181,7 @@ try {
           assert.ok(Math.abs(h.height-nativeTitleHeights[density][i])<=1.5,'dock height differs from Qt: '+JSON.stringify({font,density,actual:h.height,native:nativeTitleHeights[density][i]}));
           assert.equal(h.ink,h.expectedInk,'dock heading contrast role');
           assert.equal(h.line,h.expectedLine,'dock header separator');
-          assert.ok(h.weight>=650&&h.size>=font*1.2,'dock heading hierarchy: '+JSON.stringify(h));
+          assert.ok(h.weight===400&&h.size>=font*1.2,'dock heading hierarchy: '+JSON.stringify(h));
           assert.ok(h.iconHeight>=font+4,'dock action glyph room: '+JSON.stringify(h));
           assert.ok(h.room,'header content overlaps: '+JSON.stringify(h));
         }
@@ -189,6 +189,24 @@ try {
     }
     await evaluate('document.querySelector(".obs-sim-density button[data-density=normal]").click()');
     await setFont(10);
+    const controlPaint=()=>evaluate(`(() => {
+      const roles={stream:'stream',record:'record',virtualcam:'virtual_cam',studio:'studio_mode'};
+      const root=getComputedStyle(document.documentElement);
+      return [...document.querySelectorAll('.obs-sim-control[data-control]')].map(b=>{
+        const icon=b.querySelector('.obs-sim-svg-icon');
+        const path=root.getPropertyValue('--cw_icon_ui_'+roles[b.dataset.control]+'_base').trim().match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+        return {role:b.dataset.control,asset:icon?getComputedStyle(icon).backgroundImage:null,expected:path,visible:!!icon&&icon.getBoundingClientRect().width>=14,label:b.textContent.trim()};
+      });
+    })()`);
+    for(const state of [false,true,false]){
+      await evaluate('document.querySelectorAll(".obs-sim-control[data-control]").forEach(b=>{if((b.getAttribute("aria-pressed") === "true") !== '+state+')b.click()})');
+      for(const b of await controlPaint()){
+        assert.ok(b.visible&&b.expected&&b.asset.includes(b.expected),'native control artwork: '+JSON.stringify(b));
+        assert.ok(b.label.length>0,'control label retained');
+      }
+    }
+    const rowHeight=await evaluate('document.querySelector(".scenes .obs-sim-list-row").getBoundingClientRect().height');
+    assert.ok(Math.abs(rowHeight-32)<=1,'native scene row height: '+rowHeight);
     const normal=await headers();
     for(const material of ['neumorphic','perceptual']){
       await finish(material);

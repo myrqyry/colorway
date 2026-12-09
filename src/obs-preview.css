@@ -397,8 +397,8 @@
   background: var(--bg_dock, var(--bg_base));
 }
 
-/* The native dock header uses stronger, accent-tinted typography on
-   the same quiet panel surface. Reserve room for the pop-out glyph
+/* QStyle draws native dock title ink and weight from the widget palette
+   and font, not the title subcontrol. Reserve room for the pop-out glyph
    even at the smallest density. */
 .obs-sim-dock-title {
   display: flex;
@@ -416,9 +416,9 @@
   padding: var(--dock_title_padding, 1px) var(--padding_large, 4px);
   border-bottom: 2px solid var(--border_base);
   background: var(--surface1, var(--bg_dock));
-  color: var(--on_panel_accent);
+  color: var(--text);
   font-size: var(--dock_title_font, calc(16px * var(--obs-sim-font-scale)));
-  font-weight: 700;
+  font-weight: 400;
 }
 .obs-sim-dock-title > span:first-child {
   min-width: 0;
@@ -769,6 +769,10 @@
 /* The OBS controls are QPushButtons: Colorway.obt's #controlsFrame and
    #streamButton/#recordButton/#virtualCamButton/#modeSwitch rules own their states. */
 .obs-sim-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing_small, 1px);
   min-height: 27px;
   border: 2px solid var(--button_bg);
   border-radius: var(--border_radius, 9px);
@@ -778,6 +782,11 @@
   font-weight: 500;
 }
 
+.obs-sim-control > .obs-sim-svg-icon {
+  background-image: var(--obs-icon, var(--obs-icon-fallback));
+  width: var(--icon_small, 14px);
+  height: var(--icon_small, 14px);
+}
 .obs-sim-control:hover {
   border-color: var(--primary);
   background: radial-gradient(circle, var(--button_bg) 0 50%, var(--primary) 100%);
@@ -1210,6 +1219,10 @@
   font-size: var(--font_base, calc(13.3333px * var(--obs-sim-font-scale)));
 }
 .obs-sim-menubar .obs-sim-menu-button { padding-inline: 10px; }
+.obs-sim-dock.scenes .obs-sim-list-row {
+  min-height: calc(var(--compact_control_min_height, 22px) + 2 * var(--padding_large, 4px) + 2px);
+  padding: var(--padding_large, 4px);
+}
 .obs-sim-dock.scenes .obs-sim-row-icon { display: none; }
 .obs-sim-dock.scenes .obs-sim-dock-footer .obs-sim-footer-spacer { flex: 0; }
 .obs-sim-dock.sources .obs-sim-icon-button {

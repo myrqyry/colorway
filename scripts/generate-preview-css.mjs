@@ -26,6 +26,13 @@ for (const [qt, css] of [['QCheckBox','.demo-check input'],['QRadioButton','.dem
   ]) map(qt + '::indicator' + state, [css + suffix]);
 }
 map('QDockWidget::title', ['.obs-sim-dock-title']);
+// QStyle draws the dock title label using QWidget's palette and font
+// weight, not the title subcontrol's color/weight (verified by Qt grabs).
+map('QWidget', ['.obs-sim-dock-title']);
+const controlIcons = new Map([['#streamButton','stream'],['#recordButton','record'],['#virtualCamButton','virtualcam'],['#modeSwitch','studio']]);
+for (const [qt,control] of controlIcons)
+  map(qt, ['.obs-sim-control[data-control="'+control+'"] .obs-sim-svg-icon']);
+
 map('QListWidget::item:selected', ['.demo-list-item.selected']);
 map('QListWidget::item:hover:!selected', ['.demo-list-item:not(.selected):hover']);
 map('QTabBar::tab', ['.demo-tab']);
@@ -52,6 +59,9 @@ const supported = new Set([
 ]);
 
 function translate(prop, value, qt) {
+  if (controlIcons.has(qt)) return prop === 'qproperty-icon' ? ['--obs-icon', value] : null;
+  if (qt === 'QWidget') return ['color','font-weight'].includes(prop) ? [prop,value] : null;
+  if (qt === 'QDockWidget::title' && ['color','font-weight'].includes(prop)) return null;
   if (prop === 'image' && qt.includes('::indicator')) {
     if (value === 'none' || /^var\(--[\w-]+\)$/.test(value))
       return ['background-image', value];

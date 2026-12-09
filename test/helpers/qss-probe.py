@@ -219,6 +219,36 @@ if 'dock-action-room' in checks:
     assert not actions[0].geometry().intersects(actions[1].geometry()), 'dock actions overlap'
     main.close()
 
+if 'dock-title-render-authority' in checks:
+    from PyQt6.QtWidgets import QMainWindow, QDockWidget
+    main = QMainWindow()
+    main.setCentralWidget(QLabel('Preview'))
+    dock = QDockWidget('Scenes', main)
+    contents = QListWidget()
+    contents.addItem('Scene')
+    dock.setWidget(contents)
+    dock.setMinimumWidth(240)
+    main.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
+    main.resize(650, 400)
+    main.show()
+    app.processEvents()
+    def title_pixels():
+        image = dock.grab().toImage()
+        return tuple(image.pixel(x,y) for x in range(5,80) for y in range(contents.geometry().top()))
+    baseline = title_pixels()
+    assert dock.font().weight() == 400
+    assert dock.palette().windowText().color().name() == QColor(token('--text')).name()
+    assert contents.visualItemRect(contents.item(0)).height() == 32
+    app.setStyleSheet(qss + '\nQDockWidget::title { color: #ff0000; font-weight: 100; }')
+    app.processEvents()
+    assert title_pixels() == baseline, 'title subcontrol color/weight must not be mistaken for rendered title ink'
+    app.setStyleSheet(qss + '\nQMainWindow QDockWidget { color: #00ff00; font-weight: 900; }')
+    app.processEvents()
+    assert title_pixels() != baseline, 'widget palette and font drive the native title'
+    main.close()
+    app.setStyleSheet(qss)
+    app.processEvents()
+
 if 'dock-title-proportion' in checks:
     from PyQt6.QtWidgets import QMainWindow, QDockWidget, QStyleOptionDockWidget
     from PyQt6.QtGui import QFontMetrics
