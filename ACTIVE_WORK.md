@@ -1,6 +1,19 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser density selector material parity (2026-12-08)
+
+The selected density button remained flat in both material finishes.
+Use the same existing checked native button active and active-hover
+ramps, including the active ramp while pressed. Preserve button size,
+density selection behavior and Standard styling. Real Chromium
+regression fails before and passes after for both material finishes:
+selected relief, contrasting ink, hover, held press, release and
+return to Standard. Root and /colorway/ builds and export smoke passed.
+Full suite: 1043 passed, zero failures, one existing skip. No native
+QSS or installed files changed; local checkpoint only.
+
+
 ## Browser scene selection material parity (2026-12-08)
 
 The interactive scene list retained flat selected paint in both material

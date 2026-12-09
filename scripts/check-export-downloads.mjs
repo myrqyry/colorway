@@ -144,6 +144,43 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // Selected density buttons should use the same sculpted face as Qt.
+  const densityExpr='[...document.querySelectorAll(".obs-sim-density button.selected")].find(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)';
+  const densityPaint=()=>evaluate(`(() => {
+    const el=${densityExpr};const s=getComputedStyle(el);
+    const color=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
+    return {gradient:s.backgroundImage,ink:s.color,hover:el.matches(':hover'),down:el.matches(':active'),activeInk:color('--cw_soft_activeInk'),hoverInk:color('--cw_soft_activeHoverInk'),size:[el.offsetWidth,el.offsetHeight]};
+  })()`);
+  await evaluate('('+densityExpr+').scrollIntoView({block:"center",behavior:"instant"})');
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+  const densityStandard=await densityPaint();
+  for(const material of ['neumorphic','perceptual']){
+    await finish(material);
+    const idle=await densityPaint();
+    assert.match(idle.gradient,/linear-gradient/,'selected density relief');
+    assert.equal(idle.ink,idle.activeInk);
+    assert.deepEqual(idle.size,densityStandard.size);
+    const point=await evaluate('(() => {const el='+densityExpr+';const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:el.contains(document.elementFromPoint(x,y))};})()');
+    assert.equal(point.hit,true,'visible density button');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y});
+    const hover=await densityPaint();
+    assert.equal(hover.hover,true);
+    assert.match(hover.gradient,/linear-gradient/);
+    assert.notEqual(hover.gradient,idle.gradient);
+    assert.equal(hover.ink,hover.hoverInk);
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:point.x,y:point.y,button:'left',clickCount:1});
+    const down=await densityPaint();
+    assert.equal(down.down,true);
+    assert.equal(down.gradient,idle.gradient);
+    assert.equal(down.ink,down.activeInk);
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x,y:point.y,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+  }
+  await finish('standard');
+  assert.equal((await densityPaint()).gradient,densityStandard.gradient);
+  console.log('PASS selected density material hover and pressed relief');
+
+
   // Native material selections retain relief in focused and hovered lists.
   // The source tree has its own neutral ink and tint, not accent material.
   for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){

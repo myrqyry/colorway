@@ -55,6 +55,14 @@
 :root[data-colorway-material] .demo-select:enabled:focus {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusLight) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusDark) 100%); color: var(--cw_soft_inputFocusInk);
 }
+/* Density choices are checked native push buttons, not flat tabs. */
+:root[data-colorway-material] .obs-sim-density button.selected:enabled:not(:hover),
+:root[data-colorway-material] .obs-sim-density button.selected:enabled:active {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeDark) 0%, var(--cw_soft_activeMid) 32%, var(--cw_soft_activeMid) 76%, var(--cw_soft_activeLight) 100%); color: var(--cw_soft_activeInk);
+}
+:root[data-colorway-material] .obs-sim-density button.selected:enabled:hover:not(:active) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeHoverDark) 0%, var(--cw_soft_activeHoverMid) 24%, var(--cw_soft_activeHoverMid) 76%, var(--cw_soft_activeHoverLight) 100%); color: var(--cw_soft_activeHoverInk);
+}
 /* Match the native scene-list relief; source rows retain their own
    neutral foreground artwork and flat tinted selection. */
 :root[data-colorway-material] .obs-sim-list-row[data-scene-row].selected:not(:hover) {
