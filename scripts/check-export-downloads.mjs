@@ -98,6 +98,42 @@ try {
   await finish('perceptual');
   assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
   assert.notEqual(await paint(),tactilePaint);
+
+  // The legacy control showcase is hidden by the product shell. Exercise
+  // its actual material CSS in a temporary, isolated pointer fixture.
+  await evaluate(`(() => {
+    const tab=document.querySelector('.demo-tab.active').cloneNode(true);
+    tab.id='material-tab-probe';
+    Object.assign(tab.style,{position:'fixed',left:'16px',top:'16px',width:'140px',height:'36px',zIndex:'2147483647',transition:'none'});
+    document.body.append(tab);
+  })()`);
+  const tabPaint=()=>evaluate(`(() => {
+    const tab=document.querySelector('#material-tab-probe');
+    const s=getComputedStyle(tab);
+    return {down:tab.matches(':active'),bg:s.backgroundImage,ink:s.color};
+  })()`);
+  const selectedTabPaint=await tabPaint();
+  assert.match(selectedTabPaint.bg,/linear-gradient/);
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:60,y:30});
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:60,y:30,button:'left',clickCount:1});
+  const pressedTabPaint=await tabPaint();
+  assert.equal(pressedTabPaint.down,true);
+  assert.match(pressedTabPaint.bg,/linear-gradient/);
+  assert.notEqual(pressedTabPaint.bg,selectedTabPaint.bg);
+  const expectedTabInk=await evaluate(`(() => {
+    const probe=document.createElement('span');
+    probe.style.color='var(--cw_soft_activeInk)';
+    document.body.append(probe);
+    const color=getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  })()`);
+  assert.equal(pressedTabPaint.ink,expectedTabInk);
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:60,y:30,button:'left',clickCount:1});
+  assert.equal((await tabPaint()).bg,selectedTabPaint.bg);
+  await evaluate('document.querySelector("#material-tab-probe").remove()');
+  console.log('PASS material showcase pressed tab gradient and ink');
+
   await evaluate(`document.querySelector('.theme-row[data-file="Colorway-CatppuccinLatte-Teal.ovt"]').click()`);
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file==="Colorway-CatppuccinLatte-Teal.ovt"'),'material palette swap');
   assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');

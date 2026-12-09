@@ -413,7 +413,7 @@ VolumeControl #volLabel {
     color: var(--on_status_text);
 }
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
-QTabBar::tab:selected:enabled:!pressed:!focus {
+QTabBar::tab:selected:enabled:!pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_tabLight),stop:0.32 var(--cw_soft_tabMid),stop:0.76 var(--cw_soft_tabMid),stop:1 var(--cw_soft_tabDark));
     color: var(--cw_soft_tabInk);
 }

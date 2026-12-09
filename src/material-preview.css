@@ -55,11 +55,15 @@
 :root[data-colorway-material] .demo-select:enabled:focus {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusLight) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusDark) 100%); color: var(--cw_soft_inputFocusInk);
 }
-:root[data-colorway-material] .demo-tab.active {
+:root[data-colorway-material] .demo-tab.active:not(:active) {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_tabLight) 0%, var(--cw_soft_tabMid) 32%, var(--cw_soft_tabMid) 76%, var(--cw_soft_tabDark) 100%); color: var(--cw_soft_tabInk);
 }
-:root[data-colorway-material] .demo-tab:not(.active):not(:hover) {
+:root[data-colorway-material] .demo-tab:not(.active):not(:hover):not(:active) {
   background: var(--cw_soft_idleTabMid); color: var(--cw_soft_idleTabInk);
+}
+/* Pressed tabs retain the same recessed active face as native Qt. */
+:root[data-colorway-material] .demo-tab:active {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeDark) 0%, var(--cw_soft_activeMid) 32%, var(--cw_soft_activeMid) 76%, var(--cw_soft_activeLight) 100%); color: var(--cw_soft_activeInk);
 }
 :root[data-colorway-material] .obs-sim-font-slider {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) left top / var(--slider-pct, 50%) 100% no-repeat, linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;

@@ -902,6 +902,47 @@ if 'hover-feedback' in checks:
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
 
+if 'material-tab-focus' in checks:
+    host=QWidget()
+    host.setFixedSize(400,120)
+    host.move(410,180)
+    layout=QVBoxLayout(host)
+    tabs=QTabBar()
+    tabs.addTab('General')
+    tabs.addTab('Appearance')
+    sink=QPushButton('Other control')
+    layout.addWidget(tabs)
+    layout.addWidget(sink)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    sink.setFocus()
+    QTest.mouseMove(host,QPoint(398,118))
+    app.processEvents()
+    rect=tabs.tabRect(0)
+    def sample():
+        im=tabs.grab().toImage()
+        return [im.pixelColor(rect.left()+8,y).name() for y in range(rect.top()+4,rect.bottom()-3)]
+    idle=sample()
+    assert len(set(idle))>1, ('selected material tab has no relief',idle)
+    tabs.setFocus()
+    app.processEvents()
+    assert tabs.hasFocus()
+    focused=sample()
+    assert focused==idle, ('keyboard focus flattens selected material tab',idle,focused)
+    for index in (0,1):
+        rect=tabs.tabRect(index)
+        point=QPoint(rect.left()+8,rect.center().y())
+        QTest.mouseMove(tabs,point)
+        QTest.mousePress(tabs,Qt.MouseButton.LeftButton,pos=point)
+        app.processEvents()
+        image=tabs.grab().toImage()
+        assert image.pixelColor(point).name()==QColor(token('--cw_soft_activeMid')).name(), ('material pressed tab center',index,image.pixelColor(point).name(),token('--cw_soft_activeMid'))
+        QTest.mouseRelease(tabs,Qt.MouseButton.LeftButton,pos=point)
+        app.processEvents()
+    host.close()
+
 if 'pressed-tab-ink' in checks:
     from collections import Counter
     host = QWidget()

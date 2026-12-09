@@ -256,7 +256,7 @@ VolumeControl #volLabel {
     color: var(--on_status_text);
 }
 /* Preserve the native underline, focus, icon mapping and tab sizing. */
-QTabBar::tab:selected:enabled:!pressed:!focus {
+QTabBar::tab:selected:enabled:!pressed {
     background: ${selectedTab};
     color: ${token('tabInk')};
 }

@@ -1,6 +1,23 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Material tab relief (2026-12-08)
+
+Selected Neumorphic tabs previously lost their gradient on keyboard focus.
+Native Qt before/after probes on Nord and Catppuccin Latte Blue reproduce
+the flat face and confirm retained shading with the existing focus rule.
+Pressed selected and unselected tabs also verified at the native gradient
+center. Browser material showcase now uses the recessed active gradient
+and matching ink during pointer press, with idle/selected rules excluding
+active. The legacy showcase is hidden in the product shell; Chromium
+verified its actual CSS using an isolated temporary clone, not a new
+visible product panel. Shared material generator and both distributions
+updated without palette or geometry changes. 1006 tests passed, zero
+failures, one existing skip; Vite build, browser smoke and native
+perceptual+chromatic Monokai/Latte Teal package checks passed.
+No active OBS installation modified.
+
+
 ## Pressed control and tab readability (2026-12-08)
 
 Real Qt reproduced checked QPushButton hover masking the pressed fill
