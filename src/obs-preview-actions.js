@@ -4,7 +4,7 @@ import { applyTheme, loadTheme, loadColorwayParent, materialPreviewState } from 
 import { THEMES } from './theme-catalog.js';
 import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import { fromPhotoFile } from './photo-palette.js';
-import { downloadThemePackage } from './theme-package.js';
+import { downloadThemePackage, downloadCustomThemePackage, supportsCustomPackage } from './theme-package.js';
 import {
   downloadThemeText,
   importThemeFile,
@@ -151,9 +151,12 @@ async function downloadConvertedTheme(kind) {
 
 function downloadCurrent(kind = 'colorway') {
   if (kind === 'package' || kind === 'chromatic-package') {
-    const file = activeThemeFile();
-    if (!file || externalThemeIsActive()) throw new Error('Select a catalog theme to download its package.');
     const finish = materialPreviewState().finish;
+    if (externalThemeIsActive()) {
+      return downloadCustomThemePackage(appliedExternalTheme?.theme,{finish,chromatic:kind==='chromatic-package'});
+    }
+    const file = activeThemeFile();
+    if (!file) throw new Error('Select a catalog theme to download its package.');
     if (kind === 'chromatic-package') return downloadThemePackage(file, true, {chromatic:true,finish});
     if (finish !== 'standard') return downloadThemePackage(file, true, {finish});
     return downloadThemePackage(file);
@@ -173,17 +176,18 @@ function syncBrand(root) {
   const download = root.querySelector('[data-colorway-download-main]');
   const finish = materialPreviewState().finish;
   const material = finish !== 'standard';
-  const label = externalThemeIsActive() ? 'Download .ovt' : material ? 'Download finish ZIP' : 'Download ZIP';
+  const canPackage = !externalThemeIsActive() || supportsCustomPackage(appliedExternalTheme?.theme);
+  const label = material && canPackage ? 'Download finish ZIP' : externalThemeIsActive() ? 'Download .ovt' : 'Download ZIP';
   if (download && download.textContent !== label) download.textContent = label;
   const busy = root.dataset.colorwayDownloadBusy === 'true';
   const packageOption = root.querySelector('[data-colorway-download-kind="package"]');
   if (packageOption) {
-    packageOption.disabled = externalThemeIsActive() || busy;
+    packageOption.disabled = !canPackage || busy;
     packageOption.querySelector('small').textContent = material ? 'Selected material finish, base and assets' : 'Base, variant, icons, patterns, font';
   }
   const chromaticOption = root.querySelector('[data-colorway-download-kind="chromatic-package"]');
   if (chromaticOption) {
-    chromaticOption.disabled = externalThemeIsActive() || busy;
+    chromaticOption.disabled = !canPackage || busy;
     chromaticOption.querySelector('small').textContent = material ? 'Selected finish + palette-matched icons' : 'Palette-matched native icon variant';
   }
   const orchisOption = root.querySelector('[data-colorway-download-kind="orchis"]');
@@ -507,7 +511,9 @@ function ensureActions(root) {
     settingsFile?.addEventListener('change', () => importFromSettings(root, settingsFile.files?.[0]));
     actions.querySelector('[data-colorway-import]')?.addEventListener('click', () => triggerImport(root));
     actions.querySelector('[data-colorway-download-main]')?.addEventListener('click', () => {
-      triggerDownload(root, externalThemeIsActive() ? 'colorway' : 'package');
+      if (materialPreviewState().finish !== 'standard' && supportsCustomPackage(appliedExternalTheme?.theme))
+        triggerDownload(root,'package');
+      else triggerDownload(root, externalThemeIsActive() ? 'colorway' : 'package');
     });
 
     const toggle = actions.querySelector('[data-colorway-download-toggle]');

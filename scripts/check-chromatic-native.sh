@@ -16,7 +16,9 @@ for variant in Monokai CatppuccinLatte-Teal; do
   mkdir -p "$cfg/themes" "$stage/home" "$stage/cache" "$stage/data" "$stage/runtime"
   chmod 700 "$stage/runtime"
   node --input-type=module - "$variant" "$cfg" <<'JS'
-import {buildThemePackage} from './src/theme-package.js';
+import {buildThemePackage,buildCustomThemePackage} from './src/theme-package.js';
+import {adaptColorwayImport} from './src/theme-workbench.js';
+import {referenceCatalog,themeLayers} from './scripts/build-qt-reference-atlas.mjs';
 import {parseOVT} from './src/theme-loader.js';
 import {unzipSync,strFromU8} from 'fflate';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -25,7 +27,17 @@ const [, ,variant,cfg]=process.argv;
 const file='Colorway-'+variant+'.ovt';
 const fetcher=async path=>new Response(readFileSync('public'+path));
 const finish=process.env.COLORWAY_NATIVE_FINISH || 'standard';
-const entries=unzipSync(await buildThemePackage(file,true,fetcher,{chromatic:true,finish}));
+let bytes;
+if(process.env.COLORWAY_NATIVE_CUSTOM==='1'){
+  const layers=themeLayers(referenceCatalog(),file).map(t=>parseOVT(t.source));
+  const parent=Object.assign({},...layers.map(t=>t.vars));
+  const meta=layers.at(-1).meta;
+  const assets=new Set(JSON.parse(readFileSync('public/theme-assets.json','utf8')));
+  const custom=adaptColorwayImport({id:meta._id,name:'Custom native '+variant,
+    dark:meta._dark,extendsId:meta._id,tokens:{'--primary':'#9c72c5'}},parent,assets);
+  ({bytes}=await buildCustomThemePackage(custom,fetcher,{chromatic:true,finish}));
+}else bytes=await buildThemePackage(file,true,fetcher,{chromatic:true,finish});
+const entries=unzipSync(bytes);
 for(const [path,bytes] of Object.entries(entries)) if(path.startsWith('themes/')){
   const dest=join(cfg,path); mkdirSync(dirname(dest),{recursive:true}); writeFileSync(dest,bytes);
 }

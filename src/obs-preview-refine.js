@@ -292,7 +292,7 @@ function syncMaterialSelect(root) {
   const {finish,error} = materialPreviewState();
   select.value = finish;
   const note = root.querySelector('[data-material-note]');
-  const message = error || (finish==='standard'?'':(isExternalThemeState()?'Live preview only for custom palettes.':'Download ZIP includes this finish.'));
+  const message = error || (finish==='standard'?'':'Download ZIP includes this finish for resolved Colorway palettes.');
   if (note.textContent !== message) note.textContent = message;
   note.hidden = !message;
 }

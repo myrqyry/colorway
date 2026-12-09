@@ -1,7 +1,7 @@
 // Exercise Colorway's *browser* export buttons and inspect real downloaded bytes.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -252,6 +252,13 @@ try {
   const importedCss = join(profile, 'colorway-imported-sandbox-browser-source.css');
   await until(() => existsSync(importedCss), 'imported Browser Source CSS export');
   assert.match(readFileSync(importedCss, 'utf8'), /--cw-overlay-accent: #eb6f92;/);
+  await pointerClick('chromatic-package');
+  const importedCustom = await until(()=>readdirSync(profile).find(n=>/^Colorway-Custom-[a-f0-9]+-Neumorphic-Perceptual-Chromatic\.zip$/.test(n)),'custom material and chromatic ZIP');
+  const importedArchive=unzipSync(readFileSync(join(profile,importedCustom)));
+  const importedVariant=Object.keys(importedArchive).find(n=>n.includes('Neumorphic-Custom-')&&n.endsWith('-Perceptual.ovt'));
+  assert.match(strFromU8(importedArchive[importedVariant]),/name: 'Imported Sandbox — Perceptual';/);
+  assert.ok(importedArchive[importedVariant.replace('.ovt','-Chromatic.ovt')]);
+  console.log('PASS visible imported palette material and chromatic package');
   console.log('PASS visible Settings import exports its applied palette');
 
   // Sparse, edited OVTs must be composed against the actual parent and
@@ -320,6 +327,13 @@ try {
   })()`);
   await until(()=>evaluate('document.querySelector("[data-colorway-download-status]").textContent.startsWith("Photo colors:")'),'local photo import');
   assert.equal(await evaluate('document.querySelector("#active-theme-name").textContent'),'Photo palette');
+  await pointerClick('package');
+  const photoCustom = await until(()=>readdirSync(profile).find(n=>/^Colorway-Custom-[a-f0-9]+-Neumorphic-Perceptual\.zip$/.test(n)),'photo material ZIP');
+  const photoArchive=unzipSync(readFileSync(join(profile,photoCustom)));
+  const photoVariant=Object.keys(photoArchive).find(n=>n.includes('Neumorphic-Custom-')&&n.endsWith('-Perceptual.ovt'));
+  assert.match(strFromU8(photoArchive[photoVariant]),/name: 'Photo palette — Perceptual';/);
+  console.log('PASS visible photo material package');
+
   assert.equal(await evaluate('document.documentElement.dataset.colorwayMaterial'),'perceptual');
   const photoTokens=await evaluate(`(() => {
     const style=getComputedStyle(document.documentElement);

@@ -87,10 +87,13 @@ photo palettes with a complete resolved parent. Unsupported palettes show
 a reason rather than silently inheriting another palette. The finish is a
 browser preview of the mapped controls; native screenshots remain separate,
 and ordinary raw .ovt downloads keep their original palette and material.
-For curated palettes the Download ZIP button includes the selected finish;
-choose Chromatic icons ZIP to add palette-matched icons as well. Custom
-palettes currently support material preview only. Native command-line
-generation remains available below.
+For curated and resolved Colorway custom palettes, Download finish ZIP
+includes the selected material; choose Chromatic icons ZIP to add
+palette-matched icons. Imported and photo-generated palettes receive
+separate content-derived theme IDs in ZIP packages so curated themes are
+not overwritten. Non-Colorway parents and missing custom assets are not
+packaged. Raw .ovt exports retain their existing behavior. Native
+command-line generation remains available below.
 
 
 Colorway Neumorphic refines Soft Touch into a separate selectable OBT,

@@ -10,7 +10,7 @@ import { chromaticIconPlan, recolorIcon } from './chromatic-icons.js';
 const safePath = (path) => typeof path === 'string' && /^[\w./-]+$/.test(path)
   && !path.startsWith('/') && !path.split('/').some((part) => part === '..' || part === '.' || !part);
 
-export async function buildThemePackage(file, includeBase = true, fetcher = fetch, {chromatic=false,finish='standard'} = {}) {
+export async function buildThemePackage(file, includeBase = true, fetcher = fetch, {chromatic=false,finish='standard',customSource=null} = {}) {
   if (!/^Colorway-[\w-]+\.ovt$/.test(file)) throw new Error('Invalid Colorway variant filename');
   if (!['standard','neumorphic','perceptual'].includes(finish)) throw Error('Unknown material finish');
   if ((chromatic || finish!=='standard') && !includeBase) throw new Error('Enhanced package requires the base');
@@ -29,9 +29,10 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
     'companion/colorway-preview.html',
     'companion/README.md',
   ];
-  const sources = [`themes/${file}`, ...(includeBase ? ['themes/Colorway.obt'] : []),
+  const sources = [...(customSource ? [] : [`themes/${file}`]), ...(includeBase ? ['themes/Colorway.obt'] : []),
     ...new Set(manifest), ...companion];
   const entries = {};
+  if (customSource) entries['themes/'+file] = strToU8(customSource);
   // Keep network demand bounded rather than firing a hundred requests at once.
   for (let i = 0; i < sources.length; i += 8) {
     await Promise.all(sources.slice(i, i + 8).map(async (path) => {
@@ -39,7 +40,7 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
       entries[path.startsWith('fonts/') || path.startsWith('themes/') || path.startsWith('companion/') ? path : 'themes/' + path] = bytes;
     }));
   }
-  if (chromatic || finish!=='standard') {
+  if (chromatic || finish!=='standard' || customSource) {
     let leaf = parseOVT(strFromU8(entries['themes/'+file]));
     let outputFile = file;
     const root = 'com.myrqyry.Colorway';
@@ -61,6 +62,14 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
     }
     layers.unshift(parseOVT(strFromU8(entries['themes/Colorway.obt'])));
     const vars = new Map(layers.flatMap(layer=>Object.entries(layer.vars)));
+    if (customSource) {
+      for (const [key,value] of vars) {
+        for (const [,path] of value.matchAll(/url\(theme:([^)]*)\)/g)) {
+          if (!safePath(path) || !entries['themes/'+path])
+            throw Error('Custom theme asset is not packaged: '+key+' ('+path+')');
+        }
+      }
+    }
     let materialRoles = null;
     if (finish !== 'standard') {
       const source = await (await get('themes/materials/Colorway-Neumorphic.obt')).text();
@@ -104,12 +113,44 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
   return zipSync(entries, { level: 6 });
 }
 
+export function supportsCustomPackage(theme) {
+  return Boolean(theme?.previewTokens && (theme.extendsId === 'com.myrqyry.Colorway' ||
+    theme.extendsId?.startsWith('com.myrqyry.Colorway.')));
+}
+const packageFilename=(file,options)=>file.replace(/\.ovt$/, '') +
+  (options.finish==='perceptual' ? '-Neumorphic-Perceptual' : options.finish==='neumorphic' ? '-Neumorphic' : '') +
+  (options.chromatic ? '-Chromatic' : '') + '.zip';
+
+// Re-identify the applied custom snapshot, never overwrite a curated theme
+// with an edited import that happens to have the same original OBS ID.
+export async function buildCustomThemePackage(theme,fetcher=fetch,options={}) {
+  if (!supportsCustomPackage(theme)) throw Error('Custom ZIP requires a resolved Colorway parent');
+  const tokens=Object.fromEntries(Object.entries(theme.tokens).filter(([k])=>!k.startsWith('--cw_soft_')));
+  const clean=value=>String(value||'').replace(/[{}'"\\\r\n]/g,' ').trim();
+  const snapshot={name:clean(theme.name)||'Custom palette',author:clean(theme.author)||'Custom palette',
+    dark:theme.dark,extendsId:theme.extendsId,tokens};
+  const digest=await crypto.subtle.digest('SHA-256',strToU8(JSON.stringify(snapshot)));
+  const suffix=Array.from(new Uint8Array(digest).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('');
+  const file='Colorway-Custom-'+suffix+'.ovt';
+  const customSource=serializeOVT({...snapshot,id:'com.myrqyry.Colorway.Custom.'+suffix});
+  const bytes=await buildThemePackage(file,true,fetcher,{...options,customSource});
+  return {bytes,filename:packageFilename(file,options)};
+}
+export async function downloadCustomThemePackage(theme,options={}) {
+  const {bytes,filename}=await buildCustomThemePackage(theme,fetch,options);
+  downloadPackageBytes(bytes,filename);
+}
+
 export async function downloadThemePackage(file, includeBase = true, options = {}) {
   const bytes = await buildThemePackage(file, includeBase, fetch, options);
+  downloadPackageBytes(bytes,packageFilename(file,options));
+}
+
+function downloadPackageBytes(bytes,filename) {
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = file.replace(/\.ovt$/, '') + (options.finish==='perceptual' ? '-Neumorphic-Perceptual' : options.finish==='neumorphic' ? '-Neumorphic' : '') + (options.chromatic ? '-Chromatic' : '') + '.zip';
+  link.download = filename;
   document.body.appendChild(link);
   try {
     link.click();

@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Custom material packages and Pages verification (2026-12-08)
+
+GitHub Pages workflow 48215170029 succeeded for 7204e0e. Public URL
+https://myrqyry.github.io/colorway/ returned HTTP 200, as did the manifest,
+base/material theme and icon probes. Custom imported/photo palettes with
+resolved Colorway ancestry now support native ZIPs with both finishes and
+optional chromatic icons. Keep raw OVT behavior; content-derived custom ID
+avoids replacing original curated IDs. Unsupported parents or missing
+theme assets fail rather than silently creating incomplete archives.
+Focused package tests, subpath Chromium export smoke and isolated native
+custom Monokai/Latte Teal perceptual+chromatic loads passed. Next:
+perceptual contrast solver, palette editing, multi-theme packaging and
+broader QSS projection. Native capture is not a per-pixel audit.
+
+
 ## Finish ZIP and GitHub Pages support (2026-12-08)
 
 The real Appearance Download ZIP and Chromatic icons ZIP now honor the

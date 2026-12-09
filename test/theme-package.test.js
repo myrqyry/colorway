@@ -122,3 +122,33 @@ test('combined native finish and chromatic package extends the actual material v
    assert.ok(path && archive['themes/'+path],value);
  }
 });
+
+test('custom material package uses applied snapshot and actual catalog parent without replacing catalog IDs',async()=>{
+ const {adaptColorwayImport}=await import('../src/theme-workbench.js');
+ const catalog=referenceCatalog();
+ const layers=themeLayers(catalog,'Colorway-Dracula.ovt').map(t=>parseOVT(t.source));
+ const parent=Object.assign({},...layers.map(l=>l.vars));
+ const manifest=new Set(JSON.parse(readFileSync(new URL('public/theme-assets.json',root),'utf8')));
+ const input=adaptColorwayImport({id:'com.myrqyry.Colorway.Dracula',name:'Custom ink',dark:true,extendsId:'com.myrqyry.Colorway.Dracula',tokens:{'--primary':'#cc88ff'}},parent,manifest);
+ const {buildCustomThemePackage}=await import('../src/theme-package.js');
+ const before=structuredClone(input);
+ const result=await buildCustomThemePackage(input,realAssets,{finish:'perceptual',chromatic:true});
+ const archive=unzipSync(result.bytes);
+ assert.match(result.filename,/^Colorway-Custom-[a-f0-9]+-Neumorphic-Perceptual-Chromatic.zip$/);
+ const custom=Object.keys(archive).filter(p=>p.includes('Neumorphic-Custom-')&&p.endsWith('-Perceptual.ovt'));
+ assert.equal(custom.length,1);
+ const parsed=parseOVT(strFromU8(archive[custom[0]]));
+ assert.equal(parsed.meta._extends,'com.myrqyry.Colorway.Neumorphic.Dracula.Perceptual');
+ assert.match(parsed.meta._id,/\.Custom\.[a-f0-9]+\.Perceptual$/);
+ assert.equal(parsed.vars['--primary'],'#cc88ff');
+ assert.equal(parsed.vars['--cw_soft_ink'],input.previewTokens['--on_button']);
+ assert.ok(archive['themes/Colorway-Neumorphic-Dracula-Perceptual.ovt']);
+ assert.ok(archive[custom[0].replace('.ovt','-Chromatic.ovt')]);
+ assert.deepEqual(input,before);
+ const repeated=await buildCustomThemePackage(input,realAssets,{finish:'perceptual'});
+ assert.equal(repeated.filename,result.filename.replace('-Chromatic',''));
+ const changed=await buildCustomThemePackage({...input,tokens:{...input.tokens,'--primary':'#aa77ee'}},realAssets,{finish:'standard'});
+ assert.notEqual(changed.filename,repeated.filename.replace('-Neumorphic-Perceptual',''));
+ await assert.rejects(buildCustomThemePackage({...input,tokens:{...input.tokens,'--unknown_asset':'url(theme:icons/not-packaged.svg)'}},realAssets),/not packaged/);
+ await assert.rejects(buildCustomThemePackage({...input,extendsId:'com.obsproject.Yami'},realAssets,{finish:'perceptual'}),/Colorway parent/);
+});
