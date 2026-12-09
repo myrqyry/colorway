@@ -2914,7 +2914,9 @@ QDockWidget::close-button, QDockWidget::float-button {
     border: none;
     border-radius: var(--border_radius_small);
     background: transparent;
-    padding: var(--padding_small);
+    padding: 0px;
+    min-height: var(--icon_small);
+    min-width: var(--icon_small);
     icon-size: var(--icon_small);
 }
 

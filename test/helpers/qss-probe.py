@@ -196,6 +196,29 @@ if 'quiet-separators' in checks:
         assert all(c==accent for c in sample()), ('splitter hover lost',orientation,sample())
         splitter.close()
 
+if 'dock-action-room' in checks:
+    from PyQt6.QtWidgets import QMainWindow,QDockWidget
+    main=QMainWindow()
+    main.resize(540,320)
+    main.setCentralWidget(QLabel('Preview'))
+    dock=QDockWidget('Sources')
+    dock.setMinimumWidth(200)
+    dock.setWidget(QLabel('Source list'))
+    main.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea,dock)
+    main.show()
+    app.processEvents()
+    actions=[dock.findChild(QAbstractButton,name) for name in ['qt_dockwidget_floatbutton','qt_dockwidget_closebutton']]
+    title=QRect(0,0,dock.width(),dock.widget().geometry().top())
+    for button in actions:
+        assert button and button.isVisible()
+        rect=button.geometry()
+        assert rect.height()>=button.iconSize().height(), ('dock icon vertically squeezed',button.objectName(),rect.getRect(),button.iconSize())
+        assert rect.width()>=button.iconSize().width(), ('dock icon horizontally squeezed',button.objectName(),rect.getRect())
+        assert title.contains(rect), ('dock action outside title',rect.getRect(),title.getRect())
+        assert abs(rect.center().y()-title.center().y())<=2, ('dock action alignment',rect.getRect(),title.getRect())
+    assert not actions[0].geometry().intersects(actions[1].geometry()), 'dock actions overlap'
+    main.close()
+
 if 'dock-title-proportion' in checks:
     from PyQt6.QtWidgets import QMainWindow, QDockWidget, QStyleOptionDockWidget
     from PyQt6.QtGui import QFontMetrics

@@ -232,6 +232,15 @@ for (const file of ['Colorway-FluffyDark.ovt', 'Colorway-CatppuccinLatte-Blue.ov
 }
 
 
+for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+  for(const [font,padding] of [[8,.25],[10,.25],[10,2],[10,4],[10,6],[14,4]]){
+    test(`Dock action icons fit the compact header: ${file}, ${font}/${padding}`,{skip:!available},()=>{
+      const result=probe(base,readFileSync(new URL('themes/'+file,root),'utf8'),['dock-action-room'],padding,font);
+      assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+    });
+  }
+}
+
 for (const file of ['Colorway-DarkHorizon.ovt','Colorway-CatppuccinLatte-Blue.ovt']) {
   for (const padding of [1, 4, 8]) {
     test(`compact dock title proportion: ${file}, padding ${padding}`, { skip: !available }, () => {

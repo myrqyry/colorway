@@ -1,6 +1,24 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Native dock action proportions (2026-12-08)
+
+After the fb91072 installation and publication, continued the existing
+visual polish. Native dock close/float controls had an 18x8px rectangle
+for a requested 14px icon at font 10. Reserve the actual icon height
+and width as minimum dimensions, with no extra padding. At Classic
+density the resulting controls are 18x14px, with the original 19px
+title height unchanged. Twelve Qt geometry cases across dark/light
+palettes, four density values, and font 8/10/14 fail before and pass
+after; all six existing compact-title proportion checks pass. Inspected
+actual paired native Qt header renders. This affects stock native dock
+buttons, not Aftermarket custom-painted headers. Four OBS reference
+captures refreshed. The earlier fb91072 Pages deployment succeeded
+and the published base checksum matched the installed revision. Full
+suite 1043 passed, zero failures, one existing skip; production build
+passed. This new refinement has not been installed or pushed.
+
+
 ## Quieter dock and splitter separators (2026-12-08)
 
 Replaced the solid idle resize bars with a quiet center stroke, retaining

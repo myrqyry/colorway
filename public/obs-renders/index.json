@@ -6,12 +6,12 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a667f2784898b712098e14db905bb1429659f0a98169f971ebc2213f77ea81d6",
+      "sourceDigest": "50ad647921a93fceeeeba060bcaa6991c4f381b0580a368b293a24a40a1d7c74",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "829bc50961c27f1e51075b9a0e3cdb491848385fbe488fae4e1d424eb8407fd8"
+      "sha256": "507e9d3a16b370ac5a6fe96bfc6fd8b483dae44082028efe6c1e5bbbd33e47be"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "d465b6a37d8c696416da3187b2aa3a2e1c0b23125b9f8b895bcf4a267a0ceec8",
+      "sourceDigest": "8246417ee79a3f7e45e1c7fcb48fb205c735ecccff91e5a5e0b266460de4f5d6",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "4939744a6465679d927e8267f0f2b9c911cbabe95bcf295259bdc1587dc6bcf3"
+      "sha256": "4ccbe9c267b92082bde9aa5567b5a658a19039b1dfabc9fe21826ddc9f5b2283"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -32,12 +32,12 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "87d7d52ee22118f6f47f2ea14a6bd75133439eebaf2e7f5cc3788bd3602596d4",
+      "sourceDigest": "257b046078d34705744860fc2d320ac34653c46da00a7b617f7fcecee4eaeb8d",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "0fb392a8b2659cfd5bd38b2dbd53ac83de68c1cb575f78723db404069f15fedb"
+      "sha256": "95da34b745d798cd164a1cf664bd11dc931046ca66fffefeecb8f9720cf6bbde"
     },
     {
       "file": "Colorway-Pokemon-Suicune.ovt",
@@ -45,12 +45,12 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "62928bc4b441b2f4fbd72913e289a7c198bfaf2d8af2d29894412de93a2edc94",
+      "sourceDigest": "51324d24e8fa78d5ca09895ba97f0b3a8883927e9dfbaca2e5950ed9edafd0eb",
       "height": 960,
       "iconRefs": 188,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "c85f5ccd467956f4002485890ce05aefdb039f3a3a91ad37dbf9edf8ee87fcfc"
+      "sha256": "ceca0030a352c44fdd8300077db8d2b20ea1a9f9f2d854292d4510299281c73c"
     }
   ]
 }
