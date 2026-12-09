@@ -144,6 +144,46 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // Match the stock native dock header hierarchy without oversized chrome.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'dock header palette');
+    const headers=()=>evaluate(`(() => {
+      const color=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
+      return [...document.querySelectorAll('.obs-sim-dock-title')].map(el=>{
+        const s=getComputedStyle(el),label=el.firstElementChild,icon=el.querySelector('.obs-sim-svg-icon'),r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),i=icon.getBoundingClientRect();
+        return {ink:s.color,expectedInk:color('--on_panel_accent'),line:s.borderBottomColor,expectedLine:color('--border_base'),materialLine:color('--cw_soft_rimDark'),weight:Number(s.fontWeight),size:parseFloat(s.fontSize),height:r.height,iconHeight:i.height,room:l.right<=i.left+1&&l.top>=r.top&&l.bottom<=r.bottom&&i.top>=r.top&&i.bottom<=r.bottom};
+      });
+    })()`);
+    const setFont=value=>evaluate(`(() => {const el=[...document.querySelectorAll('.obs-sim-font-slider')].find(e=>e.offsetWidth>0);el.value=${value};el.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    for(const font of [8,10,14]){
+      await setFont(font);
+      for(const h of await headers()){
+        assert.equal(h.ink,h.expectedInk,'dock heading contrast role');
+        assert.equal(h.line,h.expectedLine,'dock header separator');
+        assert.ok(h.weight>=650&&h.size>=font*1.2,'dock heading hierarchy: '+JSON.stringify(h));
+        assert.ok(h.iconHeight>=font+4,'dock action glyph room: '+JSON.stringify(h));
+        assert.ok(h.room,'header content overlaps: '+JSON.stringify(h));
+      }
+    }
+    await setFont(10);
+    const normal=await headers();
+    for(const material of ['neumorphic','perceptual']){
+      await finish(material);
+      const styled=await headers();
+      for(const [i,h] of styled.entries()){
+        assert.equal(h.line,h.materialLine,'material dock rim');
+        assert.equal(h.height,normal[i].height,'material preserves header geometry');
+        assert.equal(h.ink,h.expectedInk);
+      }
+    }
+    await finish('standard');
+  }
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after dock header');
+  console.log('PASS dock header hierarchy and material rim at 8/10/14 in dark/light palettes');
+
+
   // The Style picker is a combobox analogue, including its open/focus paint.
   for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
     await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');

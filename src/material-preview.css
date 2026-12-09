@@ -163,3 +163,6 @@
 :root[data-colorway-material] .demo-slider::-moz-range-progress {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) !important;
 }
+
+/* Preserve the native material header's quiet lower rim. */
+:root[data-colorway-material] .obs-sim-dock-title { border-bottom-color: var(--cw_soft_rimDark); }

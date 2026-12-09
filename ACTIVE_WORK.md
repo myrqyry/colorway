@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser dock header hierarchy (2026-12-08)
+
+Match the existing native stock dock title hierarchy in the interactive
+preview: use the fitted panel accent ink, bold 1.2x preview type,
+surface1 and the quiet base divider. Scale the decorative pop-out
+glyph with the Appearance font setting; reserve its room and allow
+long titles to elide rather than overlap. Both material finishes use
+the existing native lower-rim role without changing header geometry.
+Actual Chromium regression fails before and passes after in Monokai
+and Latte Blue at font 8/10/14, including both material finishes.
+Full suite: 1043 passed, zero failures, one existing skip. Four native
+reference comparisons, both production builds and browser smoke passed.
+Native QSS and dock behavior unchanged; local checkpoint only.
+
+
 ## Browser Style picker polish (2026-12-08)
 
 Match the native combo-box focus/hover paint and selected option roles

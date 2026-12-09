@@ -392,22 +392,33 @@
   background: var(--bg_dock, var(--bg_base));
 }
 
+/* The native dock header uses stronger, accent-tinted typography on
+   the same quiet panel surface. Reserve room for the pop-out glyph
+   even at the smallest density. */
 .obs-sim-dock-title {
   display: flex;
-  min-height: calc(18px * var(--obs-sim-density));
+  min-height: calc(19px * var(--obs-sim-density));
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
   padding: 0 calc(5px * var(--obs-sim-density));
-  border-bottom: 1px solid var(--border_color);
-  background: var(--bg_dock, var(--bg_base));
-  color: var(--text);
-  font-weight: 400;
+  border-bottom: 2px solid var(--border_base);
+  background: var(--surface1, var(--bg_dock));
+  color: var(--on_panel_accent);
+  font-size: calc(13.2px * var(--obs-sim-font-scale));
+  line-height: 1.15;
+  font-weight: 700;
 }
-
+.obs-sim-dock-title > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .obs-sim-dock-title-actions {
-  color: var(--text_muted);
-  font-size: 8px;
+  flex: 0 0 auto;
+  color: var(--on_panel_muted);
 }
 
 .obs-sim-dock-body {
@@ -1108,7 +1119,7 @@
 }
 
 .obs-sim-dock-title-actions { display: grid; place-items: center; }
-.obs-sim-dock-title-actions .obs-sim-svg-icon { width: 11px; height: 11px; }
+.obs-sim-dock-title-actions .obs-sim-svg-icon { width: calc(4px + 10px * var(--obs-sim-font-scale)); height: calc(4px + 10px * var(--obs-sim-font-scale)); }
 .obs-sim-row-icon { display: grid; place-items: center; }
 .obs-sim-row-icon .obs-sim-svg-icon { width: 13px; height: 13px; }
 
