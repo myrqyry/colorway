@@ -168,6 +168,35 @@ if 'dock-title-proportion' in checks:
     assert rect.height()<=32 and ink/rect.height()>=.47, ("compact title proportion",ink,rect.height())
     main.close()
 
+if 'settings-section-spacing' in checks:
+    from PyQt6.QtWidgets import QFormLayout
+    class OBSBasicSettings(QDialog):
+        pass
+    host=OBSBasicSettings()
+    layout=QVBoxLayout(host)
+    section=QGroupBox('General')
+    form=QFormLayout(section)
+    label=QLabel('Name')
+    field=QLineEdit('Example filename')
+    form.addRow(label,field)
+    form.addRow('Mode',QComboBox())
+    layout.addWidget(section)
+    host.resize(460,180)
+    host.show()
+    app.processEvents()
+    opt=QStyleOptionGroupBox()
+    section.initStyleOption(opt)
+    style=section.style()
+    cc=QStyle.ComplexControl.CC_GroupBox
+    frame=style.subControlRect(cc,opt,QStyle.SubControl.SC_GroupBoxFrame,section)
+    title=style.subControlRect(cc,opt,QStyle.SubControl.SC_GroupBoxLabel,section)
+    gap=frame.top()-title.bottom()-1
+    assert 1<=gap<=5, ('settings legend gap',gap,title.getRect(),frame.getRect())
+    assert abs(title.left()-label.geometry().left())<=3, ('settings legend alignment',title.getRect(),label.geometry().getRect())
+    assert label.geometry().top()>frame.top(), 'settings label clears frame'
+    assert field.height()>=field.minimumHeight(), 'settings field clipped'
+    host.close()
+
 if 'floating-section-title' in checks:
     class OBSPropertiesView(QScrollArea):
         pass

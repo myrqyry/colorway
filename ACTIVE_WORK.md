@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Settings section proportions (2026-12-08)
+
+Refined the existing above-panel Settings group legends rather than
+changing their design. Scoped Settings group margin to a font-scaled
+18px at font 10 (formerly 22px), with a 16px minimum, and aligned the
+legend inset with the form content. All other group and nested property
+legends unchanged. Twelve native Qt geometry cases across Monokai and
+Latte Blue, four density values and font scales 8/10/14, fail before
+and pass after. Inspected paired real Qt fixture screenshots for both
+palettes: closer title-to-panel spacing and aligned heading/content,
+unchanged control heights and textures. Four native OBS calibration
+captures refreshed. Full suite 1025 passed, zero failures, one existing
+skip; production build passed. No active OBS installation modified.
+
+
 ## Continuous material handle lighting (2026-12-08)
 
 Existing Neumorphic slider and scrollbar handles had flat hover/pressed

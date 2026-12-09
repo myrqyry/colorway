@@ -200,6 +200,15 @@ test('Qt probe rejects deliberate reintroductions of the reviewed defects', { sk
 });
 
 
+for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+  for(const [font,padding] of [[8,.25],[10,.25],[10,2],[10,4],[10,6],[14,4]]){
+    test(`Settings section legend alignment and spacing: ${file}, ${font}/${padding}`,{skip:!available},()=>{
+      const result=probe(base,readFileSync(new URL('themes/'+file,root),'utf8'),['settings-section-spacing'],padding,font);
+      assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+    });
+  }
+}
+
 for (const file of ['Colorway-FluffyDark.ovt', 'Colorway-CatppuccinLatte-Blue.ovt']) {
   for (const padding of [1, 4, 8]) {
     test(`nested property titles interrupt the outline: ${file}, padding ${padding}`, { skip: !available }, () => {

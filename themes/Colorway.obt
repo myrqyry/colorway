@@ -236,6 +236,8 @@
     --slider_handle_margin: 0px;      /* Set to 0px since no vertical centering offset is needed */
     --properties_slider_min_height: calc(var(--slider_handle_size) + calc(var(--slider_handle_radius) * 2));
     --group_title_margin: calc(2.2px * var(--font_base_value));
+    --settings_group_title_margin: max(16px, calc(1.8px * var(--font_base_value)));
+    --settings_group_title_inset: 10px;
     --property_group_title_margin: calc(1.2px * var(--font_base_value));
     --property_group_title_offset: calc(0.4px * var(--font_base_value));
     --property_group_title_padding: max(var(--padding_large), calc(0.8px * var(--font_base_value)));
@@ -3353,7 +3355,14 @@ OBSBasicSettings QLabel {
     color: var(--text_base);
 }
 
+/* Align section legends with their form content and keep the short
+   separation above the card proportional to the selected text size. */
+OBSBasicSettings QGroupBox {
+    margin-top: var(--settings_group_title_margin);
+}
+
 OBSBasicSettings QGroupBox::title {
+    left: var(--settings_group_title_inset);
     color: var(--on_section_heading);
 }
 
