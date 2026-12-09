@@ -138,6 +138,7 @@
     --on_mixer_inactive_name: #89A0A1;
     --on_mixer_hidden_category: #2EA69B;
     --on_warning_hover: #F0CD7B;
+    --on_success_hover: #37d247;
     --on_mixer_muted: #FF8FEF;
     --on_mixer_warning: #F0CD7B;
     --cw_live_start: #2a5758;
@@ -171,6 +172,9 @@
     --chip_bg_danger: #533f58;
     --chip_fg_danger: #FF8FEF;
     --chip_bg_success: #274d33;
+    --on_primary: var(--text_inverse);
+    --on_primary_hover: var(--text_inverse);
+    --on_primary_dark: var(--text_inverse);
     --cw_icon_cogs_button: 'url(theme:icons/colorway/mingcute/selected/cogs.svg)';
     --cw_icon_filter_button: 'url(theme:icons/colorway/mingcute/selected/filter.svg)';
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-ff8fef.svg)';

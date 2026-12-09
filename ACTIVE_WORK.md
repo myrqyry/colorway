@@ -1,6 +1,33 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Source-palette refinement and inherited states (2026-12-08)
+
+User redirected work to polishing existing palettes, using local
+shikijs/textmate-grammars-themes checkout e893ef8 as semantic color
+reference, not adding new theme families or import tooling.
+Nord, Monokai, Dracula, Night Owl, One Dark, Tokyo Night, Synthwave '84,
+Vesper, Solarized Dark and Ayu now use their own source green/positive
+colors instead of the generic inherited #37d247. Dracula Refined inherits
+the correction. Nord's preview/input surfaces use #3b4252 and hover/border
+surfaces #434c5e from Polar Night; main accent/background unchanged.
+Native Nord before/after comparison inspected: cooler intermediate
+surfaces and preserved geometry. Idle Dracula and Synthwave captures
+were pixel-identical (success state not active in those fixtures).
+Refinement tests pin source roles, all contrast checks remain independent.
+Nested state generation now compares with actual immediate parent
+rather than root defaults, so descendants can override a parent back to
+base colors and inherit correct shared values without redundant tokens.
+Three regression suites now compose actual theme ancestry before checking
+resolved state, contrast and icon assets. Native captures of all three
+nested variants pass; four public reference captures regenerated with
+actual current source provenance. No active OBS configuration changed;
+local upstream reference checkout untouched. Next visual work: inspect
+existing accent ramps/interaction states and surface treatments rather
+than build new export features. Success-state visual acceptance remains
+limited to the existing Qt probes and color/asset checks.
+
+
 ## Selective multi-theme collections (2026-12-08)
 
 Added Export → Build collection ZIP with native modal, family/search

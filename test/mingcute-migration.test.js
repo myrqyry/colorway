@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { ICON_FILES, stateTokens, contrast, resolveAlias } from '../scripts/theme-state-tokens.mjs';
 import { SETTINGS_NAV_ICONS, referencedMixerIcons, HEADPHONE_OFF_MARK } from '../scripts/build-mingcute-icons.mjs';
+import {referenceCatalog,themeLayers} from '../scripts/build-qt-reference-atlas.mjs';
 import { parseOVT } from '../src/theme-loader.js';
 
 const root = new URL('../', import.meta.url);
@@ -10,6 +11,8 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const assets = () => JSON.parse(read('public/theme-assets.json'));
 const base = () => read('themes/Colorway.obt');
 const mapping = JSON.parse(read('icons/mingcute-map.json'));
+const catalog=referenceCatalog();
+const composed=file=>Object.assign({},...themeLayers(catalog,file).map(layer=>parseOVT(layer.source).vars));
 
 test('every Colorway icon shipped to OBS is a real MingCute SVG with both contrasting variants', () => {
   const manifest = assets();
@@ -63,9 +66,8 @@ test('spinbox steppers use the pinned upstream small line chevrons', () => {
 
 test('mixer semantic assets preserve pinned geometry, correct ink, and complete distribution', () => {
   const manifest = assets();
-  const baseVars = parseOVT(base().replace(/\/\*[^]*?\*\//g, '')).vars;
   for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/', root)).filter(x => x.endsWith('.ovt'))]) {
-    const vars = { ...baseVars, ...parseOVT(read('themes/' + file).replace(/\/\*[^]*?\*\//g, '')).vars };
+    const vars = composed(file);
     for (const [role, glyph] of [['muted', 'volume-mute'], ['monitor', 'headphone'], ['warning', 'warning']]) {
       const url = vars['--cw_mixer_' + role].replace(/^['"]|['"]$/g, '');
       const path = url.match(/^url\(theme:([^)]*)\)$/)?.[1];
@@ -99,9 +101,8 @@ test('Settings navigation glyphs have a calm two-tone keyline for neutral and ac
   }
   // Light and dark parts offer a legible silhouette on both the Settings
   // navigation surface and the per-variant selected accent background.
-  const baseVars = parseOVT(base()).vars;
   for (const name of readdirSync(new URL('themes/', root)).filter(x => x.endsWith('.ovt'))) {
-    const vars = { ...baseVars, ...parseOVT(read('themes/' + name)).vars };
+    const vars = composed(name);
     for (const role of ['--bg_dock', '--primary']) {
       const surface = vars[role];
       if (!/^#[0-9a-f]{6}$/i.test(surface)) continue;

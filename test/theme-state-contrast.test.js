@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import {referenceCatalog,themeLayers} from '../scripts/build-qt-reference-atlas.mjs';
 import { parseOVT } from '../src/theme-loader.js';
 import { stateTokens, injectStateOverrides, renderStateOverrides, normalizeBaseIcons, injectButtonIconRules } from '../scripts/theme-state-tokens.mjs';
 
@@ -9,6 +10,11 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const base = read('themes/Colorway.obt');
 const varsOf = (source) => parseOVT(source.replace(/\/\*[^]*?\*\//g, '')).vars;
 const baseVars = varsOf(base);
+const catalog=referenceCatalog();
+const composedVars=(file,includeLeaf=true)=>{
+  const layers=themeLayers(catalog,file);
+  return Object.assign({},...(includeLeaf?layers:layers.slice(0,-1)).map(layer=>varsOf(layer.source)));
+};
 const resolve = (vars, name, seen = []) => {
   assert.ok(!seen.includes(name), `cycle at ${name}`);
   assert.ok(vars[name], `missing ${name}`);
@@ -27,7 +33,7 @@ const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05)
 
 test('state foregrounds and baked glyphs remain legible across the whole composed corpus', () => {
   for (const file of readdirSync(new URL('themes/', root)).filter((name) => /\.(obt|ovt)$/.test(name))) {
-    const vars = { ...baseVars, ...varsOf(read('themes/' + file)) };
+    const vars = composedVars(file);
     for (const [role, bg] of [['base', '--bg_base'], ['button', '--button_bg'], ['primary', '--primary'],
       ['primary_hover', '--primary_light'], ['primary_dark', '--primary_dark']]) {
       assert.ok(ratio(resolve(vars, `--on_${role}`), resolve(vars, bg)) >= 4.5, `${file}: ${role} ink`);
@@ -59,7 +65,7 @@ test('primary-button icons follow the intended readable text polarity instead of
     ['Colorway-Carbonfox.ovt', 'selected'],
     ['Colorway-CatppuccinLatte-Blue.ovt', 'normal'],
   ]) {
-    const vars = new Map(Object.entries({ ...baseVars, ...varsOf(read('themes/' + file)) }));
+    const vars = new Map(Object.entries(composedVars(file)));
     const roleTokens = stateTokens(vars);
     const icon = roleTokens.get('--cw_icon_plus_primary');
     assert.ok(icon.includes('/' + expected + '/'), file + ': icon does not match button text ink');
@@ -82,8 +88,11 @@ test('generated state and render-time icon blocks are fixed points', () => {
   assert.equal(injectButtonIconRules(normalized), normalized);
   for (const file of readdirSync(new URL('themes/', root)).filter((name) => name.endsWith('.ovt'))) {
     const source = read('themes/' + file);
-    const vars = new Map(Object.entries({ ...baseVars, ...varsOf(source) }));
-    assert.equal(injectStateOverrides(source, renderStateOverrides(vars, new Map(Object.entries(baseVars)))), source, file);
+    const vars = new Map(Object.entries(composedVars(file)));
+    assert.equal(injectStateOverrides(source, renderStateOverrides(vars, new Map(Object.entries(composedVars(file,false))))), source, file);
+    for(const [key,value] of stateTokens(vars)){
+      assert.equal(resolve(Object.fromEntries(vars),key),resolve({...Object.fromEntries(vars),[key]:value},key),file+': '+key);
+    }
   }
 });
 
@@ -100,7 +109,7 @@ test('supported icon-state rules do not rely on item-subcontrol ancestry or pseu
 
 test('small spinbox chevrons retain contrast on the actual continuous input surface',()=>{
   for(const file of readdirSync(new URL('themes/',root)).filter(name=>/\.(obt|ovt)$/.test(name))){
-    const vars={...baseVars,...varsOf(read('themes/'+file))};
+    const vars=composedVars(file);
     const icon=resolve(vars,'--cw_spin_chevron_up');
     const path=icon.match(/^url\(theme:([^)]*)\)$/)[1];
     const ink=read(path).match(/stroke="(#[\da-f]{6})"/i)[1];

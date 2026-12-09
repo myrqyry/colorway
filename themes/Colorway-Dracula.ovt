@@ -40,7 +40,7 @@
        --ico_selected: #282A36;
        --warning: #FFB86C;
        --danger: #FF5555;
-       --success: #37d247;
+       --success: #50fa7b;
        --meter_bg_nom: #26233a;
        --meter_bg_war: #f6c177;
        --meter_bg_err: #eb6f92;
@@ -68,6 +68,7 @@
 
     --warning: #FFB86C;
     --danger: #FF5555;
+    --success: #50fa7b;
 
     --text: #F8F8F2;
     --text_light: #FFFFFF;
@@ -136,11 +137,14 @@
     --on_status_live: #BD93F9;
     --on_status_warning: #FFB86C;
     --on_status_danger: #FF5555;
+    --on_status_success: #50fa7b;
     --on_status_bright: #F8F8F2;
     --on_mixer_inactive_name: #8390b7;
     --on_mixer_hidden_category: #50FA7B;
     --on_warning_hover: #FFB86C;
+    --on_success_hover: #50fa7b;
     --on_mixer_muted: #FF5555;
+    --on_mixer_monitor: #50fa7b;
     --on_mixer_warning: #FFB86C;
     --cw_live_start: #4a3e62;
     --cw_live_end: #292637;
@@ -172,12 +176,13 @@
     --chip_fg_warning: #ffd8ae;
     --chip_bg_danger: #6d4a59;
     --chip_fg_danger: #ffb5b5;
-    --chip_bg_success: #416656;
-    --chip_fg_success: #9fe9a6;
+    --chip_bg_success: #476e61;
+    --chip_fg_success: #88fca6;
     --on_primary: var(--bg_base);
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: var(--bg_base);
     --cw_mixer_muted: 'url(theme:icons/colorway/mingcute/mixer/volume-mute-ff5555.svg)';
+    --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-50fa7b.svg)';
     --cw_mixer_warning: 'url(theme:icons/colorway/mingcute/mixer/warning-ffb86c.svg)';
     /* colorway:state-tokens:end */
 

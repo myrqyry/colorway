@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import {referenceCatalog,themeLayers} from '../scripts/build-qt-reference-atlas.mjs';
 import { parseOVT } from '../src/theme-loader.js';
 import { LEGIBILITY_ROLES, legibleInk } from '../scripts/theme-state-tokens.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
-const vars = (file) => parseOVT(read('themes/' + file).replace(/\/\*[^]*?\*\//g, '')).vars;
-const base = vars('Colorway.obt');
+const catalog=referenceCatalog();
+const vars=file=>Object.assign({},...themeLayers(catalog,file).map(layer=>parseOVT(layer.source.replace(/\/\*[^]*?\*\//g,'')).vars));
 const toRGB = (hex) => [1, 3, 5].map((n) => Number.parseInt(hex.slice(n, n + 2), 16) / 255);
 const luminance = (hex) => toRGB(hex).map((v) =>
   v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
@@ -26,7 +27,7 @@ const resolve = (map, key, seen = new Set()) => {
 test('all base/variant derived legibility roles meet independent surface contrast checks', () => {
   let checked = 0;
   for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/', root)).filter((x) => x.endsWith('.ovt'))]) {
-    const map = { ...base, ...vars(file) };
+    const map = vars(file);
     for (const [name, , backgrounds, minimum] of LEGIBILITY_ROLES) {
       const ink = resolve(map, name);
       assert.match(ink, /^#[0-9a-f]{6}$/i, file + ' ' + name);
@@ -83,7 +84,7 @@ test('shared Colorway stylesheet consumes the surface-matched text and control t
 test('actual Qt palette roles and meter surfaces meet contrast targets across the catalog', () => {
   const failures = [];
   for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/', root)).filter(x => x.endsWith('.ovt'))]) {
-    const map = { ...base, ...vars(file) };
+    const map = vars(file);
     for (const [fg, bg, minimum] of [
       ['--palette_buttonText', '--palette_button', 4.5],
       ['--palette_link', '--palette_base', 4.5],
@@ -130,7 +131,7 @@ test('browser meter and accent consumers use the same corrected roles as native 
 test('focus and selection ink follows the actual widget surface rather than raw accent seeds', () => {
   const failures = [];
   for (const file of ['Colorway.obt', ...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
-    const map = {...base,...vars(file)};
+    const map = vars(file);
     for (const [fg,bg,min] of [
       ['--on_list_selected','--list_item_bg_selected',4.5],
       ['--cw_input_focus_border','--input_bg_focus',3],
@@ -162,7 +163,7 @@ test('native properties dropdown and focus outlines consume corrected roles', ()
 test('active control labels and state borders are readable over sampled semantic gradients and hover surfaces', () => {
   const failures=[];
   for (const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
-    const map={...base,...vars(file)};
+    const map=vars(file);
     for (const role of ['live','recording']) {
       const keys=['start','end','ink','hover_border'].map(k=>'--cw_'+role+'_'+k);
       if(keys.some(k=>!map[k])) {failures.push(file+' missing '+role+' roles');continue;}
@@ -186,7 +187,7 @@ test('active control labels and state borders are readable over sampled semantic
 
 test('standalone status labels are legible across ordinary base, dock and window surfaces', () => {
   for (const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]) {
-    const map={...base,...vars(file)};
+    const map=vars(file);
     for(const role of ['text','muted','live','warning','danger','success','bright']){
       const ink=resolve(map,'--on_status_'+role);
       for(const bg of ['--bg_base','--bg_dock','--bg_window'])
@@ -211,7 +212,7 @@ test('standalone labels use corrected status roles without overriding tinted Inf
 
 test('native source rows keep one readable label ink on quiet and selected surfaces',()=>{
  for(const file of ['Colorway.obt',...readdirSync(new URL('themes/',root)).filter(x=>x.endsWith('.ovt'))]){
-   const map={...base,...vars(file)};
+   const map=vars(file);
    const ink=resolve(map,'--on_source_row');
    const glyph=resolve(map,'--cw_icon_source_color_base').includes('/normal/')?'#e0def4':'#191724';
    for(const key of ['--bg_base','--cw_source_hover','--cw_source_selected','--cw_source_selected_hover']){

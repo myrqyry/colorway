@@ -126,7 +126,8 @@ function syncFile(file, graph) {
   const resolved = resolveTheme(file, graph);
   const commentBlock = buildPaletteComment(graph.parsedByFile.get(file).meta.name, resolved);
   const nextText = quoteObsThemeFunctions(injectStateOverrides(injectCommentBlock(sourceText, commentBlock),
-    renderStateOverrides(resolveTheme(file, graph, new Set(), true), graph.parsedByFile.get('Colorway.obt').vars)));
+    renderStateOverrides(resolveTheme(file, graph, new Set(), true),
+      resolveTheme(graph.fileByThemeId.get(graph.parsedByFile.get(file).meta.extends), graph, new Set(), true))));
 
   writeFileSync(sourcePath, nextText);
   writeFileSync(publicPath, nextText);
