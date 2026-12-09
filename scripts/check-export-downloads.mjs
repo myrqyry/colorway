@@ -144,6 +144,36 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // The Settings sidebar has a subdued native divider, and role-correct ink.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'settings palette');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+    const navState=()=>evaluate(`(() => {
+      const nav=document.querySelector('.obs-sim-preview-area .obs-sim-settings-nav'),row=nav.querySelector('button:not(.selected)'),selected=nav.querySelector('button.selected'),card=document.querySelector('.obs-sim-preview-area .obs-sim-appearance-card'),legend=card.querySelector('legend');
+      const color=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
+      const n=getComputedStyle(nav),r=getComputedStyle(row),s=getComputedStyle(selected);
+      return {idleInk:r.color,expectedIdle:color('--on_panel_muted'),hoverInk:color('--on_nav_hover'),hoverFill:color('--surface2'),rowFill:r.backgroundColor,selectedInk:s.color,expectedSelected:color('--on_primary'),right:n.borderRightColor,divider:color('--border_base'),left:n.borderLeftColor,legend:getComputedStyle(legend).color,expectedLegend:color('--on_panel_accent'),hover:row.matches(':hover')};
+    })()`);
+    const idle=await navState();
+    assert.equal(idle.right,idle.divider,'quiet sidebar divider');
+    assert.equal(idle.left,'rgba(0, 0, 0, 0)','no surrounding accent frame');
+    assert.equal(idle.idleInk,idle.expectedIdle,'idle navigation ink');
+    assert.equal(idle.selectedInk,idle.expectedSelected,'selected navigation ink');
+    assert.equal(idle.legend,idle.expectedLegend,'legend ink against dock surface');
+    const target=await evaluate(`(() => {const el=document.querySelector('.obs-sim-preview-area .obs-sim-settings-nav button:not(.selected)');el.scrollIntoView({block:'center',behavior:'instant'});const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:el.contains(document.elementFromPoint(x,y))};})()`);
+    assert.equal(target.hit,true,'navigation row hit target');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
+    const hovered=await until(async()=>{const s=await navState();return s.hover?s:false;},'navigation hover');
+    assert.equal(hovered.rowFill,hovered.hoverFill,'native navigation hover surface');
+    assert.equal(hovered.idleInk,hovered.hoverInk,'native navigation hover ink');
+  }
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after navigation');
+  console.log('PASS native-style Settings navigation and legend contrast in dark/light palettes');
+
+
   // Mixer readouts must remain readable and respond to Appearance font scale.
   for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
     await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');

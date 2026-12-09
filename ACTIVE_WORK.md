@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser Settings navigation polish (2026-12-08)
+
+Match the existing native Settings sidebar's quiet separator rather
+than surrounding it with a bright accent frame. Retain border space
+for geometry, use the shared medium row radius, and apply existing
+contrast-fitted idle/hover navigation roles. The browser legend sits
+on the dock surface, so use the panel accent ink rather than raw
+primary. All 196 palette combinations meet 4.5:1 for the three
+changed ink pairs. Actual Chromium regression fails before and passes
+after in Monokai and Latte Blue, preserving selected-row ink.
+Full suite: 1043 passed, zero failures, one existing skip. Four native
+reference comparisons and both root and /colorway/ builds and export
+smoke passed. Native QSS and behavior unchanged; local checkpoint only.
+
+
 ## Browser mixer readout typography (2026-12-08)
 
 The actual native Monokai capture has readable meter labels while
