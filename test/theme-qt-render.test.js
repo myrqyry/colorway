@@ -106,6 +106,16 @@ for (const file of ['Colorway-RosePineMoon-Gold.ovt', 'Colorway-AdaptaEvergreen.
   });
 }
 
+for (const name of ['BerryNebula','Cyclope6','Hydrangea11','KickDark','InkCrimson','NOPAL12',
+  'PumpkinBrew','PastelPixels','SailorMoonBackground','Seafoam','SLSO8Pixels','Soapy10',
+  'TwitchDark','YouTubeDark','matchalk']) {
+  test(`Qt renders distinct idle, hover and focus input surfaces: ${name}`, {skip:!available},()=>{
+    const variant=readFileSync(new URL('themes/Colorway-'+name+'.ovt',root),'utf8');
+    const result=probe(base,variant,['input-surface-hover']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+
 test('Qt hover probe catches the original no-op icon-tool generator and Adapta input palette', { skip: !available }, () => {
   const gold = readFileSync(new URL('themes/Colorway-RosePineMoon-Gold.ovt', root), 'utf8');
   const tool = 'QToolButton.icon-plus';

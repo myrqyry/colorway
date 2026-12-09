@@ -48,3 +48,32 @@ test('classic editor palettes retain distinct, hue-coherent accent interaction r
      assert.ok(contrast(resolveAlias(vars,ink),resolveAlias(vars,bg))>=4.5,name+' '+ink);
  }
 });
+
+test('previously flat input surfaces distinguish idle, hover and focus while retaining their anchors',async()=>{
+ const {perceptualDistance,mixColor}=await import('../src/perceptual-color.js');
+ const anchors={
+ BerryNebula:['#2e0a30','#4f1446'],Cyclope6:['#32535f','#631b34'],
+ Hydrangea11:['#575f7e','#6f577e'],KickDark:['#191b1f','#262c33'],
+ InkCrimson:['#17001d','#270022'],NOPAL12:['#c5cfc4','#a8b5ae'],
+ PumpkinBrew:['#6e2c1c','#7a5aa8'],PastelPixels:['#242229','#35313a'],
+ SailorMoonBackground:['#144d70','#1e6da0'],Seafoam:['#355d69','#5b4a68'],
+ SLSO8Pixels:['#203c56','#544e68'],Soapy10:['#054b84','#0c6987'],
+ TwitchDark:['#1f1f23','#2d2d34'],YouTubeDark:['#212121','#2d2d2d'],
+ matchalk:['#323e45','#3c4951'],
+ };
+ for(const [name,[idle,focus]] of Object.entries(anchors)){
+   const vars=varsFor(name);
+   const get=k=>resolveAlias(vars,'--'+k).toLowerCase();
+   assert.equal(get('input_bg'),idle,name);
+   assert.equal(get('input_bg_focus'),focus,name);
+   const hover=get('input_bg_hover');
+   const t=Math.min(.55,.065/perceptualDistance(idle,focus));
+   assert.equal(hover,mixColor(idle,focus,t),name+' hover surface');
+   assert.ok(perceptualDistance(idle,hover)>=.02,name+' idle/hover');
+   assert.ok(perceptualDistance(focus,hover)>=.015,name+' hover/focus');
+   assert.ok(contrast(get('on_input_hover'),hover)>=4.5,name+' hover ink');
+ }
+ const vars=varsFor('OsakaJade');
+ assert.equal(resolveAlias(vars,'--primary').toLowerCase(),'#2dd5b7');
+ assert.equal(resolveAlias(vars,'--primary_light').toLowerCase(),'#6be7cc');
+});

@@ -26,7 +26,7 @@
        --primary_dark: #7ea4b0;
        --primary_darker: #304e37;
        --input_bg: #323e45;
-       --input_bg_hover: #323e45;
+       --input_bg_hover: #37444c;
        --input_bg_focus: #3c4951;
        --input_border: #4B5C66;
        --input_border_hover: #d2b48c;
@@ -79,7 +79,7 @@
     --border_color: #323e45;
 
     --input_bg: #323e45;
-    --input_bg_hover: #323e45;
+    --input_bg_hover: #37444c;
     --input_bg_focus: #3c4951;
 
     --list_item_bg_hover: #3c4951;

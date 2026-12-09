@@ -26,7 +26,7 @@
        --primary_dark: #c8622e;
        --primary_darker: #6e2c1c;
        --input_bg: #6e2c1c;
-       --input_bg_hover: #6e2c1c;
+       --input_bg_hover: #723d48;
        --input_bg_focus: #7a5aa8;
        --input_border: #7a5aa8;
        --input_border_hover: #ee9048;
@@ -74,7 +74,7 @@
     --primary_dark: #c8622e;
     --primary_darker: #6e2c1c;
     --input_bg: #6e2c1c;
-    --input_bg_hover: #6e2c1c;
+    --input_bg_hover: #723d48;
     --input_bg_focus: #7a5aa8;
     --input_border: #7a5aa8;
     --input_border_hover: #ee9048;

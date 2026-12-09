@@ -902,6 +902,45 @@ if 'hover-feedback' in checks:
             assert changed >= 40, ('hover is visually unchanged', name, checked, changed)
     hover_host.close()
 
+if 'input-surface-hover' in checks:
+    host = QWidget()
+    host.setFixedSize(260, 160)
+    layout = QVBoxLayout(host)
+    line = QLineEdit('Input', host)
+    combo = QComboBox(host)
+    combo.addItems(['One', 'Two'])
+    focus_sink = QPushButton('Other control', host)
+    for widget in (line, combo, focus_sink):
+        widget.setFixedSize(210, 32)
+        layout.addWidget(widget)
+    host.move(410, 180)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    for widget in (line, combo):
+        focus_sink.setFocus()
+        QTest.mouseMove(host, QPoint(258, 158))
+        app.processEvents()
+        def sample():
+            image = widget.grab().toImage()
+            return image.pixelColor(140, image.height() // 2).name()
+        idle = sample()
+        assert idle == QColor(token('--input_bg')).name(), ('idle input fill', idle)
+        QTest.mouseMove(widget, QPoint(140, 16))
+        app.processEvents()
+        assert widget.underMouse(), 'input hover fixture did not receive pointer'
+        hover = sample()
+        assert hover == QColor(token('--input_bg_hover')).name(), ('hover input fill', hover)
+        assert hover != idle, ('input fill unchanged on hover', hover)
+        widget.setFocus()
+        QTest.mouseMove(host, QPoint(258, 158))
+        app.processEvents()
+        focused = sample()
+        assert focused == QColor(token('--input_bg_focus')).name(), ('focused input fill', focused)
+        assert focused != hover, ('input focus fill unchanged', focused)
+    host.close()
+
 if 'text-room' in checks:
     # Reproduce compact source context buttons with no Aftermarket loaded.
     # Measure native style content, not the entire painted widget rectangle.

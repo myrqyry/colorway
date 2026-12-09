@@ -1,6 +1,27 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Input and hover surface polish (2026-12-08)
+
+Audit of all 196 variants plus base found 15 palettes with identical
+idle and hovered input fills. Refined only these existing hover roles:
+Berry Nebula, Cyclope6, Hydrangea11, Kick Dark, Ink Crimson, NOPAL12,
+Pumpkin Brew, Pastel Pixels, Sailor Moon Background, Seafoam, SLSO8
+Pixels, Soapy10, Twitch Dark, YouTube Dark and matchalk. Hover fill
+interpolates the authored idle/focus endpoints in OKLab at 55%, capped
+at .065 perceptual distance from idle to avoid excessive hue jumps.
+Idle and focus colors and palette identity are preserved. Osaka Jade's
+identical primary/hover color now has a tonal mint hover #6be7cc while
+retaining its authored #2dd5b7 accent and other accent roles.
+All 15 old variants failed the exact Qt input-fill change assertion;
+all 15 new variants pass for real dropdowns and line edits including
+focus. Osaka Jade's actual checked-button hover pixel changed from
+#2dd5b7 to #6be7cc, confirmed with the old and new Qt stylesheet.
+Native OBS captures passed for Kick Dark, NOPAL12 and Osaka Jade.
+998 tests pass, zero failures, one existing network skip; Vite build
+passed. No change to active OBS settings or installed files.
+
+
 ## Accent interaction refinements (2026-12-08)
 
 Polished seven existing dark palettes: Nord, Night Owl, One Dark,

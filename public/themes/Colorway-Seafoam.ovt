@@ -26,7 +26,7 @@
        --primary_dark: #9e8e91;
        --primary_darker: #d0baa9;
        --input_bg: #355d69;
-       --input_bg_hover: #355d69;
+       --input_bg_hover: #4d5368;
        --input_bg_focus: #5b4a68;
        --input_border: #355d69;
        --input_border_hover: #6aae9d;
@@ -77,7 +77,7 @@
 
     
     --input_bg: #355d69;
-    --input_bg_hover: #355d69;
+    --input_bg_hover: #4d5368;
     --input_bg_focus: #5b4a68;
     --list_item_bg_hover: #37364e;
     --input_border: #355d69;
@@ -108,7 +108,7 @@
     --on_preview_muted: #d2cbcc;
     --on_list_selected: #000000;
     --cw_input_focus_border: #6aae9d;
-    --cw_input_hover_border: #74b4a4;
+    --cw_input_hover_border: #6caf9e;
     --cw_view_focus_border: #6aae9d;
     --on_panel_disabled: #a59bac;
     --on_base_disabled: #897d92;
