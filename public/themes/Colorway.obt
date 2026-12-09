@@ -2501,7 +2501,11 @@ QTreeView:focus, QListWidget:focus, QTableView:focus {
     border: 2px solid var(--cw_view_focus_border);
 }
 
-QPlainTextEdit:focus, QTextEdit:focus {
+/* Large editable content areas stay planar in both material finishes,
+   but use the same focus surface and readable ink as other inputs. */
+QPlainTextEdit:focus:!read-only, QTextEdit:focus:!read-only {
+    background-color: var(--input_bg_focus);
+    border-color: var(--cw_input_focus_border);
     color: var(--on_input_focus);
 }
 
@@ -2512,8 +2516,8 @@ QPlainTextEdit:focus, QTextEdit:focus {
      /* aftermarket-surface:inputs */ background-image: var(--cw_texture_inputs);
 }
 
- QPlainTextEdit:hover,
- QTextEdit:hover {
+ QPlainTextEdit:hover:!focus:!read-only,
+ QTextEdit:hover:!focus:!read-only {
      background: var(--input_bg_hover);
      border-color: var(--cw_input_hover_border);
      color: var(--on_input_hover);

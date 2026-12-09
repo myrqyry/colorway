@@ -122,6 +122,14 @@ for (const name of ['Nord','Monokai','CatppuccinLatte-Blue']) {
   });
 }
 
+for (const name of ['BerryNebula','NOPAL12','CatppuccinLatte-Blue']) {
+  test(`Qt multiline editor focus uses matching fill, border and ink: ${name}`, {skip:!available},()=>{
+    const variant=readFileSync(new URL('themes/Colorway-'+name+'.ovt',root),'utf8');
+    const result=probe(base,variant,['multiline-focus']);
+    assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+  });
+}
+
 for (const name of ['BerryNebula','Cyclope6','Hydrangea11','KickDark','InkCrimson','NOPAL12',
   'PumpkinBrew','PastelPixels','SailorMoonBackground','Seafoam','SLSO8Pixels','Soapy10',
   'TwitchDark','YouTubeDark','matchalk']) {

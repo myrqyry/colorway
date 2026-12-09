@@ -1,6 +1,23 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Multiline editor surface consistency (2026-12-08)
+
+Native Qt reproduced multiline editable fields losing the focus fill
+and border when hovered, and reverting to idle fill after pointer exit.
+QTextEdit and QPlainTextEdit now use existing input focus fill, ink and
+focus border, with editable hover restricted to unfocused controls.
+Large text editors remain planar in both standard and Neumorphic
+styles; no additional material gradients, geometry or palette changes.
+Read-only content fill retained; dedicated OBS log-viewer rules unchanged.
+Three standard palettes (Berry Nebula, NOPAL12, Latte Blue) and two
+Neumorphic palettes (Berry Nebula, Latte Blue) pass actual Qt pixel
+and palette probes for idle, hover, focused-hover, focus and read-only.
+Full suite: 1011 passed, zero failures, one existing skip. Production
+build and four native reference captures passed. No browser controls
+or active OBS installation changed.
+
+
 ## Material tab relief (2026-12-08)
 
 Selected Neumorphic tabs previously lost their gradient on keyboard focus.

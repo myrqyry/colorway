@@ -1008,6 +1008,48 @@ if 'pressed-button-feedback' in checks:
     assert not regular.isChecked()
     host.close()
 
+if 'multiline-focus' in checks:
+    from PyQt6.QtWidgets import QTextEdit, QPlainTextEdit
+    host=QWidget()
+    host.setFixedSize(360,280)
+    host.move(410,180)
+    layout=QVBoxLayout(host)
+    sink=QPushButton('Other control')
+    layout.addWidget(sink)
+    editors=[QTextEdit(),QPlainTextEdit()]
+    for editor in editors:
+        editor.setPlainText('Editable text')
+        editor.setFixedSize(300,90)
+        layout.addWidget(editor)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+    for editor in editors:
+        def sample():
+            app.processEvents()
+            image=editor.grab().toImage()
+            return image.pixelColor(220,45).name(),image.pixelColor(1,45).name(),editor.palette().color(QPalette.ColorRole.Text).name()
+        sink.setFocus()
+        QTest.mouseMove(host,QPoint(350,270))
+        assert sample()[0]==QColor(token('--input_bg')).name()
+        QTest.mouseMove(editor.viewport(),QPoint(220,40))
+        assert editor.underMouse()
+        assert sample()[0]==QColor(token('--input_bg_hover')).name()
+        editor.setFocus()
+        assert editor.hasFocus()
+        expected=tuple(QColor(token(k)).name() for k in ('--input_bg_focus','--cw_input_focus_border','--on_input_focus'))
+        assert sample()==expected, ('multiline focused hover paint',type(editor).__name__,sample(),expected)
+        QTest.mouseMove(host,QPoint(350,270))
+        assert sample()==expected, ('multiline focused paint',type(editor).__name__,sample(),expected)
+        editor.setReadOnly(True)
+        editor.style().unpolish(editor)
+        editor.style().polish(editor)
+        assert sample()[0]==QColor(token('--bg_base')).name(), 'read-only editor lost content surface'
+        sink.setFocus()
+        assert sample()[0]==QColor(token('--bg_base')).name()
+    host.close()
+
 if 'input-surface-hover' in checks:
     host = QWidget()
     host.setFixedSize(260, 160)
