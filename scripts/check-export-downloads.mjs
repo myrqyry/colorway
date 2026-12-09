@@ -144,6 +144,50 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // Native material selections retain relief in focused and hovered lists.
+  // The source tree has its own neutral ink and tint, not accent material.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'row palette');
+    const rowExpr='document.querySelector("[data-scene-row].selected")';
+    await evaluate(rowExpr+'.scrollIntoView({block:"center",behavior:"instant"})');
+    const inspectRows=()=>evaluate(`(() => {
+      const row=document.querySelector('[data-scene-row].selected'),source=document.querySelector('[data-source-row].selected');
+      const r=getComputedStyle(row),s=getComputedStyle(source);
+      const resolve=role=>{const e=document.createElement('span');e.style.color='var('+role+')';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c;};
+      return {gradient:r.backgroundImage,ink:r.color,sourceGradient:s.backgroundImage,sourceInk:s.color,sourceFill:s.backgroundColor,sourceExpected:resolve('--cw_source_selected'),sourceExpectedInk:resolve('--on_source_row'),activeInk:resolve('--cw_soft_activeInk'),hoverInk:resolve('--cw_soft_activeHoverInk'),hover:row.matches(':hover'),focused:document.activeElement===row};
+    })()`);
+    for(const material of ['neumorphic','perceptual']){
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+      await finish(material);
+      const resting=await inspectRows();
+      assert.match(resting.gradient,/linear-gradient/,'material selected scene relief');
+      assert.equal(resting.ink,resting.activeInk);
+      assert.equal(resting.sourceGradient,'none','source remains planar');
+      assert.equal(resting.sourceFill,resting.sourceExpected);
+      assert.equal(resting.sourceInk,resting.sourceExpectedInk);
+      await evaluate(rowExpr+'.focus()');
+      const focused=await inspectRows();
+      assert.equal(focused.focused,true);
+      assert.equal(focused.gradient,resting.gradient,'focus preserves scene relief');
+      const target=await evaluate('(() => {const el='+rowExpr+';const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:el.contains(document.elementFromPoint(x,y))};})()');
+      assert.equal(target.hit,true,'selected scene pointer target');
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
+      const hovered=await until(async()=>{const s=await inspectRows();return s.hover?s:false;},'scene hover');
+      assert.match(hovered.gradient,/linear-gradient/,'material selected scene hover relief');
+      assert.notEqual(hovered.gradient,resting.gradient);
+      assert.equal(hovered.ink,hovered.hoverInk);
+      await evaluate(rowExpr+'.blur()');
+    }
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+    await finish('standard');
+    assert.equal((await inspectRows()).gradient,'none','standard scene restored');
+  }
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after scene relief');
+  console.log('PASS live selected scene material relief and source tint in dark/light palettes');
+
+
   // Inspect the actual View menu and both pointer and keyboard highlight ink.
   for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
     await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');

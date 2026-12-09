@@ -1,6 +1,21 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser scene selection material parity (2026-12-08)
+
+The interactive scene list retained flat selected paint in both material
+finishes. Match the existing native selected/hover gradient stops and
+fitted inks, with a narrowly scoped override of the shell's important
+flat selection rule. Focus retains the selected gradient; standard
+finish restores flat paint. Source rows retain their independent tint,
+ink and icon treatment. No native QSS, geometry or scene behavior changed.
+Real Chromium interaction regression fails before and passes after for
+Monokai and Latte Blue in both material finishes, including focus, hover,
+source paint and return to Standard. Root and /colorway/ builds and
+export smoke pass. Full suite: 1043 passed, zero failures, one existing
+skip. No install or push.
+
+
 ## Browser menu visual parity (2026-12-08)
 
 The existing interactive View menu used window/neutral hover colors

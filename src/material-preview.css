@@ -55,6 +55,14 @@
 :root[data-colorway-material] .demo-select:enabled:focus {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_inputFocusLight) 0%, var(--cw_soft_inputFocusMid) 24%, var(--cw_soft_inputFocusMid) 76%, var(--cw_soft_inputFocusDark) 100%); color: var(--cw_soft_inputFocusInk);
 }
+/* Match the native scene-list relief; source rows retain their own
+   neutral foreground artwork and flat tinted selection. */
+:root[data-colorway-material] .obs-sim-list-row[data-scene-row].selected:not(:hover) {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeDark) 0%, var(--cw_soft_activeMid) 32%, var(--cw_soft_activeMid) 76%, var(--cw_soft_activeLight) 100%) !important; color: var(--cw_soft_activeInk) !important;
+}
+:root[data-colorway-material] .obs-sim-list-row[data-scene-row].selected:hover {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeHoverDark) 0%, var(--cw_soft_activeHoverMid) 24%, var(--cw_soft_activeHoverMid) 76%, var(--cw_soft_activeHoverLight) 100%) !important; color: var(--cw_soft_activeHoverInk) !important;
+}
 :root[data-colorway-material] .demo-tab.active:not(:active) {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_tabLight) 0%, var(--cw_soft_tabMid) 32%, var(--cw_soft_tabMid) 76%, var(--cw_soft_tabDark) 100%); color: var(--cw_soft_tabInk);
 }
