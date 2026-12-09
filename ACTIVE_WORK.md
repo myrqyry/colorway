@@ -1,6 +1,22 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser menu visual parity (2026-12-08)
+
+The existing interactive View menu used window/neutral hover colors
+rather than native menu surfaces and accent highlights, and shortcut
+ink did not adapt to selection. Use existing dock surface, panel ink,
+shared shape radii, primary keyboard focus and primary-light pointer
+hover with corresponding contrast-fitted text, including shortcuts.
+Disabled text retains the panel-disabled role. No native QSS or menu
+actions changed. Real Chromium pointer/Tab test fails before and passes
+after in Monokai and Latte Blue; all 196 palette role combinations
+checked (4.5:1 normal/highlighted text, 3:1 disabled). Root export
+smoke passes at both root and /colorway/ paths. Full suite 1043
+passed, zero failures, one existing skip. Native captures remain
+current because native theme source is unchanged. No install or push.
+
+
 ## Native dock action proportions (2026-12-08)
 
 After the fb91072 installation and publication, continued the existing

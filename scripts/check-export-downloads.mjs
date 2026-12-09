@@ -144,6 +144,46 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // Inspect the actual View menu and both pointer and keyboard highlight ink.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'menu palette');
+    await evaluate('document.querySelector("[data-menu-toggle]").scrollIntoView({block:"center",behavior:"instant"})');
+    const menuToggle=await evaluate(`(() => {const el=document.querySelector('[data-menu-toggle]');const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,hit:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el};})()`);
+    assert.equal(menuToggle.hit,true,'visible View menu');
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:menuToggle.x,y:menuToggle.y,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:menuToggle.x,y:menuToggle.y,button:'left',clickCount:1});
+    await until(()=>evaluate('!document.querySelector("[data-menu-popup]").hidden'),'open View menu');
+    const menuState=()=>evaluate(`(() => {
+      const menu=document.querySelector('[data-menu-popup]'),row=menu.querySelector('button'),disabled=menu.querySelector('button:disabled');
+      const color=role=>{const e=document.createElement('span');e.style.color='var('+role+')';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c;};
+      const rs=getComputedStyle(row),ds=getComputedStyle(disabled);
+      return {surface:getComputedStyle(menu).backgroundColor,expectedSurface:color('--bg_dock'),bg:rs.backgroundColor,ink:rs.color,key:getComputedStyle(row.querySelector('kbd')).color,primary:color('--primary'),primaryHover:color('--primary_light'),onPrimary:color('--on_primary'),onHover:color('--on_primary_hover'),disabled:ds.color,expectedDisabled:color('--on_panel_disabled'),hover:row.matches(':hover'),focused:row.matches(':focus-visible')};
+    })()`);
+    let state=await menuState();
+    assert.equal(state.surface,state.expectedSurface,'native menu surface');
+    assert.equal(state.disabled,state.expectedDisabled,'disabled menu ink');
+    const target=await evaluate(`(() => {const el=document.querySelector('[data-menu-popup] button');const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,hit:el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))};})()`);
+    assert.equal(target.hit,true,'menu item pointer target');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
+    state=await until(async()=>{const s=await menuState();return s.hover?s:false;},'menu hover');
+    assert.equal(state.bg,state.primaryHover,'native hover fill');
+    assert.equal(state.ink,state.onHover,'native hover ink');
+    assert.equal(state.key,state.ink,'shortcut inherits highlight ink');
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:menuToggle.x,y:menuToggle.y});
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    state=await until(async()=>{const s=await menuState();return s.focused?s:false;},'keyboard menu highlight');
+    assert.equal(state.bg,state.primary,'keyboard selected fill');
+    assert.equal(state.ink,state.onPrimary,'keyboard selected ink');
+    assert.equal(state.key,state.ink,'keyboard shortcut ink');
+    await evaluate('document.querySelector("[data-menu-toggle]").click()');
+  }
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after menu');
+  console.log('PASS live menu native hover and keyboard highlight in dark/light palettes');
+
+
   // A focused select must keep its focus appearance even under the pointer.
   await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="Colorway-BerryNebula.ovt"]')+').click()');
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file==="Colorway-BerryNebula.ovt"'),'focus test palette');

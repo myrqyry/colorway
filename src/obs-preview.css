@@ -142,8 +142,8 @@
   min-width: 190px;
   padding: 4px;
   border: 1px solid var(--border_color);
-  border-radius: var(--border_radius_small, 5px);
-  background: var(--bg_window);
+  border-radius: var(--shape_panel, 12px);
+  background: var(--bg_dock);
   box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
@@ -152,20 +152,31 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  border: 0;
-  border-radius: var(--shape_xs, 3px);
+  border: 1px solid transparent;
+  border-radius: var(--shape_sm, 8px);
   padding: 5px 7px;
   background: transparent;
-  color: var(--text);
+  color: var(--on_panel, var(--text));
   text-align: left;
 }
 
-.obs-sim-menu-popup button:hover:not(:disabled) {
-  background: var(--list_item_bg_hover, var(--bg_hover));
+.obs-sim-menu-popup button:focus-visible:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary_lighter);
+  color: var(--on_primary);
+  outline: none;
 }
 
-.obs-sim-menu-popup button:disabled { color: var(--text_disabled); }
-.obs-sim-menu-popup kbd { color: var(--text_muted); font: inherit; }
+.obs-sim-menu-popup button:hover:not(:disabled) {
+  background: var(--primary_light);
+  border-color: var(--primary_lighter);
+  color: var(--on_primary_hover);
+}
+
+.obs-sim-menu-popup button:disabled { color: var(--on_panel_disabled); }
+.obs-sim-menu-popup kbd { color: var(--on_panel_muted); font: inherit; }
+.obs-sim-menu-popup button:is(:hover, :focus-visible):not(:disabled) kbd,
+.obs-sim-menu-popup button:disabled kbd { color: inherit; }
 
 .obs-sim-menu-separator {
   height: 1px;
