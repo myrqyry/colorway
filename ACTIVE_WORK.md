@@ -1,6 +1,26 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Browser mixer readout typography (2026-12-08)
+
+The actual native Monokai capture has readable meter labels while
+the preview used fixed 7px ticks and 8px gain text. Scale both with the
+existing Appearance font setting, use tabular numerals, and use the
+contrast-fitted status ink for the scale. The initial larger type
+overlapped controls in short channels; retain the full label set in
+roomy stages and suppress intermediate labels in compact stages while
+preserving endpoints and positions. The scale column fits its content.
+Real Chromium regressions reproduce the old fixed sizes and the
+initial overlap, then pass after the responsive treatment at font
+sizes 8/10/14 in Monokai and Latte Blue, including full scale recovery
+when expanded. Full suite: 1043 passed, zero failures, one existing
+skip. Both root and /colorway/ builds and browser export smoke passed.
+The replica parity check exposed its stale hard-coded Pokemon count;
+compare the complete filtered set to the current catalog instead.
+All four native reference comparisons then passed. Native QSS unchanged;
+local checkpoint only.
+
+
 ## Browser density selector material parity (2026-12-08)
 
 The selected density button remained flat in both material finishes.

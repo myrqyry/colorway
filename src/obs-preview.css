@@ -556,14 +556,16 @@
 
 .obs-sim-vchannel-db {
   color: var(--on_status_text, var(--text));
-  font-size: 8px;
+  font-size: max(10px, calc(10.67px * var(--obs-sim-font-scale)));
+  font-variant-numeric: tabular-nums;
 }
 
 .obs-sim-vchannel-stage {
   position: relative;
+  container: mixer-meter / size;
   display: grid;
   min-height: 0;
-  grid-template-columns: 28px 15px 23px;
+  grid-template-columns: 28px 15px minmax(23px, max-content);
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   justify-content: center;
@@ -619,11 +621,28 @@
 }
 
 .obs-sim-dbscale {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: var(--text_muted);
-  font-size: 7px;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  min-height: 0;
+  color: var(--on_status_text, var(--text));
+  font-size: max(9px, calc(10px * var(--obs-sim-font-scale)));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.obs-sim-dbscale span:first-child { align-self: start; }
+.obs-sim-dbscale span:last-child { align-self: end; }
+/* Compact mixer stages retain the endpoints and evenly spaced major
+   labels rather than squeezing the full scale into unreadable text. */
+@container mixer-meter (max-height: 8em) {
+  .obs-sim-dbscale span:nth-child(2),
+  .obs-sim-dbscale span:nth-child(3),
+  .obs-sim-dbscale span:nth-child(5),
+  .obs-sim-dbscale span:nth-child(7) { visibility: hidden; }
+}
+@container mixer-meter (max-height: 4em) {
+  .obs-sim-dbscale span:nth-child(4),
+  .obs-sim-dbscale span:nth-child(6) { visibility: hidden; }
 }
 
 .obs-sim-vchannel-actions {

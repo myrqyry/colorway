@@ -166,12 +166,14 @@ try {
     await evaluate('document.querySelector("#slideshow-pause").click()');
   }
 
+  const expectedPokemon = await evaluate('Array.from(document.querySelectorAll(".theme-row")).map(row => row.dataset.file).filter(file => file.startsWith("Colorway-Pokemon-")).sort()');
   await evaluate('document.querySelector("#theme-category-filter").value = "pokemon"');
   await evaluate('document.querySelector("#theme-category-filter").dispatchEvent(new Event("change",{bubbles:true}))');
   const visible = await evaluate('Array.from(document.querySelectorAll(".theme-row")).filter(row => !row.hidden && getComputedStyle(row).display !== "none").map(row => ({file:row.dataset.file,active:row.classList.contains("active")}))');
   // The catalog intentionally preserves the currently applied row outside a filter.
   const pokemon = visible.filter(row => row.file.startsWith('Colorway-Pokemon-'));
-  if (pokemon.length !== 10 || visible.some(row => !row.file.startsWith('Colorway-Pokemon-') && !row.active))
+  if (!expectedPokemon.length || JSON.stringify(pokemon.map(row => row.file).sort()) !== JSON.stringify(expectedPokemon) ||
+      visible.some(row => !row.file.startsWith('Colorway-Pokemon-') && !row.active))
     fail('Pokémon collection browser filter mismatch', visible);
   console.log('Pokémon category PASS', pokemon.length, 'palettes');
   for (const file of ['Colorway-CatppuccinLatte-Blue.ovt', 'Colorway-Monokai.ovt', 'Colorway-Pokemon-Espeon.ovt', 'Colorway-Pokemon-Suicune.ovt']) {

@@ -144,6 +144,45 @@ try {
   await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore export palette');
   console.log('PASS live material finish switching and palette swap');
 
+  // Mixer readouts must remain readable and respond to Appearance font scale.
+  for(const file of ['Colorway-Monokai.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+').click()');
+    await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(file)),'mixer palette');
+    const mixerType=()=>evaluate(`(() => {
+      const ch=document.querySelector('.obs-sim-vchannel'),db=ch.querySelector('.obs-sim-vchannel-db'),scale=ch.querySelector('.obs-sim-dbscale'),tick=scale.lastElementChild;
+      const resolve=role=>{const p=document.createElement('span');p.style.color='var('+role+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c;};
+      const d=getComputedStyle(db),s=getComputedStyle(scale),r=scale.getBoundingClientRect(),last=tick.getBoundingClientRect(),stage=ch.querySelector('.obs-sim-vchannel-stage').getBoundingClientRect(),actions=ch.querySelector('.obs-sim-vchannel-actions').getBoundingClientRect();
+      const range=document.createRange();range.selectNodeContents(tick);
+      const visible=[...scale.children].filter(e=>getComputedStyle(e).visibility==='visible');
+      const bounds=visible.map(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return {top:b.top,bottom:b.bottom};});
+      return {dbSize:parseFloat(d.fontSize),tickSize:parseFloat(s.fontSize),dbInk:d.color,tickInk:s.color,expectedDb:resolve('--on_status_text'),expectedTick:resolve('--on_status_text'),tickWidth:range.getBoundingClientRect().width,scaleWidth:r.width,lastBottom:last.bottom,stageBottom:stage.bottom,actionTop:actions.top,labels:visible.map(e=>e.textContent),overlap:bounds.some((b,i)=>i>0&&b.top<bounds[i-1].bottom-1)};
+    })()`);
+    const setFont=async value=>evaluate(`(() => {const el=[...document.querySelectorAll('.obs-sim-font-slider')].find(e=>e.offsetWidth>0);el.value=${value};el.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    for(const font of [8,10,14]){
+      await setFont(font);
+      const m=await mixerType();
+      assert.ok(m.dbSize>=Math.max(10, font*1.05),'gain label text size: '+JSON.stringify(m));
+      assert.ok(m.tickSize>=Math.max(9,font),'scale text size: '+JSON.stringify(m));
+      assert.equal(m.dbInk,m.expectedDb);
+      assert.equal(m.tickInk,m.expectedTick);
+      assert.equal(m.labels[0],'0');
+      assert.equal(m.labels.at(-1),'-60');
+      assert.equal(m.overlap,false,'scale labels overlap: '+JSON.stringify(m));
+      assert.ok(m.tickWidth<=m.scaleWidth+1,'tick label clipped horizontally: '+JSON.stringify(m));
+      assert.ok(m.lastBottom<=m.stageBottom+1&&m.stageBottom<=m.actionTop+1,'meter labels overlap controls: '+JSON.stringify(m));
+    }
+    await setFont(10);
+    await evaluate(`document.querySelector('.obs-sim-vchannel-stage').style.height='200px'`);
+    const expanded=await mixerType();
+    assert.equal(expanded.labels.length,8,'roomy mixer retains full scale');
+    assert.equal(expanded.overlap,false,'roomy scale labels overlap');
+    await evaluate(`document.querySelector('.obs-sim-vchannel-stage').style.removeProperty('height')`);
+  }
+  await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+chosen+'"]')+').click()');
+  await until(()=>evaluate('document.querySelector(".theme-row.active")?.dataset.file === '+JSON.stringify(chosen)),'restore after mixer typography');
+  console.log('PASS mixer gain and scale typography at 8/10/14 in dark/light palettes');
+
+
   // Selected density buttons should use the same sculpted face as Qt.
   const densityExpr='[...document.querySelectorAll(".obs-sim-density button.selected")].find(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)';
   const densityPaint=()=>evaluate(`(() => {
