@@ -81,17 +81,13 @@ All corpus-wide contrast checks, Qt normal/pressed/checked icon checks for
 these variants, and native stylesheet/parser checks must continue to pass.
 This fixes an identified visual inconsistency, not arbitrary SVG recoloring.
 
-**Settings navigation:** Qt uses one QIcon for each Settings category
-for both ordinary and selected rows; QSS does not dynamically recolor
-its original SVG by item selection. A single normal/dark asset was too
-faint on saturated selected accents across the catalog. We now bake
-nine dedicated `nav/` icons directly from the same pinned MingCute paths:
-a restrained 0.6–0.7px dark contour supports the original-width light
-glyph. Qt/OBS captures of Fairyfloss and Catppuccin Latte Blue confirmed
-the visual treatment on dark and light navigation, without changing
-the existing selection fills, focus outline, or interface layout. All
-nine SVGs are shipped with the catalog; they are not runtime-generated
-or downloaded from a new provider.
+**Settings navigation:** Qt uses one QIcon per Settings category, with
+separate normal and selected pixmaps declared in the theme's QSS.
+The nine category bindings use theme-derived base and primary icon
+variants, with normal row text using `on_panel_muted` and selected row
+text using `on_primary`. Plugin navigation icons can use the same scoped
+palette. Selection does not require runtime SVG recoloring or a new
+icon provider.
 
 ## Native mixer states and preview zoom
 
