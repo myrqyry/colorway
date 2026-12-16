@@ -355,7 +355,7 @@ See [native reference rendering](docs/OBS_THEME_COMPATIBILITY.md#standalone-qt-p
 See [`docs/INSTALL.md`](docs/INSTALL.md) for package layout, per-platform OBS theme
 directories, the optional Bricolage Grotesque OS-font install, and the companion tools.
 `bash scripts/copy-themes.sh /path/to/obs-studio/themes` copies themes, icons, and patterns
-from this checkout into a chosen destination.
+from this checkout into a chosen destination. On Linux it also installs the bundled font in the user-local font directory without overwriting existing files.
 
 ## Documentation
 

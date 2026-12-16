@@ -72,8 +72,8 @@ No network service, Docker, or additional OBS plugin is required.
 Run `pnpm sync:themes` after edits. Then run
 `bash scripts/copy-themes.sh /path/to/your/active/obs-studio/themes` to copy themes,
 icons, and patterns to an explicitly chosen destination. Without an argument the script
-uses the ordinary Linux config root (`$XDG_CONFIG_HOME`, or `~/.config`). It does not
-install fonts or change OBS's selected theme/settings.
+uses the ordinary Linux config root (`$XDG_CONFIG_HOME`, or `~/.config`). On Linux it also installs the bundled font and license under
+`$XDG_DATA_HOME/fonts/colorway` (default `~/.local/share/fonts/colorway`), preserving existing files and refreshing the font cache when available. Restart OBS to use the font. Other platforms require manual font installation. The script does not change OBS's selected theme/settings.
 
 ## Exporting the same palette to OpenCode, Orchis, and Bibata
 

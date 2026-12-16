@@ -16,4 +16,14 @@ cp -rv "$SCRIPT_DIR/../icons/colorway/mingcute" "$SCRIPT_DIR/../icons/colorway/p
 cp -v "$SCRIPT_DIR/../patterns/"*.svg "$DEST_DIR/patterns/"
 
 echo "Done. Themes and assets copied to: $DEST_DIR"
-echo "Optional font: install fonts/BricolageGrotesqueVariable.ttf as an OS font, then restart OBS."
+if [[ "$(uname -s)" == Linux ]]; then
+  FONT_DIR="${XDG_DATA_HOME:-${HOME}/.local/share}/fonts/colorway"
+  mkdir -p "$FONT_DIR"
+  cp -n "$SCRIPT_DIR/../fonts/BricolageGrotesqueVariable.ttf" "$SCRIPT_DIR/../fonts/OFL.txt" "$FONT_DIR/"
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache "$FONT_DIR"
+  fi
+  echo "User-local font available in: $FONT_DIR (restart OBS)."
+else
+  echo "Optional font: install fonts/BricolageGrotesqueVariable.ttf as an OS font, then restart OBS."
+fi
