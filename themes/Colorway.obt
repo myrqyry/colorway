@@ -943,21 +943,21 @@
 
 /* Primary Control Button Active States */
 #streamButton.state-active, #broadcastButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_live_start), stop:1 var(--cw_live_end));
+    background: var(--cw_live_end);
     border-color: var(--cw_live_ink);
     color: var(--cw_live_ink);
     font-weight: bold;
 }
 
 #recordButton.state-active, #pauseRecordButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_recording_start), stop:1 var(--cw_recording_end));
+    background: var(--cw_recording_end);
     border-color: var(--cw_recording_ink);
     color: var(--cw_recording_ink);
     font-weight: bold;
 }
 
 #replayBufferButton.state-active, #virtualCamButton.state-active {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 var(--cw_live_start), stop:1 var(--cw_live_end));
+    background: var(--cw_live_end);
     border-color: var(--cw_live_ink);
     color: var(--cw_live_ink);
 }

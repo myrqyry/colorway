@@ -846,21 +846,21 @@
 
 .obs-sim-control[data-control="stream"].active {
   border-color: var(--cw_live_ink);
-  background: linear-gradient(to bottom, var(--cw_live_start), var(--cw_live_end));
+  background: var(--cw_live_end);
   color: var(--cw_live_ink);
   font-weight: 700;
 }
 
 .obs-sim-control[data-control="record"].active {
   border-color: var(--cw_recording_ink);
-  background: linear-gradient(to bottom, var(--cw_recording_start), var(--cw_recording_end));
+  background: var(--cw_recording_end);
   color: var(--cw_recording_ink);
   font-weight: 700;
 }
 
 .obs-sim-control[data-control="virtualcam"].active {
   border-color: var(--cw_live_ink);
-  background: linear-gradient(to bottom, var(--cw_live_start), var(--cw_live_end));
+  background: var(--cw_live_end);
   color: var(--cw_live_ink);
   font-weight: 700;
 }
