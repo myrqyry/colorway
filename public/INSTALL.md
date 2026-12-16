@@ -37,7 +37,8 @@ package for standalone OBS/QSS and older consumers. OBS alone does not
 automatically replace arbitrary plugin-owned icons. Plugin developers can
 use the light-ink normal or dark-ink selected SVG according to their actual
 widget background.
-The base expects `patterns/pattern.svg`. For easy pattern changes, **use the optional
+The base expects `patterns/pattern.svg`, which ships as a transparent default. The
+original diagonal artwork remains selectable as `patterns/diagonal.svg`. For pattern changes, **use the optional
 Colorway Pattern Manager** instead of replacing SVG files manually.
 
 ## Optional Colorway Pattern Manager and theme previews
