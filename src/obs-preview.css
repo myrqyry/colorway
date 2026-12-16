@@ -840,8 +840,8 @@
 }
 .obs-sim-control:hover {
   border-color: var(--primary);
-  background: radial-gradient(circle, var(--button_bg) 0 50%, var(--primary) 100%);
-  color: var(--text_bright, var(--text));
+  background: var(--button_bg_hover);
+  color: var(--button_hover_text);
 }
 
 .obs-sim-control[data-control="stream"].active {
