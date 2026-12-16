@@ -3224,6 +3224,17 @@ QStatusBar::item {
     border: none;
 }
 
+/* Only numeric status readouts use fixed-width glyphs; leave messages and
+   incidental status labels in the interface typeface. */
+OBSBasicStatusBar QLabel#streamTime,
+OBSBasicStatusBar QLabel#recordTime,
+OBSBasicStatusBar QLabel#kbps,
+OBSBasicStatusBar QLabel#cpuUsage,
+OBSBasicStatusBar QLabel#fpsCurrent,
+OBSBasicStatusBar QLabel#droppedFrames {
+    font-family: 'DejaVu Sans Mono', 'Liberation Mono', 'Consolas', 'Courier New', monospace;
+}
+
 /* A quiet center stroke separates panels without shrinking the
    actual resize hit area. The entire handle lights up on hover. */
 QMainWindow::separator {

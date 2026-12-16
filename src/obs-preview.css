@@ -902,6 +902,15 @@
   gap: 8px;
 }
 
+/* Match the native OBS telemetry roles, not the entire status bar. */
+.obs-sim-statusbar [data-stream-status],
+.obs-sim-statusbar [data-record-status],
+.obs-sim-statusbar [data-bitrate],
+.obs-sim-status-right strong {
+  font-family: 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
 .obs-sim-status-right strong {
   color: var(--on_status_text, var(--text));
   font-weight: 700;
