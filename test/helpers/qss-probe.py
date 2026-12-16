@@ -413,7 +413,7 @@ if any(x in checks for x in ('settings', 'combo-size', 'form-size')):
     pixels = {image.pixelColor(x, image.height() - 40).name()
               for x in range(8, image.width() - 8)}
     assert background in pixels, ('settings background', sorted(pixels), background)
-    assert len(pixels) > 1, ('settings background pattern missing', sorted(pixels))
+    assert pixels == {background}, ('settings default must be texture-free', sorted(pixels), background)
     # In the historical failure this label's ink equalled the group fill.
     # Assert Qt's styled, disabled palette on the actual child, not only QSS text.
     expected_disabled = QColor(token('--on_panel_disabled')).name()
@@ -494,7 +494,7 @@ if 'filters-surface' in checks or 'slider-endpoints' in checks:
                       for x in range(8, image.width() - 8)}
         expected = QColor(token('--bg_window')).name()
         assert expected in row_colors, ('filters properties background', expected, sorted(row_colors))
-        assert len(row_colors) > 1, ('filters properties pattern missing', row_colors)
+        assert row_colors == {expected}, ('filters default must be texture-free', sorted(row_colors), expected)
     if 'slider-endpoints' in checks:
         # Compare the composite track/handle end caps, not only the white
         # handle: the old sub-page paints a square behind a round minimum thumb.

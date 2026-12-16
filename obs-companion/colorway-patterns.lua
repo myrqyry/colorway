@@ -2,7 +2,8 @@
 -- Changes only patterns/pattern.svg; preserves an exact original as a backup.
 local obs = obslua
 local patterns = {
-  { file = "pattern.svg", label = "Original — Diagonal" },
+  { file = "pattern.svg", label = "Original" },
+  { file = "diagonal.svg", label = "Diagonal" },
   { file = "bamboo.svg", label = "Bamboo" },
   { file = "bank-note.svg", label = "Bank Note" },
   { file = "charlie-brown.svg", label = "Charlie Brown" },

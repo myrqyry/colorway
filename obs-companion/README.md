@@ -18,9 +18,10 @@ a network server, or a native plugin.
 4. The slider runs from **0% (hidden)** through **100% (original visibility,
    the default)** to **300% (three times the authored ink opacity)**.
    For example, 50% makes the original 12% SVG artwork 6% opaque; 200%
-   raises it to 24%. It adjusts only the pattern artwork, not the widgets.
+   raises it to 24%. The installed default tile is transparent; choose Diagonal
+   or another pattern to show texture. It adjusts only the pattern artwork, not the widgets.
 5. **Restore original** writes the backed-up original SVG byte-for-byte and
-   resets the selected pattern and strength to Original / 100%.
+   resets the selected pattern and strength to Original (the backed-up initial tile) / 100%.
 6. Without live auto-reload, restart OBS to see the adjusted pattern.
 
 The script edits **only** the installed theme's `patterns/pattern.svg`. It
@@ -54,7 +55,7 @@ have verified live-reload settings for that configuration.
 
 ### Safety
 
-- The picker offers only the 24 bundled SVG pattern names (not arbitrary
+- The picker offers only the bundled SVG pattern names (not arbitrary
   filenames, network paths, or commands).
 - It validates the target contains a Colorway base theme and existing pattern.
 - Writes use an adjacent temporary file and atomic rename.

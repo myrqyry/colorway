@@ -200,7 +200,8 @@ export const THEMES = [
 ];
 
 export const PATTERNS = [
-  { file: 'pattern.svg', name: 'Diagonal' },
+  { file: 'pattern.svg', name: 'None' },
+  { file: 'diagonal.svg', name: 'Diagonal' },
   { file: 'bamboo.svg', name: 'Bamboo' },
   { file: 'bank-note.svg', name: 'Bank Note' },
   { file: 'charlie-brown.svg', name: 'Charlie Brown' },

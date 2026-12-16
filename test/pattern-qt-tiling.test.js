@@ -48,10 +48,10 @@ test('Settings outer shell keeps the decorative pattern, navigation sidebar stay
   assert.doesNotMatch(navigation, /background-repeat\s*:/, 'Qt does not support CSS pattern tiling override');
 });
 
-test('real Qt paints contrasting pixels from the authored Settings page pattern SVG', { skip: !qtAvailable }, () => {
+test('real Qt paints contrasting pixels from the explicitly chosen Diagonal pattern SVG', { skip: !qtAvailable }, () => {
   const result = spawnSync(python,
     [fileURLToPath(new URL('test/helpers/pattern-render-probe.py', root))], {
-      input: JSON.stringify({ base, root: fileURLToPath(root) }),
+      input: JSON.stringify({ base, root: fileURLToPath(root), pattern: 'diagonal.svg' }),
       encoding: 'utf8', timeout: 15000,
       env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
     });

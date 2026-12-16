@@ -1,6 +1,6 @@
 # Surface textures
 
-Colorway has 27 transparent, single-ink SVG tiles. Ten geometric tiles are
+Colorway includes 27 decorative single-ink SVG tiles and a transparent default tile. Ten geometric tiles are
 independently authored, inspired by the geometric families and layer controls
 in [MagicPattern CSS Backgrounds](https://www.magicpattern.design/tools/css-backgrounds)
 and [CSS Pattern Editor](https://www.magicpattern.design/tools/css-pattern-editor).
@@ -62,7 +62,7 @@ pnpm sync:themes
 
 The check does not modify source assets. Cross-architecture byte
 identity is not yet qualified; inspect intentional regeneration rather
-than silently rewriting the checked-in artwork. All 27 tiles have
+than silently rewriting the checked-in artwork. All 28 tiles (including the transparent default) have
 byte-identical public mirrors and catalog entries. Native Qt verified
 64-pixel repetition in both directions; LuaJIT verified recolor and all
 four alpha levels at half strength. The actual Aftermarket surface-texture
@@ -74,7 +74,7 @@ standalone Qt probe, not a full OBS/Aftermarket UI acceptance run.
 
 Colorway works without Aftermarket. The base declares nine independent
 `--cw_texture_*` values in its OBS theme variables. Workspace, Settings and
-Filters inherit the original `--pattern_eyes` tile; dock headers, dock bodies,
+Filters inherit the `--pattern_eyes` tile, which is transparent by default; dock headers, dock bodies,
 ordinary buttons, inputs, selected rows and the status bar default to none.
 Theme authors can assign a different local SVG URL to each role.
 
@@ -89,6 +89,6 @@ Use a stable lowercase role ID; multiple declarations may share a role.
 Aftermarket changes only marked resolved image values in memory, never
 the authored theme. Settings > Aftermarket > Appearance > Surface textures
 appears when compatible slots and validated local SVG tiles are found.
-Theme default inherits the original; None suppresses the marked image;
+Theme default inherits the transparent base tile; None suppresses the marked image;
 Custom layers combines up to three repeating tiles. No plugin is required
 to render theme-authored textures.
