@@ -6,9 +6,9 @@
 :where(:root[data-colorway-catalog]) .obs-sim-control[data-control="record"] .obs-sim-svg-icon { --obs-icon: var(--cw_icon_ui_record_base); }
 :where(:root[data-colorway-catalog]) .obs-sim-control[data-control="virtualcam"] .obs-sim-svg-icon { --obs-icon: var(--cw_icon_ui_virtual_cam_base); }
 :where(:root[data-colorway-catalog]) .obs-sim-control[data-control="studio"] .obs-sim-svg-icon { --obs-icon: var(--cw_icon_ui_studio_mode_base); }
-:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):focus-visible { background: radial-gradient(ellipse at center, var(--button_bg) 0%, var(--button_bg) 50%, var(--primary) 100%); }
+:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):focus-visible { background: var(--button_bg_hover); border-color: var(--primary); color: var(--button_hover_text); }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording) { background-color: var(--button_bg); color: var(--on_button); border: 2px solid var(--button_bg); border-radius: var(--button_cap_radius); font-weight: 500; }
-:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):hover { color: var(--button_hover_text); border-color: var(--primary); background: radial-gradient(ellipse at center, var(--button_bg) 0%, var(--button_bg) 50%, var(--primary) 100%); }
+:where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):hover { color: var(--button_hover_text); border-color: var(--primary); background: var(--button_bg_hover); }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):active { background: var(--primary); border-color: var(--primary); color: var(--on_primary); }
 :where(:root[data-colorway-catalog]) .demo-button:not(.primary):not(.recording):disabled { background-color: var(--button_bg_disabled); border-color: var(--button_bg_disabled); color: var(--on_button_disabled); }
 :where(:root[data-colorway-catalog]) .demo-select { border: 2px solid var(--border_base); background: var(--bg_input); border-radius: var(--border_radius_small); color: var(--on_input); }

@@ -1011,12 +1011,9 @@
 }
 
 QPushButton:focus {
-    background: qradialgradient(
-        cx:0.5, cy:0.5, radius: 0.9, fx:0.5, fy:0.5,
-        stop:0    var(--button_bg),
-        stop:0.5  var(--button_bg),
-        stop:1    var(--primary)
-    );
+    background: var(--button_bg_hover);
+    border-color: var(--primary);
+    color: var(--button_hover_text);
 }
 
 /* Sliders */
@@ -2357,12 +2354,7 @@ AlignmentSelector::indicator:checked:disabled {
  QPushButton:hover {
      color: var(--button_hover_text);
      border-color: var(--primary);
-     background: qradialgradient(
-         cx:0.5, cy:0.5, radius: 0.9, fx:0.5, fy:0.5,
-         stop:0    var(--button_bg),
-         stop:0.5  var(--button_bg),
-         stop:1    var(--primary)
-     );
+     background: var(--button_bg_hover);
      /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
  }
 
