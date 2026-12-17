@@ -29,7 +29,9 @@ take precedence over user themes; ensure you are testing the updated Colorway fi
 The package includes both icon polarities, all patterns, the selected `.ovt`,
 and **`THEME_CREDITS.md`** with original palette/source attribution and any
 unverified or historically diverging adaptations. Colorway creates the OBS
-port; it does not claim to have authored upstream palettes.
+port; it does not claim to have authored upstream palettes. Colorway's GPL-3.0
+license is in the archive's `LICENSE` file. Bundled third-party assets keep their
+own licenses.
 The package also ships 120 custom OBS glyphs in
 `themes/icons/colorway/plugins/{normal,selected}/`. Aftermarket automatically uses verified identity bindings and live palette
 tinting on supported surfaces. Both fixed-ink polarities remain in every

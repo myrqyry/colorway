@@ -185,6 +185,7 @@ cpSync(path.join(repoRoot, 'icons/colorway/plugins'), publicPluginIcons, { recur
 assets.push(...readdirSync(patternsDir).filter((name) => name.endsWith('.svg')).sort().map((name) => `patterns/${name}`));
 assets.push('fonts/BricolageGrotesqueVariable.ttf', 'fonts/OFL.txt');
 writeFileSync(path.join(repoRoot, 'public', 'theme-assets.json'), JSON.stringify(assets, null, 2) + '\n');
+cpSync(path.join(repoRoot, 'LICENSE'), path.join(repoRoot, 'public', 'LICENSE'));
 writeFileSync(path.join(repoRoot, 'public', 'INSTALL.md'), readFileSync(path.join(repoRoot, 'docs', 'INSTALL.md')));
 writeFileSync(path.join(repoRoot, 'public', 'THEME_CREDITS.md'), readFileSync(path.join(repoRoot, 'docs', 'THEME_CREDITS.md')));
 

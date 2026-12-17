@@ -21,7 +21,9 @@ for (const includeBase of [true, false]) {
     assert.equal(Object.hasOwn(zip, 'themes/Colorway.obt'), includeBase);
     assert.equal(strFromU8(zip['themes/' + variant]), readFileSync(new URL('themes/' + variant, root), 'utf8'));
     const manifest = JSON.parse(readFileSync(new URL('public/theme-assets.json', root), 'utf8'));
-    assert.equal(Object.keys(zip).length, manifest.length + (includeBase ? 7 : 6));
+    assert.ok(zip['LICENSE'], 'standalone ZIP includes the Colorway project license');
+    assert.deepEqual(Buffer.from(zip['LICENSE']), readFileSync(new URL('LICENSE', root)));
+    assert.equal(Object.keys(zip).length, manifest.length + (includeBase ? 8 : 7));
     for (const path of manifest) {
       const target = path.startsWith('fonts/') ? path : 'themes/' + path;
       assert.deepEqual(Buffer.from(zip[target]), readFileSync(new URL(path, root)), target);
@@ -37,6 +39,7 @@ for (const includeBase of [true, false]) {
     assert.match(strFromU8(zip['THEME_CREDITS.md']), /Colorway theme provenance and credits/);
     assert.match(strFromU8(zip['THEME_CREDITS.md']), /Catppuccin contributors/);
     assert.ok(zip['fonts/OFL.txt']);
+    assert.ok(zip['themes/icons/colorway/mingcute/LICENSE']);
   });
 }
 

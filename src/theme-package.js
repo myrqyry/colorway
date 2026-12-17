@@ -112,6 +112,7 @@ async function buildPackage(selections,includeBase,fetcher,{chromatic=false,fini
       }
     }
   }
+  entries.LICENSE = new Uint8Array(await (await get('LICENSE')).arrayBuffer());
   const instructions = await (await get('INSTALL.md')).text();
   entries['INSTALL.md'] = strToU8(instructions);
   // Attribution ships with the actual original palette rather than relying

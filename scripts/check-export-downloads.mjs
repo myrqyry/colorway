@@ -614,6 +614,7 @@ try {
   const chromaticPath = join(profile,'Colorway-RosePineMoon-Love-Chromatic.zip');
   await until(() => existsSync(chromaticPath), 'chromatic ZIP download');
   const chromatic = unzipSync(readFileSync(chromaticPath));
+  assert.deepEqual(Buffer.from(chromatic.LICENSE), readFileSync('LICENSE'));
   const chromaticSource = strFromU8(chromatic['themes/Colorway-RosePineMoon-Love-Chromatic.ovt']);
   assert.match(chromaticSource,/id: '[^']+\.Chromatic';/);
   assert.match(chromaticSource,/\/chromatic\/[^']+\.svg/);
