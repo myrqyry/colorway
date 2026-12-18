@@ -1791,6 +1791,68 @@ if 'material-rails' in checks:
     assert handle.width()==handle.height()==int(token('--slider_handle_size').removesuffix('px')), ('vertical thumb geometry',handle)
     slider.close()
 
+if 'rose-pine-controls' in checks:
+    host = QWidget()
+    host.setObjectName('rosePineControls')
+    host.setStyleSheet('QWidget#rosePineControls { background: ' + token('--bg_dock') + '; }')
+    host.resize(260, 275)
+    layout = QVBoxLayout(host)
+    plain = QPushButton('Stream', host)
+    icon = QPushButton(host)
+    icon.setProperty('class', ['icon-plus'])
+    icon.setCheckable(True)
+    checkbox = QCheckBox('Checkbox', host)
+    radio = QRadioButton('Radio', host)
+    for widget in (plain, icon, checkbox, radio):
+        widget.setFixedSize(204, 43)
+        widget.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        layout.addWidget(widget)
+    host.move(425, 190)
+    host.show()
+    host.raise_()
+    host.activateWindow()
+    app.processEvents()
+
+    def face(widget):
+        im = widget.grab().toImage()
+        return im.pixelColor(42, widget.height() // 2).name()
+
+    def move_off():
+        QTest.mouseMove(host, QPoint(258, 273))
+        app.processEvents()
+
+    move_off()
+    assert face(plain) != QColor(token('--bg_dock')).name(), ('idle button merges into dock', face(plain))
+    assert face(plain) == QColor(token('--button_bg')).name()
+    button_raster = plain.grab().toImage()
+    assert QColor(token('--button_border')).name() in {
+        button_raster.pixelColor(plain.width() // 2, y).name() for y in range(9)
+    }, 'resting button border did not paint'
+    plain.setEnabled(False)
+    assert face(plain) == QColor(token('--button_bg_disabled')).name()
+    assert face(icon) == QColor(token('--bg_base')).name()
+    QTest.mouseMove(icon, QPoint(43, 22))
+    app.processEvents()
+    assert icon.underMouse()
+    assert face(icon) == QColor(token('--button_bg_hover')).name(), ('missing push icon hover fill', face(icon))
+    assert center_color(icon) == icon_color('base'), ('hover must preserve the readable glyph', center_color(icon))
+    icon.setChecked(True)
+    app.processEvents()
+    assert face(icon) == QColor(token('--primary_light')).name(), ('checked hover lost accent', face(icon))
+    assert center_color(icon) == icon_color('primary_hover')
+    icon.setChecked(False)
+    icon.setEnabled(False)
+    app.processEvents()
+    assert face(icon) == QColor(token('--button_bg_disabled')).name(), ('disabled button picked up hover', face(icon))
+    move_off()
+    outline = QColor(token('--on_panel_outline')).name()
+    for widget in (checkbox, radio):
+        assert not widget.isChecked()
+        im = widget.grab().toImage()
+        assert sum(im.pixelColor(x, y).name() == outline for x in range(26) for y in range(im.height())) >= 12, (
+            widget.metaObject().className(), 'visible unchecked outline not rendered', outline)
+    host.close()
+
 print(json.dumps({'qt': 'passed', 'icon_states': ['normal', 'pressed', 'checked', 'checked-hover', 'checked-tool'],
                   'combo_focus_border': border, 'scroll_page': page_color,
                   'group_frame_top': frame.top()}))

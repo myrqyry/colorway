@@ -819,7 +819,7 @@
   margin-block: round(nearest, var(--spacing_base, 2px), 1px);
   margin-inline: round(down, var(--spacing_small, 1px), 1px);
   flex-shrink: 0;
-  border: 2px solid var(--button_bg);
+  border: 2px solid var(--button_border, var(--button_bg));
   border-radius: calc(var(--button_min_height, 25px) / 2 + 1px);
   padding: var(--padding_small, 1px) var(--padding_large, 4px);
   background: var(--button_bg);

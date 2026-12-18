@@ -1,6 +1,24 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Classic Rosé Pine control hierarchy (2026-12-17)
+
+The six classic Rosé Pine variants lift idle buttons off the dock, use
+a quiet resting edge, and lighten input surfaces from idle to hover to
+focus. The disabled fill already recedes; keep it. Iris uses lavender
+for primary hover rather than the former rose tint. The family's sage
+success seed drives status chips and the generated monitor glyph.
+Unchecked generic checkbox and radio edges use the tested panel outline
+in these variants (3.00:1 against the dock and 3.21:1 against the base).
+Icon push-button hover is an opt-in palette role; changing the background
+without checking glyph contrast across other palettes would reduce it
+below 3:1 in 32 variants. Their existing paint is unchanged. Moon, Dawn,
+and non-Rosé Pine palettes retain their original values. Verified Iris
+controls in offscreen Qt and the Chromium preview, all 12 isolated OBS
+32.2 theme runs, the production build, and 1,056 tests with one existing
+network-only skip. The four native reference captures match the updated
+base and icon sources; theme sync is a fixed point.
+
 ## Controls dock native dimensions (2026-12-09)
 
 Measured native Qt controlsFrame QPushButton size hints for the actual

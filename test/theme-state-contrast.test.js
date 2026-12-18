@@ -119,3 +119,33 @@ test('small spinbox chevrons retain contrast on the actual continuous input surf
     }
   }
 });
+
+test('classic Rosé Pine separates idle controls and orders input states without neon success', () => {
+  const files = readdirSync(new URL('themes/', root)).filter(file => /^Colorway-RosePine-.*\.ovt$/.test(file));
+  assert.equal(files.length, 6);
+  for (const file of files) {
+    const v = composedVars(file);
+    const color = name => resolve(v, '--' + name);
+    const light = name => luminance(color(name));
+    assert.ok(light('bg_dock') < light('button_bg'), file + ': idle button merges with dock');
+    assert.ok(light('button_bg_disabled') < light('button_bg'), file + ': disabled button lifts');
+    assert.ok(light('button_bg') < light('button_bg_hover'), file + ': button hover blends in');
+    assert.ok(ratio(color('button_border'), color('button_bg')) > 1.2, file + ': invisible button edge');
+    assert.ok(light('input_bg') < light('input_bg_hover') && light('input_bg_hover') < light('input_bg_focus'),
+      file + ': hover/focus luminance reverses');
+    assert.notEqual(color('input_bg_hover'), color('border_color'));
+    assert.equal(color('success'), '#82c99b', file + ': sage success seed');
+    assert.ok(ratio(color('chip_bg_success'), color('chip_fg_success')) >= 4.5);
+    assert.ok(ratio(color('on_mixer_monitor'), color('bg_base')) >= 3);
+    for (const surface of ['bg_base', 'bg_dock']) {
+      assert.ok(ratio(color('indicator_border'), color(surface)) >= 3, file + ': unchecked outline on ' + surface);
+    }
+    const icon = color('cw_icon_plus_base').match(/^url\(theme:([^)]*)\)$/)[1];
+    const glyph = read(icon).match(/(?:fill|stroke)="(#[\da-f]{6})"/i)[1];
+    assert.ok(ratio(glyph, color('icon_button_hover_bg')) >= 3, file + ': hovered glyph');
+    if (file.endsWith('-Iris.ovt')) {
+      assert.equal(color('primary_light'), '#d4bdf0');
+      assert.ok(ratio(color('on_primary_hover'), color('primary_light')) >= 4.5);
+    }
+  }
+});

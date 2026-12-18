@@ -6,12 +6,12 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "5fe4a1898269931444a5d944fbd6af0bace26a80391f7a8e981967410accb486",
+      "sourceDigest": "e3c434fc44b993d28cf7d52b52c0946cdad625f33e652e1bda4608aa8b13c4f1",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "fd5e0a4b7d3baf6c870c3cddadab31439c6a6b2218cecce4b67bf601adddf260"
+      "sha256": "3f34a1f8194c3770c59d1c9a60aa83d892ca5e73c704854be4d614c0243fa3c9"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "ae76a499a12070d2f4f493e42e1e68c5b9174d839541f7d14ddb674c7f114234",
+      "sourceDigest": "a735fe37a92b09c91474000759e1b601061f26133d8bf1a99309b5fd339f9163",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "82668eb626392de5227b0f11da1989fb35a0e590ac04df03342ff8adf41aadd7"
+      "sha256": "ad40298d158c3ec6b19bcdaf683f8081ab43f50c5115a3a29bed3b14288f91eb"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -32,7 +32,7 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "4a44fa98e8d6288d8c43c4f5a14bf332e8662da5a9904221bf0774939b4f76d8",
+      "sourceDigest": "0f610d34182191ebcbbd44c4ac80cc87eb685963d0971bb48cfe3fc35878d8b2",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
@@ -45,12 +45,12 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "261f8886f48215029401716340fd31f16caf3ee10a832a253ce391e1f8201860",
+      "sourceDigest": "0078436f1ef9903b6457efe1bfe3c1681db6d6a71a5e208ca5002d42316141bc",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "705b4b6d5d4f060bae358553d5beea0e2a4be6d9e095a519c46592b7cbfd69a1"
+      "sha256": "b3ecedeaee5ebf21a67ef6550398c1f558ffcc9c3af2bc796a000f340f3310ad"
     }
   ]
 }

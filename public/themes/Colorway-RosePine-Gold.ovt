@@ -26,12 +26,12 @@
        --primary_dark: #eb6f92;
        --primary_darker: #524f67;
        --input_bg: #26233a;
-       --input_bg_hover: #403d52;
-       --input_bg_focus: #332f4a;
+       --input_bg_hover: #2e2a45;
+       --input_bg_focus: #34304c;
        --input_border: #403d52;
        --input_border_hover: #524f67;
-       --button_bg: #1f1d2e;
-       --button_bg_hover: #26233a;
+       --button_bg: #26233a;
+       --button_bg_hover: #332f4a;
        --button_bg_disabled: #191724;
        --list_item_bg_hover: #332f4a;
        --list_item_bg_selected: #c4a7e7;
@@ -40,7 +40,7 @@
        --ico_selected: #191724;
        --warning: #f6c177;
        --danger: #eb6f92;
-       --success: #37d247;
+       --success: #82c99b;
        --meter_bg_nom: #26233a;
        --meter_bg_war: #f6c177;
        --meter_bg_err: #eb6f92;
@@ -70,14 +70,18 @@
     --text_inverse: #FFFFFF;
     --border_color: #403d52;
     --input_bg: #26233a;
-    --input_bg_hover: #403d52;
-    --input_bg_focus: #332f4a;
+    --input_bg_hover: #2e2a45;
+    --input_bg_focus: #34304c;
     --list_item_bg_hover: #332f4a;
     --input_border: #403d52;
     --input_border_hover: #524f67;
-    --button_bg: #1f1d2e;
-    --button_bg_hover: #26233a;
+    --button_bg: #26233a;
+    --button_bg_hover: #332f4a;
     --button_bg_disabled: #191724;
+    --button_border: #393552;
+    --icon_button_hover_bg: var(--button_bg_hover);
+    --indicator_border: var(--on_panel_outline);
+    --success: #82c99b;
     --bg_dock: #1f1d2e;
     --bg_hover: #26233a;
     --ico: var(--text);
@@ -96,6 +100,7 @@
     --on_preview: #e0def4;
     --on_list_selected: #555555;
     --cw_input_focus_border: #f6c177;
+    --cw_input_hover_border: #767487;
     --cw_view_focus_border: #f6c177;
     --on_list_hover: #e0def4;
     --on_hover: #e0def4;
@@ -103,8 +108,11 @@
     --on_panel_accent: #f6c177;
     --on_nav_hover: #e0def4;
     --on_status_live: #f6c177;
+    --on_status_success: #82c99b;
     --on_status_bright: #ebbcba;
     --on_mixer_hidden_category: #eb6f92;
+    --on_success_hover: #82c99b;
+    --on_mixer_monitor: #82c99b;
     --cw_live_start: #604e44;
     --cw_live_end: #352d35;
     --cw_live_ink: #f6c177;
@@ -119,9 +127,12 @@
     --chip_fg_primary: #f6c177;
     --chip_bg_secondary: #51344d;
     --chip_fg_secondary: #ef89a5;
+    --chip_bg_success: #3a484f;
+    --chip_fg_success: #82c99b;
     --on_primary: var(--bg_base);
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: var(--bg_base);
+    --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-82c99b.svg)';
     /* colorway:state-tokens:end */
 
 }

@@ -356,7 +356,8 @@ export function renderButtonIconRules(base) {
     const button = selector.startsWith('*') ? selector.replace('*', 'QPushButton') : `QPushButton${selector}`;
     const tool = selector.startsWith('*') ? selector.replace('*', 'QToolButton') : `QToolButton${selector}`;
     rules.push(
-      `${button}, ${button}:hover { background: var(--bg_base); color: var(--text); icon: var(--cw_icon_${name}_base); }`,
+      `${button} { background: var(--bg_base); color: var(--text); icon: var(--cw_icon_${name}_base); }`,
+      `${button}:hover:!checked:!pressed:!disabled { background: var(--icon_button_hover_bg); }`,
       `${button}:checked, ${button}:pressed { background: var(--primary); color: var(--on_primary); icon: var(--cw_icon_${name}_primary); }`,
       `${button}:checked:hover:!pressed { background: var(--primary_light); color: var(--on_primary_hover); icon: var(--cw_icon_${name}_primary_hover); }`,
       `${button}:disabled { background: var(--button_bg_disabled); color: var(--on_button_disabled); }`,

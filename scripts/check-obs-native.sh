@@ -30,6 +30,7 @@ check_theme() {
   cp themes/Colorway.obt "$cfg/obs-studio/themes/"
   case "$name" in
     latte) cp themes/Colorway-CatppuccinLatte-Blue.ovt "$cfg/obs-studio/themes/" ;;
+    rose-iris) cp themes/Colorway-RosePine-Iris.ovt "$cfg/obs-studio/themes/" ;;
     monokai) cp themes/Colorway-Monokai.ovt "$cfg/obs-studio/themes/" ;;
     fairyfloss) cp themes/Colorway-Fairyfloss.ovt "$cfg/obs-studio/themes/" ;;
     ninety) cp themes/Colorway-90sAnime.ovt "$cfg/obs-studio/themes/" ;;
@@ -53,7 +54,7 @@ import { readFileSync } from 'node:fs';
 import { parseOVT } from './src/theme-loader.js';
 import { stateTokens, resolveAlias } from './scripts/theme-state-tokens.mjs';
 const parse = file => parseOVT(readFileSync('themes/' + file, 'utf8').replace(/\/\*[^]*?\*\//g, '')).vars;
-const variant = { latte: 'Colorway-CatppuccinLatte-Blue.ovt', monokai: 'Colorway-Monokai.ovt', fairyfloss: 'Colorway-Fairyfloss.ovt', ninety: 'Colorway-90sAnime.ovt', screenburn: 'Colorway-ScreenBurnMonitor.ovt', silkpukian: 'Colorway-Silkpukian24.ovt', olives: 'Colorway-OminousOlives.ovt', fogfire: 'Colorway-Fogfire.ovt', vanitas: 'Colorway-Vanitas.ovt', pumpkin: 'Colorway-PumpkinBrew.ovt' }[process.argv[2]];
+const variant = { 'rose-iris': 'Colorway-RosePine-Iris.ovt', latte: 'Colorway-CatppuccinLatte-Blue.ovt', monokai: 'Colorway-Monokai.ovt', fairyfloss: 'Colorway-Fairyfloss.ovt', ninety: 'Colorway-90sAnime.ovt', screenburn: 'Colorway-ScreenBurnMonitor.ovt', silkpukian: 'Colorway-Silkpukian24.ovt', olives: 'Colorway-OminousOlives.ovt', fogfire: 'Colorway-Fogfire.ovt', vanitas: 'Colorway-Vanitas.ovt', pumpkin: 'Colorway-PumpkinBrew.ovt' }[process.argv[2]];
 const vars = new Map(Object.entries({ ...parse('Colorway.obt'), ...(variant ? parse(variant) : {}) }));
 const tokens = stateTokens(vars);
 const result = { background: resolveAlias(vars, '--bg_base'), windowBackground: resolveAlias(vars, '--bg_window'), sliderInk: resolveAlias(vars, '--text_bright') };
@@ -107,6 +108,7 @@ print(f"PASS native OBS {name}: 21 mixer glyph/state renders and both pixel-alig
 PY
 }
 
+check_theme rose-iris 'com.myrqyry.Colorway.RosePine.Iris' '#82c99b'
 check_theme base 'com.myrqyry.Colorway' '#191724'
 check_theme latte 'com.myrqyry.Colorway.CatppuccinLatte.Blue' '#eff1f5'
 check_theme monokai 'com.myrqyry.Colorway.Monokai' '#272822'
