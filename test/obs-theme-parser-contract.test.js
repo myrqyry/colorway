@@ -38,8 +38,10 @@ test('web parser ignores source palette comments rather than treating them as OB
     'Rosé Pine selection exists only in a historical reference comment');
   assert.equal(carbonfox['--meter_fg_nom'], undefined,
     'Rosé Pine meter color exists only in a reference comment');
-  assert.equal(carbonfox['--success'], undefined,
-    'neon fallback was not authored as a Carbonfox override');
+  assert.equal(carbonfox['--success'], '#37d247',
+    'the active Carbonfox token preserves its old inherited success color');
+  assert.equal(parseOVT(read('themes/Colorway.obt')).vars['--success'], '#82c99b',
+    'standalone Colorway has its own success color');
   const literal = '@OBSThemeVars {\n  /* --primary: #ff0000; */\n  --primary: #00ff00;\n  /*\n  --success: #123456;\n  */\n}';
   assert.deepEqual(parseOVT(literal).vars, { '--primary': '#00ff00' });
   // Verify the whole real catalog against an independent comment-stripped

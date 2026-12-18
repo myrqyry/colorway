@@ -1,6 +1,19 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Standalone Colorway base controls (2026-12-17)
+
+The built-in `Colorway.obt` also uses the raised button face and edge,
+sage status, lavender accent hover, ordered input colors, visible
+unchecked outlines, and icon hover fill. Its disabled fill uses
+`#1b1928`, below the enabled face. The root OBT remains the inheritance
+anchor. Existing palettes pin the legacy values they inherited so
+their composed look does not change when the standalone base changes.
+Compared every resolved token against the previous revision: zero
+effective changes across all 196 variants. Verified in OBS and Chromium;
+all 12 native cases, the build, and 1,057 tests passed with one
+network-only skip. Sync is a fixed point.
+
 ## Classic Rosé Pine control hierarchy (2026-12-17)
 
 The six classic Rosé Pine variants lift idle buttons off the dock, use

@@ -124,6 +124,9 @@
     --meter_fg_nom: var(--sibling_green);
     --meter_fg_war: var(--sibling_yellow);
     --meter_fg_err: var(--sibling_red);
+    --button_border: var(--button_bg);
+    --icon_button_hover_bg: var(--bg_base);
+    --indicator_border: var(--border_base);
     --ico: var(--text);
     --ico_selected: var(--sibling_crust);
     --accent_bg_start: 'rgba(197, 172, 234, 0.3)';

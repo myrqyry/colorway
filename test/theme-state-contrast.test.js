@@ -123,7 +123,7 @@ test('small spinbox chevrons retain contrast on the actual continuous input surf
 test('classic Rosé Pine separates idle controls and orders input states without neon success', () => {
   const files = readdirSync(new URL('themes/', root)).filter(file => /^Colorway-RosePine-.*\.ovt$/.test(file));
   assert.equal(files.length, 6);
-  for (const file of files) {
+  for (const file of ['Colorway.obt', ...files]) {
     const v = composedVars(file);
     const color = name => resolve(v, '--' + name);
     const light = name => luminance(color(name));
@@ -143,7 +143,7 @@ test('classic Rosé Pine separates idle controls and orders input states without
     const icon = color('cw_icon_plus_base').match(/^url\(theme:([^)]*)\)$/)[1];
     const glyph = read(icon).match(/(?:fill|stroke)="(#[\da-f]{6})"/i)[1];
     assert.ok(ratio(glyph, color('icon_button_hover_bg')) >= 3, file + ': hovered glyph');
-    if (file.endsWith('-Iris.ovt')) {
+    if (file === 'Colorway.obt' || file.endsWith('-Iris.ovt')) {
       assert.equal(color('primary_light'), '#d4bdf0');
       assert.ok(ratio(color('on_primary_hover'), color('primary_light')) >= 4.5);
     }

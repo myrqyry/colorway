@@ -570,6 +570,9 @@ export function renderTheme(config) {
     lines.push(`    ${token}: var(--sibling_${seed});`);
   }
   lines.push(
+    '    --button_border: var(--button_bg);',
+    '    --icon_button_hover_bg: var(--bg_base);',
+    '    --indicator_border: var(--border_base);',
     '    --ico: var(--text);',
     '    --ico_selected: var(--sibling_crust);',
     `    --accent_bg_start: ${toRgba(palette.mauve, '0.3')};`,
@@ -583,7 +586,10 @@ export function renderTheme(config) {
   // the complete inherited palette, matching sync-theme-mirrors rather than
   // treating this variant's sparse semantic map as the whole theme.
   const baseVars = new Map(Object.entries(parseOVT(readFileSync(path.join(themesDir, 'Colorway.obt'), 'utf8')).vars));
-  const composed = new Map([...baseVars, ...resolved]);
+  const composed = new Map([...baseVars, ...resolved,
+    ['--button_border', 'var(--button_bg)'], ['--icon_button_hover_bg', 'var(--bg_base)'],
+    ['--indicator_border', 'var(--border_base)'],
+  ]);
   return quoteObsThemeFunctions(injectStateOverrides(lines.join('\n'),
     renderStateOverrides(composed, baseVars)));
 }

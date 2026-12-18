@@ -100,7 +100,6 @@
     --on_preview: #e0def4;
     --on_list_selected: #555555;
     --cw_input_focus_border: #f6c177;
-    --cw_input_hover_border: #767487;
     --cw_view_focus_border: #f6c177;
     --on_list_hover: #e0def4;
     --on_hover: #e0def4;
@@ -108,11 +107,8 @@
     --on_panel_accent: #f6c177;
     --on_nav_hover: #e0def4;
     --on_status_live: #f6c177;
-    --on_status_success: #82c99b;
     --on_status_bright: #ebbcba;
     --on_mixer_hidden_category: #eb6f92;
-    --on_success_hover: #82c99b;
-    --on_mixer_monitor: #82c99b;
     --cw_live_start: #604e44;
     --cw_live_end: #352d35;
     --cw_live_ink: #f6c177;
@@ -127,12 +123,9 @@
     --chip_fg_primary: #f6c177;
     --chip_bg_secondary: #51344d;
     --chip_fg_secondary: #ef89a5;
-    --chip_bg_success: #3a484f;
-    --chip_fg_success: #82c99b;
     --on_primary: var(--bg_base);
     --on_primary_hover: var(--bg_base);
     --on_primary_dark: var(--bg_base);
-    --cw_mixer_monitor: 'url(theme:icons/colorway/mingcute/mixer/headphone-82c99b.svg)';
     /* colorway:state-tokens:end */
 
 }

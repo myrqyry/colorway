@@ -109,7 +109,7 @@ PY
 }
 
 check_theme rose-iris 'com.myrqyry.Colorway.RosePine.Iris' '#82c99b'
-check_theme base 'com.myrqyry.Colorway' '#191724'
+check_theme base 'com.myrqyry.Colorway' '#82c99b'
 check_theme latte 'com.myrqyry.Colorway.CatppuccinLatte.Blue' '#eff1f5'
 check_theme monokai 'com.myrqyry.Colorway.Monokai' '#272822'
 check_theme fairyfloss 'com.myrqyry.Colorway.Fairyfloss' '#5a5475'

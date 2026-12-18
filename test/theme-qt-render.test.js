@@ -321,8 +321,10 @@ for (const file of ['Colorway-Kanagawa.ovt','Colorway-90sAnime.ovt','Colorway-Po
   });
 }
 
-test('classic Rosé Pine paints resting and hovered buttons and unchecked control edges in real Qt', {skip: !available}, () => {
-  const variant = readFileSync(new URL('themes/Colorway-RosePine-Iris.ovt', root), 'utf8');
-  const result = probe(base, variant, ['rose-pine-controls', 'input-surface-hover']);
-  assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
-});
+for (const file of [null, 'Colorway-RosePine-Iris.ovt']) {
+  test(`classic Rosé Pine control states paint in real Qt: ${file || 'standalone base'}`, {skip: !available}, () => {
+    const variant = file ? readFileSync(new URL('themes/' + file, root), 'utf8') : '';
+    const result = probe(base, variant, ['rose-pine-controls', 'input-surface-hover']);
+    assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
+  });
+}
