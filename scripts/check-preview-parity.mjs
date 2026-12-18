@@ -150,11 +150,9 @@ try {
   };
   await send('Page.enable');
   await send('Runtime.enable');
-  if (process.argv.includes('--qt-reference') || process.argv.includes('--obs-screenshots') || process.argv.includes('--replica-reference')) {
-    await send('Emulation.setFocusEmulationEnabled', {enabled: true});
-    await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
-    await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
-  }
+  await send('Emulation.setFocusEmulationEnabled', {enabled: true});
+  await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
   await send('Page.navigate', { url: 'http://127.0.0.1:' + port + '/' });
   for (let i = 0; i < 120; i++) {
     if (await evaluate('document.querySelectorAll(".theme-row").length') >= 176) break;
@@ -361,6 +359,93 @@ try {
     if (data.statusActive.some((value) => value !== 'active')) fail('Status states did not react', data);
     console.log('PASS', file, polarity, 'icon, ink, QSS active roles, pattern, statuses');
   }
+  // Exercise a real hover, not two tokens resolved by the same palette.
+  // Keep the same inactive control through all three cases to isolate the paint rule.
+  for (let i = 0; i < 60; i++) {
+    if (!await evaluate('document.querySelector("#colorway-intro")')) break;
+    if (i === 59) throw Error('Colorway intro did not release the preview');
+    await delay(100);
+  }
+  await evaluate('document.querySelector(\'.theme-row[data-file="Colorway-RosePine-Iris.ovt"]\').click()');
+  for (let i = 0; i < 60; i++) {
+    if (await evaluate('document.querySelector(".theme-row.active")?.dataset.file') === 'Colorway-RosePine-Iris.ovt') break;
+    if (i === 59) throw Error('Iris theme selection did not settle');
+    await delay(100);
+  }
+  const stream = '.obs-sim-control[data-control="stream"]';
+  const targetStream = 'document.querySelector(' + JSON.stringify(stream) + ')';
+  const hoverPoint = await evaluate(`(() => {
+    const button = ${targetStream};
+    if (button.getAttribute('aria-pressed') === 'true') button.click();
+    button.blur();
+    button.scrollIntoView({block:'center', behavior:'instant'});
+    const r = button.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    if (!button.contains(hit)) throw Error('Stream control is obscured: ' + JSON.stringify({x, y, hit: hit?.outerHTML.slice(0, 250)}));
+    return {x, y};
+  })()`);
+  const streamPaint = () => evaluate(`(() => {
+    const button = ${targetStream};
+    const style = getComputedStyle(button);
+    return {face: style.backgroundColor, text: style.color, hovered: button.matches(':hover'),
+      active: button.getAttribute('aria-pressed') === 'true'};
+  })()`);
+  const moveMouse = (point) => send('Input.dispatchMouseEvent', {type: 'mouseMoved', ...point});
+  const readStreamHover = async () => {
+    await moveMouse({x: 0, y: 0});
+    await delay(250);
+    const idle = await streamPaint();
+    await moveMouse(hoverPoint);
+    await delay(250);
+    const over = await streamPaint();
+    if (idle.hovered || !over.hovered || idle.active || over.active)
+      fail('Stream control hover did not reach the intended state', {idle, over});
+    return {idle, over};
+  };
+  const luma = (rgb) => {
+    const channels = rgb.match(/^rgb\((\d+), (\d+), (\d+)\)$/)?.slice(1).map(Number);
+    if (!channels) fail('Expected an opaque stream color', rgb);
+    return channels.map(value => {
+      const x = value / 255;
+      return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+    }).reduce((sum, x, i) => sum + x * [0.2126, 0.7152, 0.0722][i], 0);
+  };
+  const checkStreamPaint = ({idle, over}) => {
+    if (idle.face === over.face) fail('Stream hover face is visually unchanged', {idle, over});
+    const fg = luma(over.text);
+    const bg = luma(over.face);
+    if ((Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) < 4.5)
+      fail('Stream hover text is below 4.5:1 contrast', over);
+  };
+  const setStreamHover = (color) => evaluate(`(() => {
+    const button = ${targetStream};
+    if (${JSON.stringify(color)} === null) button.style.removeProperty('--button_bg_hover');
+    else button.style.setProperty('--button_bg_hover', ${JSON.stringify(color)});
+  })()`);
+  const normalPaint = await readStreamHover();
+  checkStreamPaint(normalPaint);
+  try {
+    await setStreamHover(normalPaint.idle.face);
+    const brokenPaint = await readStreamHover();
+    let failedForNoOp = false;
+    try { checkStreamPaint(brokenPaint); }
+    catch (error) {
+      if (!error.message.startsWith('Stream hover face is visually unchanged:')) throw error;
+      failedForNoOp = true;
+    }
+    if (!failedForNoOp) fail('Hover audit did not catch the no-op test control', brokenPaint);
+
+    await setStreamHover('#37334f');
+    const alternatePaint = await readStreamHover();
+    if (alternatePaint.over.face !== 'rgb(55, 51, 79)')
+      fail('Alternate hover color did not reach the real control', alternatePaint);
+    checkStreamPaint(alternatePaint);
+  } finally {
+    await setStreamHover(null);
+    await moveMouse({x: 0, y: 0});
+  }
+  console.log('Stream hover rejects a no-op face and accepts a readable alternate PASS');
+
   const layout=await evaluate(`(()=>{
     const live=document.querySelector('[data-obs-window]'),gallery=document.querySelector('[data-obs-capture]');
     return {liveTop:live.getBoundingClientRect().top+scrollY,galleryTop:gallery.getBoundingClientRect().top+scrollY,

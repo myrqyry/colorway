@@ -328,3 +328,21 @@ for (const file of [null, 'Colorway-RosePine-Iris.ovt']) {
     assert.equal(result.status, 0, result.stderr + '\n' + result.stdout);
   });
 }
+
+test('Qt push-icon hover rejects an unchanged face but accepts another readable color', { skip: !available }, () => {
+  const withHover = (color) => {
+    const changed = base.replace(/^(    --button_bg_hover: )#[0-9a-f]{6};$/m, `$1${color};`);
+    assert.notEqual(changed, base, 'the control must change the real hover token');
+    return changed;
+  };
+  const idle = base.match(/^    --bg_base: (#[0-9a-f]{6});$/m)?.[1];
+  assert.ok(idle, 'the icon idle surface must resolve');
+  const bad = probe(withHover(idle), '', ['rose-pine-controls']);
+  assert.equal(bad.error, undefined);
+  assert.equal(bad.status, 1, 'a no-op hover must fail the actual Qt probe');
+  assert.match(bad.stderr, /push icon hover is visually unchanged/);
+
+  const alternate = probe(withHover('#37334f'), '', ['rose-pine-controls']);
+  assert.equal(alternate.status, 0, alternate.stderr + '\n' + alternate.stdout);
+  assert.equal(JSON.parse(alternate.stdout).qt, 'passed');
+});

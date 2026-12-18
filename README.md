@@ -297,6 +297,10 @@ install and never touches `~/.config/obs-studio`.
 
 `check:preview` serves the built site on port 5189 and refuses to start if that port is already
 serving something else. To use a different port, set `COLORWAY_PREVIEW_PORT`.
+The Chromium hover check must reject an unchanged Stream-button face and
+still accept a different readable hover color. The offscreen Qt suite uses
+a matching negative/positive control for the native icon button. Neither
+check modifies installed themes.
 
 The optional Qt reference gate needs PyQt6 (`COLORWAY_QT_PYTHON` overrides
 the Python executable). It compares visible browser input states with native
