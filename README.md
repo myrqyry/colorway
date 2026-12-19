@@ -17,9 +17,8 @@ OBS Appearance workflow, downloads single themes or complete ZIP packages, conve
 
 ## Get a theme
 
-Browse the catalog at [GitHub Pages](https://myrqyry.github.io/colorway/) or the
-[Vercel site](https://colorway-obs.vercel.app), then export an individual theme
-or a complete package.
+Open the [Colorway theme catalog](https://myrqyry.github.io/colorway/) and
+export an individual theme or a complete package.
 Extract the package into the OBS themes directory using the
 [installation guide](docs/INSTALL.md). Restart OBS if necessary and select
 **Colorway → Style** (or **Colorway Neumorphic → Style** for a material package)
