@@ -54,3 +54,18 @@ test('upstream checker detects parser-token and set drift deterministically', ()
     { added: ['c'], removed: ['a'] },
   );
 });
+
+test('upstream vars ignore multi-line comments and braces inside comments', () => {
+  const sample = `
+/* @OBSThemeVars {
+  --decoy: #fff;
+} */
+@OBSThemeVars {
+  /* reference values:
+  --legacy: #000;
+  } */
+  --active: #abc;
+}
+`;
+  assert.deepEqual([...extractThemeVars(sample)], ['--active']);
+});

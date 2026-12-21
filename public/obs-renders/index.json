@@ -11,7 +11,7 @@
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "f66faa58cc110f77272e26c5cc8072d39e594209d94453fe8391fa7890007b88"
+      "sha256": "9da888b73368f3be9dc4b9b09f44240223d4f6c0c7a16fba011e45e6c1868666"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +19,12 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "a3f50964e64b52c64a50096e1c8bcd756c6460121c929254986fbb2bc912ed67",
+      "sourceDigest": "3a2ac1dd8808cedde5eb8a192a097f7b8e1d8ae66d8885c4fe1f34c6d8f271d3",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "adc0c55cb997a74a785e9a4c9edb46dc278b68ac6154bff08a8db927d9626a7e"
+      "sha256": "ab66b57a7aae62f6afd769fbe45fb6a5440fd05251fa248c42978f690f125523"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -37,7 +37,7 @@
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "883d4981feb7d2c2e9641d78d3d3076469ef8f85facb3a059fcf819149c6714b"
+      "sha256": "d6cfdc4ebb9e3533bdb894ee8c3040bc1a4fdbe60bae87a113195a8126d76ee8"
     },
     {
       "file": "Colorway-Pokemon-Suicune.ovt",
@@ -50,7 +50,7 @@
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "705b4b6d5d4f060bae358553d5beea0e2a4be6d9e095a519c46592b7cbfd69a1"
+      "sha256": "5eda3f461cc3269ce22d3dad1569d9f98ff6f14e88a408678294b3274f9e1ac5"
     }
   ]
 }

@@ -41,12 +41,12 @@
        --warning: #ffcc99;
        --danger: #ff8c69;
        --success: #37d247;
-       --meter_bg_nom: #26233a;
-       --meter_bg_war: #f6c177;
-       --meter_bg_err: #eb6f92;
-       --meter_fg_nom: #c4a7e7;
-       --meter_fg_war: #f6c177;
-       --meter_fg_err: #eb6f92;
+       --meter_bg_nom: #481200;
+       --meter_bg_war: #ffcc99;
+       --meter_bg_err: #ff8c69;
+       --meter_fg_nom: #938198;
+       --meter_fg_war: #ffcc99;
+       --meter_fg_err: #ff8c69;
        Derived colors:
        --accent_bg_start: rgba(147, 129, 152, 0.3);
        --accent_bg_end: rgba(147, 129, 152, 0.1);

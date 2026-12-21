@@ -34,19 +34,19 @@
        --button_bg_hover: #3b2369;
        --button_bg_disabled: #13062b;
        --list_item_bg_hover: #3b2369;
-       --list_item_bg_selected: #c4a7e7;
+       --list_item_bg_selected: #FF3864;
        --border_color: #261447;
        --ico: #E0E1DD;
        --ico_selected: #13062b;
        --warning: #FFE97F;
        --danger: #FF3864;
        --success: #37d247;
-       --meter_bg_nom: #26233a;
-       --meter_bg_war: #f6c177;
-       --meter_bg_err: #eb6f92;
-       --meter_fg_nom: #c4a7e7;
-       --meter_fg_war: #f6c177;
-       --meter_fg_err: #eb6f92;
+       --meter_bg_nom: #3b2369;
+       --meter_bg_war: #FFE97F;
+       --meter_bg_err: #FF3864;
+       --meter_fg_nom: #FF3864;
+       --meter_fg_war: #FFE97F;
+       --meter_fg_err: #FF3864;
        Derived colors:
        --accent_bg_start: rgba(255, 56, 100, 0.3);
        --accent_bg_end: rgba(255, 56, 100, 0.1);

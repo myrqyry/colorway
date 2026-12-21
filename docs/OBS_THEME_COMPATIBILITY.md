@@ -81,6 +81,7 @@ Colorway follows these constraints:
 - Theme assets use the `theme:` Qt search-path prefix.
 - `calc()` is evaluated by the OBS theme parser only inside `@OBSThemeVars`; widget QSS consumes precomputed variables instead.
 - Current OBS source also supports `min()` and `max()` in the variable parser, even though the wiki currently documents only `calc()`.
+- Each math function takes two operands. Nest calls for longer expressions (for example, `calc(calc(2 * 3px) + 4px)`). The offscreen Qt preview reports unsupported expressions instead of interpreting them as browser CSS.
 
 The wiki permits a variant to extend another variant as long as the dependency chain ends at a base theme, and OBS's parser confirms it: `PrepareQSS` concatenates the chain base-first, so a variant's rules are appended after its parent's and win at equal specificity. Colorway uses exactly this — every variant extends `com.myrqyry.Colorway`, and light variants append their own icon `url()` overrides after the base's. No inheritance change is planned or wanted; see the settled decision in *Upstream baseline* above.
 

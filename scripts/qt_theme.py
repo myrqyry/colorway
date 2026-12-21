@@ -1,4 +1,5 @@
 """Shared offscreen adapter for Colorway QSS (not the OBS parser)."""
+import math
 import re
 
 
@@ -18,37 +19,57 @@ def compose_qss(payload):
         if value.startswith(("'url(", "'rgba(", '"url(', '"rgba(')) and value[-1] == value[0]:
             variables[name] = value[1:-1]
 
-
     def evaluate(value, trail=()):
         value = value.strip()
         alias = re.fullmatch(r'var\((--\w+)\)', value)
         if alias:
             key = alias[1]
-            assert key not in trail, ('cycle', trail, key)
+            if key in trail:
+                raise ValueError(f'Cyclic OBS theme alias: {" -> ".join((*trail, key))}')
             return evaluate(variables[key], trail + (key,))
-        math = re.fullmatch(r'(calc|min|max)\((.*)\)', value)
-        if not math:
+        expression = re.fullmatch(r'(calc|min|max)\s*\((.*)\)', value, flags=re.S)
+        if not expression:
             return value
+
+        # OBS uses a binary operator/separator per call, not CSS calc precedence.
+        # Complex expressions are written with nested calls.
+        kind, args = expression.groups()
         depth = 0
-        for i, char in enumerate(math[2]):
+        separators = []
+        for i, char in enumerate(args):
             depth += (char == '(') - (char == ')')
+            if depth < 0:
+                break
             if depth == 0 and char in '+-*/,':
-                left = evaluate(math[2][:i], trail)
-                right = evaluate(math[2][i + 1:], trail)
-                number = r'(-?[\d.]+)(\w*)'
-                a, b = re.fullmatch(number, left), re.fullmatch(number, right)
-                assert a and b, (value, left, right)
-                assert not a[2] or not b[2] or a[2] == b[2], (left, right)
-                x, y = float(a[1]), float(b[1])
-                if math[1] == 'min': result = min(x, y)
-                elif math[1] == 'max': result = max(x, y)
-                elif char == '+': result = x + y
-                elif char == '-': result = x - y
-                elif char == '*': result = x * y
-                else: result = x / y
-                suffix = a[2] or b[2]
-                return f'{result:g}{suffix}'
-        raise AssertionError(('invalid math', value))
+                separators.append(i)
+        allowed = '+-*/' if kind == 'calc' else ','
+        if depth or len(separators) != 1 or args[separators[0]] not in allowed:
+            raise ValueError(f'Invalid OBS theme math: {value} (use two operands and nested calls)')
+        pos = separators[0]
+        left = evaluate(args[:pos], trail)
+        right = evaluate(args[pos + 1:], trail)
+        number = r'(-?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))(\w*)'
+        a, b = re.fullmatch(number, left), re.fullmatch(number, right)
+        if not a or not b or (a[2] and b[2] and a[2] != b[2]):
+            raise ValueError(f'Invalid OBS theme math operands: {value}')
+        x, y = float(a[1]), float(b[1])
+        if kind == 'min':
+            result = min(x, y)
+        elif kind == 'max':
+            result = max(x, y)
+        elif args[pos] == '+':
+            result = x + y
+        elif args[pos] == '-':
+            result = x - y
+        elif args[pos] == '*':
+            result = x * y
+        elif y:
+            result = x / y
+        else:
+            raise ValueError(f'Division by zero in OBS theme math: {value}')
+        if not all(map(math.isfinite, (x, y, result))):
+            raise ValueError(f'Non-finite OBS theme math: {value}')
+        return f'{result:g}{a[2] or b[2]}'
 
     def token(key):
         return evaluate(variables[key], (key,))

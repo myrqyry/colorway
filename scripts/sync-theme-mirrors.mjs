@@ -107,16 +107,18 @@ function resolveTheme(file, graph, seen = new Set(), preserveAliases = false) {
       throw new Error(`${file} extends unknown theme id ${parentThemeId}`);
     }
 
-    for (const [key, value] of resolveTheme(parentFile, graph, seen, preserveAliases)) {
+    for (const [key, value] of resolveTheme(parentFile, graph, seen, true)) {
       resolved.set(key, value);
     }
   }
 
   for (const [key, value] of parsed.vars) {
-    resolved.set(key, preserveAliases ? value : resolveValue(value, resolved));
+    resolved.set(key, value);
   }
 
-  return resolved;
+  // Inherited aliases also target the final child map, not a parent snapshot.
+  return preserveAliases ? resolved :
+    new Map([...resolved].map(([key, value]) => [key, resolveValue(value, resolved)]));
 }
 
 function syncFile(file, graph) {
@@ -153,6 +155,7 @@ for (const dir of [themesDir, publicThemesDir]) {
 
 const patternsDir = path.join(repoRoot, 'patterns');
 const publicPatternsDir = path.join(repoRoot, 'public', 'patterns');
+mkdirSync(publicPatternsDir, { recursive: true });
 for (const name of readdirSync(patternsDir)) {
   if (!/\.svg$/.test(name)) continue;
   writeFileSync(path.join(publicPatternsDir, name), readFileSync(path.join(patternsDir, name)));

@@ -41,7 +41,7 @@
        --warning: #f6c177;
        --danger: #eb6f92;
        --success: #37d247;
-       --meter_bg_nom: #26233a;
+       --meter_bg_nom: #393552;
        --meter_bg_war: #f6c177;
        --meter_bg_err: #eb6f92;
        --meter_fg_nom: #c4a7e7;

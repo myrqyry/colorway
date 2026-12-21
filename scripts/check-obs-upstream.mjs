@@ -8,7 +8,8 @@ function normalizeHeader(value) {
 }
 
 export function extractThemeVars(text) {
-  const match = text.match(/@OBSThemeVars\s*\{([\s\S]*?)\n\}/);
+  const withoutComments = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\r\n]/g, ' '));
+  const match = withoutComments.match(/@OBSThemeVars\s*\{([\s\S]*?)\n\}/);
   if (!match) return new Set();
   return new Set(
     [...match[1].matchAll(/^\s*(--[A-Za-z0-9_]+)\s*:/gm)].map((entry) => entry[1]),
