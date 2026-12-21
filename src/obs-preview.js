@@ -413,6 +413,7 @@ function setAppearancePanel(root) {
 }
 
 function wirePreview(root) {
+  const dialog = root.querySelector('[data-settings-dialog]');
   root.querySelectorAll('[data-scene-row]').forEach((row) => {
     row.addEventListener('click', () => {
       root.querySelectorAll('[data-scene-row]').forEach((item) => item.classList.remove('selected'));

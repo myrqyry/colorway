@@ -179,3 +179,15 @@ test('collection fetches shared assets once and includes exactly selected varian
  await assert.rejects(buildThemeCollection([],realAssets),/Select at least one/);
  await assert.rejects(buildThemeCollection(['Colorway-NotACatalogTheme.ovt'],realAssets),/Unknown catalog/);
 });
+
+test('packages that resolve custom sources or ancestors require the base before fetching', async () => {
+  let requests = 0;
+  const fetcher = path => { requests++; return realAssets(path); };
+  for (const options of [
+    {customSource: readFileSync(new URL('themes/' + variant, root), 'utf8')},
+    {forceAncestors: true},
+  ]) {
+    await assert.rejects(buildThemePackage(variant, false, fetcher, options), /Enhanced package requires the base/);
+  }
+  assert.equal(requests, 0);
+});

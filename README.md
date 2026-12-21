@@ -277,6 +277,7 @@ pnpm check:preview     # build, then compare browser paint to QSS-derived roles 
 pnpm check:preview-qt  # compare visible combo/text-input states and generated CSS roles
 pnpm check:qt-formats  # compare PNG, lossless WebP and SVG paint in Chromium
 pnpm check:exports     # build, then exercise real export downloads and build-kit syntax
+pnpm check:workbench   # check fallback Settings, imported names, Yami downloads and timer cleanup
 pnpm check:shuffle     # build, then verify slideshow pause/resume in Chromium
 pnpm check:companion   # build the companion, then render the offline dock in Chromium
 pnpm check:obs-native  # native OBS/Qt probe; requires obs, xvfb-run, Qt6Widgets headers
@@ -290,7 +291,7 @@ not claimed pixel-identical across the whole catalog.
 
 Read the current pass/skip summary from `pnpm test` rather than a number written in a document.
 The `fromLospecPalette` test is network-gated; optional Qt checks also skip when dependencies are unavailable. A skipped check is not a pass.
-`check:preview`, `check:exports`, `check:shuffle`, and `check:companion` need a local Chromium
+`check:preview`, `check:exports`, `check:workbench`, `check:shuffle`, and `check:companion` need a local Chromium
 (`/usr/bin/chromium`, overridable with `CHROMIUM_PATH`); `check:obs-native` needs a real OBS
 install and never touches `~/.config/obs-studio`.
 

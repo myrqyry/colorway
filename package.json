@@ -17,6 +17,7 @@
     "check:obs-screenshots": "pnpm build && node scripts/check-preview-parity.mjs --obs-screenshots",
     "check:qt-formats": "node scripts/check-qt-image-formats.mjs",
     "check:preview-qt": "pnpm build && node scripts/check-preview-parity.mjs --qt-reference",
+    "check:workbench": "node scripts/check-workbench-resilience.mjs",
     "check:exports": "pnpm build && node scripts/check-export-downloads.mjs",
     "check:shuffle": "pnpm build && node scripts/check-shuffle-activity.mjs",
     "check:obs-native": "bash scripts/check-obs-native.sh",

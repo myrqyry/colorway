@@ -183,7 +183,7 @@ function buildThemePicker(root) {
     picker.innerHTML = `
       <button type="button" class="colorway-theme-trigger" data-colorway-theme-trigger aria-haspopup="listbox" aria-expanded="false">
         <span class="colorway-theme-trigger-main">
-          <span class="colorway-theme-trigger-name" data-colorway-theme-name>${activeThemeName()}</span>
+          <span class="colorway-theme-trigger-name" data-colorway-theme-name></span>
           <span class="colorway-theme-trigger-palette" data-colorway-theme-palette></span>
         </span>
         <span class="colorway-theme-chevron" aria-hidden="true">⌄</span>

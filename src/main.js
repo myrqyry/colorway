@@ -1166,10 +1166,16 @@ function initWorkbench() {
 
   document.querySelector('#workbench-download-yami')?.addEventListener('click', async () => {
     if (!activeWorkbenchTheme) return;
-    const text = await fetch(siteAsset(`themes/${encodeURIComponent(activeWorkbenchTheme.file)}`))
+    const {file, name, customTheme} = activeWorkbenchTheme;
+    if (customTheme) {
+      downloadThemeText(toYamiOVT(customTheme), `${exportSlug(name)}-yami.ovt`);
+      return;
+    }
+    if (!file) return;
+    const text = await fetch(siteAsset(`themes/${encodeURIComponent(file)}`))
       .then((r) => r.text())
       .then((text) => toYamiOVT(toNormalizedTheme(text)));
-    downloadThemeText(text, `${activeWorkbenchTheme.file.replace(/\.ovt$/, '')}-yami.ovt`);
+    downloadThemeText(text, `${file.replace(/\.ovt$/, '')}-yami.ovt`);
   });
 
   document.addEventListener('click', (e) => {
@@ -1308,7 +1314,7 @@ function selectListItem(item) {
   item.setAttribute('aria-selected', 'true');
 }
 
-window.addEventListener('beforeunload', () => clearInterval(statusInterval));
+window.addEventListener('beforeunload', () => clearInterval(shuffleTimer));
 
 document.querySelectorAll('.demo-tab').forEach((tab) => {
   tab.addEventListener('click', () => {

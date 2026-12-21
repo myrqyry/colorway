@@ -16,7 +16,9 @@ export async function buildThemePackage(file, includeBase = true, fetcher = fetc
 
 async function buildPackage(selections,includeBase,fetcher,{chromatic=false,finish='standard',forceAncestors=false}={}){
   if (!['standard','neumorphic','perceptual'].includes(finish)) throw Error('Unknown material finish');
-  if ((chromatic || finish!=='standard') && !includeBase) throw new Error('Enhanced package requires the base');
+  if (!includeBase && (chromatic || finish!=='standard' || forceAncestors || selections.some(s=>s.customSource))) {
+    throw new Error('Enhanced package requires the base');
+  }
   for(const {file} of selections)
     if (!/^Colorway-[\w-]+\.ovt$/.test(file)) throw Error('Invalid Colorway variant filename');
   const get = async (path) => {
