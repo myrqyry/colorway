@@ -38,8 +38,10 @@ re-deriving the layout. This file intentionally does not restate those invariant
 - **Deciding what to work on** — `ACTIVE_WORK.md`, then `.meristem/FEATURE_REQUESTS.md`.
 
 Verify with `pnpm test` and read its current pass/skip summary; the test count and
-runtime grow as native Qt checks are added. There is no lint script, so do not report a
-lint result. CI also builds with `pnpm build`.
+runtime grow as native Qt checks are added. `pnpm lint:qss` is the structural QSS
+lint (undefined tokens, math placement, generated markers, mirrors, freshness);
+read `docs/QSS_GOTCHAS.md` before editing themes or generators. CI also builds
+with `pnpm build`.
 
 No nested `AGENTS.md` files are used. `src/`, `scripts/`, `test/`, and `themes/` are distinct
 enough to be worth describing, but each one's gotchas already live in `.meristem/PROJECT.md`,

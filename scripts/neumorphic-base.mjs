@@ -330,10 +330,12 @@ function insertRoles(source,roles){
 // separate material base so an older installed parent remains compatible.
 function sharedShapeBlock(kind){
  const source=readFileSync(join(repo,'themes/Colorway.obt'),'utf8');
- const start='/* colorway:shape-'+kind+':start */',end='/* colorway:shape-'+kind+':end */';
- const a=source.indexOf(start),b=source.indexOf(end);
+ // Marker comments may carry a suffix (e.g. the hand-authored label).
+ const start=new RegExp('/\\* colorway:shape-'+kind+':start[^*]*\\*/');
+ const end=new RegExp('/\\* colorway:shape-'+kind+':end[^*]*\\*/');
+ const a=source.search(start),b=source.search(end);
  if(a<0||b<a)throw Error('Missing shared shape '+kind);
- return source.slice(a+start.length,b).trim();
+ return source.slice(a+source.match(start)[0].length,b).trim();
 }
 export function materialBase(){
  return `@OBSThemeMeta {

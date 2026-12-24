@@ -370,6 +370,7 @@ from this checkout into a chosen destination. On Linux it also installs the bund
 | [`docs/SOFT_TOUCH.md`](docs/SOFT_TOUCH.md) | Optional tactile material generator and integration |
 | [`docs/PLUGIN_ICONS.md`](docs/PLUGIN_ICONS.md) | Custom plugin glyphs, identity bindings and optional live tinting |
 | [`docs/OBS_THEME_COMPATIBILITY.md`](docs/OBS_THEME_COMPATIBILITY.md) | OBS version compatibility and upstream watch |
+| [`docs/QSS_GOTCHAS.md`](docs/QSS_GOTCHAS.md) | Qt/QSS invariants, generated-block contract, safe knobs (`pnpm lint:qss`) |
 | [`docs/THEME_CREDITS.md`](docs/THEME_CREDITS.md) | Per-variant provenance and palette fidelity |
 | [`docs/CATPPUCCIN_SIBLINGS_V2.md`](docs/CATPPUCCIN_SIBLINGS_V2.md) | Sibling palette recipe (contract-tested) |
 | [`docs/OBS_DESIGN_REFERENCE.md`](docs/OBS_DESIGN_REFERENCE.md) | Design evidence used by the preview |

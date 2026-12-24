@@ -8,7 +8,9 @@ The Browse download produces one ZIP. Extract it before installing.
    update it from a full package if it predates the accompanying variant/assets.
 2. Optionally install `fonts/BricolageGrotesqueVariable.ttf` as an **OS font**, using
    your desktop's font installer, and restart OBS. Merely copying it into the theme
-   folder does not load it. The theme uses Qt-compatible system fallbacks otherwise.
+   folder does not load it. The theme uses Qt-compatible system fallbacks otherwise;
+   expect typographic rhythm and metric heights to shift versus the tuned
+   Bricolage layout (see `docs/QSS_GOTCHAS.md`).
    The font's license is included as `fonts/OFL.txt`.
 3. Restart OBS, then choose **Colorway** under Theme and the downloaded palette under
    Style/Variant in Settings → Appearance. If you chose a Neumorphic finish,

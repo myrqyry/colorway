@@ -43,7 +43,10 @@ palette provenance mutually consistent and provably so.
   independently redesign the equivalent preview controls. Browser-only
   authoring UI and web/Qt rendering differences are explicit exceptions,
   not evidence of pixel-identical native rendering.
-- The test suite is the only quality gate. There is no lint script; do not claim a lint pass.
+- The test suite is the main quality gate. `pnpm lint:qss` adds structural QSS
+  checks (undefined tokens, calc placement, generated-marker contract, mirror
+  and generator freshness); `docs/QSS_GOTCHAS.md` encodes the Qt/OBS invariants
+  behind them.
 
 ## Architecture and boundaries
 

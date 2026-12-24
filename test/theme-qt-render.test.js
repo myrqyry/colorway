@@ -154,15 +154,14 @@ for (const name of ['BerryNebula','Cyclope6','Hydrangea11','KickDark','InkCrimso
 
 test('Qt hover probe catches the original no-op icon-tool generator and Adapta input palette', { skip: !available }, () => {
   const gold = readFileSync(new URL('themes/Colorway-RosePineMoon-Gold.ovt', root), 'utf8');
-  const tool = 'QToolButton.icon-plus';
-  const oldNormal = `${tool}, ${tool}:checked, ${tool}:pressed { background: var(--bg_base); color: var(--text); }`;
-  const oldHover = `${tool}:hover:!pressed:!disabled { background: var(--button_bg_hover); border-color: var(--input_border_hover); }`;
-  const oldChecked = `${tool}:checked, ${tool}:pressed { border-color: var(--primary); }`;
-  const oldCheckedHover = `${tool}:checked:hover:!pressed { background: var(--button_bg_hover); border-color: var(--primary_lighter); }`;
-  const noOp = base.replace(
-    [oldNormal, oldHover, oldChecked, oldCheckedHover].join('\n'),
-    [`${tool}, ${tool}:hover, ${tool}:checked, ${tool}:pressed { background: var(--bg_base); color: var(--text); }`, oldChecked].join('\n'),
-  );
+  // Shared tool-button state declarations are factored into grouped rules;
+  // neutering the hover / checked-hover bodies recreates the original
+  // no-op generator (hover paints exactly like the normal state).
+  const noOp = base
+    .replace('background: var(--button_bg_hover); border-color: var(--input_border_hover);',
+      'background: var(--bg_base);')
+    .replace('background: var(--button_bg_hover); border-color: var(--primary_lighter);',
+      'background: var(--bg_base);');
   assert.notEqual(noOp, base, 'generator mutant must actually modify the stylesheet');
   const badTool = probe(noOp, gold, ['hover-feedback']);
   assert.notEqual(badTool.status, 0);
