@@ -6,7 +6,7 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "69c8d9f5a41deb4696bcc55fede65b4ae7896d6c6666431510ec3b29fc80b55c",
+      "sourceDigest": "5d6a0a76cd6bbd22fc6d0e322f300b2463a84978f6082bf646e7bd830b024e8a",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
@@ -19,7 +19,7 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "3a2ac1dd8808cedde5eb8a192a097f7b8e1d8ae66d8885c4fe1f34c6d8f271d3",
+      "sourceDigest": "b2b928e9fca9243bed6a4b8616769cc2208b278260efec82c425db702a860f62",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
@@ -32,12 +32,12 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "30855a6355a761a0ce4d44634c92498eefcd8a87cd0bc8e48a876f2bfcf9c6d8",
+      "sourceDigest": "51faa93a12dcdc8337a2f16ef5f7ca624c8263246d28bc7d333363ec75cd13a0",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "d6cfdc4ebb9e3533bdb894ee8c3040bc1a4fdbe60bae87a113195a8126d76ee8"
+      "sha256": "780c37a8e3928ee464cabb2d45abcc7be8d98e31a7c5e3f1afe0b491de6b60fb"
     },
     {
       "file": "Colorway-Pokemon-Suicune.ovt",
@@ -45,12 +45,12 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "22cb5be923e249d0b49ff869bdfb660aca46ad3f70426776ffda4eeed43cec5c",
+      "sourceDigest": "de173a21aa3119cd53d7a02f2331b8d97f531f932a7f219b317b734d38ec4f04",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "5eda3f461cc3269ce22d3dad1569d9f98ff6f14e88a408678294b3274f9e1ac5"
+      "sha256": "705b4b6d5d4f060bae358553d5beea0e2a4be6d9e095a519c46592b7cbfd69a1"
     }
   ]
 }
