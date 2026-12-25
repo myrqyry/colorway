@@ -17,7 +17,7 @@
        an OS font (QSS cannot load fonts); without it Qt falls back to the
        listed system families and metrics shift. See docs/INSTALL.md. */
 
-    /* OBS Color Palette — compatibility stub, do not prune casually.
+    /* OBS Color Palette — shared token vocabulary, do not prune casually.
        These 60 ramps are unreferenced inside this repo, but they are the
        stock OBS/Yami palette vocabulary: OBS itself, plugins, and user
        variant files may resolve var(--blue1)-style names against the base
