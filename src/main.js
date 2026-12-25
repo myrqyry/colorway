@@ -8,12 +8,10 @@ import { PALETTE_VARS, PALETTE_GROUPS, applyTheme, loadTheme } from './theme-loa
 import { toNormalizedTheme, serializeOVT, toYamiOVT, downloadThemeText, importThemeFile, fromLospecPalette, lospecSlugFromUrl, previewThemeTokens } from './theme-workbench.js';
 import { downloadThemePackage } from './theme-package.js';
 import { installShuffleActivityPause } from './shuffle-activity.js';
-import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper, createChromeThemeExtension, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { escapeHtml } from './html-utils.js';
 import originalSources from '../data/theme-provenance.json';
 
-function escapeHtml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 function renderWordChars(text) {
   return [...text].map((char) => `<span class="colorway-char" aria-hidden="true">${escapeHtml(char)}</span>`).join('');
@@ -1034,6 +1032,19 @@ function setActiveWorkbenchTheme(file, activeTokens = null, customTheme = null) 
           <button type="button" class="workbench-btn" data-export-kind="chatterino" data-export-file="${selected}">Chat theme .json</button>
         </div>
       </section>
+      <section class="workbench-export-group" aria-label="Chrome theme exports">
+        <strong>Chrome / Chromium</strong>
+        <div class="workbench-export-actions">
+          <button type="button" class="workbench-btn" data-export-kind="chrome-extension" data-export-file="${selected}">Chrome Theme Extension .zip</button>
+          <button type="button" class="workbench-btn" data-export-kind="chrome" data-export-file="${selected}">Material You palette .css</button>
+        </div>
+      </section>
+      <section class="workbench-export-group" aria-label="Wallpaper exports">
+        <strong>Wallpapers</strong>
+        <div class="workbench-export-actions">
+          <button type="button" class="workbench-btn" data-export-kind="ambient-wallpaper" data-export-file="${selected}">Ambient Wallpaper .json</button>
+        </div>
+      </section>
       <section class="workbench-export-group" aria-label="Broadcast overlay exports">
         <strong>Broadcast overlays</strong>
         <div class="workbench-export-actions">
@@ -1219,6 +1230,20 @@ function initWorkbench() {
         downloadThemeText(toBrowserSourceCSS(snapshot), `colorway-${slug}-browser-source.css`);
       } else if (kind === 'chatterino') {
         downloadThemeText(JSON.stringify(toChatterinoTheme(snapshot), null, 2) + '\n', `colorway-${slug}.json`);
+      } else if (kind === 'chrome') {
+        downloadThemeText(toChromeTheme(snapshot), `colorway-${slug}-chrome.css`);
+      } else if (kind === 'chrome-extension') {
+        const bytes = createChromeThemeExtension(snapshot);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `colorway-${slug}-chrome-extension.zip`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } else if (kind === 'ambient-wallpaper') {
+        downloadThemeText(JSON.stringify(toAmbientWallpaper(snapshot), null, 2) + '\n', `colorway-${slug}-ambient-wallpaper.json`);
       } else if (kind === 'orchis' || kind === 'bibata') {
         let original;
         if (customTheme) original = serializeOVT(customTheme);

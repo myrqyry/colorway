@@ -7,6 +7,7 @@ import { parseOVT } from '../src/theme-loader.js';
 import {
   resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme,
   createNativeBuildKit, exportSlug, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper,
+  createChromeThemeExtension,
 } from '../src/theme-conversions.js';
 const tokens = {
   _name: 'Rose Pine Moon — Love', _dark: true,
@@ -216,4 +217,19 @@ test('Ambient Wallpaper JSON supports light palettes', () => {
   assert.equal(json.dark, false);
   assert.equal(json.colors.background, '#ffffff');
   assert.equal(json.colors.onBackground, '#171717');
+});
+
+test('Chrome theme extension ZIP contains valid manifest and install instructions', () => {
+  const zip = unzipSync(createChromeThemeExtension(resolveExportPalette(tokens)));
+  assert.deepEqual(Object.keys(zip).sort(), ['README.md', 'manifest.json']);
+  const manifest = JSON.parse(strFromU8(zip['manifest.json']));
+  assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.name, 'Colorway — Rose Pine Moon — Love');
+  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.theme.properties, 'dark');
+  assert.equal(manifest.theme.colors.frame, '#2a273f');
+  assert.equal(manifest.theme.colors.toolbar, '#232136');
+  assert.equal(manifest.theme.colors.button_background, '#eb6f92');
+  assert.match(strFromU8(zip['README.md']), /Load unpacked/);
+  assert.match(strFromU8(zip['README.md']), /chrome:\/\/extensions/);
 });

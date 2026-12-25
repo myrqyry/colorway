@@ -2,15 +2,7 @@ import {siteAsset} from './site-assets.js';
 import './obs-preview.css';
 import './obs-screenshot.css';
 import { mountObsScreenshot } from './obs-screenshot.js';
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
+import { escapeHtml } from './html-utils.js';
 
 const ICON_ROOTS = {
   colorway: siteAsset('icons/colorway/mingcute/normal'),
