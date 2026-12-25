@@ -2,7 +2,7 @@ import {siteAsset} from './site-assets.js';
 import './obs-preview-actions.css';
 import { applyTheme, loadTheme, loadColorwayParent, materialPreviewState, parseOVT } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
-import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import {EDITABLE_ROLES,readPaletteRoles,editPalette,paletteContrast,createPaletteHistory} from './palette-editor.js';
 import { fromPhotoFile } from './photo-palette.js';
 import {openThemeCollection} from './theme-collection-dialog.js';
@@ -121,6 +121,14 @@ async function downloadConvertedTheme(kind) {
   }
   if (kind === 'chatterino') {
     downloadThemeText(JSON.stringify(toChatterinoTheme(palette), null, 2) + '\n', `colorway-${slug}.json`);
+    return;
+  }
+  if (kind === 'chrome') {
+    downloadThemeText(toChromeTheme(palette), `colorway-${slug}-chrome.css`);
+    return;
+  }
+  if (kind === 'ambient-wallpaper') {
+    downloadThemeText(JSON.stringify(toAmbientWallpaper(palette), null, 2) + '\n', `colorway-${slug}-ambient-wallpaper.json`);
     return;
   }
   if (kind === 'opencode-tui' || kind === 'opencode-desktop') {
@@ -245,7 +253,7 @@ async function triggerDownload(root, kind) {
   buttons.forEach((button) => { button.disabled = true; });
   status.textContent = ['package','chromatic-package'].includes(kind) ? 'Preparing ZIP…' : '';
   try {
-    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'orchis', 'bibata'].includes(kind)) {
+    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'chrome', 'ambient-wallpaper', 'orchis', 'bibata'].includes(kind)) {
       await downloadConvertedTheme(kind);
     } else {
       await downloadCurrent(kind);
@@ -491,6 +499,16 @@ function ensureActions(root) {
           <div class="colorway-download-menu-label" role="presentation">Chatterino</div>
           <button type="button" role="menuitem" data-colorway-download-kind="chatterino">
             <span><strong>Chatterino / Chatterino7 .json</strong><small>Native chat theme</small></span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <div class="colorway-download-menu-label" role="presentation">Chrome / Chromium</div>
+          <button type="button" role="menuitem" data-colorway-download-kind="chrome">
+            <span><strong>Chrome Material You .css</strong><small>Browser theme colors</small></span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <div class="colorway-download-menu-label" role="presentation">Wallpapers</div>
+          <button type="button" role="menuitem" data-colorway-download-kind="ambient-wallpaper">
+            <span><strong>Ambient Wallpaper .json</strong><small>Live wallpaper palette</small></span>
             <span aria-hidden="true">↓</span>
           </button>
           <div class="colorway-download-menu-label" role="presentation">Broadcast overlays</div>
