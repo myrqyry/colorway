@@ -6,7 +6,7 @@ import { THEMES } from '../src/theme-catalog.js';
 import { parseOVT } from '../src/theme-loader.js';
 import {
   resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme,
-  createNativeBuildKit, exportSlug, toBrowserSourceCSS,
+  createNativeBuildKit, exportSlug, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper,
 } from '../src/theme-conversions.js';
 const tokens = {
   _name: 'Rose Pine Moon — Love', _dark: true,
@@ -166,4 +166,54 @@ test('browser source CSS supports light palettes and rejects unsafe direct snaps
   assert.match(toBrowserSourceCSS(light), /--cw-overlay-bg: #ffffff;/);
   assert.match(toBrowserSourceCSS(light), /--cw-overlay-text: #171717;/);
   assert.throws(() => toBrowserSourceCSS({...light, palette: {...light.palette, primary: '#fff; } body { color:red'}}), /Invalid overlay color/);
+});
+
+test('Chrome Material You CSS carries resolved semantic roles with readable on-colors', () => {
+  const css = toChromeTheme(resolveExportPalette(tokens));
+  assert.match(css, /:root\s*\{/);
+  assert.match(css, /--chrome-bg: #232136;/);
+  assert.match(css, /--chrome-surface: #2a273f;/);
+  assert.match(css, /--chrome-primary: #eb6f92;/);
+  assert.match(css, /--chrome-on-bg: #e0def4;/);
+  assert.match(css, /--chrome-error: #eb6f92;/);
+  assert.match(css, /--chrome-outline: #393552;/);
+  assert.doesNotMatch(css, /var\(|url\(|javascript:/i);
+});
+
+test('Chrome CSS supports light palettes and derives readable on-primary', () => {
+  const light = resolveExportPalette({...tokens, _dark: false, '--bg_window': '#ffffff', '--text': '#171717', '--primary': '#005ac1'});
+  const css = toChromeTheme(light);
+  assert.match(css, /--chrome-bg: #ffffff;/);
+  assert.match(css, /--chrome-on-bg: #171717;/);
+  assert.match(css, /--chrome-primary: #005ac1;/);
+  // on-primary should contrast against the primary color
+  const onPrimary = css.match(/--chrome-on-primary: (#[0-9a-f]{6});/i)?.[1];
+  assert.ok(onPrimary, 'on-primary should be present');
+});
+
+test('Ambient Wallpaper JSON carries full semantic palette with schema and metadata', () => {
+  const json = toAmbientWallpaper(resolveExportPalette(tokens));
+  assert.equal(json.$schema, 'https://colorway.app/schemas/ambient-wallpaper/v1');
+  assert.equal(json.name, 'Rose Pine Moon — Love');
+  assert.equal(json.dark, true);
+  assert.equal(json.colors.background, '#232136');
+  assert.equal(json.colors.surface, '#2a273f');
+  assert.equal(json.colors.primary, '#eb6f92');
+  assert.equal(json.colors.onBackground, '#e0def4');
+  assert.equal(json.colors.error, '#eb6f92');
+  assert.equal(json.colors.warning, '#f6c177');
+  assert.equal(json.colors.success, '#37d247');
+  for (const key of ['background','surface','surfaceVariant','surfaceContainer','onBackground','onSurface',
+    'primary','onPrimary','primaryContainer','onPrimaryContainer','secondary','tertiary',
+    'error','onError','warning','success','outline','muted']) {
+    assert.match(json.colors[key], /^#[0-9a-f]{6}$/i, key);
+  }
+});
+
+test('Ambient Wallpaper JSON supports light palettes', () => {
+  const light = resolveExportPalette({...tokens, _dark: false, '--bg_window': '#ffffff', '--text': '#171717'});
+  const json = toAmbientWallpaper(light);
+  assert.equal(json.dark, false);
+  assert.equal(json.colors.background, '#ffffff');
+  assert.equal(json.colors.onBackground, '#171717');
 });

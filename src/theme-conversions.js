@@ -284,3 +284,73 @@ export function toChatterinoTheme(snapshot) {
     },
   };
 }
+
+// Chrome / Chromium uses Material You color roles. Export a CSS custom
+// properties stylesheet that a Chrome theme extension or custom CSS can consume.
+export function toChromeTheme(snapshot) {
+  const p = snapshot.palette;
+  const on = (bg, fg) => readableOn(fg, bg);
+  const roles = {
+    'chrome-bg': p.bg_window,
+    'chrome-surface': p.bg_dock,
+    'chrome-surface-variant': p.bg_preview,
+    'chrome-on-bg': on(p.bg_window, p.text),
+    'chrome-on-surface': on(p.bg_dock, p.text),
+    'chrome-primary': p.primary,
+    'chrome-on-primary': on(p.primary, p.bg_window),
+    'chrome-primary-container': mix(p.bg_window, p.primary, .18),
+    'chrome-on-primary-container': on(mix(p.bg_window, p.primary, .18), p.primary),
+    'chrome-secondary': p.primary_light || p.primary,
+    'chrome-on-secondary': on(p.primary_light || p.primary, p.bg_window),
+    'chrome-tertiary': p.primary_lighter || p.primary,
+    'chrome-on-tertiary': on(p.primary_lighter || p.primary, p.bg_window),
+    'chrome-error': p.danger,
+    'chrome-on-error': on(p.danger, p.bg_window),
+    'chrome-outline': p.border_color,
+    'chrome-outline-variant': mix(p.bg_window, p.border_color, .5),
+    'chrome-surface-container': p.bg_base,
+    'chrome-surface-container-high': p.bg_hover,
+    'chrome-scrim': '#00000088',
+  };
+  const lines = Object.entries(roles).map(([name, color]) =>
+    `  --${name}: ${color.toLowerCase()};`);
+  return [
+    '/* Colorway → Chrome / Chromium Material You palette */',
+    '/* Apply via a Chrome theme extension or chrome://flags custom CSS. */',
+    ':root {',
+    ...lines,
+    '}',
+    '',
+  ].join('\n');
+}
+
+// Ambient Wallpaper (and similar live wallpaper engines) consume a JSON
+// config mapping semantic color roles to hex values.
+export function toAmbientWallpaper(snapshot) {
+  const p = snapshot.palette;
+  return {
+    $schema: 'https://colorway.app/schemas/ambient-wallpaper/v1',
+    name: snapshot.name,
+    dark: snapshot.dark,
+    colors: {
+      background: p.bg_window,
+      surface: p.bg_dock,
+      surfaceVariant: p.bg_preview,
+      surfaceContainer: p.bg_base,
+      onBackground: readableOn(p.text, p.bg_window),
+      onSurface: readableOn(p.text, p.bg_dock),
+      primary: p.primary,
+      onPrimary: readableOn(p.bg_window, p.primary),
+      primaryContainer: mix(p.bg_window, p.primary, .18),
+      onPrimaryContainer: readableOn(p.primary, mix(p.bg_window, p.primary, .18)),
+      secondary: p.primary_light || p.primary,
+      tertiary: p.primary_lighter || p.primary,
+      error: p.danger,
+      onError: readableOn(p.bg_window, p.danger),
+      warning: p.warning,
+      success: p.success,
+      outline: p.border_color,
+      muted: readableOn(p.text_muted, p.bg_window),
+    },
+  };
+}
