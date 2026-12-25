@@ -2,7 +2,7 @@ import {siteAsset} from './site-assets.js';
 import './obs-preview-actions.css';
 import { applyTheme, loadTheme, loadColorwayParent, materialPreviewState, parseOVT } from './theme-loader.js';
 import { THEMES } from './theme-catalog.js';
-import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper, createNativeBuildKit, exportSlug } from './theme-conversions.js';
+import { resolveExportPalette, toOpenCodeTui, toOpenCodeDesktop, toChatterinoTheme, toBrowserSourceCSS, toChromeTheme, toAmbientWallpaper, createChromeThemeExtension, createNativeBuildKit, exportSlug } from './theme-conversions.js';
 import {EDITABLE_ROLES,readPaletteRoles,editPalette,paletteContrast,createPaletteHistory} from './palette-editor.js';
 import { fromPhotoFile } from './photo-palette.js';
 import {openThemeCollection} from './theme-collection-dialog.js';
@@ -125,6 +125,20 @@ async function downloadConvertedTheme(kind) {
   }
   if (kind === 'chrome') {
     downloadThemeText(toChromeTheme(palette), `colorway-${slug}-chrome.css`);
+    return;
+  }
+  if (kind === 'chrome-extension') {
+    const bytes = createChromeThemeExtension(palette);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `colorway-${slug}-chrome-extension.zip`;
+    document.body.append(link);
+    try { link.click(); }
+    finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
     return;
   }
   if (kind === 'ambient-wallpaper') {
@@ -253,7 +267,7 @@ async function triggerDownload(root, kind) {
   buttons.forEach((button) => { button.disabled = true; });
   status.textContent = ['package','chromatic-package'].includes(kind) ? 'Preparing ZIP…' : '';
   try {
-    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'chrome', 'ambient-wallpaper', 'orchis', 'bibata'].includes(kind)) {
+    if (['opencode-tui', 'opencode-desktop', 'chatterino', 'browser-source', 'chrome', 'chrome-extension', 'ambient-wallpaper', 'orchis', 'bibata'].includes(kind)) {
       await downloadConvertedTheme(kind);
     } else {
       await downloadCurrent(kind);
@@ -502,6 +516,10 @@ function ensureActions(root) {
             <span aria-hidden="true">↓</span>
           </button>
           <div class="colorway-download-menu-label" role="presentation">Chrome / Chromium</div>
+          <button type="button" role="menuitem" data-colorway-download-kind="chrome-extension">
+            <span><strong>Chrome Theme Extension .zip</strong><small>Ready to load unpacked</small></span>
+            <span aria-hidden="true">↓</span>
+          </button>
           <button type="button" role="menuitem" data-colorway-download-kind="chrome">
             <span><strong>Chrome Material You .css</strong><small>Browser theme colors</small></span>
             <span aria-hidden="true">↓</span>
