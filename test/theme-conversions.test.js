@@ -226,10 +226,15 @@ test('Chrome theme extension ZIP contains valid manifest and install instruction
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, 'Colorway — Rose Pine Moon — Love');
   assert.equal(manifest.version, '1.0.0');
-  assert.equal(manifest.theme.properties, 'dark');
-  assert.equal(manifest.theme.colors.frame, '#2a273f');
-  assert.equal(manifest.theme.colors.toolbar, '#232136');
-  assert.equal(manifest.theme.colors.button_background, '#eb6f92');
+  assert.deepEqual(manifest.theme.properties, { dark: true });
+  // Chrome theme colors are RGB arrays [r, g, b]
+  assert.deepEqual(manifest.theme.colors.frame, [42, 39, 63]); // #2a273f
+  assert.deepEqual(manifest.theme.colors.toolbar, [35, 33, 54]); // #232136
+  assert.deepEqual(manifest.theme.colors.button_background, [235, 111, 146]); // #eb6f92
+  for (const color of Object.values(manifest.theme.colors)) {
+    assert.ok(Array.isArray(color) && color.length === 3, 'color must be RGB array');
+    color.forEach((v) => assert.ok(v >= 0 && v <= 255, 'RGB value out of range'));
+  }
   assert.match(strFromU8(zip['README.md']), /Load unpacked/);
   assert.match(strFromU8(zip['README.md']), /chrome:\/\/extensions/);
 });
