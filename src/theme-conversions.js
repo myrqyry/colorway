@@ -384,7 +384,6 @@ export function createChromeThemeExtension(snapshot) {
         ntp_text: toRgb(on(p.bg_window, p.text)),
       },
       images: {},
-      properties: { dark: snapshot.dark },
     },
   };
   const readme = [

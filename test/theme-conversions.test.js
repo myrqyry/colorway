@@ -226,7 +226,7 @@ test('Chrome theme extension ZIP contains valid manifest and install instruction
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, 'Colorway — Rose Pine Moon — Love');
   assert.equal(manifest.version, '1.0.0');
-  assert.deepEqual(manifest.theme.properties, { dark: true });
+  assert.equal(manifest.theme.properties, undefined);
   // Chrome theme colors are RGB arrays [r, g, b]
   assert.deepEqual(manifest.theme.colors.frame, [42, 39, 63]); // #2a273f
   assert.deepEqual(manifest.theme.colors.toolbar, [35, 33, 54]); // #232136
