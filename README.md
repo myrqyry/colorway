@@ -43,6 +43,21 @@ The native OBS Chatterino7 dock also offers **Follow OBS theme**, which uses the
 active OBS Qt palette, including Colorway and non-Colorway themes. Native JSON
 exports reproduce palette colors, not OBS-specific QSS shapes or materials.
 
+## Chrome / Chromium
+
+Select any Colorway palette (including an applied custom palette), then choose
+**Export → Chrome Material You .css**. The download contains CSS custom properties
+for Chrome's Material You color roles (`--chrome-bg`, `--chrome-surface`,
+`--chrome-primary`, `--chrome-on-bg`, etc.) with contrast-fitted foreground colors.
+Apply them via a Chrome theme extension or custom CSS.
+
+## Ambient Wallpaper
+
+Select any Colorway palette (including an applied custom palette), then choose
+**Export → Ambient Wallpaper .json**. The download is a JSON config mapping
+semantic color roles (background, surface, primary, error, etc.) to hex values
+for live wallpaper engines such as Ambient Wallpaper.
+
 ## Chromatic native icons
 
 Choose **Export → Chromatic icons ZIP** for a curated palette. The package

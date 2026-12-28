@@ -17,6 +17,7 @@ ids.push(...["source-dock","source-inspector-dock","scene-collection-manager","s
 ids.push(...["aftermarket","hypershader","hyperdsp","emulens","framerot","live-latent-lab-sight","live-latent-lab-sound"]);
 ids.push(...["unscene","streaming-media-source"]);
 ids.push("svg-source", "quick-access-utility");
+ids.push(...["obs-websocket", "obs-bot", "streamlabs", "obs-text-pfd", "obs-scripting", "obs-notifications", "obs-ndi", "obs-lua", "obs-python", "obs-frontend"]);
 ids.push(...["source-app-audio", "source-audio-input", "source-audio-output", "source-browser", "source-color", "source-display-capture", "source-game-capture", "source-group", "source-image", "source-image-slideshow", "source-media", "source-scene", "source-text", "source-video-capture", "source-vlc-video", "source-window-capture", "filter-apply-lut", "filter-chroma-key", "filter-color-correction", "filter-color-key", "filter-crop-pad", "filter-hdr-tone-mapping", "filter-image-mask-blend", "filter-luma-key", "filter-render-delay", "filter-scaling-aspect-ratio", "filter-scroll", "filter-sharpen", "filter-3band-eq", "filter-compressor", "filter-expander", "filter-gain", "filter-invert-polarity", "filter-limiter", "filter-noise-gate", "filter-noise-suppression", "filter-vst-plugin"]);
 const missingRoles = ["dock-stats","dock-stream-info","ui-stream","ui-record","ui-replay-buffer","ui-virtual-cam","ui-studio-mode"];
 ids.push(...missingRoles);
