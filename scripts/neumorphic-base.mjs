@@ -30,8 +30,10 @@ const buttonRim=prefix=>`border-top-color: ${token(prefix+'RimLight')};
     border-left-color: ${token(prefix+'RimSide')};
     border-right-color: ${token(prefix+'RimSide')};`;
 const active=line('activeDark','activeMid','activeLight');
-const selectedTab=line('tabLight','tabMid','tabDark');
-const idleTab=token('idleTabMid');
+const tabInsetRim=`border-top-color: ${token('activeDark')};
+    border-bottom-color: ${token('activeLight')};
+    border-left-color: ${token('activeDark')};
+    border-right-color: ${token('activeDark')};`;
 const track=(v)=>line('trackDark','trackMid','trackLight',v);
 const signal=(v)=>line('signalDark','signalMid','signalLight',v);
 // A continuous circular face with gentle shading, no separate outline.
@@ -271,18 +273,46 @@ QScrollBar::handle:horizontal:enabled:!hover:!pressed {
 VolumeControl #volLabel {
     color: var(--on_status_text);
 }
-/* Preserve the native underline, focus, icon mapping and tab sizing. */
-QTabBar::tab:selected:enabled:!pressed {
-    background: ${selectedTab};
-    color: ${token('tabInk')};
+/* A tab is a discrete molded cap, not an underlined text label.
+   Every state owns the same one-pixel perimeter; the active cap sits in
+   the accent-colored well. Keep native padding, font, and icon geometry. */
+QTabBar::tab,
+QTabBar::tab:top, QTabBar::tab:bottom,
+QTabBar::tab:left, QTabBar::tab:right {
+    border: 1px solid ${token('raisedRimSide')};
+    border-radius: var(--shape_sm);
 }
-QTabBar::tab:enabled:!selected:!hover:!pressed:!focus {
-    background: ${idleTab};
-    color: ${token('idleTabInk')};
+QTabBar::tab:enabled:!selected:!hover:!pressed {
+    background: ${raised};
+    color: ${token('ink')};
+    border: 1px solid ${token('raisedRimSide')};
+    ${buttonRim('raised')}
 }
-QTabBar::tab:enabled:pressed {
+QTabBar::tab:enabled:!selected:hover:!pressed {
+    background: ${raisedHover};
+    color: ${token('ink')};
+    border: 1px solid ${token('hoverRimSide')};
+    ${buttonRim('hover')}
+}
+QTabBar::tab:selected:enabled:!pressed,
+QTabBar::tab:enabled:pressed, QTabBar::tab:selected:enabled:pressed {
     background: ${active};
     color: ${token('activeInk')};
+    border: 1px solid ${token('activeDark')};
+    ${tabInsetRim}
+}
+QTabBar::tab:enabled:!selected:!hover:!pressed:focus,
+QTabBar::tab:enabled:!selected:hover:!pressed:focus {
+    border-color: ${token('buttonFocusRim')};
+}
+QTabBar::tab:selected:enabled:!pressed:focus,
+QTabBar::tab:selected:enabled:pressed:focus {
+    border-color: ${token('activeInk')};
+}
+QTabBar::tab:disabled, QTabBar::tab:selected:disabled {
+    background: ${token('disabledFace')};
+    color: ${token('disabledInk')};
+    border: 1px solid ${token('disabledRim')};
 }
 QScrollBar::handle:horizontal:enabled:hover:!pressed { background: ${handleLight('scrollHover')}; }
 QScrollBar::handle:vertical:enabled:hover:!pressed { background: ${handleLight('scrollHover',false,true)}; }

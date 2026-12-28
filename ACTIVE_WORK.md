@@ -1,6 +1,23 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Neumorphic tab caps (2026-12-27)
+Replaced the Neumorphic-only selected/hover underline with complete
+one-pixel rounded caps at every state: idle and hover reuse raised button
+material and ink; selected/pressed use the inset primary material and
+on-primary ink; keyboard focus has a distinct contrast-derived perimeter.
+Disabled tabs have their own quiet face. Preserve native tab padding,
+font, icon mapping and standard Colorway behavior. Both finish generators
+and browser focus/state styles share existing accessible material roles.
+RED six native offscreen cases reproduced old neutral selected center;
+GREEN eight focused tests cover dark/light, both finishes, top/bottom
+orientation, full top/bottom rim pixels, stable selection size, disabled,
+focus and press. QSS lint, sync fixed point, 1074 tests passed (one existing
+network-only skip), production build, and real Chromium four-case tab
+state check. Real isolated OBS 32.2 Hydrangea and Catppuccin Latte sessions
+with 23 companion modules loaded both passed; inspected fresh Unscene
+scene cards. No live profile setting change, restart or push.
+
 ## Standalone Colorway base controls (2026-12-17)
 
 The built-in `Colorway.obt` also uses the raised button face and edge,

@@ -438,18 +438,55 @@ QScrollBar::handle:horizontal:enabled:!hover:!pressed {
 VolumeControl #volLabel {
     color: var(--on_status_text);
 }
-/* Preserve the native underline, focus, icon mapping and tab sizing. */
-QTabBar::tab:selected:enabled:!pressed {
-    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_tabLight),stop:0.32 var(--cw_soft_tabMid),stop:0.76 var(--cw_soft_tabMid),stop:1 var(--cw_soft_tabDark));
-    color: var(--cw_soft_tabInk);
+/* A tab is a discrete molded cap, not an underlined text label.
+   Every state owns the same one-pixel perimeter; the active cap sits in
+   the accent-colored well. Keep native padding, font, and icon geometry. */
+QTabBar::tab,
+QTabBar::tab:top, QTabBar::tab:bottom,
+QTabBar::tab:left, QTabBar::tab:right {
+    border: 1px solid var(--cw_soft_raisedRimSide);
+    border-radius: var(--shape_sm);
 }
-QTabBar::tab:enabled:!selected:!hover:!pressed:!focus {
-    background: var(--cw_soft_idleTabMid);
-    color: var(--cw_soft_idleTabInk);
+QTabBar::tab:enabled:!selected:!hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_raisedLight),stop:0.15 var(--cw_soft_raisedMid),stop:0.85 var(--cw_soft_raisedMid),stop:1 var(--cw_soft_raisedDark));
+    color: var(--cw_soft_ink);
+    border: 1px solid var(--cw_soft_raisedRimSide);
+    border-top-color: var(--cw_soft_raisedRimLight);
+    border-bottom-color: var(--cw_soft_raisedRimDark);
+    border-left-color: var(--cw_soft_raisedRimSide);
+    border-right-color: var(--cw_soft_raisedRimSide);
 }
-QTabBar::tab:enabled:pressed {
+QTabBar::tab:enabled:!selected:hover:!pressed {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_hoverLight),stop:0.15 var(--cw_soft_hoverMid),stop:0.85 var(--cw_soft_hoverMid),stop:1 var(--cw_soft_hoverDark));
+    color: var(--cw_soft_ink);
+    border: 1px solid var(--cw_soft_hoverRimSide);
+    border-top-color: var(--cw_soft_hoverRimLight);
+    border-bottom-color: var(--cw_soft_hoverRimDark);
+    border-left-color: var(--cw_soft_hoverRimSide);
+    border-right-color: var(--cw_soft_hoverRimSide);
+}
+QTabBar::tab:selected:enabled:!pressed,
+QTabBar::tab:enabled:pressed, QTabBar::tab:selected:enabled:pressed {
     background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_activeDark),stop:0.32 var(--cw_soft_activeMid),stop:0.76 var(--cw_soft_activeMid),stop:1 var(--cw_soft_activeLight));
     color: var(--cw_soft_activeInk);
+    border: 1px solid var(--cw_soft_activeDark);
+    border-top-color: var(--cw_soft_activeDark);
+    border-bottom-color: var(--cw_soft_activeLight);
+    border-left-color: var(--cw_soft_activeDark);
+    border-right-color: var(--cw_soft_activeDark);
+}
+QTabBar::tab:enabled:!selected:!hover:!pressed:focus,
+QTabBar::tab:enabled:!selected:hover:!pressed:focus {
+    border-color: var(--cw_soft_buttonFocusRim);
+}
+QTabBar::tab:selected:enabled:!pressed:focus,
+QTabBar::tab:selected:enabled:pressed:focus {
+    border-color: var(--cw_soft_activeInk);
+}
+QTabBar::tab:disabled, QTabBar::tab:selected:disabled {
+    background: var(--cw_soft_disabledFace);
+    color: var(--cw_soft_disabledInk);
+    border: 1px solid var(--cw_soft_disabledRim);
 }
 QScrollBar::handle:horizontal:enabled:hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 var(--cw_soft_scrollHoverLight),stop:0.5 var(--cw_soft_scrollHoverMid),stop:1 var(--cw_soft_scrollHoverDark)); }
 QScrollBar::handle:vertical:enabled:hover:!pressed { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_scrollHoverLight),stop:0.5 var(--cw_soft_scrollHoverMid),stop:1 var(--cw_soft_scrollHoverDark)); }

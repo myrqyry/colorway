@@ -478,6 +478,62 @@ try {
     fail('Appearance controls lost applied state after navigation',appearance);
   console.log('Appearance settings roundtrip PASS');
 
+  // The real browser finish selector must project the same full tab caps,
+  // not just swap the background while retaining the old 2px underline.
+  const initialTheme=await evaluate('document.querySelector(".theme-row.active")?.dataset.file');
+  for(const file of ['Colorway-Hydrangea11.ovt','Colorway-CatppuccinLatte-Blue.ovt']){
+    await evaluate('document.querySelector('+JSON.stringify('.theme-row[data-file="'+file+'"]')+')?.click()');
+    for(let i=0;i<60;i++){
+      if(await evaluate('document.querySelector(".theme-row.active")?.dataset.file')===file)break;
+      if(i===59)fail('Tab palette did not settle',file);
+      await delay(100);
+    }
+    for(const finish of ['neumorphic','perceptual']){
+      const result=await evaluate(`(async()=>{
+        const selector=document.querySelector('[data-material-preview]');
+        selector.value=${JSON.stringify(finish)};
+        selector.dispatchEvent(new Event('change',{bubbles:true}));
+        await new Promise(r=>setTimeout(r,220));
+        const tabs=[...document.querySelectorAll('.demo-tab')];
+        const readColor=key=>{
+          const probe=document.createElement('span');probe.style.color='var('+key+')';document.body.append(probe);
+          const color=getComputedStyle(probe).color;probe.remove();return color;
+        };
+        const info=tab=>{
+          const paint=getComputedStyle(tab);const active=tab.getAttribute('aria-selected')==='true';
+          return {active,ink:paint.color,expectedInk:readColor(active?'--cw_soft_activeInk':'--cw_soft_ink'),
+            top:paint.borderTopColor,bottom:paint.borderBottomColor,
+            expectedTop:readColor(active?'--cw_soft_activeDark':'--cw_soft_raisedRimLight'),
+            expectedBottom:readColor(active?'--cw_soft_activeLight':'--cw_soft_raisedRimDark'),
+            widths:[paint.borderTopWidth,paint.borderRightWidth,paint.borderBottomWidth,paint.borderLeftWidth],
+            gradient:paint.backgroundImage,shadow:paint.boxShadow,
+            height:tab.getBoundingClientRect().height};
+        };
+        const initial=tabs.map(info);
+        tabs.find(t=>t.getAttribute('aria-selected')==='false')?.click();
+        await new Promise(r=>setTimeout(r,220));
+        const switched=tabs.map(info);
+        return {finish:document.documentElement.dataset.colorwayMaterial,initial,switched};
+      })()`);
+      const valid=t=>t.ink===t.expectedInk&&t.top===t.expectedTop&&t.bottom===t.expectedBottom&&
+        t.widths.every(w=>w==='1px')&&t.gradient.startsWith('linear-gradient')&&t.shadow==='none';
+      if(result.finish!==finish||result.initial.length!==4||result.switched.length!==4||
+         result.initial.filter(t=>t.active).length!==1||result.switched.filter(t=>t.active).length!==1||
+         result.initial.findIndex(t=>t.active)===result.switched.findIndex(t=>t.active)||
+         ![...result.initial,...result.switched].every(valid)||
+         result.initial.some((t,i)=>t.height!==result.switched[i].height))
+        fail('Neumorphic tab cap parity', {file,finish,result});
+      console.log('Full raised/inset tab caps PASS',file,finish);
+    }
+  }
+  await evaluate(`(()=>{
+    const selector=document.querySelector('[data-material-preview]');
+    selector.value='standard';selector.dispatchEvent(new Event('change',{bubbles:true}));
+    document.querySelector(${JSON.stringify('.theme-row[data-file="'+initialTheme+'"]')})?.click();
+  })()`);
+  await delay(300);
+
+
   if(process.argv.includes('--obs-screenshots')){
     const active=await evaluate('document.querySelector(".theme-row.active")?.dataset.file');
     const point=await evaluate(`(()=>{

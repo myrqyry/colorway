@@ -72,7 +72,7 @@ test('quiet structural panels and scrollbar relief preserve control geometry',()
  const cat=referenceCatalog(), bundle=neumorphicBundle(cat),base=bundle.get('Colorway-Neumorphic.obt');
  assert.doesNotMatch(base,/QGroupBox:enabled\s*\{/);
  assert.doesNotMatch(base,/QListWidget:enabled:!focus/);
- assert.match(base,/QTabBar::tab:enabled:!selected:!hover:!pressed:!focus\s*\{\s*background: var\(--cw_soft_idleTabMid\)/);
+ assert.match(base,/QTabBar::tab:enabled:!selected:!hover:!pressed\s*\{[^}]*cw_soft_raisedLight[^}]*border: 1px solid[^}]*cw_soft_raisedRimDark/);
  assert.match(base,/QScrollBar:vertical:enabled\s*\{/);
  assert.match(base,/QScrollBar::handle:horizontal:enabled:!hover:!pressed\s*\{[^}]*x2:0,y2:1/);
  assert.match(base,/QScrollBar::handle:vertical:enabled:!hover:!pressed\s*\{[^}]*x2:1,y2:0/);

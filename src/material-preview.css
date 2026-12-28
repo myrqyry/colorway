@@ -72,15 +72,38 @@
 :root[data-colorway-material] .obs-sim-list-row[data-scene-row].selected:hover {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_activeHoverDark) 0%, var(--cw_soft_activeHoverMid) 24%, var(--cw_soft_activeHoverMid) 76%, var(--cw_soft_activeHoverLight) 100%) !important; color: var(--cw_soft_activeHoverInk) !important;
 }
-:root[data-colorway-material] .demo-tab.active:not(:active) {
-  background: linear-gradient(to bottom in srgb, var(--cw_soft_tabLight) 0%, var(--cw_soft_tabMid) 32%, var(--cw_soft_tabMid) 76%, var(--cw_soft_tabDark) 100%); color: var(--cw_soft_tabInk);
+:root[data-colorway-material] .demo-tab {
+  border: 1px solid var(--cw_soft_raisedRimSide); border-radius: var(--shape_sm);
+  box-shadow: none;
 }
-:root[data-colorway-material] .demo-tab:not(.active):not(:hover):not(:active) {
-  background: var(--cw_soft_idleTabMid); color: var(--cw_soft_idleTabInk);
+:root[data-colorway-material] .demo-tab:not(.active):not(:hover):not(:active):enabled {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_raisedLight) 0%, var(--cw_soft_raisedMid) 15%, var(--cw_soft_raisedMid) 85%, var(--cw_soft_raisedDark) 100%);
+  color: var(--cw_soft_ink);
+  border: 1px solid var(--cw_soft_raisedRimSide);
+  border-top-color: var(--cw_soft_raisedRimLight); border-bottom-color: var(--cw_soft_raisedRimDark);
 }
-/* Pressed tabs retain the same recessed active face as native Qt. */
-:root[data-colorway-material] .demo-tab:active {
-  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeDark) 0%, var(--cw_soft_activeMid) 32%, var(--cw_soft_activeMid) 76%, var(--cw_soft_activeLight) 100%); color: var(--cw_soft_activeInk);
+:root[data-colorway-material] .demo-tab:not(.active):hover:not(:active):enabled {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_hoverLight) 0%, var(--cw_soft_hoverMid) 15%, var(--cw_soft_hoverMid) 85%, var(--cw_soft_hoverDark) 100%);
+  color: var(--cw_soft_ink);
+  border: 1px solid var(--cw_soft_hoverRimSide);
+  border-top-color: var(--cw_soft_hoverRimLight); border-bottom-color: var(--cw_soft_hoverRimDark);
+}
+:root[data-colorway-material] .demo-tab.active:not(:active):enabled,
+:root[data-colorway-material] .demo-tab:active:enabled {
+  background: linear-gradient(to bottom in srgb, var(--cw_soft_activeDark) 0%, var(--cw_soft_activeMid) 32%, var(--cw_soft_activeMid) 76%, var(--cw_soft_activeLight) 100%);
+  color: var(--cw_soft_activeInk); border: 1px solid var(--cw_soft_activeDark);
+  border-bottom-color: var(--cw_soft_activeLight);
+  box-shadow: none;
+}
+:root[data-colorway-material] .demo-tab:not(.active):not(:active):focus-visible:enabled {
+  border-color: var(--cw_soft_buttonFocusRim);
+}
+:root[data-colorway-material] .demo-tab.active:focus-visible:enabled {
+  border-color: var(--cw_soft_activeInk);
+}
+:root[data-colorway-material] .demo-tab:disabled {
+  background: var(--cw_soft_disabledFace); color: var(--cw_soft_disabledInk);
+  border: 1px solid var(--cw_soft_disabledRim); box-shadow: none;
 }
 :root[data-colorway-material] .obs-sim-font-slider {
   background: linear-gradient(to bottom in srgb, var(--cw_soft_signalDark) 0%, var(--cw_soft_signalMid) 32%, var(--cw_soft_signalMid) 76%, var(--cw_soft_signalLight) 100%) left top / var(--slider-pct, 50%) 100% no-repeat, linear-gradient(to bottom in srgb, var(--cw_soft_trackDark) 0%, var(--cw_soft_trackMid) 32%, var(--cw_soft_trackMid) 76%, var(--cw_soft_trackLight) 100%) !important;

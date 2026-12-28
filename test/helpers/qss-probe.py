@@ -1179,6 +1179,38 @@ if 'material-tab-focus' in checks:
         app.processEvents()
     host.close()
 
+if 'material-tab-caps' in checks:
+    for shape in (QTabBar.Shape.RoundedNorth, QTabBar.Shape.RoundedSouth):
+        host=QWidget(); host.resize(400,140); host.move(410,180)
+        layout=QVBoxLayout(host)
+        tabs=QTabBar(); tabs.setShape(shape)
+        tabs.addTab('Selected'); tabs.addTab('Inactive')
+        sink=QPushButton('Other control')
+        layout.addWidget(tabs); layout.addWidget(sink)
+        host.show(); host.raise_(); host.activateWindow(); app.processEvents()
+        sink.setFocus(); QTest.mouseMove(host,QPoint(398,138)); app.processEvents()
+        initial=[tabs.tabRect(i).size() for i in (0,1)]
+        for selected in (0,1):
+            tabs.setCurrentIndex(selected); app.processEvents()
+            image=tabs.grab().toImage()
+            for i in (0,1):
+                rect=tabs.tabRect(i)
+                active=(i==selected)
+                center=image.pixelColor(rect.left()+8,rect.center().y()).name()
+                want=token('--cw_soft_activeMid' if active else '--cw_soft_raisedMid')
+                assert center==QColor(want).name(), ('tab material center',shape,i,active,center,want)
+                x=rect.center().x()
+                top=image.pixelColor(x,rect.top()).name()
+                bottom=image.pixelColor(x,rect.bottom()).name()
+                topExpected=token('--cw_soft_activeDark' if active else '--cw_soft_raisedRimLight')
+                bottomExpected=token('--cw_soft_activeLight' if active else '--cw_soft_raisedRimDark')
+                assert top==QColor(topExpected).name() and bottom==QColor(bottomExpected).name(), ('full tab rims',shape,i,active,top,bottom,topExpected,bottomExpected)
+            assert [tabs.tabRect(i).size() for i in (0,1)]==initial, ('tab selection changed geometry',shape)
+        tabs.setTabEnabled(0,False); app.processEvents()
+        rect=tabs.tabRect(0)
+        assert tabs.grab().toImage().pixelColor(rect.left()+8,rect.center().y()).name()==QColor(token('--cw_soft_disabledFace')).name(), 'disabled tab face'
+        host.close()
+
 if 'pressed-tab-ink' in checks:
     from collections import Counter
     host = QWidget()
