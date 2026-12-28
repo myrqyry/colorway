@@ -41,7 +41,11 @@ radii on small fixed indicators (radio buttons) render square instead of
 round. Cap radii to the widget geometry: `--button_cap_radius` is fitted to
 the button's minimum painted height and `--radio_indicator_radius` is half
 the icon base. `--shape_full: 999px` is only for boxes large enough to
-absorb it; do not apply it to small indicators.
+absorb it; do not apply it to small indicators. For narrow icon-only controls,
+check the **width** as well as height: the Unscene scene-tab add and overflow
+buttons use the shared small corner radius instead of the taller tool-button
+capsule radius. The regression probe paints compact widths in every interaction
+state on contrasting backgrounds.
 
 ## Compact density collapse
 
@@ -132,7 +136,9 @@ an OS font — see `docs/INSTALL.md`. Without it Qt falls back to
 `.AppleSystemUIFont` / `Segoe UI` / `DejaVu Sans`, and typographic rhythm and
 metric heights shift from what the theme was tuned against. Do not "fix"
 spacing bugs reported from a fallback-font install by changing geometry
-tokens.
+tokens. The native reference capture copies the bundled font into the
+disposable XDG data directory and fails unless Qt resolves Bricolage Grotesque;
+its source digest includes the font bytes.
 
 ## Verification
 

@@ -155,3 +155,14 @@ for(const file of ['Kanagawa','CatppuccinLatte-Blue']){
     }
   });
 }
+
+for(const file of ['Hydrangea11','CatppuccinLatte-Blue']){
+  test('Compact icon-only tab actions have rounded corners: '+file,{skip:!available},()=>{
+    const base=read('themes/Colorway.obt');
+    const bundle=neumorphicBundle();
+    for(const [variant,ancestors] of [[read('themes/Colorway-'+file+'.ovt'),[]],[bundle.get('Colorway-Neumorphic-'+file+'.ovt'),[bundle.get('Colorway-Neumorphic.obt')]]]){
+      const result=probe(base,variant,['compact-tab-actions'],ancestors);
+      assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+    }
+  });
+}

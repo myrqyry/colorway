@@ -24,6 +24,7 @@ export function captureDigest(catalog,file){
   }
   walk('icons/colorway/mingcute');walk('icons/colorway/plugins');walk('patterns');
   add('capture',readFileSync(join(root,'scripts/obs-screenshot-capture.cpp')));
+  add('font',readFileSync(join(root,'fonts/BricolageGrotesqueVariable.ttf')));
   return hash.digest('hex');
 }
 function run(command,args,options={}){
@@ -73,6 +74,8 @@ async function main(){
         const cfg=join(sandbox,'config/obs-studio');
         try{
           for(const dir of ['config/obs-studio','home','cache','data','runtime'])mkdirSync(join(sandbox,dir),{recursive:true,mode:0o700});
+          mkdirSync(join(sandbox,'data/fonts/colorway'),{recursive:true});
+          cpSync(join(root,'fonts/BricolageGrotesqueVariable.ttf'),join(sandbox,'data/fonts/colorway/BricolageGrotesqueVariable.ttf'));
           symlinkSync(shared,join(cfg,'themes'),'dir');
           writeFileSync(join(cfg,'user.ini'),'[Appearance]\nTheme='+t.id+'\nFontScale=10\nDensity=1\n[General]\nFirstRun=true\nConfirmOnExit=false\n[Basic]\nConfigOnNewProfile=false\n');
           const vars=new Map(themeLayers(catalog,file).flatMap(t=>Object.entries(parseOVT(t.source).vars)));
@@ -83,7 +86,7 @@ async function main(){
             QT_QPA_PLATFORM:'xcb',LIBGL_ALWAYS_SOFTWARE:'1',QT_XCB_GL_INTEGRATION:'none',LP_NUM_THREADS:'2'};
           // Isolate the preload to OBS, not Xvfb or shell utilities. Time-limit the session.
           await run('timeout',['-k','5','30','xvfb-run','-a','-s','-screen 0 1280x960x24','env','LD_PRELOAD='+hook,
-            'COLORWAY_SILENCE='+silence,'COLORWAY_SCREENSHOT='+image,'COLORWAY_EXPECTED_COLOR='+expected,'obs','--multi','--safe-mode','--disable-missing-files-check'],{env});
+            'COLORWAY_EXPECTED_FONT=Bricolage Grotesque','COLORWAY_SILENCE='+silence,'COLORWAY_SCREENSHOT='+image,'COLORWAY_EXPECTED_COLOR='+expected,'obs','--multi','--safe-mode','--disable-missing-files-check'],{env});
           const report=JSON.parse(readFileSync(image+'.json','utf8'));
           const webp=join(sandbox,'capture.webp');
           await run('/usr/bin/python3',['-c',

@@ -7,6 +7,7 @@
 #include <QFile>
 #include <QCheckBox>
 #include <QLabel>
+#include <QFontInfo>
 #include <QAbstractItemView>
 #include <QItemSelectionModel>
 #include <QTextStream>
@@ -150,13 +151,19 @@ static void capture() {
     out<<(passed?"PASS":"FAIL")<<" native source selection contrast"<<'\n';out.flush();
     if(!passed){qApp->exit(8);return;}
   }
+  const auto font=QFontInfo(main->findChild<QDockWidget *>("sourcesDock")->font()).family();
+  const auto expectedFont=QString::fromUtf8(qgetenv("COLORWAY_EXPECTED_FONT"));
+  if(!expectedFont.isEmpty() && font!=expectedFont){
+    qWarning("Capture font mismatch: actual=%s expected=%s",qPrintable(font),qPrintable(expectedFont));
+    qApp->exit(9);return;
+  }
   // X11 screenshot includes the OpenGL preview and actual displayed children.
   const QImage im=main->screen()->grabWindow(main->winId()).toImage();
   if(im.width()<1000 || im.height()<700 || !im.save(path+".png")){qApp->exit(5);return;}
   QFile report(path+".json");
   if(!report.open(QIODevice::WriteOnly)){qApp->exit(6);return;}
   report.write(QJsonDocument(QJsonObject{{"iconRefs",icons},{"visibleIndicators",visibleIndicators},
-    {"width",im.width()},{"height",im.height()}}).toJson());
+    {"width",im.width()},{"height",im.height()},{"fontFamily",font}}).toJson());
   report.close();
   if (!qgetenv("COLORWAY_MIXER_CAPTURE").isEmpty()) QTimer::singleShot(6500, qApp, []{qApp->quit();});
   else qApp->quit();

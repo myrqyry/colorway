@@ -1542,6 +1542,40 @@ if 'button-capsule' in checks:
         assert top-center>=6, ('button end too flat',b.metaObject().className(),h,center,top)
     host.close()
 
+if 'compact-tab-actions' in checks:
+    host=QWidget()
+    host.setObjectName("UnsceneTabStrip")
+    host.setStyleSheet("QWidget#UnsceneTabStrip { background: #ff00ff; }")
+    box=QHBoxLayout(host)
+    for width,height in [(18,24),(22,26),(28,30)]:
+        b=QToolButton(host)
+        b.setAutoRaise(True)
+        b.setFixedSize(width,height)
+        box.addWidget(b)
+    host.show()
+    host.activateWindow()
+    app.processEvents()
+    QTest.mouseMove(host,QPoint(1,1))
+    for b in host.findChildren(QToolButton):
+        b.clearFocus()
+        for state in ("idle","hover","press","focus","disabled"):
+            if state=="hover": QTest.mouseMove(b,b.rect().center())
+            if state=="press": QTest.mousePress(b,Qt.MouseButton.LeftButton,pos=b.rect().center())
+            if state=="focus":
+                QTest.mouseRelease(b,Qt.MouseButton.LeftButton,pos=b.rect().center())
+                QTest.mouseMove(host,QPoint(1,1))
+                b.setFocus()
+            if state=="disabled": b.setEnabled(False)
+            app.processEvents()
+            raster=host.grab().toImage()
+            def at(x,y): return raster.pixelColor(b.x()+x,b.y()+y).name()
+            w,h=b.width(),b.height()
+            assert all(at(x,y)=="#ff00ff" for x,y in [(1,1),(w-2,1),(1,h-2),(w-2,h-2)]), ('square compact tab action',w,h,state)
+            assert at(w//2,h//2)!="#ff00ff", ('missing button face',w,h,state)
+        b.setEnabled(True)
+        b.clearFocus()
+    host.close()
+
 if 'compact-button-material' in checks:
     host=QWidget()
     host.setFixedSize(360,180)

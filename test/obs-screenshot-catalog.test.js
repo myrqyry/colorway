@@ -16,6 +16,7 @@ test('the four native reference captures have current source identity',()=>{
     assert.equal(t.sourceDigest,captureDigest(catalog,t.file));
     assert.equal(t.id,catalog.get(t.file).id);
     assert.equal(t.renderer,'OBS Studio');
+    assert.equal(t.fontFamily,'Bricolage Grotesque');
     assert.ok(t.iconRefs>100 && t.width>=1000 && t.height>=700);
     const image=readFileSync(new URL('../public/obs-renders/'+encodeURIComponent(t.file)+'.webp',import.meta.url));
     assert.equal(image.toString('ascii',8,12),'WEBP');

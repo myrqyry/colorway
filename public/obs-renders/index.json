@@ -6,12 +6,13 @@
       "name": "Catppuccin Latte — Blue",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "63185d8070b72d417ec928bfc55aabf1bcd3eb95e55981f0a63c478ccf7906bf",
+      "sourceDigest": "4f7f6ae65292eede2a10410442226e7d48c5128a4e3ee358815c73899c53356e",
+      "fontFamily": "Bricolage Grotesque",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "3f34a1f8194c3770c59d1c9a60aa83d892ca5e73c704854be4d614c0243fa3c9"
+      "sha256": "f8c5aa46b841c15491a66a7d0f52cc0b816b53fb732f760cc1434afd556d7413"
     },
     {
       "file": "Colorway-Monokai.ovt",
@@ -19,12 +20,13 @@
       "name": "Monokai",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "171c67f76176fd55a9e14f9e7a37a344a6d721a06fcd4879ade591509e07ac9f",
+      "sourceDigest": "c7596f87139cc21b2af7d04ad2503bb97a6ef781d2f38b0bc47976eaf3c405b8",
+      "fontFamily": "Bricolage Grotesque",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "82668eb626392de5227b0f11da1989fb35a0e590ac04df03342ff8adf41aadd7"
+      "sha256": "3cfbdafb27bc4c50372d3e5c7b76832bed9c9873594341be3ad6725e836b164b"
     },
     {
       "file": "Colorway-Pokemon-Espeon.ovt",
@@ -32,12 +34,13 @@
       "name": "Pokémon — Espeon Bloom",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "8cbb00b68a5020b9977707765fe923b9b630a63e809f99b2b1de7c8e077105bf",
+      "sourceDigest": "cd9fe6bb2784d78f047a9128098ed5b4ef994a901a5472958d2d5bbb13cb531c",
+      "fontFamily": "Bricolage Grotesque",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "b0fb16eafeb37d6362cedc24fe9f1dce206ffe6fd45e5f5f6145c513b743029a"
+      "sha256": "6b8b9fe21760b0a848d289ea06d25e2886533bff2af6f796618d87ce548dbaba"
     },
     {
       "file": "Colorway-Pokemon-Suicune.ovt",
@@ -45,12 +48,13 @@
       "name": "Pokémon — Suicune Aurora",
       "renderer": "OBS Studio",
       "version": "OBS Studio - 32.2.0",
-      "sourceDigest": "e098206d65f42f6a80a81013701f93cf949c95c554ed959be16b9eb12a497bb7",
+      "sourceDigest": "8cbf5e59794e866db8f58caae455d4a6d625830a772d614222b70c2e714c20a8",
+      "fontFamily": "Bricolage Grotesque",
       "height": 960,
       "iconRefs": 197,
       "visibleIndicators": 6,
       "width": 1280,
-      "sha256": "5eda3f461cc3269ce22d3dad1569d9f98ff6f14e88a408678294b3274f9e1ac5"
+      "sha256": "59c19685dd8e17363019290bf9822baed2a73414b31e095e8f20b3be0e9a1deb"
     }
   ]
 }

@@ -2418,6 +2418,12 @@ AlignmentSelector::indicator:checked:disabled {
     /* aftermarket-surface:buttons */ background-image: var(--cw_texture_buttons);
 }
 
+/* Scene-tab add and overflow buttons are narrower than normal tool buttons.
+   Their radius must fit the short axis, not the normal tool-control height. */
+QWidget#UnsceneTabStrip > QToolButton {
+    border-radius: var(--shape_sm);
+}
+
 QToolButton:hover,
 QToolButton:focus,
 .btn-tool:hover,
