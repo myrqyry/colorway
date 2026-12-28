@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QDialog, QVBoxLayout, QPushB
                             QHBoxLayout, QSizePolicy, QSlider,
                             QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox, QCheckBox, QRadioButton, QListWidget, QScrollBar, QScrollArea, QStackedWidget, QFrame, QGroupBox, QLabel, QStyle,
                             QStyleOptionSlider, QStyleOptionGroupBox, QStyleOptionSpinBox, QAbstractButton,
-                            QStyleOptionButton, QTabBar, QStyleOptionTab)
+                            QStyleOptionButton, QTabBar, QStyleOptionTab, QToolBar, QTableView, QCalendarWidget)
 
 payload = json.load(sys.stdin)
 checks = set(payload.get('checks', ['icons', 'focus', 'scroll', 'group', 'picker']))
@@ -1541,6 +1541,84 @@ if 'button-capsule' in checks:
         top=next(inset(b,y) for y in range(4) if inset(b,y)<b.width()//2)
         assert top-center>=6, ('button end too flat',b.metaObject().className(),h,center,top)
     host.close()
+
+if 'tool-button-proportion' in checks:
+    host=QWidget()
+    layout=QHBoxLayout(host)
+    layout.setContentsMargins(4,4,4,4)
+    layout.setSpacing(4)
+    buttons=[]
+    for value in ('−10','icon-media-play','icon-media-stop','+10','icon-media-next','icon-refresh'):
+        b=QToolButton(host)
+        b.setAutoRaise(True)
+        if value.startswith('icon-'): b.setProperty('class',[value])
+        else:
+            b.setText(value)
+            b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        layout.addWidget(b)
+        buttons.append(b)
+    layout.addStretch()
+    host.show()
+    app.processEvents()
+    for width in (300,630):
+        host.resize(width,90)
+        app.processEvents()
+        print('PROPORTIONS',width,host.width(),[(b.text(),b.width(),b.height()) for b in buttons],file=sys.stderr)
+        for b in buttons:
+            assert b.width()>=b.height()-1, ('squished tool button',width,b.text(),b.width(),b.height())
+            if b.text():
+                assert b.width()>=b.fontMetrics().horizontalAdvance(b.text())+4, ('squeezed text',b.text(),b.width())
+        assert layout.minimumSize().width()<=host.width(), ('layout overflow',width,layout.minimumSize().width())
+    text_host=QWidget()
+    text_layout=QHBoxLayout(text_host)
+    text=QToolButton(text_host)
+    text.setText("Resolve and restart")
+    text.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+    text_layout.addWidget(text)
+    text_layout.addStretch()
+    text_host.show()
+    app.processEvents()
+    assert text.width()>text.height()+8 and text.width()>=text.fontMetrics().horizontalAdvance(text.text())+4
+    text_host.close()
+    host.close()
+    # Compact contexts deliberately keep existing sizing. A broad min-width
+    # must not enlarge controls whose width is constrained by their owner.
+    class OBSDock(QWidget):
+        pass
+    compact=OBSDock()
+    compact_layout=QVBoxLayout(compact)
+    toolbar=QToolBar(compact)
+    compact_layout.addWidget(toolbar)
+    toolbar_button=QToolButton(toolbar)
+    toolbar_button.setProperty('class',['icon-plus'])
+    toolbar.addWidget(toolbar_button)
+    tab=QTabBar(compact)
+    compact_layout.addWidget(tab)
+    tabbutton=QToolButton(tab)
+    tabbutton.setProperty('class',['icon-plus'])
+    strip=QWidget(compact)
+    strip.setObjectName('UnsceneTabStrip')
+    compact_layout.addWidget(strip)
+    strip_layout=QHBoxLayout(strip)
+    narrow=QToolButton(strip)
+    narrow.setFixedSize(18,24)
+    strip_layout.addWidget(narrow)
+    table=QTableView(compact)
+    compact_layout.addWidget(table)
+    calendar=QCalendarWidget(compact)
+    compact_layout.addWidget(calendar)
+    table_tool=QToolButton(table)
+    table_tool.setFixedWidth(19)
+    calendar_tool=QToolButton(calendar)
+    calendar_tool.setFixedWidth(21)
+    compact.show()
+    app.processEvents()
+    print('COMPACT',[(b.width(),b.height(),b.minimumWidth()) for b in (toolbar_button,tabbutton,narrow,table_tool,calendar_tool)],file=sys.stderr)
+    assert toolbar_button.minimumWidth()==0 and toolbar_button.minimumWidth()<=toolbar_button.maximumWidth()
+    assert tabbutton.minimumWidth()==16
+    for b,width in [(narrow,18),(table_tool,19),(calendar_tool,21)]:
+        assert b.minimumWidth()==width and b.maximumWidth()==width and b.width()==width
+    compact.close()
 
 if 'compact-tab-actions' in checks:
     host=QWidget()

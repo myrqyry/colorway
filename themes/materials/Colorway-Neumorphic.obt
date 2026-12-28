@@ -18,6 +18,7 @@
        change field/panel radii or the button's geometry. */
     --button_cap_radius: calc(calc(var(--button_min_height) / 2) + 1px);
     --tool_button_cap_radius: calc(var(--tool_control_min_height) / 2);
+    --tool_button_min_width: var(--tool_control_min_height);
     --border_radius: var(--shape_md);
     --border_radius_small: var(--shape_sm);
     --border_radius_large: var(--shape_panel);
@@ -494,6 +495,20 @@ QScrollBar::handle:horizontal:enabled:pressed { background: qlineargradient(x1:0
 QScrollBar::handle:vertical:enabled:pressed { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 var(--cw_soft_scrollPressedDark),stop:0.5 var(--cw_soft_scrollPressedMid),stop:1 var(--cw_soft_scrollPressedLight)); }
 QDockWidget::title {
     border-bottom-color: var(--cw_soft_rimDark);
+}
+
+/* Regular tool controls use matching content floors; otherwise Qt
+   allocates a thin vertical capsule to icons.
+   A width floor, never a fixed width, lets labels retain their size hints. */
+QToolButton, .btn-tool {
+    min-width: var(--tool_button_min_width);
+}
+/* Embedded toolbars, calendar/table editors and scene-tab actions are
+   explicitly compact; Qt uses -1 as the unset width sentinel, preserving
+   owner-provided min/max geometry instead of replacing it with zero. */
+QToolBar QToolButton, QCalendarWidget QToolButton, QTableView QToolButton,
+QWidget#UnsceneTabStrip > QToolButton {
+    min-width: -1px;
 }
 
 /* The density choices are independent buttons, not a joined segmented bar.

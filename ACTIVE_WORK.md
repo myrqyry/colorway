@@ -1,6 +1,28 @@
 <!-- meristem-template:v1 -->
 # Active Work
 
+## Regular tool-button proportions (2026-12-28)
+The native Colorway tool-button height floor had no matching width floor:
+Osaka Jade regular icon widgets measured 25×35 at Normal font 10. Give
+regular tool buttons the matching minimum content width, not a fixed
+width. Long labels retain their native size hints. Explicitly compact
+toolbar, table/calendar and Unscene scene-tab contexts keep owner-set
+widths using Qt's unset width sentinel (-1px); zero instead overrides
+fixed widget minimums. Stock tab-overflow arrows retain their width rule.
+The shared authored shape block generates both standard and Neumorphic
+rules without changing palette tokens, icon/paint treatment or heights.
+
+Offscreen Qt covered Osaka Jade and Silkpukian, both standard and
+Neumorphic Perceptual, five density/font combinations and 300/630px
+rows. Actual OBS 32.2 with Streaming Media Source and disposable Osaka
+Jade Perceptual/Bricolage showed all six transport controls 35×35 at
+320/560px dock widths; real isolated playback/import/audio fixture and
+ten fresh captures passed. Four native gallery captures were regenerated.
+Full suite: 1,083 passed, zero failures, one network-only skip; QSS lint
+and production build passed. No normal profile changes, OBS restart, or
+push. Other platforms and third-party fixed-size controls remain visually
+unqualified.
+
 ## Neumorphic tab caps (2026-12-27)
 Replaced the Neumorphic-only selected/hover underline with complete
 one-pixel rounded caps at every state: idle and hover reuse raised button

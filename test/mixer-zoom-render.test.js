@@ -9,9 +9,9 @@ const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const python = process.env.COLORWAY_QT_PYTHON || '/usr/bin/python3';
 const available = spawnSync(python, ['-c', 'import PyQt6.QtWidgets']).status === 0;
-const probe = (base, variant, checks, ancestors = []) => spawnSync(python,
+const probe = (base, variant, checks, ancestors = [], obsPadding = 1, obsFontScale = 10) => spawnSync(python,
   [fileURLToPath(new URL('test/helpers/qss-probe.py', root))], {
-    input: JSON.stringify({ base, variant, checks, ancestors, root: fileURLToPath(root), obsPadding: 1 }),
+    input: JSON.stringify({ base, variant, checks, ancestors, root: fileURLToPath(root), obsPadding, obsFontScale }),
     encoding: 'utf8', timeout: 15000, env: { ...process.env, QT_QPA_PLATFORM: 'offscreen' },
   });
 
@@ -163,6 +163,20 @@ for(const file of ['Hydrangea11','CatppuccinLatte-Blue']){
     for(const [variant,ancestors] of [[read('themes/Colorway-'+file+'.ovt'),[]],[bundle.get('Colorway-Neumorphic-'+file+'.ovt'),[bundle.get('Colorway-Neumorphic.obt')]]]){
       const result=probe(base,variant,['compact-tab-actions'],ancestors);
       assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+    }
+  });
+}
+
+for(const file of ['OsakaJade','Silkpukian24']){
+  test('Regular tool buttons maintain proportions at narrow/wide widths: '+file,{skip:!available},()=>{
+    const base=read('themes/Colorway.obt');
+    const bundle=neumorphicBundle(undefined,{perceptual:true});
+    for(const [variant,ancestors] of [[read('themes/Colorway-'+file+'.ovt'),[]],
+      [bundle.get('Colorway-Neumorphic-'+file+'-Perceptual.ovt'),[bundle.get('Colorway-Neumorphic.obt')]]]){
+      for(const [padding,font] of [[.25,8],[2,10],[4,10],[6,10],[4,14]]){
+        const result=probe(base,variant,['tool-button-proportion'],ancestors,padding,font);
+        assert.equal(result.status,0,result.stderr+'\n'+result.stdout);
+      }
     }
   });
 }

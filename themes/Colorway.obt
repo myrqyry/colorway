@@ -236,6 +236,7 @@
        change field/panel radii or the button's geometry. */
     --button_cap_radius: calc(calc(var(--button_min_height) / 2) + 1px);
     --tool_button_cap_radius: calc(var(--tool_control_min_height) / 2);
+    --tool_button_min_width: var(--tool_control_min_height);
     /* colorway:shape-tokens:end */
 
     /* Material Rounded Corners */
@@ -4029,6 +4030,20 @@ OBSBasicSettings QLineEdit {
 }
 
 /* colorway:shape-rules:start — hand-authored section, not generated */
+/* Regular tool controls use matching content floors; otherwise Qt
+   allocates a thin vertical capsule to icons.
+   A width floor, never a fixed width, lets labels retain their size hints. */
+QToolButton, .btn-tool {
+    min-width: var(--tool_button_min_width);
+}
+/* Embedded toolbars, calendar/table editors and scene-tab actions are
+   explicitly compact; Qt uses -1 as the unset width sentinel, preserving
+   owner-provided min/max geometry instead of replacing it with zero. */
+QToolBar QToolButton, QCalendarWidget QToolButton, QTableView QToolButton,
+QWidget#UnsceneTabStrip > QToolButton {
+    min-width: -1px;
+}
+
 /* The density choices are independent buttons, not a joined segmented bar.
    Use the larger radius even in Classic; Qt clamps it to the box height. */
 QPushButton#appearanceDensity1, QPushButton#appearanceDensity2,

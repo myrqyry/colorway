@@ -47,6 +47,18 @@ buttons use the shared small corner radius instead of the taller tool-button
 capsule radius. The regression probe paints compact widths in every interaction
 state on contrasting backgrounds.
 
+## Tool button proportion
+
+A regular QToolButton needs the same minimum content width as its height
+to prevent Qt squeezing an icon into a tall, narrow capsule. Use a minimum
+rather than a fixed size, so text tool buttons remain as wide as their
+labels. Native tab overflow arrows retain their existing width floor;
+compact dock toolbars, embedded table/calendar editors and Unscene's
+scene-tab actions explicitly use Qt's unset width sentinel (-1px).
+Setting zero instead overrides fixed-size widget owners' minimum widths.
+The shared shape block carries these rules into Neumorphic even when
+the installed parent is older.
+
 ## Compact density collapse
 
 At OBS Compact density, `QComboBox` / `QSpinBox` and friends collapse toward
