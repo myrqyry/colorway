@@ -4,9 +4,9 @@ Colorway is a custom OBS base theme, so it owns the styling contract for widgets
 
 ## Upstream baseline
 
-Compatibility was reviewed against the shipped OBS **33.0.1** Yami base and the upstream theme-parser watch (2026-11-12):
+Compatibility was reviewed against the shipped OBS **33.0.1** Yami base and the upstream theme-parser watch (2026-12-28):
 
-- `obsproject/obs-studio@08069bd01a05c51e2fe80987ae6dd1562f27d8cd` (`frontend/data/themes/Yami.obt`, matching the 33.0.1 release file)
+- `obsproject/obs-studio@d4f9032c7182039006516e679a4cffa3750c1fc3` (`frontend/data/themes/Yami.obt`, *"frontend: Improve source context menus"*; upstream delta adds `--thumbnail_width`/`--thumbnail_height`, `SourceSelectButton` thumbnail qproperties, `.dialog-row`/`.dialog-column`, `QMenu > QWidget:focus`, `QMenu MenuRadioButton`, `QRadioButton::indicator`, `SegmentButton*`, and removes `.dialog-frame > QWidget` which Colorway retains for OBS 32 compatibility)
 - `frontend/OBSApp_Themes.cpp` at its unchanged watched commit `4819d1714b0384b52a3964672c0c3dfbd8a7b2fe`
 
 This establishes source compatibility checks, **not** native OBS 33 runtime verification. The locally installed OBS remains 32.2.0.

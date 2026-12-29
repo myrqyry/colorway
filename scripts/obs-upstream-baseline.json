@@ -1,12 +1,12 @@
 {
   "repository": "obsproject/obs-studio",
-  "reviewed_at": "2026-11-12",
+  "reviewed_at": "2026-12-28",
   "sources": [
     {
       "id": "yami",
       "label": "Yami base theme",
       "path": "frontend/data/themes/Yami.obt",
-      "commit": "08069bd01a05c51e2fe80987ae6dd1562f27d8cd",
+      "commit": "d4f9032c7182039006516e679a4cffa3750c1fc3",
       "kind": "theme"
     },
     {
@@ -17,5 +17,5 @@
       "kind": "parser"
     }
   ],
-  "audited_commit": "08069bd01a05c51e2fe80987ae6dd1562f27d8cd"
+  "audited_commit": "d4f9032c7182039006516e679a4cffa3750c1fc3"
 }

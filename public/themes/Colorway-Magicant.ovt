@@ -72,7 +72,7 @@
 
     --text: #220088;
     --text_light: #1a0060;
-    --text_muted: #90694c;
+    --text_muted: #856045;
 
     --text_disabled: #c0b890;
     --text_inactive: #c0b890;
@@ -117,9 +117,9 @@
     --on_scrollbar_down: #604633;
     --on_meter_tick: #1a0060;
     --on_meter_tick_minor: #958e70;
-    --on_panel_muted: #90694c;
-    --on_base_muted: #8f684c;
-    --on_preview_muted: #886348;
+    --on_panel_muted: #856045;
+    --on_base_muted: #856045;
+    --on_preview_muted: #856045;
     --on_preview: #1a0060;
     --on_list_selected: #e6e6e6;
     --cw_input_focus_border: #9D02F2;
@@ -139,13 +139,13 @@
     --on_input_focus: #220088;
     --on_nav_hover: #1a0060;
     --on_status_text: #220088;
-    --on_status_muted: #8f684c;
+    --on_status_muted: #856045;
     --on_status_live: #9D02F2;
     --on_status_warning: #876908;
     --on_status_danger: #87000d;
     --on_status_success: #3f6b2a;
     --on_status_bright: #7100b1;
-    --on_mixer_inactive_name: #8f684c;
+    --on_mixer_inactive_name: #856045;
     --on_mixer_hidden_category: #604633;
     --on_warning_hover: #876908;
     --on_success_hover: #3f6b2a;
@@ -176,8 +176,8 @@
     --chip_fg_primary: #7d02c1;
     --chip_bg_secondary: #d0cb88;
     --chip_fg_secondary: #604633;
-    --chip_bg_info: #dbd28e;
-    --chip_fg_info: #72533c;
+    --chip_bg_info: #d8d08c;
+    --chip_fg_info: #71513b;
     --chip_bg_warning: #d9d27f;
     --chip_fg_warning: #6e5507;
     --chip_bg_danger: #d9bb80;
